@@ -1,0 +1,486 @@
+{
+  "cases": {
+    "neg": 6,
+    "wall": 2,
+    "skin": 6,
+    "film": 6
+  },
+  "passes": {
+    "13": {
+      "neg": 0,
+      "wall": 0,
+      "skin": 0,
+      "film": 0
+    },
+    "stable": {
+      "neg": 0,
+      "wall": 0,
+      "skin": 0,
+      "film": 0
+    }
+  },
+  "route_counts": {
+    "13": {
+      "grid": 80
+    },
+    "stable": {
+      "global": 80
+    }
+  },
+  "frozen_gate_counts": {
+    "neg": {
+      "gained": 24,
+      "lost": 0
+    },
+    "wall": {
+      "gained": 0,
+      "lost": 2
+    },
+    "skin": {
+      "gained": 5,
+      "lost": 4
+    },
+    "film": {
+      "gained": 68,
+      "lost": 25
+    }
+  },
+  "historical": {
+    "neg": {
+      "13": {
+        "count": 24,
+        "same_pixels": 24,
+        "max_difference": 0.0,
+        "route": "api"
+      },
+      "stable": {
+        "count": 24,
+        "same_pixels": 24,
+        "max_difference": 0.0,
+        "route": "api"
+      }
+    },
+    "wall": {
+      "13": {
+        "count": 8,
+        "same_pixels": 8,
+        "max_difference": 0.0,
+        "route": "direct"
+      },
+      "stable": {
+        "count": 0,
+        "same_pixels": 0,
+        "max_difference": null,
+        "route": null
+      }
+    },
+    "skin": {
+      "13": {
+        "count": 24,
+        "same_pixels": 24,
+        "max_difference": 0.0,
+        "route": "api"
+      },
+      "stable": {
+        "count": 24,
+        "same_pixels": 24,
+        "max_difference": 0.0,
+        "route": "api"
+      }
+    },
+    "film": {
+      "13": {
+        "count": 24,
+        "same_pixels": 24,
+        "max_difference": 0.0,
+        "route": "direct"
+      },
+      "stable": {
+        "count": 24,
+        "same_pixels": 24,
+        "max_difference": 0.0,
+        "route": "direct"
+      }
+    }
+  },
+  "exact_identity": {
+    "13": 8,
+    "stable": 8
+  },
+  "equal_images": 196,
+  "raw_result_sha256": "e085099d294e24e6b1acd4cec0d43248e2384b3703e593b386ddd0318dbf5aa0",
+  "export_receipt_sha256": "c8ca2e1a495337b5f93348d99e889548fa5731ddc29c3f517d042c4f7c830dea",
+  "strict_scoring_script_sha256": "e9da98ec1f9425f0d26fdc7527d92ce720d412a7710dd3a4ccb4d4b653cd28cd",
+  "protocol_sha256": "b9ecc96e2699292d2fda7487b8d368d5c9bab6d1de7320b3e3b438b6ec8a4bf4",
+  "case_gate_changes": {
+    "neg/mit-2": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "5227043fa4d432d5d3165a458b5c5bae53590ebd231279824ded027eca03dda2",
+      "stable_vs_13": {
+        "gained": [
+          "gray_probe/lamp/off",
+          "wall_left/lamp/off",
+          "wall_left/lamp/on",
+          "wall_right/lamp/off",
+          "wall_right/lamp/on"
+        ],
+        "lost": []
+      }
+    },
+    "neg/mit-3": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "e5b0e869556420b828f2374abee13a9ade2df0fbbb5224a57626a786f2f25b6c",
+      "stable_vs_13": {
+        "gained": [],
+        "lost": []
+      }
+    },
+    "neg/mit-4": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "43fa9f5d393cb2c575dcd4595032be81fe1500b2d64c62765f0660fb75be0b3c",
+      "stable_vs_13": {
+        "gained": [
+          "gray_probe/lamp/off",
+          "gray_probe/lamp/on",
+          "wall_left/lamp/off",
+          "wall_left/lamp/on",
+          "wall_right/lamp/off",
+          "wall_right/lamp/on"
+        ],
+        "lost": []
+      }
+    },
+    "neg/beyond_rgb-2": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "68f86310e968f792c7e0f6dc97d52700737f1c431f15de5f114032aa1e6abb2a",
+      "stable_vs_13": {
+        "gained": [
+          "guard_1/lamp/off",
+          "guard_1/lamp/on",
+          "outside/edit/cold",
+          "outside/lamp/off",
+          "outside/lamp/on",
+          "wall_left/lamp/off",
+          "wall_left/lamp/on"
+        ],
+        "lost": []
+      }
+    },
+    "neg/beyond_rgb-3": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "6c57423a0115397693bfc4093733ee8ba530417a8d08527b0893e055116fce46",
+      "stable_vs_13": {
+        "gained": [
+          "outside/edit/warm"
+        ],
+        "lost": []
+      }
+    },
+    "neg/beyond_rgb-4": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "0abcc4251ccb4fe233e1850e598fb385ba3d4f360af3063c64387b3fed615b9c",
+      "stable_vs_13": {
+        "gained": [
+          "outside/edit/cold",
+          "outside/lamp/off",
+          "outside/lamp/on",
+          "wall_left/lamp/off",
+          "wall_left/lamp/on"
+        ],
+        "lost": []
+      }
+    },
+    "wall/beyond_rgb": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "816f1a01a3ce6a48becd74b0f3976b0a64f7501fc1c08f5f2562c1219ab67e24",
+      "stable_vs_13": {
+        "gained": [],
+        "lost": []
+      }
+    },
+    "wall/mit": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "2cdbce70c45c012e8ea9d0aee9c0ad514e38ec9fea62859e8c873a9b5508f341",
+      "stable_vs_13": {
+        "gained": [],
+        "lost": [
+          "gray_probe/off_across_lights",
+          "gray_probe/on_across_lights"
+        ]
+      }
+    },
+    "skin/2-from-3": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "ce70286839e62c2870135d24ecab59274f5c98d6b9a0cbd1b9c76c8b4287f579",
+      "stable_vs_13": {
+        "gained": [],
+        "lost": [
+          "screen_left/lamp/on"
+        ]
+      }
+    },
+    "skin/2-from-4": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "8308183481afd9944a26a3ae572d8e4148463af4ed3bff76d12aacffcd5463e8",
+      "stable_vs_13": {
+        "gained": [
+          "screen_left/off/cold",
+          "screen_left/on/cold",
+          "screen_right/off/cold",
+          "screen_right/on/cold"
+        ],
+        "lost": []
+      }
+    },
+    "skin/3-from-2": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "b21c126d7ca428670e1284ae6fd64e4b2d8711177a7d134db2864e068ab31a2e",
+      "stable_vs_13": {
+        "gained": [],
+        "lost": [
+          "whole/style_mae/warm"
+        ]
+      }
+    },
+    "skin/3-from-4": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "878d73d226f275b1e94c1bb8ac609849375363018040c4ca476ee23e1818578c",
+      "stable_vs_13": {
+        "gained": [],
+        "lost": []
+      }
+    },
+    "skin/4-from-2": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "81df10c62bdfb1a28dc98c4e6cbeb78d414f5b8cf58641a590f0808cecf73415",
+      "stable_vs_13": {
+        "gained": [],
+        "lost": []
+      }
+    },
+    "skin/4-from-3": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "9c58457673aa6588ecb121fda2e7e09d2b5bca13b314177bf4b59cf7cbffbb77",
+      "stable_vs_13": {
+        "gained": [
+          "cheek_left/off/cold"
+        ],
+        "lost": [
+          "screen_left/lamp/on",
+          "screen_right/lamp/on"
+        ]
+      }
+    },
+    "film/01-from-02": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "687ba8d8ca2c3711fde0f9c3a62db21b950fd00ac0d4298b93d8ea4bd9694548",
+      "stable_vs_13": {
+        "gained": [
+          "cheek_left/lamp/on",
+          "cheek_right/lamp/on",
+          "screen_left/lamp/on",
+          "screen_right/lamp/on",
+          "whole/lamp/on"
+        ],
+        "lost": [
+          "cheek_left/style_mae/cold",
+          "cheek_right/style/cold",
+          "cheek_right/style_mae/cold",
+          "cheek_right/style_projection/cold",
+          "screen_left/lamp/off",
+          "screen_left/style/warm",
+          "screen_left/style_mae/warm",
+          "screen_left/style_projection/warm",
+          "screen_right/lamp/off",
+          "screen_right/style_mae/warm",
+          "whole/lamp/off"
+        ]
+      }
+    },
+    "film/01-from-03": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "75b8222a3295c18af1a23fd2dca1743ffd51696d4fa920812edb6de1c007f965",
+      "stable_vs_13": {
+        "gained": [
+          "cheek_left/lamp/on"
+        ],
+        "lost": [
+          "cheek_left/style_projection/warm",
+          "screen_left/off/cold",
+          "screen_right/off/cold"
+        ]
+      }
+    },
+    "film/02-from-01": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "44507ad2f4400f2453876faa7d5a81abd9729cbe077006c175191d5a11ba256f",
+      "stable_vs_13": {
+        "gained": [
+          "cheek_left/lamp/on",
+          "cheek_right/lamp/on",
+          "screen_left/style/cold",
+          "screen_left/style/warm",
+          "screen_left/style_mae/cold",
+          "screen_left/style_projection/cold",
+          "screen_left/style_projection/warm",
+          "screen_right/style/cold",
+          "screen_right/style/warm",
+          "screen_right/style_mae/cold",
+          "screen_right/style_mae/warm",
+          "screen_right/style_projection/cold",
+          "screen_right/style_projection/warm",
+          "whole/style/cold",
+          "whole/style_mae/cold",
+          "whole/style_projection/cold"
+        ],
+        "lost": [
+          "cheek_left/off/warm",
+          "cheek_right/style_mae/warm"
+        ]
+      }
+    },
+    "film/02-from-03": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "baf7e70161987eb8fb74888c82b95546a1f1ec156ebbc46de0a1309c02344d5c",
+      "stable_vs_13": {
+        "gained": [
+          "cheek_right/off/cold",
+          "cheek_right/style_projection/cold",
+          "screen_left/off/cold",
+          "screen_right/off/cold"
+        ],
+        "lost": []
+      }
+    },
+    "film/03-from-01": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "1abe77f3d681d64f7af00dd14477a6a3875b3f309847e5fa8edd6b36b483c9bd",
+      "stable_vs_13": {
+        "gained": [
+          "cheek_left/lamp/off",
+          "cheek_left/lamp/on",
+          "cheek_right/lamp/off",
+          "cheek_right/lamp/on",
+          "cheek_right/style_mae/warm",
+          "screen_left/style/cold",
+          "screen_left/style/warm",
+          "screen_left/style_mae/cold",
+          "screen_left/style_mae/warm",
+          "screen_left/style_projection/cold",
+          "screen_left/style_projection/warm",
+          "screen_right/style/cold",
+          "screen_right/style/warm",
+          "screen_right/style_mae/cold",
+          "screen_right/style_mae/warm",
+          "screen_right/style_projection/cold",
+          "screen_right/style_projection/warm",
+          "whole/style/cold",
+          "whole/style/warm",
+          "whole/style_mae/cold",
+          "whole/style_mae/warm",
+          "whole/style_projection/cold",
+          "whole/style_projection/warm"
+        ],
+        "lost": []
+      }
+    },
+    "film/03-from-02": {
+      "passed": {
+        "13": false,
+        "stable": false
+      },
+      "board": "23e0bfb5fceb92f6a0b75811d4ce671cc997be0312948a1ba0a24830f8a912cd",
+      "stable_vs_13": {
+        "gained": [
+          "cheek_left/lamp/off",
+          "cheek_left/lamp/on",
+          "cheek_right/lamp/off",
+          "cheek_right/lamp/on",
+          "screen_left/off/warm",
+          "screen_left/style/cold",
+          "screen_left/style/warm",
+          "screen_left/style_mae/cold",
+          "screen_left/style_mae/warm",
+          "screen_left/style_projection/cold",
+          "screen_left/style_projection/warm",
+          "screen_right/style/cold",
+          "screen_right/style_mae/cold",
+          "screen_right/style_projection/cold",
+          "whole/style/cold",
+          "whole/style/warm",
+          "whole/style_mae/cold",
+          "whole/style_projection/cold",
+          "whole/style_projection/warm"
+        ],
+        "lost": [
+          "cheek_left/style_mae/cold",
+          "cheek_left/style_mae/warm",
+          "cheek_right/off/warm",
+          "cheek_right/style/warm",
+          "cheek_right/style_projection/warm",
+          "screen_left/lamp/off",
+          "screen_left/lamp/on",
+          "screen_right/lamp/off",
+          "screen_right/lamp/on"
+        ]
+      }
+    }
+  }
+}
