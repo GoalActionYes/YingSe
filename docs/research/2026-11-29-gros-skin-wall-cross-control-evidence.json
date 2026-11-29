@@ -1,0 +1,4943 @@
+{
+  "manifest": "bbdb9b4bce5f1f06afc2c06deed59f29c21e1ccf1da64a1c9c5a17159d3b794e",
+  "donor_archive": "0198b52a85999a5f04a7939742712dec26c1e29d31cdca96db32d08425beb0c7",
+  "stable": "c1d65198cfa49ea4655d4eceb03421f6cb6c688131576cee4ce9c36f77aa2ee1",
+  "checkpoint": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+  "strength": 0.8,
+  "threshold_rgb8": 3.0,
+  "input_hashes": {
+    "mit": "904da49245343e671b1b9c7fb79366d5d9bbbab51bcb275b41623ccf6dca903d",
+    "beyond_rgb": "a830288998cc9a32289a522c418a81377ca9d10a317913d824125736a76dbb47"
+  },
+  "reference_hashes": {
+    "2": {
+      "cold-off": "d50f4d5b767d0f3ad5200cd3054852a4a926632f63856ce5ffd74f9b007f8e83",
+      "cold-on": "5974442d5bd49aac32a0385decc7dda3ef8fe82563d9f24e0bbcb144f0ef8c27",
+      "warm-off": "ad9c755f26c4d54d196afa6f413cba4b34a70d5f1baff39a8f31c4c7cd6a9e20",
+      "warm-on": "bbe38c49c40fe07e12142834f43a30dc392545207c3c5becc534f0efc0f28ba1"
+    },
+    "3": {
+      "cold-off": "aaaf60dcdfab6a08de22f29f3394d8d6d08f3f318d41e700995aec068536b2c2",
+      "cold-on": "ff69e676b0745604217ff52d0d16530cd629ac95f673bd292fbee68b52320b8e",
+      "warm-off": "ff97949db4a884a9b771d016046eed169e157291cc7340d8a3298d649d94fdbe",
+      "warm-on": "12411f1e6c299129952f3541b092f3c041721dbb806fe42b2b93b362de13dfdf"
+    },
+    "4": {
+      "cold-off": "3d05a3a0cc62baf9042014a19ee3f3e90a3ec93a09c3263eca7e43f6e97bb53f",
+      "cold-on": "d00e2afb8ba387e453f5388cda500c758d8a96cf54cb6886a0c4ea95faabb4eb",
+      "warm-off": "25288581bdcee667732f5a9865e8480dc096259c8531ed237b72b510d8e2c26b",
+      "warm-on": "3b65b34932d6e2ff2ca36b1befd98d1e32c6f95c6361fbb260ea3b5570a00c2c"
+    }
+  },
+  "receipt": "b094b99bacae2fb13470035abbb56122c0591c549a2556f7433bff1eba4387bc",
+  "historical_same_kind": {
+    "2-from-3": {
+      "stable": false,
+      "spatial13": false
+    },
+    "2-from-4": {
+      "stable": false,
+      "spatial13": false
+    },
+    "3-from-2": {
+      "stable": false,
+      "spatial13": false
+    },
+    "3-from-4": {
+      "stable": false,
+      "spatial13": false
+    },
+    "4-from-2": {
+      "stable": false,
+      "spatial13": false
+    },
+    "4-from-3": {
+      "stable": false,
+      "spatial13": false
+    }
+  },
+  "identities": {
+    "stable": {
+      "mit": {
+        "sha256": "540b06eb81d9aa336a849689bac5e69bcc4385afd855b1f98e78e039c1d549f4",
+        "exact": true
+      },
+      "beyond_rgb": {
+        "sha256": "f6a8cf04f4e3d275eef4a07be919f2a721da61de6d499c01b2874f84030981a4",
+        "exact": true
+      }
+    },
+    "spatial13": {
+      "mit": {
+        "sha256": "540b06eb81d9aa336a849689bac5e69bcc4385afd855b1f98e78e039c1d549f4",
+        "exact": true
+      },
+      "beyond_rgb": {
+        "sha256": "f6a8cf04f4e3d275eef4a07be919f2a721da61de6d499c01b2874f84030981a4",
+        "exact": true
+      }
+    }
+  },
+  "cases": {
+    "mit/2": {
+      "arms": {
+        "stable": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 7.73895907569377,
+                  "median_rgb8": [
+                    -2.0,
+                    4.0,
+                    18.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 7.730914588057445,
+                  "median_rgb8": [
+                    -2.0,
+                    4.0,
+                    18.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 5.527156894503833,
+                  "median_rgb8": [
+                    1.0,
+                    3.0,
+                    13.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 5.503563330093942,
+                  "median_rgb8": [
+                    1.0,
+                    3.0,
+                    13.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.745437857682756,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.7861462045135514,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.008800345535039413,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.04961667206565166,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.05841701760069107,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 6174
+            },
+            "wall_right": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 7.459215167548501,
+                  "median_rgb8": [
+                    -3.0,
+                    3.0,
+                    17.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 7.459141681363904,
+                  "median_rgb8": [
+                    -3.0,
+                    3.0,
+                    17.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 5.2406672545561435,
+                  "median_rgb8": [
+                    1.0,
+                    2.0,
+                    13.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 5.2406672545561435,
+                  "median_rgb8": [
+                    1.0,
+                    2.0,
+                    13.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.8627278071722517,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.8626543209876543,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 7.348618459729571e-05,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.0,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 7.348618459729571e-05,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 4536
+            },
+            "gray_probe": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 5.202020202020202,
+                  "median_rgb8": [
+                    0.0,
+                    2.0,
+                    13.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 5.186195286195286,
+                  "median_rgb8": [
+                    0.0,
+                    2.0,
+                    13.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 4.454882154882155,
+                  "median_rgb8": [
+                    3.0,
+                    1.0,
+                    10.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 4.44949494949495,
+                  "median_rgb8": [
+                    3.0,
+                    1.0,
+                    10.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.343097643097643,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -3.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.332659932659933,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.04141414141414142,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.0053872053872053875,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.0468013468013468,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 990
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 8.108364382858609,
+                  "median_rgb8": [
+                    5.0,
+                    5.0,
+                    15.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 8.05035103926097,
+                  "median_rgb8": [
+                    5.0,
+                    5.0,
+                    15.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 7.345037208108802,
+                  "median_rgb8": [
+                    10.0,
+                    3.0,
+                    10.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 7.288860405440082,
+                  "median_rgb8": [
+                    10.0,
+                    3.0,
+                    9.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.8166805234795995,
+                  "median_rgb8": [
+                    5.0,
+                    -2.0,
+                    -5.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.12957839363613,
+                  "median_rgb8": [
+                    6.0,
+                    -2.0,
+                    -5.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.1877557095201437,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.5236281755196305,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.5517467282525019,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1299000
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 8.147166,
+                  "median_rgb8": [
+                    4.0,
+                    5.0,
+                    15.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 8.089866888888888,
+                  "median_rgb8": [
+                    5.0,
+                    5.0,
+                    15.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 7.296193777777778,
+                  "median_rgb8": [
+                    10.0,
+                    3.0,
+                    10.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 7.244338444444445,
+                  "median_rgb8": [
+                    10.0,
+                    3.0,
+                    10.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.733918888888889,
+                  "median_rgb8": [
+                    5.0,
+                    -2.0,
+                    -5.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.9949422222222224,
+                  "median_rgb8": [
+                    5.0,
+                    -2.0,
+                    -5.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.1795208888888889,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.4779322222222222,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.5113517777777777,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1500000
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 0.00025466666666666666,
+            "cold-on": 0.0003406666666666667,
+            "warm-off": 0.0006573333333333333,
+            "warm-on": 0.000784
+          },
+          "passed": false
+        },
+        "spatial13": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 7.00512903574128,
+                  "median_rgb8": [
+                    -5.0,
+                    -5.0,
+                    10.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 5.571536551128388,
+                  "median_rgb8": [
+                    -2.0,
+                    -4.0,
+                    7.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 6.451031206133247,
+                  "median_rgb8": [
+                    6.0,
+                    -5.0,
+                    6.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 5.533149767843645,
+                  "median_rgb8": [
+                    6.0,
+                    -5.0,
+                    1.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 5.1898823021272005,
+                  "median_rgb8": [
+                    11.0,
+                    0.0,
+                    -5.0
+                  ]
+                },
+                "on": {
+                  "mae": 5.235233776050102,
+                  "median_rgb8": [
+                    8.0,
+                    -1.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.065165748839218,
+                  "median_rgb8": [
+                    3.0,
+                    1.0,
+                    -3.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.6255803908865134,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -4.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.6767087787495951,
+                "median_rgb8": [
+                  -2.0,
+                  -1.0,
+                  -1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 6174
+            },
+            "wall_right": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 4.2444885361552025,
+                  "median_rgb8": [
+                    -1.0,
+                    -5.0,
+                    7.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 3.4999265138154025,
+                  "median_rgb8": [
+                    2.0,
+                    -3.0,
+                    5.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 5.896898883009994,
+                  "median_rgb8": [
+                    11.0,
+                    -3.0,
+                    4.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 5.402263374485597,
+                  "median_rgb8": [
+                    11.0,
+                    -4.0,
+                    0.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 5.569664902998237,
+                  "median_rgb8": [
+                    12.0,
+                    2.0,
+                    -3.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.9032186948853616,
+                  "median_rgb8": [
+                    9.0,
+                    0.0,
+                    -5.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.0423280423280423,
+                  "median_rgb8": [
+                    3.0,
+                    1.0,
+                    -2.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.5898736037624928,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 2.074294532627866,
+                "median_rgb8": [
+                  -3.0,
+                  -2.0,
+                  -2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 4536
+            },
+            "gray_probe": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 8.055555555555555,
+                  "median_rgb8": [
+                    12.0,
+                    6.0,
+                    6.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 6.531313131313131,
+                  "median_rgb8": [
+                    12.0,
+                    5.0,
+                    3.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 9.2,
+                  "median_rgb8": [
+                    19.0,
+                    6.0,
+                    3.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 7.7057239057239055,
+                  "median_rgb8": [
+                    18.0,
+                    5.0,
+                    0.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.1983164983164984,
+                  "median_rgb8": [
+                    6.0,
+                    0.0,
+                    -3.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.8855218855218854,
+                  "median_rgb8": [
+                    6.0,
+                    0.0,
+                    -3.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.5242424242424242,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -3.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.6821548821548822,
+                  "median_rgb8": [
+                    -1.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.45286195286195285,
+                "median_rgb8": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 990
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 12.533680780087247,
+                  "median_rgb8": [
+                    -6.0,
+                    -10.0,
+                    -6.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 12.533751090582498,
+                  "median_rgb8": [
+                    -5.0,
+                    -11.0,
+                    -9.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 13.630782653323068,
+                  "median_rgb8": [
+                    0.0,
+                    -13.0,
+                    -10.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 13.992876828329484,
+                  "median_rgb8": [
+                    -1.0,
+                    -14.0,
+                    -13.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.5648257634077494,
+                  "median_rgb8": [
+                    4.0,
+                    -2.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.3978781113677186,
+                  "median_rgb8": [
+                    4.0,
+                    -2.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.4714103156274057,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -2.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.4220449063382088,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -2.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.8429948678470618,
+                "median_rgb8": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1299000
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 12.502031555555556,
+                  "median_rgb8": [
+                    -6.0,
+                    -9.0,
+                    -3.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 12.4223,
+                  "median_rgb8": [
+                    -4.0,
+                    -9.0,
+                    -6.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 13.410442222222223,
+                  "median_rgb8": [
+                    2.0,
+                    -10.0,
+                    -7.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 13.73055,
+                  "median_rgb8": [
+                    2.0,
+                    -11.0,
+                    -10.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.757892,
+                  "median_rgb8": [
+                    4.0,
+                    -2.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.626428222222222,
+                  "median_rgb8": [
+                    4.0,
+                    -2.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.5159728888888888,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -2.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.4521277777777777,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -2.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.961302,
+                "median_rgb8": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1500000
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 5.8666666666666665e-05,
+            "cold-on": 6.466666666666666e-05,
+            "warm-off": 7e-05,
+            "warm-on": 7.333333333333333e-05
+          },
+          "passed": false
+        }
+      },
+      "panel": "08bb44c960413fce6235b023e6cd2154a457b9302bb1461acb64f2e1f9b23a20"
+    },
+    "mit/3": {
+      "arms": {
+        "stable": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 26.7477054313789,
+                  "median_rgb8": [
+                    20.0,
+                    25.0,
+                    38.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 26.738149227945147,
+                  "median_rgb8": [
+                    20.0,
+                    25.0,
+                    38.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 25.877820969657705,
+                  "median_rgb8": [
+                    25.0,
+                    24.0,
+                    31.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 25.80822805312601,
+                  "median_rgb8": [
+                    25.0,
+                    24.0,
+                    31.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 4.469387755102041,
+                  "median_rgb8": [
+                    5.0,
+                    -1.0,
+                    -7.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.533095777993737,
+                  "median_rgb8": [
+                    5.0,
+                    -1.0,
+                    -7.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.0291005291005291,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.15403304178814384,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.18226973329014146,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 6174
+            },
+            "wall_right": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 26.12580834803057,
+                  "median_rgb8": [
+                    19.0,
+                    24.0,
+                    36.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 26.128674309229865,
+                  "median_rgb8": [
+                    19.0,
+                    24.0,
+                    36.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 25.13830099941211,
+                  "median_rgb8": [
+                    25.0,
+                    22.0,
+                    29.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 25.012713109935333,
+                  "median_rgb8": [
+                    25.0,
+                    22.0,
+                    29.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 4.863168724279835,
+                  "median_rgb8": [
+                    6.0,
+                    -2.0,
+                    -7.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.991622574955908,
+                  "median_rgb8": [
+                    6.0,
+                    -2.0,
+                    -7.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.003012933568489124,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.12882128159905937,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.1318342151675485,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 4536
+            },
+            "gray_probe": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 19.226599326599327,
+                  "median_rgb8": [
+                    15.0,
+                    16.0,
+                    26.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 19.264309764309765,
+                  "median_rgb8": [
+                    15.0,
+                    16.0,
+                    26.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 18.453198653198655,
+                  "median_rgb8": [
+                    21.0,
+                    14.0,
+                    19.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 18.456565656565658,
+                  "median_rgb8": [
+                    21.0,
+                    14.0,
+                    19.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 4.79023569023569,
+                  "median_rgb8": [
+                    6.0,
+                    -2.0,
+                    -7.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.874410774410775,
+                  "median_rgb8": [
+                    6.0,
+                    -2.0,
+                    -7.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.0430976430976431,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.06734006734006734,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.11043771043771043,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 990
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 17.02110110341288,
+                  "median_rgb8": [
+                    13.0,
+                    14.0,
+                    22.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 17.035130613292274,
+                  "median_rgb8": [
+                    13.0,
+                    13.0,
+                    22.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 15.967705671028996,
+                  "median_rgb8": [
+                    21.0,
+                    11.0,
+                    12.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 15.894710033358994,
+                  "median_rgb8": [
+                    21.0,
+                    11.0,
+                    12.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 6.114784706184245,
+                  "median_rgb8": [
+                    8.0,
+                    -2.0,
+                    -9.0
+                  ]
+                },
+                "on": {
+                  "mae": 6.278719271234283,
+                  "median_rgb8": [
+                    8.0,
+                    -2.0,
+                    -10.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.3179545804464973,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.473055683859379,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.40126276623043367,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1299000
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 17.86651088888889,
+                  "median_rgb8": [
+                    13.0,
+                    14.0,
+                    22.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 17.870434666666668,
+                  "median_rgb8": [
+                    14.0,
+                    14.0,
+                    23.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 16.813860666666667,
+                  "median_rgb8": [
+                    21.0,
+                    12.0,
+                    13.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 16.730798444444446,
+                  "median_rgb8": [
+                    21.0,
+                    12.0,
+                    13.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 5.991263111111111,
+                  "median_rgb8": [
+                    8.0,
+                    -2.0,
+                    -9.0
+                  ]
+                },
+                "on": {
+                  "mae": 6.145784222222222,
+                  "median_rgb8": [
+                    8.0,
+                    -2.0,
+                    -9.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.30390155555555554,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.45197288888888887,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.38320288888888887,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1500000
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 0.004924666666666667,
+            "cold-on": 0.004997333333333334,
+            "warm-off": 0.015008666666666667,
+            "warm-on": 0.015141333333333333
+          },
+          "passed": false
+        },
+        "spatial13": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 34.43785768275564,
+                  "median_rgb8": [
+                    25.0,
+                    30.0,
+                    45.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 34.78609221466364,
+                  "median_rgb8": [
+                    26.0,
+                    30.0,
+                    44.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 35.807148256127846,
+                  "median_rgb8": [
+                    30.0,
+                    32.0,
+                    41.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 35.09232264334305,
+                  "median_rgb8": [
+                    31.0,
+                    32.0,
+                    38.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 4.109167476514416,
+                  "median_rgb8": [
+                    6.0,
+                    2.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.0591728754994065,
+                  "median_rgb8": [
+                    5.0,
+                    2.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.1587301587301588,
+                  "median_rgb8": [
+                    2.0,
+                    1.0,
+                    -1.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.2471655328798186,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.0802289169636108,
+                "median_rgb8": [
+                  -1.0,
+                  -1.0,
+                  -2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 6174
+            },
+            "wall_right": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 33.9946355085244,
+                  "median_rgb8": [
+                    30.0,
+                    30.0,
+                    42.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 34.43121693121693,
+                  "median_rgb8": [
+                    31.0,
+                    30.0,
+                    42.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 34.96355085243974,
+                  "median_rgb8": [
+                    35.0,
+                    32.0,
+                    38.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 34.247721928277485,
+                  "median_rgb8": [
+                    36.0,
+                    31.0,
+                    35.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.8870517342739563,
+                  "median_rgb8": [
+                    6.0,
+                    2.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.8535420340975897,
+                  "median_rgb8": [
+                    5.0,
+                    1.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.1335243974132863,
+                  "median_rgb8": [
+                    2.0,
+                    1.0,
+                    -1.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.2788800705467371,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.1537330981775427,
+                "median_rgb8": [
+                  -1.0,
+                  -1.0,
+                  -2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 4536
+            },
+            "gray_probe": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 37.34848484848485,
+                  "median_rgb8": [
+                    41.0,
+                    34.0,
+                    38.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 37.71818181818182,
+                  "median_rgb8": [
+                    42.0,
+                    35.0,
+                    37.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 39.829292929292926,
+                  "median_rgb8": [
+                    48.0,
+                    37.0,
+                    35.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 38.41885521885522,
+                  "median_rgb8": [
+                    48.0,
+                    36.0,
+                    32.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 4.347474747474747,
+                  "median_rgb8": [
+                    7.0,
+                    3.0,
+                    -3.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.943097643097643,
+                  "median_rgb8": [
+                    6.0,
+                    1.0,
+                    -5.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.9750841750841751,
+                  "median_rgb8": [
+                    1.0,
+                    1.0,
+                    -1.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.4124579124579124,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.7801346801346802,
+                "median_rgb8": [
+                  -1.0,
+                  -2.0,
+                  -2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 990
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 13.797018219142931,
+                  "median_rgb8": [
+                    10.0,
+                    2.0,
+                    5.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 14.103742365922505,
+                  "median_rgb8": [
+                    11.0,
+                    2.0,
+                    3.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 15.953550936617912,
+                  "median_rgb8": [
+                    18.0,
+                    0.0,
+                    -4.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 16.093758275596613,
+                  "median_rgb8": [
+                    18.0,
+                    0.0,
+                    -6.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 5.302738003592507,
+                  "median_rgb8": [
+                    7.0,
+                    -1.0,
+                    -7.0
+                  ]
+                },
+                "on": {
+                  "mae": 5.7210618424429045,
+                  "median_rgb8": [
+                    6.0,
+                    -2.0,
+                    -9.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.1386794970490122,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -1.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.592284321272774,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.3098255068001026,
+                "median_rgb8": [
+                  -1.0,
+                  -1.0,
+                  -2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1299000
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 16.008085333333334,
+                  "median_rgb8": [
+                    14.0,
+                    5.0,
+                    7.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 16.310334444444443,
+                  "median_rgb8": [
+                    14.0,
+                    5.0,
+                    6.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 18.008569777777776,
+                  "median_rgb8": [
+                    21.0,
+                    4.0,
+                    -1.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 18.066972,
+                  "median_rgb8": [
+                    21.0,
+                    3.0,
+                    -4.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 5.276176888888889,
+                  "median_rgb8": [
+                    7.0,
+                    0.0,
+                    -7.0
+                  ]
+                },
+                "on": {
+                  "mae": 5.665658888888889,
+                  "median_rgb8": [
+                    6.0,
+                    -1.0,
+                    -8.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.164622888888889,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -1.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.6067262222222223,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.282182,
+                "median_rgb8": [
+                  -1.0,
+                  -1.0,
+                  -2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1500000
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 0.000162,
+            "cold-on": 0.00016266666666666667,
+            "warm-off": 0.00015666666666666666,
+            "warm-on": 0.000166
+          },
+          "passed": false
+        }
+      },
+      "panel": "1924035e1b6f66753f9b9ca5dfda0592d999f145b22222a1ca8e6e424e11cb26"
+    },
+    "mit/4": {
+      "arms": {
+        "stable": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 7.747975380628442,
+                  "median_rgb8": [
+                    -2.0,
+                    4.0,
+                    18.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 7.680164129143721,
+                  "median_rgb8": [
+                    -2.0,
+                    4.0,
+                    17.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 5.546755210020516,
+                  "median_rgb8": [
+                    1.0,
+                    3.0,
+                    14.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 5.556959291653169,
+                  "median_rgb8": [
+                    1.0,
+                    3.0,
+                    14.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.5799049778641616,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.5335276967930027,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.06781125148472088,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.02143397041356225,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.08924522189828313,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 6174
+            },
+            "wall_right": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 7.471119929453263,
+                  "median_rgb8": [
+                    -3.0,
+                    3.0,
+                    17.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 7.471340388007055,
+                  "median_rgb8": [
+                    -3.0,
+                    3.0,
+                    17.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 5.16740152851264,
+                  "median_rgb8": [
+                    0.0,
+                    2.0,
+                    13.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 5.132495590828924,
+                  "median_rgb8": [
+                    0.0,
+                    2.0,
+                    13.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.507716049382716,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.542842445620223,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.0002204585537918871,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.037698412698412696,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.03791887125220458,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 4536
+            },
+            "gray_probe": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 5.257239057239057,
+                  "median_rgb8": [
+                    0.0,
+                    2.0,
+                    13.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 5.2764309764309765,
+                  "median_rgb8": [
+                    0.0,
+                    2.0,
+                    13.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 4.528282828282828,
+                  "median_rgb8": [
+                    2.0,
+                    1.0,
+                    11.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 4.517171717171717,
+                  "median_rgb8": [
+                    2.0,
+                    1.0,
+                    11.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 1.9006734006734007,
+                  "median_rgb8": [
+                    2.0,
+                    -1.0,
+                    -3.0
+                  ]
+                },
+                "on": {
+                  "mae": 1.9296296296296296,
+                  "median_rgb8": [
+                    2.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.07777777777777778,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.0265993265993266,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.10437710437710437,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 990
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 8.254145753143444,
+                  "median_rgb8": [
+                    4.0,
+                    5.0,
+                    16.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 8.169562740569669,
+                  "median_rgb8": [
+                    5.0,
+                    5.0,
+                    15.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 7.337725686425456,
+                  "median_rgb8": [
+                    10.0,
+                    3.0,
+                    10.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 7.267761868103669,
+                  "median_rgb8": [
+                    10.0,
+                    3.0,
+                    10.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.909907364639466,
+                  "median_rgb8": [
+                    5.0,
+                    -2.0,
+                    -6.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.1853512958686165,
+                  "median_rgb8": [
+                    6.0,
+                    -2.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.19762278675904543,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.541913523222992,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.46119502181165,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1299000
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 8.281478666666667,
+                  "median_rgb8": [
+                    4.0,
+                    5.0,
+                    16.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 8.199826222222223,
+                  "median_rgb8": [
+                    4.0,
+                    5.0,
+                    16.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 7.298274222222222,
+                  "median_rgb8": [
+                    10.0,
+                    4.0,
+                    10.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 7.232551777777778,
+                  "median_rgb8": [
+                    10.0,
+                    3.0,
+                    10.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.8074413333333332,
+                  "median_rgb8": [
+                    5.0,
+                    -1.0,
+                    -5.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.040064666666667,
+                  "median_rgb8": [
+                    6.0,
+                    -2.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.18646622222222223,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.4953251111111111,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.43033755555555553,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1500000
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 0.000242,
+            "cold-on": 0.0002646666666666667,
+            "warm-off": 0.0006293333333333333,
+            "warm-on": 0.000702
+          },
+          "passed": false
+        },
+        "spatial13": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 8.92214663643235,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    18.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 7.8285822265414104,
+                  "median_rgb8": [
+                    2.0,
+                    -2.0,
+                    15.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 6.515603066623475,
+                  "median_rgb8": [
+                    7.0,
+                    -1.0,
+                    6.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 5.754292193067704,
+                  "median_rgb8": [
+                    9.0,
+                    -1.0,
+                    2.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 6.806284418529317,
+                  "median_rgb8": [
+                    7.0,
+                    -1.0,
+                    -13.0
+                  ]
+                },
+                "on": {
+                  "mae": 7.26681783824641,
+                  "median_rgb8": [
+                    8.0,
+                    0.0,
+                    -14.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.7158514199330526,
+                  "median_rgb8": [
+                    1.0,
+                    -1.0,
+                    -3.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.9785660295864378,
+                  "median_rgb8": [
+                    2.0,
+                    0.0,
+                    -4.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.9510851959831552,
+                "median_rgb8": [
+                  1.0,
+                  1.0,
+                  -1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 6174
+            },
+            "wall_right": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 8.554526748971194,
+                  "median_rgb8": [
+                    6.0,
+                    2.0,
+                    18.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 7.492724867724868,
+                  "median_rgb8": [
+                    6.0,
+                    2.0,
+                    15.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 6.304012345679013,
+                  "median_rgb8": [
+                    12.0,
+                    2.0,
+                    6.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 5.514109347442681,
+                  "median_rgb8": [
+                    14.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 6.858245149911816,
+                  "median_rgb8": [
+                    7.0,
+                    -1.0,
+                    -13.0
+                  ]
+                },
+                "on": {
+                  "mae": 7.320767195767195,
+                  "median_rgb8": [
+                    8.0,
+                    0.0,
+                    -14.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.4495149911816578,
+                  "median_rgb8": [
+                    1.0,
+                    -1.0,
+                    -3.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.9121840094062317,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -4.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.9976484420928865,
+                "median_rgb8": [
+                  1.0,
+                  1.0,
+                  -1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 4536
+            },
+            "gray_probe": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 20.161616161616163,
+                  "median_rgb8": [
+                    20.0,
+                    18.0,
+                    23.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 18.18686868686869,
+                  "median_rgb8": [
+                    19.0,
+                    16.0,
+                    20.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 13.522895622895623,
+                  "median_rgb8": [
+                    22.0,
+                    11.0,
+                    8.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 12.24882154882155,
+                  "median_rgb8": [
+                    21.0,
+                    10.0,
+                    5.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 8.013131313131312,
+                  "median_rgb8": [
+                    2.0,
+                    -6.0,
+                    -16.0
+                  ]
+                },
+                "on": {
+                  "mae": 7.476767676767677,
+                  "median_rgb8": [
+                    2.0,
+                    -5.0,
+                    -15.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.9747474747474747,
+                  "median_rgb8": [
+                    -1.0,
+                    -2.0,
+                    -3.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.2740740740740741,
+                  "median_rgb8": [
+                    -1.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.8084175084175084,
+                "median_rgb8": [
+                  0.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 990
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 11.899277136258661,
+                  "median_rgb8": [
+                    2.0,
+                    2.0,
+                    12.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 11.2193774698486,
+                  "median_rgb8": [
+                    2.0,
+                    1.0,
+                    7.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 9.614041827046446,
+                  "median_rgb8": [
+                    8.0,
+                    -4.0,
+                    -2.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 9.707799589427765,
+                  "median_rgb8": [
+                    7.0,
+                    -4.0,
+                    -6.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 8.130087759815243,
+                  "median_rgb8": [
+                    4.0,
+                    -6.0,
+                    -13.0
+                  ]
+                },
+                "on": {
+                  "mae": 7.376791121375417,
+                  "median_rgb8": [
+                    4.0,
+                    -5.0,
+                    -12.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.071704644598409,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.5238588657942007,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -2.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.0506961765460612,
+                "median_rgb8": [
+                  -1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1299000
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 12.204074888888888,
+                  "median_rgb8": [
+                    2.0,
+                    2.0,
+                    13.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 11.424283777777777,
+                  "median_rgb8": [
+                    2.0,
+                    0.0,
+                    9.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 9.81051688888889,
+                  "median_rgb8": [
+                    8.0,
+                    -3.0,
+                    -1.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 9.905639333333333,
+                  "median_rgb8": [
+                    8.0,
+                    -3.0,
+                    -4.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 8.050017555555556,
+                  "median_rgb8": [
+                    5.0,
+                    -5.0,
+                    -13.0
+                  ]
+                },
+                "on": {
+                  "mae": 7.3811102222222225,
+                  "median_rgb8": [
+                    4.0,
+                    -4.0,
+                    -13.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.054212,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.561902,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.048514,
+                "median_rgb8": [
+                  0.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 1500000
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 1.3333333333333334e-06,
+            "cold-on": 8e-06,
+            "warm-off": 5.333333333333334e-06,
+            "warm-on": 9.333333333333333e-06
+          },
+          "passed": false
+        }
+      },
+      "panel": "9b28e7c438ca4abee91a0ef60b91b059b57ee033938d12e30c50ad403ce187a2"
+    },
+    "beyond_rgb/2": {
+      "arms": {
+        "stable": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 26.586346153846154,
+                  "median_rgb8": [
+                    -25.0,
+                    6.0,
+                    48.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 26.58051282051282,
+                  "median_rgb8": [
+                    -25.0,
+                    6.0,
+                    48.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 24.32173076923077,
+                  "median_rgb8": [
+                    -23.0,
+                    5.0,
+                    45.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 24.313717948717947,
+                  "median_rgb8": [
+                    -23.0,
+                    5.0,
+                    45.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.2646153846153845,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -3.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.266794871794872,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.005961538461538462,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.008012820512820512,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.013974358974358975,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 5200
+            },
+            "guard_1": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 22.023021308980212,
+                  "median_rgb8": [
+                    -8.0,
+                    8.0,
+                    49.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 22.280156012176562,
+                  "median_rgb8": [
+                    -8.0,
+                    8.0,
+                    49.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 19.571822678843226,
+                  "median_rgb8": [
+                    -4.0,
+                    7.0,
+                    45.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 19.837804414003045,
+                  "median_rgb8": [
+                    -5.0,
+                    8.0,
+                    45.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.4593797564687976,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.4440639269406392,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.4570966514459665,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.4345509893455099,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.1979642313546423,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 3504
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 25.179076312321868,
+                  "median_rgb8": [
+                    -18.0,
+                    6.0,
+                    51.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 25.087203782989597,
+                  "median_rgb8": [
+                    -17.0,
+                    6.0,
+                    51.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 22.79651222756876,
+                  "median_rgb8": [
+                    -14.0,
+                    5.0,
+                    47.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 22.72630527033683,
+                  "median_rgb8": [
+                    -14.0,
+                    5.0,
+                    47.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.496824178970013,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.462956297334731,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.2763606301334108,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.24716465224365047,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.1369591895157386,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 633432
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 25.01986821492513,
+                  "median_rgb8": [
+                    -17.0,
+                    5.0,
+                    51.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 24.955211215549046,
+                  "median_rgb8": [
+                    -17.0,
+                    5.0,
+                    51.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 22.632781134711372,
+                  "median_rgb8": [
+                    -14.0,
+                    4.0,
+                    48.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 22.584410349527996,
+                  "median_rgb8": [
+                    -14.0,
+                    4.0,
+                    47.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.4904297722710504,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.4604114956325955,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.2770796881781684,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.24637137518988717,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.1358795166015625,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 786432
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 0.0,
+            "cold-on": 0.0,
+            "warm-off": 0.0,
+            "warm-on": 0.0
+          },
+          "passed": false
+        },
+        "spatial13": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 35.3401282051282,
+                  "median_rgb8": [
+                    -5.0,
+                    24.0,
+                    78.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 32.99474358974359,
+                  "median_rgb8": [
+                    -5.0,
+                    22.0,
+                    72.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 32.0224358974359,
+                  "median_rgb8": [
+                    7.0,
+                    21.0,
+                    68.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 30.073653846153846,
+                  "median_rgb8": [
+                    7.0,
+                    19.0,
+                    65.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 8.073846153846153,
+                  "median_rgb8": [
+                    12.0,
+                    -2.0,
+                    -9.0
+                  ]
+                },
+                "on": {
+                  "mae": 7.2575,
+                  "median_rgb8": [
+                    12.0,
+                    -3.0,
+                    -7.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.395,
+                  "median_rgb8": [
+                    0.0,
+                    -2.0,
+                    -5.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.9517307692307693,
+                  "median_rgb8": [
+                    -1.0,
+                    -2.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.080576923076923,
+                "median_rgb8": [
+                  -1.0,
+                  0.0,
+                  2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 5200
+            },
+            "guard_1": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 15.895452815829529,
+                  "median_rgb8": [
+                    -2.0,
+                    -5.0,
+                    22.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 14.700532724505328,
+                  "median_rgb8": [
+                    -3.0,
+                    -5.0,
+                    19.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 14.587899543378995,
+                  "median_rgb8": [
+                    2.0,
+                    -7.0,
+                    14.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 14.012652207001523,
+                  "median_rgb8": [
+                    0.0,
+                    -7.0,
+                    14.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 5.6840753424657535,
+                  "median_rgb8": [
+                    4.0,
+                    -3.0,
+                    -7.0
+                  ]
+                },
+                "on": {
+                  "mae": 4.699105783866058,
+                  "median_rgb8": [
+                    3.0,
+                    -3.0,
+                    -5.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.761320395738204,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -3.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.1336567732115677,
+                  "median_rgb8": [
+                    -1.0,
+                    0.0,
+                    -1.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.1257610350076104,
+                "median_rgb8": [
+                  -1.0,
+                  0.0,
+                  2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 3504
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 30.694063977401417,
+                  "median_rgb8": [
+                    1.0,
+                    19.0,
+                    74.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 28.206987753486825,
+                  "median_rgb8": [
+                    2.0,
+                    18.0,
+                    64.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 28.53472669520959,
+                  "median_rgb8": [
+                    12.0,
+                    17.0,
+                    61.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 26.69906582974442,
+                  "median_rgb8": [
+                    11.0,
+                    17.0,
+                    54.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 7.40975721677044,
+                  "median_rgb8": [
+                    10.0,
+                    -3.0,
+                    -10.0
+                  ]
+                },
+                "on": {
+                  "mae": 6.292692296358041,
+                  "median_rgb8": [
+                    9.0,
+                    -2.0,
+                    -8.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 3.1331040006399005,
+                  "median_rgb8": [
+                    1.0,
+                    -1.0,
+                    -7.0
+                  ]
+                },
+                "warm": {
+                  "mae": 2.2867937416065707,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -5.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.3112304609387169,
+                "median_rgb8": [
+                  -1.0,
+                  0.0,
+                  2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": false
+              },
+              "passed": false,
+              "pixels": 633432
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 30.48748228285048,
+                  "median_rgb8": [
+                    2.0,
+                    19.0,
+                    73.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 28.097285800509983,
+                  "median_rgb8": [
+                    2.0,
+                    18.0,
+                    64.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 28.271543714735245,
+                  "median_rgb8": [
+                    11.0,
+                    17.0,
+                    61.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 26.4658203125,
+                  "median_rgb8": [
+                    11.0,
+                    16.0,
+                    54.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 7.364063262939453,
+                  "median_rgb8": [
+                    10.0,
+                    -3.0,
+                    -10.0
+                  ]
+                },
+                "on": {
+                  "mae": 6.286211649576823,
+                  "median_rgb8": [
+                    9.0,
+                    -2.0,
+                    -8.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.953172047932943,
+                  "median_rgb8": [
+                    1.0,
+                    -1.0,
+                    -6.0
+                  ]
+                },
+                "warm": {
+                  "mae": 2.199000040690104,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.2835129631890192,
+                "median_rgb8": [
+                  -1.0,
+                  0.0,
+                  2.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 786432
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 1.0172526041666666e-05,
+            "cold-on": 1.2715657552083334e-05,
+            "warm-off": 1.2715657552083334e-05,
+            "warm-on": 1.52587890625e-05
+          },
+          "passed": false
+        }
+      },
+      "panel": "8a3aeaf3f8b60475513ad63d9ff5b794a808b355ca5e0cff22eb40423bbcfde8"
+    },
+    "beyond_rgb/3": {
+      "arms": {
+        "stable": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 30.800641025641024,
+                  "median_rgb8": [
+                    -9.0,
+                    21.0,
+                    62.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 30.730576923076924,
+                  "median_rgb8": [
+                    -9.0,
+                    21.0,
+                    62.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 27.28352564102564,
+                  "median_rgb8": [
+                    -4.0,
+                    20.0,
+                    57.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 27.085705128205127,
+                  "median_rgb8": [
+                    -4.0,
+                    20.0,
+                    57.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.5171153846153844,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -5.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.644871794871795,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.07006410256410256,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.19794871794871796,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.2546794871794872,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 5200
+            },
+            "guard_1": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 25.68312404870624,
+                  "median_rgb8": [
+                    1.0,
+                    19.0,
+                    58.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 25.80441400304414,
+                  "median_rgb8": [
+                    1.0,
+                    19.0,
+                    58.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 23.835711567732115,
+                  "median_rgb8": [
+                    5.0,
+                    18.0,
+                    52.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 24.022450532724505,
+                  "median_rgb8": [
+                    4.0,
+                    18.0,
+                    53.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.45738203957382,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -5.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.4039193302891935,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -5.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.5132229832572298,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.639554794520548,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.3019406392694064,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 3504
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 28.97213749857917,
+                  "median_rgb8": [
+                    -5.0,
+                    17.0,
+                    64.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 28.80843668565318,
+                  "median_rgb8": [
+                    -4.0,
+                    17.0,
+                    64.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 26.237495632259396,
+                  "median_rgb8": [
+                    1.0,
+                    16.0,
+                    59.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 26.015130274441457,
+                  "median_rgb8": [
+                    1.0,
+                    16.0,
+                    58.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.7652213128902026,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -6.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.885860413325082,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.38204784938767433,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.5542757549350207,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.30727213023655264,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 633432
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 28.872100406222874,
+                  "median_rgb8": [
+                    -4.0,
+                    17.0,
+                    64.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 28.73101806640625,
+                  "median_rgb8": [
+                    -4.0,
+                    17.0,
+                    64.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 26.186197916666668,
+                  "median_rgb8": [
+                    1.0,
+                    16.0,
+                    59.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 25.985266791449654,
+                  "median_rgb8": [
+                    1.0,
+                    16.0,
+                    58.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.7328393724229603,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -6.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.845189412434896,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.38648096720377606,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.5616565280490451,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.30951224433051217,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 786432
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 2.5431315104166665e-06,
+            "cold-on": 2.5431315104166665e-06,
+            "warm-off": 2.5431315104166665e-06,
+            "warm-on": 2.5431315104166665e-06
+          },
+          "passed": false
+        },
+        "spatial13": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 66.63596153846154,
+                  "median_rgb8": [
+                    30.0,
+                    60.0,
+                    110.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 65.57916666666667,
+                  "median_rgb8": [
+                    30.0,
+                    60.0,
+                    107.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 62.435,
+                  "median_rgb8": [
+                    37.0,
+                    57.0,
+                    94.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 60.837435897435896,
+                  "median_rgb8": [
+                    38.0,
+                    54.0,
+                    91.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 8.793397435897436,
+                  "median_rgb8": [
+                    7.0,
+                    -4.0,
+                    -16.0
+                  ]
+                },
+                "on": {
+                  "mae": 9.401474358974358,
+                  "median_rgb8": [
+                    7.0,
+                    -5.0,
+                    -16.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.4879487179487179,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -3.0
+                  ]
+                },
+                "warm": {
+                  "mae": 2.096025641025641,
+                  "median_rgb8": [
+                    1.0,
+                    -2.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.8217948717948718,
+                "median_rgb8": [
+                  0.0,
+                  -2.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 5200
+            },
+            "guard_1": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 29.33751902587519,
+                  "median_rgb8": [
+                    20.0,
+                    15.0,
+                    42.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 28.605022831050228,
+                  "median_rgb8": [
+                    20.0,
+                    16.0,
+                    41.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 26.219843987823438,
+                  "median_rgb8": [
+                    25.0,
+                    13.0,
+                    31.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 25.8531202435312,
+                  "median_rgb8": [
+                    26.0,
+                    12.0,
+                    30.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 7.765696347031963,
+                  "median_rgb8": [
+                    7.0,
+                    -3.0,
+                    -11.0
+                  ]
+                },
+                "on": {
+                  "mae": 8.205098934550989,
+                  "median_rgb8": [
+                    8.0,
+                    -4.0,
+                    -10.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 1.4092465753424657,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -2.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.6462138508371384,
+                  "median_rgb8": [
+                    2.0,
+                    0.0,
+                    -1.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.0771499238964992,
+                "median_rgb8": [
+                  1.0,
+                  -1.0,
+                  1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 3504
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 51.14214311875624,
+                  "median_rgb8": [
+                    27.0,
+                    46.0,
+                    98.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 49.44408660545515,
+                  "median_rgb8": [
+                    29.0,
+                    46.0,
+                    90.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 46.28548815552946,
+                  "median_rgb8": [
+                    35.0,
+                    42.0,
+                    77.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 44.214427120827494,
+                  "median_rgb8": [
+                    37.0,
+                    42.0,
+                    66.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 9.046094924159183,
+                  "median_rgb8": [
+                    7.0,
+                    -3.0,
+                    -18.0
+                  ]
+                },
+                "on": {
+                  "mae": 9.955090680609757,
+                  "median_rgb8": [
+                    8.0,
+                    -3.0,
+                    -18.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.498334996232166,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -6.0
+                  ]
+                },
+                "warm": {
+                  "mae": 3.4425926276748466,
+                  "median_rgb8": [
+                    2.0,
+                    0.0,
+                    -7.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.3380236552621276,
+                "median_rgb8": [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": false
+              },
+              "passed": false,
+              "pixels": 633432
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 51.26297844780816,
+                  "median_rgb8": [
+                    28.0,
+                    46.0,
+                    98.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 49.6645753648546,
+                  "median_rgb8": [
+                    30.0,
+                    46.0,
+                    90.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 46.54330698649088,
+                  "median_rgb8": [
+                    36.0,
+                    42.0,
+                    77.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 44.62057537502713,
+                  "median_rgb8": [
+                    38.0,
+                    42.0,
+                    68.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 8.948193020290798,
+                  "median_rgb8": [
+                    7.0,
+                    -3.0,
+                    -17.0
+                  ]
+                },
+                "on": {
+                  "mae": 9.79743406507704,
+                  "median_rgb8": [
+                    8.0,
+                    -3.0,
+                    -18.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.3517786661783853,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -5.0
+                  ]
+                },
+                "warm": {
+                  "mae": 3.225380367702908,
+                  "median_rgb8": [
+                    2.0,
+                    0.0,
+                    -6.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.2902946472167969,
+                "median_rgb8": [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": false
+              },
+              "passed": false,
+              "pixels": 786432
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 0.00021235148111979166,
+            "cold-on": 0.00021235148111979166,
+            "warm-off": 0.00021235148111979166,
+            "warm-on": 0.00021235148111979166
+          },
+          "passed": false
+        }
+      },
+      "panel": "95db4f9e018fb66a061aa4bc1f47c75f2deec2c0d125f5d8a5810b2d4f215f7a"
+    },
+    "beyond_rgb/4": {
+      "arms": {
+        "stable": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 26.586346153846154,
+                  "median_rgb8": [
+                    -25.0,
+                    6.0,
+                    48.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 26.59474358974359,
+                  "median_rgb8": [
+                    -25.0,
+                    6.0,
+                    48.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 24.46525641025641,
+                  "median_rgb8": [
+                    -23.0,
+                    5.0,
+                    45.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 24.45294871794872,
+                  "median_rgb8": [
+                    -23.0,
+                    5.0,
+                    45.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.1210897435897436,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -3.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.141794871794872,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -3.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.010961538461538462,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.012307692307692308,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.023269230769230768,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 5200
+            },
+            "guard_1": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 23.954908675799086,
+                  "median_rgb8": [
+                    -10.0,
+                    8.0,
+                    52.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 24.043188736681888,
+                  "median_rgb8": [
+                    -10.0,
+                    8.0,
+                    52.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 20.052416286149164,
+                  "median_rgb8": [
+                    -5.0,
+                    8.0,
+                    45.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 20.310597412480973,
+                  "median_rgb8": [
+                    -6.0,
+                    8.0,
+                    46.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 3.931411719939117,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -6.0
+                  ]
+                },
+                "on": {
+                  "mae": 3.748002283105023,
+                  "median_rgb8": [
+                    4.0,
+                    -1.0,
+                    -6.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.2697869101978691,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.4092465753424658,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.3065068493150685,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 3504
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 25.76487768221372,
+                  "median_rgb8": [
+                    -18.0,
+                    6.0,
+                    53.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 25.68616783911559,
+                  "median_rgb8": [
+                    -17.0,
+                    6.0,
+                    52.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 22.94604735262296,
+                  "median_rgb8": [
+                    -14.0,
+                    5.0,
+                    47.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 22.896505070788972,
+                  "median_rgb8": [
+                    -14.0,
+                    5.0,
+                    47.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.9205008061901934,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.8792698611163736,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.2016791068338827,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.23294423605585657,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.17804331535718645,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 633432
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 25.690529293484158,
+                  "median_rgb8": [
+                    -17.0,
+                    5.0,
+                    54.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 25.62883843315972,
+                  "median_rgb8": [
+                    -17.0,
+                    5.0,
+                    54.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 22.801541646321613,
+                  "median_rgb8": [
+                    -14.0,
+                    5.0,
+                    48.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 22.774754842122395,
+                  "median_rgb8": [
+                    -14.0,
+                    5.0,
+                    48.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 2.979541778564453,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "on": {
+                  "mae": 2.931271023220486,
+                  "median_rgb8": [
+                    3.0,
+                    -1.0,
+                    -4.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 0.19903691609700522,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "warm": {
+                  "mae": 0.2356075710720486,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 0.18277613321940103,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": true,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 786432
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 0.0,
+            "cold-on": 0.0,
+            "warm-off": 0.0,
+            "warm-on": 0.0
+          },
+          "passed": false
+        },
+        "spatial13": {
+          "scores": {
+            "wall_left": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 38.389679487179485,
+                  "median_rgb8": [
+                    -2.0,
+                    27.0,
+                    86.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 35.77025641025641,
+                  "median_rgb8": [
+                    -1.0,
+                    26.0,
+                    80.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 28.15602564102564,
+                  "median_rgb8": [
+                    5.0,
+                    19.0,
+                    61.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 26.883205128205127,
+                  "median_rgb8": [
+                    5.0,
+                    18.0,
+                    58.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 12.699038461538462,
+                  "median_rgb8": [
+                    6.0,
+                    -8.0,
+                    -24.0
+                  ]
+                },
+                "on": {
+                  "mae": 11.584871794871795,
+                  "median_rgb8": [
+                    6.0,
+                    -8.0,
+                    -21.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.6409615384615384,
+                  "median_rgb8": [
+                    0.0,
+                    -2.0,
+                    -6.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.523974358974359,
+                  "median_rgb8": [
+                    0.0,
+                    -2.0,
+                    -3.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.346474358974359,
+                "median_rgb8": [
+                  0.0,
+                  0.0,
+                  3.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 5200
+            },
+            "guard_1": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 22.135844748858446,
+                  "median_rgb8": [
+                    1.0,
+                    11.0,
+                    43.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 20.48687214611872,
+                  "median_rgb8": [
+                    0.0,
+                    10.0,
+                    40.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 14.105213089802131,
+                  "median_rgb8": [
+                    7.0,
+                    3.0,
+                    23.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 13.826864535768646,
+                  "median_rgb8": [
+                    6.0,
+                    4.0,
+                    23.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 11.506659056316591,
+                  "median_rgb8": [
+                    7.0,
+                    -8.0,
+                    -21.0
+                  ]
+                },
+                "on": {
+                  "mae": 9.666666666666666,
+                  "median_rgb8": [
+                    6.0,
+                    -6.0,
+                    -17.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 2.2593226788432266,
+                  "median_rgb8": [
+                    0.0,
+                    -1.0,
+                    -4.0
+                  ]
+                },
+                "warm": {
+                  "mae": 1.3047945205479452,
+                  "median_rgb8": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.9549086757990868,
+                "median_rgb8": [
+                  0.0,
+                  1.0,
+                  4.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": true
+              },
+              "passed": false,
+              "pixels": 3504
+            },
+            "outside": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 33.8011115110488,
+                  "median_rgb8": [
+                    5.0,
+                    27.0,
+                    78.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 30.769697983893035,
+                  "median_rgb8": [
+                    6.0,
+                    26.0,
+                    68.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 26.605698796398034,
+                  "median_rgb8": [
+                    10.0,
+                    18.0,
+                    58.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 25.130058685594243,
+                  "median_rgb8": [
+                    11.0,
+                    18.0,
+                    51.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 10.702380050265853,
+                  "median_rgb8": [
+                    7.0,
+                    -9.0,
+                    -19.0
+                  ]
+                },
+                "on": {
+                  "mae": 8.908377431726425,
+                  "median_rgb8": [
+                    6.0,
+                    -7.0,
+                    -15.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 3.7882187827580545,
+                  "median_rgb8": [
+                    1.0,
+                    -1.0,
+                    -8.0
+                  ]
+                },
+                "warm": {
+                  "mae": 2.4748539174949586,
+                  "median_rgb8": [
+                    1.0,
+                    0.0,
+                    -4.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.9411681127571705,
+                "median_rgb8": [
+                  0.0,
+                  1.0,
+                  4.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": false
+              },
+              "passed": false,
+              "pixels": 633432
+            },
+            "whole": {
+              "absolute": {
+                "cold-off": {
+                  "mae": 33.83633550008138,
+                  "median_rgb8": [
+                    5.0,
+                    26.0,
+                    78.0
+                  ]
+                },
+                "cold-on": {
+                  "mae": 30.85254881117079,
+                  "median_rgb8": [
+                    6.0,
+                    26.0,
+                    69.0
+                  ]
+                },
+                "warm-off": {
+                  "mae": 26.500723097059463,
+                  "median_rgb8": [
+                    10.0,
+                    18.0,
+                    58.0
+                  ]
+                },
+                "warm-on": {
+                  "mae": 25.050938500298393,
+                  "median_rgb8": [
+                    11.0,
+                    18.0,
+                    51.0
+                  ]
+                }
+              },
+              "lamp": {
+                "off": {
+                  "mae": 10.758228302001953,
+                  "median_rgb8": [
+                    6.0,
+                    -8.0,
+                    -20.0
+                  ]
+                },
+                "on": {
+                  "mae": 8.951501634385851,
+                  "median_rgb8": [
+                    6.0,
+                    -7.0,
+                    -16.0
+                  ]
+                }
+              },
+              "edit": {
+                "cold": {
+                  "mae": 3.61436038547092,
+                  "median_rgb8": [
+                    1.0,
+                    -1.0,
+                    -8.0
+                  ]
+                },
+                "warm": {
+                  "mae": 2.3020506964789496,
+                  "median_rgb8": [
+                    0.0,
+                    0.0,
+                    -4.0
+                  ]
+                }
+              },
+              "interaction": {
+                "mae": 1.9339341057671442,
+                "median_rgb8": [
+                  0.0,
+                  1.0,
+                  4.0
+                ]
+              },
+              "gates": {
+                "absolute": false,
+                "lamp": false,
+                "edit": false
+              },
+              "passed": false,
+              "pixels": 786432
+            }
+          },
+          "added_endpoints": {
+            "cold-off": 0.0,
+            "cold-on": 0.0,
+            "warm-off": 0.0,
+            "warm-on": 0.0
+          },
+          "passed": false
+        }
+      },
+      "panel": "2bb7dee09b4db8f1563e4859bfa5a3b2f2f668e5daa22d3425621e32510b3a56"
+    }
+  }
+}
