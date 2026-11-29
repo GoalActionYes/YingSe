@@ -1,0 +1,4 @@
+MILLs-DSLR.zip from CVC-Color/MILL; paired with the author-linked Hugging Face dataset, MIT.
+Test14 level 9, level 10 and published level 11 gt. Nikon D5200, author paper reports ISO100 f/9 1/5 s, fixed in the experiment. Nine Philips Hue lamps varied in measured illumination. Dataset display PNGs have no individual EXIF or ICC and no independent per-level color temperatures in the published archive.
+Selected before reading levels 10 or 11. Registered light cushion section x320:349 y5:17; bottle protection x85:105 y77:96; cup protection x235:256 y173:195. Landmarks: top of the cup rim near x250 y115 and outline corner of the green package near x146 y59.
+Original PNGs retain author display encoding. The RawTherapee local warmth, if rendered, is a project diagnostic. It does not establish the spectrum or spatial locality of the lamps.
