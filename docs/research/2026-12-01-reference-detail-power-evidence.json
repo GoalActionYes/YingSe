@@ -1,0 +1,244 @@
+{
+  "environment": {
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "libjpeg": "8.0"
+  },
+  "recipes": {
+    "clemons": "linear sRGB blue gain 0.907896471825135",
+    "gros": "OpenStill golden-hour",
+    "mairi": "author window-to-wall white balance"
+  },
+  "folds": {
+    "gros": {
+      "trained_on": "clemons",
+      "arms": {
+        "detail": {
+          "cutoff": null,
+          "best_training": {
+            "on": 7,
+            "off": 9,
+            "ordered": 10,
+            "n": 10
+          },
+          "test": {
+            "png": {
+              "on": 0,
+              "off": 0,
+              "ordered": 2,
+              "n": 2
+            },
+            "jpeg92": {
+              "on": 0,
+              "off": 0,
+              "ordered": 0,
+              "n": 2
+            },
+            "jpeg70": {
+              "on": 0,
+              "off": 0,
+              "ordered": 2,
+              "n": 2
+            }
+          }
+        },
+        "center": {
+          "cutoff": 0.05118584126432482,
+          "best_training": {
+            "on": 10,
+            "off": 8,
+            "ordered": 10,
+            "n": 10
+          },
+          "test": {
+            "png": {
+              "on": 2,
+              "off": 2,
+              "ordered": 2,
+              "n": 2
+            },
+            "jpeg92": {
+              "on": 2,
+              "off": 2,
+              "ordered": 2,
+              "n": 2
+            },
+            "jpeg70": {
+              "on": 2,
+              "off": 2,
+              "ordered": 2,
+              "n": 2
+            }
+          }
+        }
+      },
+      "difference": {
+        "png": -4,
+        "jpeg92": -4,
+        "jpeg70": -4
+      },
+      "joint": false,
+      "beats_center": false
+    },
+    "clemons": {
+      "trained_on": "gros",
+      "arms": {
+        "detail": {
+          "cutoff": null,
+          "best_training": {
+            "on": 1,
+            "off": 2,
+            "ordered": 2,
+            "n": 2
+          },
+          "test": {
+            "png": {
+              "on": 0,
+              "off": 0,
+              "ordered": 10,
+              "n": 10
+            },
+            "jpeg92": {
+              "on": 0,
+              "off": 0,
+              "ordered": 7,
+              "n": 10
+            },
+            "jpeg70": {
+              "on": 0,
+              "off": 0,
+              "ordered": 7,
+              "n": 10
+            }
+          }
+        },
+        "center": {
+          "cutoff": 0.033603163200165945,
+          "best_training": {
+            "on": 2,
+            "off": 2,
+            "ordered": 2,
+            "n": 2
+          },
+          "test": {
+            "png": {
+              "on": 10,
+              "off": 7,
+              "ordered": 10,
+              "n": 10
+            },
+            "jpeg92": {
+              "on": 10,
+              "off": 7,
+              "ordered": 10,
+              "n": 10
+            },
+            "jpeg70": {
+              "on": 10,
+              "off": 7,
+              "ordered": 10,
+              "n": 10
+            }
+          }
+        }
+      },
+      "difference": {
+        "png": -17,
+        "jpeg92": -17,
+        "jpeg70": -17
+      },
+      "joint": false,
+      "beats_center": false
+    }
+  },
+  "author_order": {
+    "png": true,
+    "jpeg92": true,
+    "jpeg70": true
+  },
+  "passed": false,
+  "report_sha256": "9bd15320d7eb0c56ebcc48ac0bfbc264dcf6145d4aecf86f494d2b7207c6c076",
+  "verified_observations": 78,
+  "coverage": {
+    "png": {
+      "min_rate": 0.08484113712374582,
+      "max_rate": 0.8106098790322581,
+      "detail_missing": 0
+    },
+    "jpeg92": {
+      "min_rate": 0.07873745819397994,
+      "max_rate": 0.8123224431818182,
+      "detail_missing": 0
+    },
+    "jpeg70": {
+      "min_rate": 0.09836120401337793,
+      "max_rate": 0.8155471041055719,
+      "detail_missing": 0
+    }
+  },
+  "detail_on_minus_off": {
+    "clemons": {
+      "png": [
+        0.046858,
+        0.060165,
+        0.052683,
+        0.05939,
+        0.109626,
+        0.059855,
+        0.053963,
+        0.064513,
+        0.07394,
+        0.064971
+      ],
+      "jpeg92": [
+        0.020865,
+        0.031234,
+        -0.002132,
+        -0.001141,
+        0.037032,
+        0.023622,
+        0.007354,
+        0.010834,
+        0.038821,
+        -0.022818
+      ],
+      "jpeg70": [
+        0.019738,
+        0.334834,
+        0.008491,
+        0.151869,
+        -0.42,
+        0.049366,
+        -0.066211,
+        -0.040323,
+        0.115881,
+        0.007969
+      ]
+    },
+    "gros": {
+      "png": [
+        0.100588,
+        0.021663
+      ],
+      "jpeg92": [
+        -0.400271,
+        -0.089839
+      ],
+      "jpeg70": [
+        2.343326,
+        0.411176
+      ]
+    },
+    "mairi": {
+      "png": [
+        0.025786
+      ],
+      "jpeg92": [
+        0.042306
+      ],
+      "jpeg70": [
+        0.015666
+      ]
+    }
+  }
+}
