@@ -1,0 +1,1202 @@
+{
+  "scope": "ordinary_two_input_offline_development_renders",
+  "identities": {
+    "source_sha256": "98cecb3bc5934935288d14fee73b7e2fcb0ecf2f1f4cc90d5d5a4dc3d17a3f13",
+    "protocol_sha256": "88843b4da48c19bd0ae3914dc759023176d5908e0d853ffe292a4c24cd9a0ff1",
+    "base_receipt": "c8ca2e1a495337b5f93348d99e889548fa5731ddc29c3f517d042c4f7c830dea",
+    "output_receipt": "5b3b746ab7bdd8a1c1fc7e626b06234d2eafe5c12546dadd39854ed3dacc73bc",
+    "model": {
+      "repository": "facebook/dinov2-small",
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "weight_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "preprocessing": "Whole RGB, long edge <=448, nearest multiple14 (min14), bilinear; ImageNet mean/std",
+      "limitation": "Correspondence descriptor, not trained grading model; semantic similarity not material or lighting identity"
+    }
+  },
+  "verification": {
+    "matching_files": 374,
+    "matching_png": 372,
+    "result_sha256": "5587aeb38956ba987b814e642f1af2d5842b73ee27916b3a388f1b8507f94006",
+    "index_sha256": "6fd350af88d2b2a6bdb839eccc8f19066fbcce5a285e53893a7ba81f9d8ab1d1",
+    "checked_cases": 20,
+    "checked_cross_states": 80
+  },
+  "complete": {
+    "13": {
+      "neg": 0,
+      "wall": 0,
+      "skin": 0,
+      "film": 0
+    },
+    "point": {
+      "neg": 6,
+      "wall": 0,
+      "skin": 0,
+      "film": 0
+    },
+    "relations": {
+      "neg": 6,
+      "wall": 0,
+      "skin": 0,
+      "film": 0
+    },
+    "matched-strength": {
+      "neg": 6,
+      "wall": 0,
+      "skin": 0,
+      "film": 0
+    }
+  },
+  "advances": false,
+  "suites": {
+    "neg": {
+      "states": 24,
+      "matched": {
+        "minimum": 2,
+        "median": 3.5,
+        "maximum": 5
+      },
+      "paired": {
+        "minimum": 0,
+        "median": 0.0,
+        "maximum": 0
+      },
+      "variation": {
+        "minimum": 0.0,
+        "median": 0.0,
+        "maximum": 0.0
+      },
+      "new_endpoint_max": {
+        "point": 0.0013071695963541667,
+        "relations": 0.0013071695963541667,
+        "matched-strength": 0.0
+      },
+      "gates": {
+        "point": {
+          "gained": 128,
+          "lost": 0
+        },
+        "relations": {
+          "gained": 128,
+          "lost": 0
+        },
+        "matched-strength": {
+          "gained": 128,
+          "lost": 0
+        }
+      }
+    },
+    "wall": {
+      "states": 8,
+      "matched": {
+        "minimum": 26,
+        "median": 253.5,
+        "maximum": 480
+      },
+      "paired": {
+        "minimum": 5,
+        "median": 220.0,
+        "maximum": 470
+      },
+      "variation": {
+        "minimum": 0.023296,
+        "median": 0.41822868991427953,
+        "maximum": 0.8577584160698785
+      },
+      "new_endpoint_max": {
+        "point": 0.004107157389322917,
+        "relations": 0.003662109375,
+        "matched-strength": 0.00021235148111979166
+      },
+      "gates": {
+        "point": {
+          "gained": 20,
+          "lost": 0
+        },
+        "relations": {
+          "gained": 20,
+          "lost": 0
+        },
+        "matched-strength": {
+          "gained": 20,
+          "lost": 0
+        }
+      }
+    },
+    "skin": {
+      "states": 24,
+      "matched": {
+        "minimum": 560,
+        "median": 573.0,
+        "maximum": 576
+      },
+      "paired": {
+        "minimum": 563,
+        "median": 649.0,
+        "maximum": 797
+      },
+      "variation": {
+        "minimum": 0.6197135035383113,
+        "median": 0.9853172469802343,
+        "maximum": 1.7106734611395802
+      },
+      "new_endpoint_max": {
+        "point": 0.00725201317715959,
+        "relations": 0.003927697199853587,
+        "matched-strength": 0.0
+      },
+      "gates": {
+        "point": {
+          "gained": 20,
+          "lost": 1
+        },
+        "relations": {
+          "gained": 26,
+          "lost": 1
+        },
+        "matched-strength": {
+          "gained": 3,
+          "lost": 2
+        }
+      }
+    },
+    "film": {
+      "states": 24,
+      "matched": {
+        "minimum": 560,
+        "median": 571.0,
+        "maximum": 576
+      },
+      "paired": {
+        "minimum": 636,
+        "median": 693.0,
+        "maximum": 729
+      },
+      "variation": {
+        "minimum": 0.5835673014322916,
+        "median": 0.7999487982855903,
+        "maximum": 1.0333692762586806
+      },
+      "new_endpoint_max": {
+        "point": 0.016660054524739582,
+        "relations": 0.017847696940104168,
+        "matched-strength": 7.62939453125e-06
+      },
+      "gates": {
+        "point": {
+          "gained": 22,
+          "lost": 25
+        },
+        "relations": {
+          "gained": 24,
+          "lost": 24
+        },
+        "matched-strength": {
+          "gained": 6,
+          "lost": 11
+        }
+      }
+    }
+  },
+  "altered_relative_to_point": 56,
+  "with_paired_edges": 56,
+  "weighted_mean_error_max": 3.0531133177191805e-15,
+  "output_amplitude_unmatchable": 33,
+  "rms_difference_when_amplitude_not_capped": {
+    "minimum": 0.0019106555346475318,
+    "median": 0.0602477477238621,
+    "maximum": 0.18611529069373933
+  },
+  "largest_rms_difference": 7.688406379815336,
+  "negative_pixel_identity": {
+    "equal": 0,
+    "total": 24
+  },
+  "retained_identity_counts": {
+    "13": 8,
+    "point": 8,
+    "relations": 8,
+    "matched-strength": 8
+  },
+  "examples": {
+    "wall/mit": {
+      "region": "wall_left",
+      "scoring": {
+        "13": {
+          "errors": {
+            "a_off_matches_original_mae": 12.827502429543246,
+            "a_on_matches_authored_mae": 13.055609545405463,
+            "a_response_mae": 5.5306662347478674,
+            "b_off_matches_original_mae": 15.682863621639132,
+            "b_on_matches_authored_mae": 16.414210128495842,
+            "b_response_mae": 5.589461181297916,
+            "off_across_lights": 4.394071914480078,
+            "on_across_lights": 4.440233236151603
+          },
+          "projection": [
+            0.06658084470720103,
+            0.04482792767357877
+          ],
+          "passed": false
+        },
+        "point": {
+          "errors": {
+            "a_off_matches_original_mae": 2.230104740308822,
+            "a_on_matches_authored_mae": 5.3969873663751216,
+            "a_response_mae": 5.937317784256559,
+            "b_off_matches_original_mae": 2.756721736313573,
+            "b_on_matches_authored_mae": 5.209210668394342,
+            "b_response_mae": 6.181243926141885,
+            "off_across_lights": 0.666990605766116,
+            "on_across_lights": 0.4161537630925386
+          },
+          "projection": [
+            -0.003942051215061965,
+            -0.029787664392595434
+          ],
+          "passed": false
+        },
+        "relations": {
+          "errors": {
+            "a_off_matches_original_mae": 2.230104740308822,
+            "a_on_matches_authored_mae": 5.3969873663751216,
+            "a_response_mae": 5.937317784256559,
+            "b_off_matches_original_mae": 2.7660619803476947,
+            "b_on_matches_authored_mae": 5.208994708994709,
+            "b_response_mae": 6.182701652089407,
+            "off_across_lights": 0.6687722708130871,
+            "on_across_lights": 0.41647770219198793
+          },
+          "projection": [
+            -0.003942051215061965,
+            -0.029623324470214443
+          ],
+          "passed": false
+        },
+        "matched-strength": {
+          "errors": {
+            "a_off_matches_original_mae": 1.0625742360436239,
+            "a_on_matches_authored_mae": 6.326800561494439,
+            "a_response_mae": 5.915235935644099,
+            "b_off_matches_original_mae": 1.2345858978512039,
+            "b_on_matches_authored_mae": 6.20472951085196,
+            "b_response_mae": 5.9039520570132815,
+            "off_across_lights": 0.17546701220170607,
+            "on_across_lights": 0.16472303206997085
+          },
+          "projection": [
+            -2.738998706349842e-05,
+            0.00013062916907206939
+          ],
+          "passed": false
+        }
+      },
+      "diagnostics": {
+        "base": {
+          "matched_patches": 27,
+          "supported_target_edges": 16,
+          "paired_edges": 5,
+          "relation_vs_point_mae": 0.02884622222222222,
+          "control": {
+            "proposed": 0.9810084380654203,
+            "existing": 11.448811573453572,
+            "measured": 1.0412561857892824,
+            "factor": 0.08568648647691,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "captured": {
+          "matched_patches": 28,
+          "supported_target_edges": 18,
+          "paired_edges": 8,
+          "relation_vs_point_mae": 0.023698666666666666,
+          "control": {
+            "proposed": 1.0310585714583715,
+            "existing": 12.839086814186677,
+            "measured": 1.051147732507451,
+            "factor": 0.08030622320577294,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "edited": {
+          "matched_patches": 26,
+          "supported_target_edges": 16,
+          "paired_edges": 5,
+          "relation_vs_point_mae": 0.029205555555555554,
+          "control": {
+            "proposed": 0.9715784408202287,
+            "existing": 10.718408961532802,
+            "measured": 1.0291557489299448,
+            "factor": 0.09064577068360775,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "captured_edited": {
+          "matched_patches": 26,
+          "supported_target_edges": 15,
+          "paired_edges": 6,
+          "relation_vs_point_mae": 0.023296,
+          "control": {
+            "proposed": 1.0073750267127155,
+            "existing": 12.59199024953738,
+            "measured": 1.0241581909060729,
+            "factor": 0.08000125530193494,
+            "equal_amplitude_unavailable": false
+          }
+        }
+      }
+    },
+    "wall/beyond_rgb": {
+      "region": "wall_left",
+      "scoring": {
+        "13": {
+          "errors": {
+            "a_off_matches_original_mae": 21.433012820512822,
+            "a_on_matches_authored_mae": 24.751346153846153,
+            "a_response_mae": 6.34025641025641,
+            "b_off_matches_original_mae": 19.174679487179485,
+            "b_on_matches_authored_mae": 22.44371794871795,
+            "b_response_mae": 6.310576923076923,
+            "off_across_lights": 3.420769230769231,
+            "on_across_lights": 3.450448717948718
+          },
+          "projection": [
+            0.0039430167909037,
+            0.007895983157358507
+          ],
+          "passed": false
+        },
+        "point": {
+          "errors": {
+            "a_off_matches_original_mae": 24.29,
+            "a_on_matches_authored_mae": 27.05666666666667,
+            "a_response_mae": 6.324230769230769,
+            "b_off_matches_original_mae": 14.486602564102563,
+            "b_on_matches_authored_mae": 18.06198717948718,
+            "b_response_mae": 6.3594871794871795,
+            "off_across_lights": 9.80352564102564,
+            "on_across_lights": 9.003782051282052
+          },
+          "projection": [
+            0.010187370406778447,
+            0.01024905777519531
+          ],
+          "passed": false
+        },
+        "relations": {
+          "errors": {
+            "a_off_matches_original_mae": 26.308012820512822,
+            "a_on_matches_authored_mae": 29.427948717948716,
+            "a_response_mae": 6.308397435897436,
+            "b_off_matches_original_mae": 15.60474358974359,
+            "b_on_matches_authored_mae": 18.954615384615384,
+            "b_response_mae": 6.315,
+            "off_across_lights": 10.703397435897436,
+            "on_across_lights": 10.476410256410256
+          },
+          "projection": [
+            0.010884835652911047,
+            0.020537913852595048
+          ],
+          "passed": false
+        },
+        "matched-strength": {
+          "errors": {
+            "a_off_matches_original_mae": 21.433012820512822,
+            "a_on_matches_authored_mae": 24.751346153846153,
+            "a_response_mae": 6.34025641025641,
+            "b_off_matches_original_mae": 19.174679487179485,
+            "b_on_matches_authored_mae": 22.44371794871795,
+            "b_response_mae": 6.310576923076923,
+            "off_across_lights": 3.420769230769231,
+            "on_across_lights": 3.450448717948718
+          },
+          "projection": [
+            0.0039430167909037,
+            0.007895983157358507
+          ],
+          "passed": false
+        }
+      },
+      "diagnostics": {
+        "base": {
+          "matched_patches": 479,
+          "supported_target_edges": 846,
+          "paired_edges": 432,
+          "relation_vs_point_mae": 0.8072518242730035,
+          "control": {
+            "proposed": 25.084009738052444,
+            "existing": 20.91044232286227,
+            "measured": 20.91044232286227,
+            "factor": 1.0,
+            "equal_amplitude_unavailable": true
+          }
+        },
+        "captured": {
+          "matched_patches": 480,
+          "supported_target_edges": 849,
+          "paired_edges": 468,
+          "relation_vs_point_mae": 0.8577584160698785,
+          "control": {
+            "proposed": 23.344354197558538,
+            "existing": 15.821641158627175,
+            "measured": 15.821641158627175,
+            "factor": 1.0,
+            "equal_amplitude_unavailable": true
+          }
+        },
+        "edited": {
+          "matched_patches": 479,
+          "supported_target_edges": 846,
+          "paired_edges": 433,
+          "relation_vs_point_mae": 0.8179329766167535,
+          "control": {
+            "proposed": 25.03253681898375,
+            "existing": 20.89682554182064,
+            "measured": 20.89682554182064,
+            "factor": 1.0,
+            "equal_amplitude_unavailable": true
+          }
+        },
+        "captured_edited": {
+          "matched_patches": 480,
+          "supported_target_edges": 850,
+          "paired_edges": 470,
+          "relation_vs_point_mae": 0.8501692877875434,
+          "control": {
+            "proposed": 23.323140479339038,
+            "existing": 15.779230782192489,
+            "measured": 15.779230782192489,
+            "factor": 1.0,
+            "equal_amplitude_unavailable": true
+          }
+        }
+      }
+    },
+    "skin/2-from-3": {
+      "region": "cheek_left",
+      "scoring": {
+        "13": {
+          "response": {
+            "cold": {
+              "projection": 0.28068822764708584,
+              "response_mae": 9.760560560560561,
+              "off_matches_original_mae": 16.873873873873872,
+              "on_matches_authored_mae": 24.41141141141141,
+              "original_matches_authored_mae": 15.323123123123123,
+              "passed": false
+            },
+            "warm": {
+              "projection": 0.30779149779743004,
+              "response_mae": 10.307707707707708,
+              "off_matches_original_mae": 16.055255255255254,
+              "on_matches_authored_mae": 22.53073073073073,
+              "original_matches_authored_mae": 15.323123123123123,
+              "passed": false
+            }
+          },
+          "lamp_spill": {
+            "off": 10.776976976976977,
+            "on": 10.225025025025024
+          },
+          "passed": false
+        },
+        "point": {
+          "response": {
+            "cold": {
+              "projection": 0.6096258372840011,
+              "response_mae": 6.365965965965966,
+              "off_matches_original_mae": 19.951551551551553,
+              "on_matches_authored_mae": 23.976376376376376,
+              "original_matches_authored_mae": 15.323123123123123,
+              "passed": false
+            },
+            "warm": {
+              "projection": 0.7243145667614383,
+              "response_mae": 5.286286286286287,
+              "off_matches_original_mae": 19.976976976976978,
+              "on_matches_authored_mae": 21.262862862862864,
+              "original_matches_authored_mae": 15.323123123123123,
+              "passed": false
+            }
+          },
+          "lamp_spill": {
+            "off": 12.0994994994995,
+            "on": 13.17917917917918
+          },
+          "passed": false
+        },
+        "relations": {
+          "response": {
+            "cold": {
+              "projection": 0.67336881595178,
+              "response_mae": 5.484484484484485,
+              "off_matches_original_mae": 20.523723723723723,
+              "on_matches_authored_mae": 23.763163163163163,
+              "original_matches_authored_mae": 15.323123123123123,
+              "passed": false
+            },
+            "warm": {
+              "projection": 0.8008232011791352,
+              "response_mae": 4.351751751751752,
+              "off_matches_original_mae": 20.052252252252252,
+              "on_matches_authored_mae": 19.83783783783784,
+              "original_matches_authored_mae": 15.323123123123123,
+              "passed": false
+            }
+          },
+          "lamp_spill": {
+            "off": 13.912112112112112,
+            "on": 15.043643643643644
+          },
+          "passed": false
+        },
+        "matched-strength": {
+          "response": {
+            "cold": {
+              "projection": 0.21514674660502905,
+              "response_mae": 11.081881881881882,
+              "off_matches_original_mae": 12.329129129129129,
+              "on_matches_authored_mae": 19.983983983983983,
+              "original_matches_authored_mae": 15.323123123123123,
+              "passed": false
+            },
+            "warm": {
+              "projection": 0.24550748286659232,
+              "response_mae": 11.201801801801802,
+              "off_matches_original_mae": 11.811811811811811,
+              "on_matches_authored_mae": 19.37037037037037,
+              "original_matches_authored_mae": 15.323123123123123,
+              "passed": false
+            }
+          },
+          "lamp_spill": {
+            "off": 7.904704704704705,
+            "on": 7.786786786786787
+          },
+          "passed": false
+        }
+      },
+      "diagnostics": {
+        "cold-off": {
+          "matched_patches": 574,
+          "supported_target_edges": 1097,
+          "paired_edges": 613,
+          "relation_vs_point_mae": 0.6197135035383113,
+          "control": {
+            "proposed": 17.202659055491683,
+            "existing": 23.52064353170872,
+            "measured": 17.17675584255383,
+            "factor": 0.7313855606161618,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "cold-on": {
+          "matched_patches": 573,
+          "supported_target_edges": 1093,
+          "paired_edges": 614,
+          "relation_vs_point_mae": 0.6600151750854075,
+          "control": {
+            "proposed": 16.669487997651927,
+            "existing": 23.24708480198125,
+            "measured": 16.671398653186575,
+            "factor": 0.7170571338145271,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "warm-off": {
+          "matched_patches": 573,
+          "supported_target_edges": 1093,
+          "paired_edges": 572,
+          "relation_vs_point_mae": 0.7650626067593949,
+          "control": {
+            "proposed": 18.898882052637262,
+            "existing": 25.77015373960963,
+            "measured": 18.88985915958767,
+            "factor": 0.7333631860949676,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "warm-on": {
+          "matched_patches": 573,
+          "supported_target_edges": 1093,
+          "paired_edges": 563,
+          "relation_vs_point_mae": 0.7623354761469009,
+          "control": {
+            "proposed": 19.043537325428677,
+            "existing": 24.830694979684104,
+            "measured": 19.05934021007898,
+            "factor": 0.7669353331032279,
+            "equal_amplitude_unavailable": false
+          }
+        }
+      }
+    },
+    "film/01-from-02": {
+      "region": "screen_right",
+      "scoring": {
+        "13": {
+          "response": {
+            "cold": {
+              "projection": 0.4590435862375008,
+              "response_mae": 6.129074074074074,
+              "off_matches_original_mae": 1.2494444444444444,
+              "on_matches_authored_mae": 6.674444444444444,
+              "original_matches_authored_mae": 11.642777777777777,
+              "passed": false
+            },
+            "warm": {
+              "projection": 0.7389784655195689,
+              "response_mae": 2.9452777777777777,
+              "off_matches_original_mae": 3.8250925925925925,
+              "on_matches_authored_mae": 4.091111111111111,
+              "original_matches_authored_mae": 11.642777777777777,
+              "passed": false
+            }
+          },
+          "lamp_spill": {
+            "off": 2.643240740740741,
+            "on": 4.122407407407407
+          },
+          "passed": false
+        },
+        "point": {
+          "response": {
+            "cold": {
+              "projection": 0.6771512091842667,
+              "response_mae": 3.7175925925925926,
+              "off_matches_original_mae": 4.021111111111111,
+              "on_matches_authored_mae": 7.738703703703703,
+              "original_matches_authored_mae": 11.642777777777777,
+              "passed": false
+            },
+            "warm": {
+              "projection": 0.6797295725851401,
+              "response_mae": 3.669074074074074,
+              "off_matches_original_mae": 3.648888888888889,
+              "on_matches_authored_mae": 5.482777777777778,
+              "original_matches_authored_mae": 11.642777777777777,
+              "passed": false
+            }
+          },
+          "lamp_spill": {
+            "off": 2.942037037037037,
+            "on": 2.7777777777777777
+          },
+          "passed": false
+        },
+        "relations": {
+          "response": {
+            "cold": {
+              "projection": 0.6773690802233245,
+              "response_mae": 3.725648148148148,
+              "off_matches_original_mae": 3.96,
+              "on_matches_authored_mae": 7.6856481481481485,
+              "original_matches_authored_mae": 11.642777777777777,
+              "passed": false
+            },
+            "warm": {
+              "projection": 0.684646373917495,
+              "response_mae": 3.613611111111111,
+              "off_matches_original_mae": 3.667777777777778,
+              "on_matches_authored_mae": 5.431018518518519,
+              "original_matches_authored_mae": 11.642777777777777,
+              "passed": false
+            }
+          },
+          "lamp_spill": {
+            "off": 2.8898148148148146,
+            "on": 2.79462962962963
+          },
+          "passed": false
+        },
+        "matched-strength": {
+          "response": {
+            "cold": {
+              "projection": 0.4590435862375008,
+              "response_mae": 6.129074074074074,
+              "off_matches_original_mae": 1.2494444444444444,
+              "on_matches_authored_mae": 6.674444444444444,
+              "original_matches_authored_mae": 11.642777777777777,
+              "passed": false
+            },
+            "warm": {
+              "projection": 0.6921067862150454,
+              "response_mae": 3.444722222222222,
+              "off_matches_original_mae": 3.8250925925925925,
+              "on_matches_authored_mae": 3.924259259259259,
+              "original_matches_authored_mae": 11.642777777777777,
+              "passed": false
+            }
+          },
+          "lamp_spill": {
+            "off": 2.643240740740741,
+            "on": 3.622962962962963
+          },
+          "passed": false
+        }
+      },
+      "diagnostics": {
+        "cold-off": {
+          "matched_patches": 576,
+          "supported_target_edges": 1104,
+          "paired_edges": 722,
+          "relation_vs_point_mae": 0.7799835205078125,
+          "control": {
+            "proposed": 9.317370205851924,
+            "existing": 6.082384288039284,
+            "measured": 6.082384288039284,
+            "factor": 1.0,
+            "equal_amplitude_unavailable": true
+          }
+        },
+        "cold-on": {
+          "matched_patches": 572,
+          "supported_target_edges": 1089,
+          "paired_edges": 726,
+          "relation_vs_point_mae": 0.7981694539388021,
+          "control": {
+            "proposed": 8.386091842480411,
+            "existing": 6.980285433398593,
+            "measured": 6.980285433398593,
+            "factor": 1.0,
+            "equal_amplitude_unavailable": true
+          }
+        },
+        "warm-off": {
+          "matched_patches": 573,
+          "supported_target_edges": 1092,
+          "paired_edges": 636,
+          "relation_vs_point_mae": 0.8901121351453993,
+          "control": {
+            "proposed": 9.1778133244887,
+            "existing": 7.674497944567571,
+            "measured": 7.674497944567571,
+            "factor": 1.0,
+            "equal_amplitude_unavailable": true
+          }
+        },
+        "warm-on": {
+          "matched_patches": 572,
+          "supported_target_edges": 1088,
+          "paired_edges": 673,
+          "relation_vs_point_mae": 0.8463389078776041,
+          "control": {
+            "proposed": 9.844987934725761,
+            "existing": 10.713734492901935,
+            "measured": 9.958894551529129,
+            "factor": 0.9189128161845214,
+            "equal_amplitude_unavailable": false
+          }
+        }
+      }
+    },
+    "neg/beyond_rgb-3": {
+      "region": "wall_left",
+      "scoring": {
+        "13": {
+          "absolute": {
+            "cold-off": {
+              "mae": 66.63596153846154,
+              "median_rgb8": [
+                30.0,
+                60.0,
+                110.0
+              ]
+            },
+            "cold-on": {
+              "mae": 65.57916666666667,
+              "median_rgb8": [
+                30.0,
+                60.0,
+                107.0
+              ]
+            },
+            "warm-off": {
+              "mae": 62.435,
+              "median_rgb8": [
+                37.0,
+                57.0,
+                94.0
+              ]
+            },
+            "warm-on": {
+              "mae": 60.837435897435896,
+              "median_rgb8": [
+                38.0,
+                54.0,
+                91.0
+              ]
+            }
+          },
+          "lamp": {
+            "off": {
+              "mae": 8.793397435897436,
+              "median_rgb8": [
+                7.0,
+                -4.0,
+                -16.0
+              ]
+            },
+            "on": {
+              "mae": 9.401474358974358,
+              "median_rgb8": [
+                7.0,
+                -5.0,
+                -16.0
+              ]
+            }
+          },
+          "edit": {
+            "cold": {
+              "mae": 1.4879487179487179,
+              "median_rgb8": [
+                1.0,
+                0.0,
+                -3.0
+              ]
+            },
+            "warm": {
+              "mae": 2.096025641025641,
+              "median_rgb8": [
+                1.0,
+                -2.0,
+                -3.0
+              ]
+            }
+          },
+          "interaction": {
+            "mae": 0.8217948717948718,
+            "median_rgb8": [
+              0.0,
+              -2.0,
+              0.0
+            ]
+          },
+          "gates": {
+            "absolute": false,
+            "lamp": false,
+            "edit": true
+          },
+          "passed": false,
+          "pixels": 5200
+        },
+        "point": {
+          "absolute": {
+            "cold-off": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "cold-on": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "warm-off": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "warm-on": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "lamp": {
+            "off": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "on": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "edit": {
+            "cold": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "warm": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "interaction": {
+            "mae": 0.0,
+            "median_rgb8": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gates": {
+            "absolute": true,
+            "lamp": true,
+            "edit": true
+          },
+          "passed": true,
+          "pixels": 5200
+        },
+        "relations": {
+          "absolute": {
+            "cold-off": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "cold-on": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "warm-off": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "warm-on": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "lamp": {
+            "off": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "on": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "edit": {
+            "cold": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "warm": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "interaction": {
+            "mae": 0.0,
+            "median_rgb8": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gates": {
+            "absolute": true,
+            "lamp": true,
+            "edit": true
+          },
+          "passed": true,
+          "pixels": 5200
+        },
+        "matched-strength": {
+          "absolute": {
+            "cold-off": {
+              "mae": 0.6666666666666666,
+              "median_rgb8": [
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "cold-on": {
+              "mae": 0.6666666666666666,
+              "median_rgb8": [
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "warm-off": {
+              "mae": 0.6850641025641026,
+              "median_rgb8": [
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "warm-on": {
+              "mae": 0.7836538461538461,
+              "median_rgb8": [
+                0.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "lamp": {
+            "off": {
+              "mae": 0.018397435897435897,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "on": {
+              "mae": 0.11698717948717949,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "edit": {
+            "cold": {
+              "mae": 0.0,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "warm": {
+              "mae": 0.0985897435897436,
+              "median_rgb8": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "interaction": {
+            "mae": 0.0985897435897436,
+            "median_rgb8": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gates": {
+            "absolute": true,
+            "lamp": true,
+            "edit": true
+          },
+          "passed": true,
+          "pixels": 5200
+        }
+      },
+      "diagnostics": {
+        "cold-off": {
+          "matched_patches": 3,
+          "supported_target_edges": 0,
+          "paired_edges": 0,
+          "relation_vs_point_mae": 0.0,
+          "control": {
+            "proposed": 0.7296629170704395,
+            "existing": 62.87098649691198,
+            "measured": 0.7370777940299381,
+            "factor": 0.011605717640620737,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "cold-on": {
+          "matched_patches": 4,
+          "supported_target_edges": 0,
+          "paired_edges": 0,
+          "relation_vs_point_mae": 0.0,
+          "control": {
+            "proposed": 0.7508079980096223,
+            "existing": 60.055055373692134,
+            "measured": 0.7963325465951457,
+            "factor": 0.012501994933444406,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "warm-off": {
+          "matched_patches": 4,
+          "supported_target_edges": 0,
+          "paired_edges": 0,
+          "relation_vs_point_mae": 0.0,
+          "control": {
+            "proposed": 0.6760349079376131,
+            "existing": 54.88235308508042,
+            "measured": 0.7383515752256765,
+            "factor": 0.012317892180927478,
+            "equal_amplitude_unavailable": false
+          }
+        },
+        "warm-on": {
+          "matched_patches": 5,
+          "supported_target_edges": 0,
+          "paired_edges": 0,
+          "relation_vs_point_mae": 0.0,
+          "control": {
+            "proposed": 0.6777797150019631,
+            "existing": 51.780724762661244,
+            "measured": 0.7675806098878354,
+            "factor": 0.013089421171847054,
+            "equal_amplitude_unavailable": false
+          }
+        }
+      }
+    }
+  }
+}
