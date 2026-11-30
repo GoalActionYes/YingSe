@@ -6,6 +6,8 @@
 
 ## 先看当前状态
 
+核对同一雪景的两张作者发布照与内嵌 XMP。暖版新增全图色彩实例及两项细节处理，Windows 原样侧车导出访问异常，未取得单项开关。两张发布参考在 1.3、13 各跑了两个跨场景目标，13 号右白幕、MIT 左墙随参考改变 9.53 和 8.69 RGB8。两遍 18 文件一致。[成片、EGM 核对和失败记录](research/2026-11-30-playraw-snow-authored-warmth.md)
+
 MIT、Gros 共用 golden-hour 并以 Beyond RGB 作边界对照。明暗轨迹弯曲的普通两图读数在 24 张 PNG／JPEG 参考中无一达到 64 条，两个来源均无法定阈。13 号新出 24 张原尺寸成片，诊断分支全部回退。两遍 102 文件一致，结束固定轨迹筛选及读数。[成片、缺测原因和 EGM 复核](research/2026-11-30-shared-warm-look-shading-bend.md)
 
 从 456 个测区与固定全局表组合中，MIT 左墙、Gros 白幕的暖灯与后期全局暖调各找到同区方向和幅度相近的对照，Beyond RGB 未过线。13 号与统一减半各 0／3 个组合过线。两遍 51 文件一致。同一 golden-hour 表在两个来源还都有合格测区，供下一轮查普通两图可观察的区分线索。[实际成片、EGM 复核和证据](research/2026-11-30-global-warm-light-look-overlap.md)
