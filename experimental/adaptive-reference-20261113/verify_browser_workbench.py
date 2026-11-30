@@ -85,6 +85,7 @@ def main():
     parser.add_argument('--browser-executable', required=True, type=Path)
     parser.add_argument('--playwright-module', required=True, type=Path)
     parser.add_argument('--require-aligned', action='store_true')
+    parser.add_argument('--monochrome-reference', action='store_true')
     args = parser.parse_args()
     if not args.run or Path(args.run).name != args.run or args.run in ('.', '..'):
         raise ValueError('Run must be a single directory name')
@@ -100,10 +101,10 @@ def main():
         raise RuntimeError('Existing Node executable required; this verifier installs nothing')
     out = ROOT / 'outputs/adaptive-reference-20261113/spatial-workbench' / args.run
     out.mkdir(parents=True, exist_ok=False)
-    server = make_spatial_workbench(out / 'data', enhanced=True)
+    server = make_spatial_workbench(out / 'data', enhanced=True, monochrome_reference=args.monochrome_reference)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    report = dict(checkpoint_sha256=server.store.engine.checkpoint_sha,
+    report = dict(checkpoint_sha256=server.store.engine.checkpoint_sha, variant=server.variant,
                   fixtures={name: digest(fixtures / name) for name in
                             ('target.png', 'reference.png', 'input-audio.mp4')})
     try:

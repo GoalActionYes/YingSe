@@ -6,10 +6,10 @@ from PIL import Image
 from reference_color_app.jobs import JobManager
 from reference_color_app import media
 from temporal_grid import TemporalGrid
-from spatial_render import finish_spatial
+from spatial_render import finish_spatial, monochrome_basis
 
 
-def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fixed_prepared=None):
+def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fixed_prepared=None,*,monochrome_reference=False):
     if strength==0:
         graded=rgb
         if temporal is not None:temporal.reset()
@@ -23,6 +23,8 @@ def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fi
         prepared=engine.prepare(rgb,reference)
         if temporal is not None:prepared=temporal.smooth(prepared,rgb)
         graded=prepared.apply(rgb,1)
+    if monochrome_reference and graded is not rgb:
+        graded = monochrome_basis(graded)
     return finish_spatial(rgb,graded,strength,adjustments)
 
 
@@ -68,7 +70,9 @@ class SpatialJobs(JobManager):
                 selected=self.store.get_prepared(job['mapping_id'])
                 fixed=selected if isinstance(selected,PreparedAligned) else None
                 first,_=self.store.decode(source,0);height,width=first.shape[:2]
-                reference=self.store.get_media(self.store.get_mapping_record(job['mapping_id'])['reference_id']);ref,_=self.store.decode(reference)
+                mapping = self.store.get_mapping_record(job['mapping_id'])
+                reference=self.store.get_media(mapping['reference_id']);ref,_=self.store.decode(reference)
+                monochrome = self.store.monochrome_reference and selected.diagnostics['reference_monochrome']
                 duration=source['metadata'].get('duration_seconds',0)
                 log=(directory/'ffmpeg.log').open('wb');flags=getattr(subprocess,'CREATE_NO_WINDOW',0)
                 decoder_args=[str(media.ffmpeg_path()),'-v','error','-nostdin','-i',source['path'],'-an','-vf',f'fps=30,scale={width}:{height}','-pix_fmt','rgb24','-f','rawvideo','pipe:1']
@@ -92,7 +96,8 @@ class SpatialJobs(JobManager):
                     if len(raw)!=frame_size:raise ValueError('视频解码帧不完整')
                     rgb=np.frombuffer(raw,np.uint8).reshape(height,width,3)
                     with self.store.render_lock:
-                        output=grade_video_frame(self.store.engine,rgb,ref,job['strength'],job['adjustments'],temporal,fixed)
+                        output=grade_video_frame(self.store.engine,rgb,ref,job['strength'],job['adjustments'],temporal,fixed,
+                                                 monochrome_reference=monochrome)
                     encoder.stdin.write(output.tobytes());count+=1
                     with self.lock:
                         job['progress']=min(.99,count/max(1,duration*30))

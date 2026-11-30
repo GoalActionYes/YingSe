@@ -19,18 +19,21 @@ from reference_color_app.contracts import Mapping
 from reference_color_app.adjustments import normalize
 from reference_color_app.lut import _strength
 from learned_store import identity_cube
-from spatial_render import PreparedSpatial,CHECKPOINT_SHA,finish_spatial
+from spatial_render import PreparedSpatial,CHECKPOINT_SHA,finish_spatial,monochrome_basis
 from triplet_color import to_srgb
 from aligned_spatial import PreparedAligned
 from reference_color_app.aligned_reference import fit_aligned,make_mapping
 
 
 class SpatialStore(Store):
-    def __init__(self,root,engine,identity_tag=None):
+    def __init__(self,root,engine,identity_tag=None,*,monochrome_reference=False):
         super().__init__(root);self.engine=engine;self.render_lock=threading.RLock();self.preview_lock=threading.RLock();self.preview_cache=OrderedDict()
         self.identity_lock=threading.RLock();self.probe_cache=OrderedDict()
+        self.monochrome_reference = monochrome_reference
         names=['spatial_render.py','frame_transfer.py','spatial_store.py','triplet_color.py','training_checks.py','aligned_spatial.py']
         self.engine_tag=identity_tag or hashlib.sha256((getattr(engine,'checkpoint_sha',CHECKPOINT_SHA)+''.join(pipeline.file_sha256(Path(__file__).with_name(n)) for n in names)).encode()).hexdigest()
+        if self.monochrome_reference:
+            self.engine_tag = hashlib.sha256((self.engine_tag + ':monochrome-reference-v1').encode()).hexdigest()
 
     def _identity(self,target,reference,time_seconds):
         # Callers supply freshly SHA-verified owned media. Reuse only the
@@ -70,6 +73,14 @@ class SpatialStore(Store):
             prepared,info=to_srgb(normalized)
         return np.array(prepared),dict(record['metadata'],spatial_color_preparation=info)
 
+    def _reference_is_monochrome(self, diagnostics):
+        if not self.monochrome_reference:
+            return False
+        selected = diagnostics.get('reference_monochrome')
+        if type(selected) is not bool:
+            raise ValueError('黑白参考缓存损坏，请重新分析')
+        return selected
+
     def analyze(self,target_id,reference_id,time_seconds=0.):
         if isinstance(time_seconds,(bool,str)) or not math.isfinite(float(time_seconds)) or float(time_seconds)<0:raise ValueError('无效分析时间')
         time_seconds=float(time_seconds)
@@ -78,7 +89,9 @@ class SpatialStore(Store):
             if reference['kind']!='image':raise ValueError('参考素材必须是图片')
             identity,key=self._identity(target,reference,time_seconds);cache_hit=False
             try:
-                self._load(key,identity);self._grid(key);cache_hit=True
+                cached = self._load(key,identity)
+                self._reference_is_monochrome(cached.diagnostics)
+                self._grid(key);cache_hit=True
             except (ValueError,OSError,KeyError,EOFError,zipfile.BadZipFile,zlib.error):
                 rgb,meta=self.decode(target,time_seconds);ref,rmeta=self.decode(reference)
                 with self.render_lock:prepared=self.engine.prepare(rgb,ref)
@@ -95,6 +108,10 @@ class SpatialStore(Store):
                     strength_policy='Linear original/graded blend; manual controls applied afterwards',
                     research_scope='Noncommercial academic prototype',analysis=prepared.diagnostics,
                     inputs=dict(target=dict(metadata=meta,sha256=target['sha256']),reference=dict(metadata=rmeta,sha256=reference['sha256'])))
+                if self.monochrome_reference:
+                    diagnostics['reference_monochrome'] = (
+                        np.array_equal(ref[..., 0], ref[..., 1]) and np.array_equal(ref[..., 0], ref[..., 2])
+                    )
                 if aligned['accepted']:diagnostics['mapping_scope']='Certified same-frame affine LUT; independent product policy, not recovered native logic'
                 temp=self.root/'cache'/('.'+_id()+'.npz')
                 try:
@@ -119,15 +136,20 @@ class SpatialStore(Store):
         if target['id']!=record['target_id']:raise ValueError('Preview source does not match mapping')
         reference=self.get_media(record['reference_id']);identity,key=self._identity(target,reference,record['analysis_time'])
         if identity!=record['identity'] or key!=record['cache_key']:raise ValueError('调色模型或素材已更新，请重新分析')
-        self._load(key,identity)
+        cached = self._load(key,identity)
+        if self._reference_is_monochrome(cached.diagnostics) != self._reference_is_monochrome(record['diagnostics']):
+            raise ValueError('黑白参考映射与缓存不一致，请重新分析')
         return self._grid(key),record
 
     def get_prepared(self,mapping_id):
         grid,record=self._validated_grid(mapping_id)
+        diagnostics = record['diagnostics']['analysis']
+        if self.monochrome_reference:
+            diagnostics = dict(diagnostics, reference_monochrome=self._reference_is_monochrome(record['diagnostics']))
         if record['diagnostics'].get('certified_aligned',{}).get('accepted'):
             mapping=self._load(record['cache_key'],record['identity'])
-            return PreparedAligned(self.engine,torch.from_numpy(grid).to(self.engine.device),record['diagnostics']['analysis'],mapping)
-        return PreparedSpatial(self.engine,torch.from_numpy(grid).to(self.engine.device),record['diagnostics']['analysis'])
+            return PreparedAligned(self.engine,torch.from_numpy(grid).to(self.engine.device),diagnostics,mapping)
+        return PreparedSpatial(self.engine,torch.from_numpy(grid).to(self.engine.device),diagnostics)
 
     def render(self,mapping_id,rgb,strength,adjustments=None,preview=False,verified_target=None):
         strength=float(_strength(strength));settings=normalize(adjustments)
@@ -146,6 +168,8 @@ class SpatialStore(Store):
                     prepared=PreparedAligned(self.engine,grid,record['diagnostics']['analysis'],mapping)
                 else:prepared=PreparedSpatial(self.engine,torch.from_numpy(grid).to(self.engine.device),record['diagnostics']['analysis'])
                 graded=prepared.apply(rgb,1)
+            if self._reference_is_monochrome(record['diagnostics']):
+                graded = monochrome_basis(graded)
             if preview:
                 with self.preview_lock:
                     self.preview_cache[key]=graded

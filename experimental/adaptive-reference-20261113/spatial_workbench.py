@@ -135,19 +135,34 @@ class SpatialHandler(Handler):
         return super().handle_route(method)
 
 
-def make_spatial_workbench(root,port=0,engine=None,enhanced=False):
-    if type(enhanced)!=bool:raise ValueError('Expected explicit enhanced mode')
+def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_reference=False):
+    if type(enhanced)!=bool or type(monochrome_reference)!=bool:raise ValueError('Expected explicit workbench modes')
+    if monochrome_reference and not enhanced:
+        raise ValueError('Black-and-white reference requires the enhanced workbench')
     engine=engine if engine is not None else SpatialEngine('multiref-v1' if enhanced else 'app8')
     server=ThreadingHTTPServer(('127.0.0.1',port),SpatialHandler);server.daemon_threads=True
-    server.assets=assets(enhanced);server.store=SpatialStore(root,engine);server.manager=SpatialJobs(server.store,temporal=enhanced)
-    server.build_tag=build_tag(enhanced);server.variant='multiref-temporal-v1' if enhanced else 'app8'
+    server.assets=assets(enhanced)
+    server.store=SpatialStore(root,engine,monochrome_reference=monochrome_reference)
+    server.manager=SpatialJobs(server.store,temporal=enhanced)
+    server.build_tag=build_tag(enhanced,monochrome_reference=monochrome_reference)
+    server.variant='multiref-temporal-v1' if enhanced else 'app8'
+    if monochrome_reference:
+        server.variant += '-monochrome-reference'
     server.preview_frames=PreviewFrames();server.token=secrets.token_urlsafe(32);server.operation_lock=threading.RLock();server.stopping=False
     return server
 
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--data-dir',type=Path);parser.add_argument('--port',type=int,default=0);parser.add_argument('--multiref',action='store_true')
-    args=parser.parse_args();directory=args.data_dir or ROOT/('dev-data/spatial-multiref' if args.multiref else 'dev-data/spatial-reference');server=make_spatial_workbench(directory,args.port,enhanced=args.multiref)
+    parser.add_argument('--monochrome-reference', action='store_true',
+                        help='Enable the exact black-and-white reference candidate with the multiref profile')
+    args=parser.parse_args()
+    enhanced = args.multiref or args.monochrome_reference
+    default_data = 'spatial-multiref' if enhanced else 'spatial-reference'
+    if args.monochrome_reference:
+        default_data = 'spatial-monochrome-reference'
+    directory = args.data_dir or ROOT / 'dev-data' / default_data
+    server = make_spatial_workbench(directory,args.port,enhanced=enhanced,monochrome_reference=args.monochrome_reference)
     url=f'http://127.0.0.1:{server.server_address[1]}'
     _json(server.store.root/'session.json',dict(url=url,pid=os.getpid(),token=server.token,app='spatial-reference-workbench'))
     print(url,flush=True)

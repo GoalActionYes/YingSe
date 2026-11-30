@@ -16,6 +16,7 @@ from reference_color_app.adjustments import transform
 from reference_color_app.lut import _strength
 
 CHECKPOINT_SHA='d08f07a41d4056bad26b480fd1d942197839b4c3f6e0145e796687b8bef1ff14'
+MONOCHROME_LUMA = np.array([.2126, .7152, .0722], dtype=np.float64)
 
 
 def checkpoint_for(profile):
@@ -28,6 +29,16 @@ def checkpoint_for(profile):
 def validate_rgb(rgb):
     if not isinstance(rgb,np.ndarray) or rgb.dtype!=np.uint8 or rgb.ndim!=3 or rgb.shape[2]!=3 or min(rgb.shape[:2])<1:
         raise ValueError('Expected nonempty RGB8 image')
+
+
+def monochrome_basis(graded):
+    validate_rgb(graded)
+    result = np.empty_like(graded)
+    for start in range(0, len(graded), 128):
+        band = slice(start, start + 128)
+        level = np.rint(graded[band] @ MONOCHROME_LUMA).astype(np.uint8)
+        result[band] = level[..., None]
+    return result
 
 
 def finish_spatial(rgb,graded,strength,adjustments=None):
