@@ -1,0 +1,626 @@
+{
+  "sources": {
+    "mavor": {
+      "sha1": "f554ba81ac382131140cf7ccb73e54e80873d193",
+      "sha256": "f7139c7b7d987f2dc9f6b03216e049141e76734fae75338ca0c5e70ba75945e9",
+      "shape": [
+        1492,
+        1060,
+        3
+      ],
+      "used_embedded_profile": true
+    },
+    "yamamoto": {
+      "sha1": "1f1d44245476c9db7d5eb73778d04a76dc42d174",
+      "sha256": "85881645a02e88827768eda2299583cc5c905ae089d3f1e4298bbfc66e40698c",
+      "shape": [
+        4000,
+        2667,
+        3
+      ],
+      "used_embedded_profile": true
+    },
+    "baccarin": {
+      "sha1": "afc7691328dc9c18bc6d3564e9a89af1c883570e",
+      "sha256": "6a5350b9720b52550c0b811479d905a598aff8b2326fa31a47d1d6dbaa05c1ef",
+      "shape": [
+        3109,
+        2429,
+        3
+      ],
+      "used_embedded_profile": false
+    }
+  },
+  "tables": {
+    "golden-hour": {
+      "byte_range": [
+        18087669,
+        18098888
+      ],
+      "category": "Landscape & Nature",
+      "planes_sha256": "0720a790be822bdd7d395b601c24249df81b694771821ccce4fe6d0a6d2532d3"
+    },
+    "lift-shadows": {
+      "byte_range": [
+        18474480,
+        18475557
+      ],
+      "category": "Utility",
+      "planes_sha256": "d39c126617acc9693fa20e59a9d625aa49662d5270950f31f4b08bcce5456faa"
+    }
+  },
+  "controls": {
+    "identity": true,
+    "uniform_max_error": 0
+  },
+  "inputs": {
+    "native-portrait-lattice-protocol.md": "59eb5c772c0abf9f470d55171f27aefb09ea9436f4e5dea64da54edde04c2e89",
+    "probe_native_portrait_lattice.py": "ac6076f12d54de3d2da4ecfc5c9ef6817513f60440bea350fcbc5aa6a5a96cfe",
+    "verify_native_portrait_lattice.py": "f7405e6c979da4a762873a930396f7e3b37e14dedeb93d6c49fa28bcbb6558a2"
+  },
+  "first_run_budget_seconds": 180,
+  "first_run_stop_seconds": 193.8,
+  "optimization_partial_pngs_identical": 20,
+  "case_end_seconds": [
+    84.5,
+    84.7
+  ],
+  "verified": {
+    "result": "53b122c2b1521b489810d6ad2069d8cdd004e0765a599df2b7126fc7de8bf413",
+    "matching_files": 32,
+    "verified_metrics": 36,
+    "warm_gain": [
+      "baccarin"
+    ],
+    "lost_regions": 1,
+    "passes": false,
+    "groups": {
+      "golden-hour": {
+        "mavor": {
+          "scores": {
+            "cubic": {
+              "whole": {
+                "pixels": 1581520,
+                "available": true,
+                "mae": 1.0344364914765543,
+                "expected_mae": 4.4430286475458205,
+                "projection": 0.8774938866430138,
+                "luma_delta": 1.0590000000000002,
+                "red_blue_delta": 10.0,
+                "new_endpoint_channel_fraction": 3.8148953749135856E-05
+              },
+              "face": {
+                "pixels": 204668,
+                "available": true,
+                "mae": 2.581015758854991,
+                "expected_mae": 7.053138090305601,
+                "projection": 0.7671581662335311,
+                "luma_delta": -0.6023999999999996,
+                "red_blue_delta": 15.0,
+                "new_endpoint_channel_fraction": 0.00019218115842893532
+              },
+              "pale": {
+                "pixels": 26452,
+                "available": true,
+                "mae": 1.0095896970613438,
+                "expected_mae": 7.646882403346943,
+                "projection": 0.981154153096219,
+                "luma_delta": 1.8344,
+                "red_blue_delta": 19.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            },
+            "lattice": {
+              "whole": {
+                "pixels": 1581520,
+                "available": true,
+                "mae": 0.6249894616149865,
+                "expected_mae": 4.4430286475458205,
+                "projection": 0.8890676296374811,
+                "luma_delta": 1.1312,
+                "red_blue_delta": 11.0,
+                "new_endpoint_channel_fraction": 0.0005182777749675418
+              },
+              "face": {
+                "pixels": 204668,
+                "available": true,
+                "mae": 2.504851759923388,
+                "expected_mae": 7.053138090305601,
+                "projection": 0.7397831700327743,
+                "luma_delta": 1.2688000000000001,
+                "red_blue_delta": 16.0,
+                "new_endpoint_channel_fraction": 0.0011612302199985667
+              },
+              "pale": {
+                "pixels": 26452,
+                "available": true,
+                "mae": 0.27612278844699834,
+                "expected_mae": 7.646882403346943,
+                "projection": 0.9877539441173158,
+                "luma_delta": 2.0562,
+                "red_blue_delta": 18.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            }
+          },
+          "complete": false,
+          "gained_pale": true,
+          "regressions": [
+            "face"
+          ]
+        },
+        "yamamoto": {
+          "scores": {
+            "cubic": {
+              "whole": {
+                "pixels": 10668000,
+                "available": true,
+                "mae": 0.8291105174353206,
+                "expected_mae": 5.100734189476316,
+                "projection": 1.0439212641505382,
+                "luma_delta": 0.14559999999999992,
+                "red_blue_delta": 12.0,
+                "new_endpoint_channel_fraction": 0.00034973753280839894
+              },
+              "face": {
+                "pixels": 386429,
+                "available": true,
+                "mae": 0.4659959095547522,
+                "expected_mae": 4.17607374187755,
+                "projection": 1.0149043680863519,
+                "luma_delta": 1.0498,
+                "red_blue_delta": 13.0,
+                "new_endpoint_channel_fraction": 0.0
+              },
+              "pale": {
+                "pixels": 1114007,
+                "available": true,
+                "mae": 0.7086586230307949,
+                "expected_mae": 9.210388564284905,
+                "projection": 1.0082019820861055,
+                "luma_delta": -8.0986,
+                "red_blue_delta": 19.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            },
+            "lattice": {
+              "whole": {
+                "pixels": 10668000,
+                "available": true,
+                "mae": 0.7837812773403324,
+                "expected_mae": 5.100734189476316,
+                "projection": 0.8812469554802971,
+                "luma_delta": 0.2740000000000001,
+                "red_blue_delta": 11.0,
+                "new_endpoint_channel_fraction": 3.0621172353455816E-06
+              },
+              "face": {
+                "pixels": 386429,
+                "available": true,
+                "mae": 0.04060685576565596,
+                "expected_mae": 4.17607374187755,
+                "projection": 0.9988504603092945,
+                "luma_delta": 1.2676,
+                "red_blue_delta": 12.0,
+                "new_endpoint_channel_fraction": 0.0
+              },
+              "pale": {
+                "pixels": 1114007,
+                "available": true,
+                "mae": 0.46979806530240237,
+                "expected_mae": 9.210388564284905,
+                "projection": 0.9764154289209297,
+                "luma_delta": -6.808599999999999,
+                "red_blue_delta": 18.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            }
+          },
+          "complete": true,
+          "gained_pale": false,
+          "regressions": []
+        },
+        "baccarin": {
+          "scores": {
+            "cubic": {
+              "whole": {
+                "pixels": 7551761,
+                "available": true,
+                "mae": 0.6455595368197343,
+                "expected_mae": 4.841577260367924,
+                "projection": 0.9890148266730031,
+                "luma_delta": 1.8344,
+                "red_blue_delta": 18.0,
+                "new_endpoint_channel_fraction": 4.413981498266872E-08
+              },
+              "face": {
+                "pixels": 952177,
+                "available": true,
+                "mae": 0.6998355697872699,
+                "expected_mae": 6.40148767858637,
+                "projection": 1.014158067311082,
+                "luma_delta": 2.8292,
+                "red_blue_delta": 21.0,
+                "new_endpoint_channel_fraction": 3.50074968554516E-07
+              },
+              "pale": {
+                "pixels": 1719013,
+                "available": true,
+                "mae": 0.6312269501937061,
+                "expected_mae": 7.361135333667246,
+                "projection": 0.9762156875200954,
+                "luma_delta": 2.1192,
+                "red_blue_delta": 20.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            },
+            "lattice": {
+              "whole": {
+                "pixels": 7551761,
+                "available": true,
+                "mae": 0.09580220207357375,
+                "expected_mae": 4.841577260367924,
+                "projection": 1.0000973577412382,
+                "luma_delta": 1.7702000000000002,
+                "red_blue_delta": 17.0,
+                "new_endpoint_channel_fraction": 8.827962996533744E-08
+              },
+              "face": {
+                "pixels": 952177,
+                "available": true,
+                "mae": 0.08803090181762424,
+                "expected_mae": 6.40148767858637,
+                "projection": 0.9981907650711442,
+                "luma_delta": 2.0418000000000003,
+                "red_blue_delta": 20.0,
+                "new_endpoint_channel_fraction": 3.50074968554516E-07
+              },
+              "pale": {
+                "pixels": 1719013,
+                "available": true,
+                "mae": 0.05096587402189512,
+                "expected_mae": 7.361135333667246,
+                "projection": 1.0027044483562384,
+                "luma_delta": 2.8344,
+                "red_blue_delta": 20.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            }
+          },
+          "complete": true,
+          "gained_pale": true,
+          "regressions": []
+        }
+      },
+      "lift-shadows": {
+        "mavor": {
+          "scores": {
+            "cubic": {
+              "whole": {
+                "pixels": 1581520,
+                "available": true,
+                "mae": 1.186362697489335,
+                "expected_mae": 10.385277665368339,
+                "projection": 0.9800967577284668,
+                "luma_delta": 11.493400000000001,
+                "red_blue_delta": -1.0,
+                "new_endpoint_channel_fraction": 0.0015381826765811792
+              },
+              "face": {
+                "pixels": 204668,
+                "available": true,
+                "mae": 2.4053458935120946,
+                "expected_mae": 8.440725141855753,
+                "projection": 0.9168155397963114,
+                "luma_delta": 8.937,
+                "red_blue_delta": -6.0,
+                "new_endpoint_channel_fraction": 0.006118852645911102
+              },
+              "pale": {
+                "pixels": 26452,
+                "available": true,
+                "mae": 0.8551212258682394,
+                "expected_mae": 5.668884520389133,
+                "projection": 1.0372927444973237,
+                "luma_delta": 5.144399999999999,
+                "red_blue_delta": 0.0,
+                "new_endpoint_channel_fraction": 0.005821866021472857
+              }
+            },
+            "lattice": {
+              "whole": {
+                "pixels": 1581520,
+                "available": true,
+                "mae": 0.6619652823444113,
+                "expected_mae": 10.385277665368339,
+                "projection": 0.9973717014318109,
+                "luma_delta": 11.986799999999999,
+                "red_blue_delta": -1.0,
+                "new_endpoint_channel_fraction": 0.00030371625609118655
+              },
+              "face": {
+                "pixels": 204668,
+                "available": true,
+                "mae": 1.5096465169608015,
+                "expected_mae": 8.440725141855753,
+                "projection": 0.9630065648105355,
+                "luma_delta": 9.153599999999999,
+                "red_blue_delta": -6.0,
+                "new_endpoint_channel_fraction": 0.0023224604399971335
+              },
+              "pale": {
+                "pixels": 26452,
+                "available": true,
+                "mae": 0.07097131911890721,
+                "expected_mae": 5.668884520389133,
+                "projection": 0.9986662765478963,
+                "luma_delta": 5.7874,
+                "red_blue_delta": 0.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            }
+          },
+          "complete": true,
+          "gained_pale": true,
+          "regressions": []
+        },
+        "yamamoto": {
+          "scores": {
+            "cubic": {
+              "whole": {
+                "pixels": 10668000,
+                "available": true,
+                "mae": 1.192075834270716,
+                "expected_mae": 8.56020791151106,
+                "projection": 1.002712658240816,
+                "luma_delta": 8.1576,
+                "red_blue_delta": -2.0,
+                "new_endpoint_channel_fraction": 3.4370703662042247E-06
+              },
+              "face": {
+                "pixels": 386429,
+                "available": true,
+                "mae": 0.6554088849439353,
+                "expected_mae": 13.731161481151776,
+                "projection": 0.9801221927151977,
+                "luma_delta": 13.999999999999998,
+                "red_blue_delta": -2.0,
+                "new_endpoint_channel_fraction": 0.0
+              },
+              "pale": {
+                "pixels": 1114007,
+                "available": true,
+                "mae": 2.038548830183892,
+                "expected_mae": 3.291737245217789,
+                "projection": 1.176016969120497,
+                "luma_delta": 5.1496,
+                "red_blue_delta": -4.0,
+                "new_endpoint_channel_fraction": 1.2268025844242152E-05
+              }
+            },
+            "lattice": {
+              "whole": {
+                "pixels": 10668000,
+                "available": true,
+                "mae": 0.5890300587426571,
+                "expected_mae": 8.56020791151106,
+                "projection": 0.9905134321650427,
+                "luma_delta": 8.4934,
+                "red_blue_delta": 0.0,
+                "new_endpoint_channel_fraction": 3.4370703662042246E-07
+              },
+              "face": {
+                "pixels": 386429,
+                "available": true,
+                "mae": 0.21065793026230778,
+                "expected_mae": 13.731161481151776,
+                "projection": 0.994183399725755,
+                "luma_delta": 14.062999999999999,
+                "red_blue_delta": -3.0,
+                "new_endpoint_channel_fraction": 0.0
+              },
+              "pale": {
+                "pixels": 1114007,
+                "available": true,
+                "mae": 0.15782845170631782,
+                "expected_mae": 3.291737245217789,
+                "projection": 0.9986564289463697,
+                "luma_delta": 2.0,
+                "red_blue_delta": 0.0,
+                "new_endpoint_channel_fraction": 5.98440285084983E-07
+              }
+            }
+          },
+          "complete": true,
+          "gained_pale": true,
+          "regressions": []
+        },
+        "baccarin": {
+          "scores": {
+            "cubic": {
+              "whole": {
+                "pixels": 7551761,
+                "available": true,
+                "mae": 0.776849532181964,
+                "expected_mae": 9.440048530843777,
+                "projection": 1.0031152612904246,
+                "luma_delta": 9.284799999999999,
+                "red_blue_delta": 0.0,
+                "new_endpoint_channel_fraction": 7.062370397226995E-07
+              },
+              "face": {
+                "pixels": 952177,
+                "available": true,
+                "mae": 0.7525095999308252,
+                "expected_mae": 12.550344456265309,
+                "projection": 1.012062572975148,
+                "luma_delta": 12.940999999999999,
+                "red_blue_delta": -8.0,
+                "new_endpoint_channel_fraction": 0.0
+              },
+              "pale": {
+                "pixels": 1719013,
+                "available": true,
+                "mae": 0.8809340010808528,
+                "expected_mae": 6.141519387384893,
+                "projection": 0.9054878548584362,
+                "luma_delta": 5.212599999999999,
+                "red_blue_delta": 0.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            },
+            "lattice": {
+              "whole": {
+                "pixels": 7551761,
+                "available": true,
+                "mae": 0.15075922909460016,
+                "expected_mae": 9.440048530843777,
+                "projection": 0.9980222972674001,
+                "luma_delta": 8.795399999999999,
+                "red_blue_delta": 0.0,
+                "new_endpoint_channel_fraction": 0.0
+              },
+              "face": {
+                "pixels": 952177,
+                "available": true,
+                "mae": 0.12946367464592543,
+                "expected_mae": 12.550344456265309,
+                "projection": 0.9996863713627878,
+                "luma_delta": 12.2258,
+                "red_blue_delta": -8.0,
+                "new_endpoint_channel_fraction": 0.0
+              },
+              "pale": {
+                "pixels": 1719013,
+                "available": true,
+                "mae": 0.01870472571566746,
+                "expected_mae": 6.141519387384893,
+                "projection": 0.9997457478718669,
+                "luma_delta": 6.0,
+                "red_blue_delta": 0.0,
+                "new_endpoint_channel_fraction": 0.0
+              }
+            }
+          },
+          "complete": true,
+          "gained_pale": true,
+          "regressions": []
+        }
+      }
+    }
+  },
+  "reference_holdout": {
+    "lift-shadows": {
+      "mavor": {
+        "donors": [
+          "yamamoto",
+          "baccarin"
+        ],
+        "fit_pair_hashes": [
+          "7a6b54defa9c1f3036c6daa57bfd77e7ef0b3f9b1912a7843db690a89cb35c9c",
+          "bf632b920c18274788b3164b6fa42c61c19fb939f9d64f857f19772ee78d53c4"
+        ],
+        "cubic": {
+          "yamamoto": 0.7371419270833334,
+          "baccarin": 0.716064453125
+        },
+        "lattice": {
+          "yamamoto": 0.16227213541666666,
+          "baccarin": 0.09090169270833333
+        }
+      },
+      "baccarin": {
+        "donors": [
+          "mavor",
+          "yamamoto"
+        ],
+        "fit_pair_hashes": [
+          "e783a2df3f432a64a1d527d6c664914ef2a779f7678ed3373eb5505b33aeb254",
+          "857c8d64bf20ca3ebb4a2882450f4c37854238c70519f8e6c1924d967ec45310"
+        ],
+        "cubic": {
+          "mavor": 0.8160807291666666,
+          "yamamoto": 0.7080891927083334
+        },
+        "lattice": {
+          "mavor": 0.20572916666666666,
+          "yamamoto": 0.15315755208333334
+        }
+      },
+      "yamamoto": {
+        "donors": [
+          "mavor",
+          "baccarin"
+        ],
+        "fit_pair_hashes": [
+          "839ff15355367a28f0ee95dcdd4e0be6d856a6af514d47f1bf6493b8ed16d0e4",
+          "609bb6800558547e58285a6709c9f9048f7c5bab385385b8a16e98e4aab55847"
+        ],
+        "cubic": {
+          "mavor": 0.756103515625,
+          "baccarin": 0.6739908854166666
+        },
+        "lattice": {
+          "mavor": 0.201171875,
+          "baccarin": 0.109130859375
+        }
+      }
+    },
+    "golden-hour": {
+      "mavor": {
+        "donors": [
+          "yamamoto",
+          "baccarin"
+        ],
+        "fit_pair_hashes": [
+          "7a6b54defa9c1f3036c6daa57bfd77e7ef0b3f9b1912a7843db690a89cb35c9c",
+          "727205a5202861f528f5fac888714239e10697fdf7e5ff82f4757bed7e6f817f"
+        ],
+        "cubic": {
+          "yamamoto": 0.64599609375,
+          "baccarin": 0.6082356770833334
+        },
+        "lattice": {
+          "yamamoto": 0.15413411458333334,
+          "baccarin": 0.068115234375
+        }
+      },
+      "baccarin": {
+        "donors": [
+          "mavor",
+          "yamamoto"
+        ],
+        "fit_pair_hashes": [
+          "e783a2df3f432a64a1d527d6c664914ef2a779f7678ed3373eb5505b33aeb254",
+          "c3f15add2e5583f49a79984a3517b68acf74c7a2f531af21373e7891e324496b"
+        ],
+        "cubic": {
+          "mavor": 0.6946614583333334,
+          "yamamoto": 0.6131998697916666
+        },
+        "lattice": {
+          "mavor": 0.11165364583333333,
+          "yamamoto": 0.146484375
+        }
+      },
+      "yamamoto": {
+        "donors": [
+          "mavor",
+          "baccarin"
+        ],
+        "fit_pair_hashes": [
+          "839ff15355367a28f0ee95dcdd4e0be6d856a6af514d47f1bf6493b8ed16d0e4",
+          "278bdab9bf37bc990b76ed80fc2794f7c407575158f4824b3d16978cbbe820f7"
+        ],
+        "cubic": {
+          "mavor": 0.6744791666666666,
+          "baccarin": 0.6122233072916666
+        },
+        "lattice": {
+          "mavor": 0.115966796875,
+          "baccarin": 0.074951171875
+        }
+      }
+    }
+  }
+}
