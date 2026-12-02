@@ -1,0 +1,255 @@
+{
+  "prior_result_sha256": "e8079d89e3ac3d90a264a803bebef4fea5f3784b12a53e0c5330ed1527366a4b",
+  "development_gate": true,
+  "run_seconds": [
+    72.97,
+    74.89
+  ],
+  "audit": {
+    "reproduced_artifacts": 36,
+    "archived_q85_exact_reencodes": 8,
+    "results_sha256": "075f206b4362f7a2036e83ddbeef8a9bcd1b1381ab632f488480e9b7678112e0",
+    "measures": 92,
+    "unchanged_replays": 10,
+    "identity_rows": 6,
+    "checked_lut_pixels": 90302,
+    "presets": 77,
+    "bank_hash": "a6b41e579f289838804d31a56ede5d807bdc8c3f522251ae5d06fcf0aded9aad",
+    "removed_table_aliases": [
+      "golden-hour"
+    ],
+    "ablation": {
+      "mit-png": {
+        "replacement": null,
+        "decision": {
+          "route": "no_exact_look",
+          "checked": 1,
+          "exact": []
+        }
+      },
+      "mit-jpeg": {
+        "replacement": null,
+        "decision": {
+          "route": "no_exact_look",
+          "checked": 6,
+          "exact": []
+        }
+      },
+      "gros-png": {
+        "replacement": null,
+        "decision": {
+          "route": "no_exact_look",
+          "checked": 1,
+          "exact": []
+        }
+      },
+      "gros-jpeg": {
+        "replacement": null,
+        "decision": {
+          "route": "no_exact_look",
+          "checked": 6,
+          "exact": []
+        }
+      }
+    },
+    "codec": {
+      "pillow": "12.1.1",
+      "jpeg": "8.0",
+      "libjpeg_turbo": "3.1.3"
+    }
+  },
+  "cases": {
+    "repid-0804": {
+      "original": {
+        "route": "identity",
+        "table": "identity",
+        "original_kept": true,
+        "prior_kept": true,
+        "whole_mae": 0.0,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "plus25": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 0.7692769368489584,
+        "whole_projection": 0.9765714178789104,
+        "picture_gate": true
+      }
+    },
+    "repid-1831": {
+      "original": {
+        "route": "identity",
+        "table": "identity",
+        "original_kept": true,
+        "prior_kept": true,
+        "whole_mae": 0.0,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "plus25": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 0.5750401814778646,
+        "whole_projection": 1.0059197293590612,
+        "picture_gate": true
+      }
+    },
+    "mit-png": {
+      "base-off": {
+        "route": "identity",
+        "table": "identity",
+        "original_kept": true,
+        "prior_kept": true,
+        "whole_mae": 0.0,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "base-on": {
+        "route": "verified_table",
+        "table": "golden-hour",
+        "original_kept": false,
+        "prior_kept": false,
+        "whole_mae": 0.0,
+        "whole_projection": 1.0,
+        "picture_gate": true
+      },
+      "captured-off": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 10.164309777777778,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "captured-on": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 8.990311111111112,
+        "whole_projection": 2.1811905034199106,
+        "picture_gate": null
+      }
+    },
+    "mit-jpeg": {
+      "base-off": {
+        "route": "identity",
+        "table": "identity",
+        "original_kept": true,
+        "prior_kept": false,
+        "whole_mae": 0.0,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "base-on": {
+        "route": "verified_table",
+        "table": "golden-hour",
+        "original_kept": false,
+        "prior_kept": false,
+        "whole_mae": 0.0,
+        "whole_projection": 1.0,
+        "picture_gate": true
+      },
+      "captured-off": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 10.146850444444445,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "captured-on": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 8.878324666666666,
+        "whole_projection": 2.2065394216778134,
+        "picture_gate": null
+      }
+    },
+    "gros-png": {
+      "base-off": {
+        "route": "identity",
+        "table": "identity",
+        "original_kept": true,
+        "prior_kept": true,
+        "whole_mae": 0.0,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "base-on": {
+        "route": "verified_table",
+        "table": "golden-hour",
+        "original_kept": false,
+        "prior_kept": false,
+        "whole_mae": 0.0,
+        "whole_projection": 1.0,
+        "picture_gate": true
+      },
+      "captured-off": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 13.609147183077111,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "captured-on": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 12.11040780182406,
+        "whole_projection": 2.198697419215186,
+        "picture_gate": null
+      }
+    },
+    "gros-jpeg": {
+      "base-off": {
+        "route": "identity",
+        "table": "identity",
+        "original_kept": true,
+        "prior_kept": false,
+        "whole_mae": 0.0,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "base-on": {
+        "route": "verified_table",
+        "table": "golden-hour",
+        "original_kept": false,
+        "prior_kept": false,
+        "whole_mae": 0.0,
+        "whole_projection": 1.0,
+        "picture_gate": true
+      },
+      "captured-off": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 13.69787043603587,
+        "whole_projection": null,
+        "picture_gate": null
+      },
+      "captured-on": {
+        "route": "no_exact_look",
+        "table": null,
+        "original_kept": false,
+        "prior_kept": true,
+        "whole_mae": 12.074709652574427,
+        "whole_projection": 2.1818457625284893,
+        "picture_gate": null
+      }
+    }
+  }
+}
