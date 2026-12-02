@@ -88,7 +88,7 @@ def failures(scores):
     return reasons
 
 
-def run(source, out):
+def run(source, out, zones_from=None):
     start = monotonic()
     torch.set_num_threads(4)
     out.mkdir()
@@ -117,7 +117,7 @@ def run(source, out):
 
     results, boards = {}, {}
     if cases:
-        segmenter = Segmenter()
+        segmenter = Segmenter() if zones_from is None else None
         try:
             for donor, target in PAIRS:
                 if not geometry[target][1]:
@@ -137,7 +137,13 @@ def run(source, out):
                 if checksum is not None:
                     frames["replay"] = read_export(out / f"replay-{target}.png", checksum, original.shape)
                 frames["expected"] = expected
-                zone_masks = {name: mask for name, mask in regions(segmenter, original).items() if name != "outside"}
+                if zones_from is None:
+                    zone_masks = {name: mask for name, mask in regions(segmenter, original).items() if name != "outside"}
+                else:
+                    with np.load(zones_from / f"areas-{target}.npz") as registered:
+                        zone_masks = {name: registered[name] for name in ("whole", "face", "pale")}
+                    if any(mask.shape != original.shape[:2] for mask in zone_masks.values()):
+                        raise ValueError(f"Frozen score region dimensions differ for {target}")
                 np.savez_compressed(out / f"areas-{target}.npz", **zone_masks)
                 scores = {label: {zone: measure(frame, original, expected, mask) for zone, mask in zone_masks.items()}
                           for label, frame in frames.items()}
@@ -152,7 +158,8 @@ def run(source, out):
                                                **{key: frames[key] for key in ("original", "13", "replay", "expected")
                                                   if key in frames}}
         finally:
-            segmenter.close()
+            if segmenter is not None:
+                segmenter.close()
 
     count = sum(row["passed"] for row in results.values())
     report = dict(models={"stable": STABLE_SHA, "13": CHECKPOINT}, strength=STRENGTH,
@@ -168,5 +175,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument('--zones-from', type=Path)
     args = parser.parse_args()
-    run(args.source, args.output)
+    run(args.source, args.output, args.zones_from)

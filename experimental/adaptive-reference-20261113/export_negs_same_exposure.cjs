@@ -4,7 +4,6 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { performance } = require('node:perf_hooks');
 
-const names = ['DSC_2498', 'IMG_0316', 'IMG_4416'];
 const films = { before: 'kodak_portra_400', after: 'kodak_ektar_100' };
 const paper = 'kodak_portra_endura';
 const effects = ['Lens Diffusion', 'Grain', 'Halation', 'DIR Couplers', 'Print Diffusion', 'Glare'];
@@ -12,16 +11,23 @@ const url = 'https://getnegs.com/try/';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 async function main() {
-  const [sources, output, playwright, executablePath] = process.argv.slice(2);
+  const [sources, output, playwright, executablePath, ...flags] = process.argv.slice(2);
   if (!sources || !output || !playwright || !executablePath) {
-    throw new Error('Usage: node export_negs_same_exposure.cjs SOURCES OUTPUT PLAYWRIGHT EDGE');
+    throw new Error('Usage: node export_negs_same_exposure.cjs SOURCES OUTPUT PLAYWRIGHT EDGE [--chart] [--manual-exposure]');
   }
+  const supported = ['--chart', '--manual-exposure'];
+  assert.ok(flags.every(flag => supported.includes(flag)), 'Unknown export mode');
+  const chart = flags.includes('--chart');
+  const manualExposure = flags.includes('--manual-exposure');
+  const names = chart ? ['chart'] : ['DSC_2498', 'IMG_0316', 'IMG_4416'];
+  const extension = chart ? 'png' : 'dng';
+  const sourceType = chart ? 'generated-srgb-chart' : 'signature-edits';
   const { chromium } = require(path.resolve(playwright));
   const catalog = JSON.parse(await fs.readFile(path.join(sources, 'catalog.json'), 'utf8'));
   for (const name of names) {
     const entry = catalog.samples.find(row => row.id === name);
-    const data = await fs.readFile(path.join(sources, `${name}.dng`));
-    assert.equal(entry.source, 'signature-edits');
+    const data = await fs.readFile(path.join(sources, `${name}.${extension}`));
+    assert.equal(entry.source, sourceType);
     assert.equal(data.length, entry.bytes);
     assert.equal(digest(data), entry.sha256);
   }
@@ -34,7 +40,7 @@ async function main() {
     for (const row of catalog.samples.filter(item => names.includes(item.id))) {
       identities[row.id] = { bytes: row.bytes, sha256: row.sha256, width: row.width, height: row.height };
     }
-    const receipt = { url, browser: browser.version(), films, paper, disabled: effects, identities, files: {} };
+    const receipt = { url, browser: browser.version(), films, paper, disabled: effects, manualExposure, identities, files: {} };
     for (const round of ['a', 'b']) {
       const directory = path.join(output, round);
       await fs.mkdir(directory);
@@ -57,7 +63,7 @@ async function main() {
         });
         await page.goto(url, { waitUntil: 'load' });
         await page.getByRole('button', { name: 'Not now', exact: true }).click();
-        await page.locator('#file').setInputFiles(path.resolve(sources, `${name}.dng`));
+        await page.locator('#file').setInputFiles(path.resolve(sources, `${name}.${extension}`));
         await page.getByRole('button', { name: 'Crop', exact: true }).waitFor();
         await page.locator('#panes').getByRole('tab', { name: 'Lab' }).click();
         const orderedFilms = Object.entries(films);
@@ -65,6 +71,19 @@ async function main() {
         for (const [role, film] of orderedFilms) {
           await page.locator('#film').selectOption(film, { force: true });
           await page.getByRole('button', { name: 'Reset Adjustments', exact: true }).click();
+          if (manualExposure) {
+            await page.locator('#panes').getByRole('tab', { name: 'Prep' }).click();
+            if (!chart) {
+              const match = page.locator('label').filter({ hasText: /^Match camera brightness/u })
+                .locator('input[type=checkbox]');
+              await match.uncheck();
+              assert.equal(await match.isChecked(), false);
+            }
+            const auto = page.locator('label').filter({ hasText: /^Auto exposure/u }).locator('input[type=checkbox]');
+            await auto.uncheck();
+            assert.equal(await auto.isChecked(), false);
+            await page.locator('#panes').getByRole('tab', { name: 'Lab' }).click();
+          }
           await page.locator('#scan-film').uncheck();
           await page.locator('#paper').selectOption(paper, { force: true });
           for (const effect of effects) {
@@ -101,6 +120,23 @@ async function main() {
           else {
             receipt.files[filename].reverseSha256 = hash;
             receipt.files[filename].settingsReverse = panels;
+          }
+          if (chart) {
+            const [lut] = await Promise.all([
+              page.waitForEvent('download', { timeout: 30000 }),
+              (async () => {
+                await page.getByRole('button', { name: 'More', exact: true }).click();
+                await page.locator('#export-lut').click();
+              })(),
+            ]);
+            assert.ok(lut.suggestedFilename().endsWith('.cube'), lut.suggestedFilename());
+            const nameOnDisk = `chart-${role}.cube`;
+            const fileOnDisk = path.join(directory, nameOnDisk);
+            await lut.saveAs(fileOnDisk);
+            const lutBytes = await fs.readFile(fileOnDisk);
+            const lutHash = digest(lutBytes);
+            if (round === 'a') receipt.files[nameOnDisk] = { bytes: lutBytes.length, sha256: lutHash };
+            else receipt.files[nameOnDisk].reverseSha256 = lutHash;
           }
           console.log(round, filename, hash);
         }
