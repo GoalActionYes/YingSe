@@ -8,6 +8,8 @@
 
 临近课程交付时先看[彩色调色阶段交接](research/2026-12-03-portrait-delivery-handoff.md)。包含 1.3 源码与便携包核验、13 号对照、已结束路线、下一次研发所需证据及完整验收缺口。
 
+已将 ARRI 官方 LogC4→Rec.709 转换实际应用于 R025。与同位发布版 R024 的全图误差为 21.61 RGB8，超过事前上限 3。FFmpeg 独立渲染复核一致。结束 CameraLogBench 当前两组的技术／创意分解，仍保留场景分组和实图反例。[实际出片与复现](research/2026-12-03-mediastorm-rec709-calibration.md)
+
 CameraLogBench 抽查的两组 Log／成片中间帧均通过同位核对。两个原片编号还共享同一树木、影子和立面，约有 69 像素取景位移，四个编号应归并为同一个已用开发场景。目录编号不能直接作为独立内容分组依据。该组可作无人单场景测量，仍缺已知同款风格的跨场景人像目标。[实图准入与复现](research/2026-12-03-mediastorm-graded-frame-alignment.md)
 
 核对了影视飓风 CameraLogBench 新目录。PST50 的现有源标签与新目录无交集，旧 41 个视频与新 330 个原始视频也没有相同字节数。PST50 尚不能确认拍摄分组。新目录有 77 个明确到原镜头的 Log／显示版关系，留作开发证据入口。[来源边界与复现](research/2026-12-03-pst50-mediastorm-catalogue.md)
