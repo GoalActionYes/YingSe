@@ -18,8 +18,12 @@ function workspace(options={}) {
     return elements.get(id);
   }
   const saves=[], published=[], jobs=[], calls=[];
+  // This suite tests app/network lifecycle. The controls component is mocked;
+  // history, curve geometry and parameter math have their own tests.
+  let manualState={version:1};
+  const manualControls={snapshot:()=>structuredClone(manualState),restore:value=>{manualState=structuredClone(value||{version:1});},count:()=>0,clearSample(){},resetHistory(){},setSample(){}};
   const response=(data,ok=true)=>({ok,json:async()=>data});
-  const context=vm.createContext({document:{getElementById:element, createTextNode:text=>({textContent:text}),createElement:()=>({textContent:''})},console,
+  const context=vm.createContext({window:{manualControls,addEventListener(){}},document:{getElementById:element, createTextNode:text=>({textContent:text}),createElement:()=>({textContent:''})},console,
     setTimeout(callback){const id=++nextTimer;timers.set(id,callback);return id;},clearTimeout(id){timers.delete(id);},
     fetch:async(url,options)=>{
       calls.push({url,options});
@@ -146,6 +150,25 @@ test('restoring a disabled clone keeps the slider but renders original; old proj
   assert.equal(ui.element('strength').disabled,true);assert.equal(ui.element('after').src,'original-png');
   const old=workspace({project:{...project,output_settings:{kind:'png'}},handle:ordinaryApi});await flush();
   assert.equal(old.element('clone-enabled').checked,true);assert.equal(old.element('after').src,'colored-png');
+});
+
+test('reanalysis restores a stale project with its original inputs and manual state',async()=>{
+  const adjustments={version:1,basic:{brightness:12}};
+  const project={target:media('target'),reference:media('reference'),mapping_id:'stale-mapping',
+    strength:.37,analysis_time:0,needs_analysis:true,output_settings:{kind:'png',clone_enabled:true,adjustments}};
+  const ui=workspace({project,handle:ordinaryApi});await flush();
+  const analyses=ui.calls.filter(x=>x.url==='/api/analyze');
+  assert.equal(analyses.length,1);
+  assert.deepEqual(JSON.parse(analyses[0].options.body),{target_id:'target',reference_id:'reference',time_seconds:0});
+  const requests=ui.calls.filter(x=>x.url==='/api/preview').map(x=>JSON.parse(x.options.body));
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].mapping_id,'new-mapping');
+  assert.equal(requests[0].strength,.37);
+  assert.deepEqual(requests[0].adjustments,adjustments);
+  ui.timers();await flush();
+  assert.equal(ui.saves[0].body.mapping_id,'new-mapping');
+  assert.deepEqual(ui.saves[0].body.output_settings.adjustments,adjustments);
+  ui.saves[0].finish();await flush();
 });
 
 test('video inputs choose MP4 and applying the analysis frame regenerates mapping; display switches are presentation only',async()=>{
