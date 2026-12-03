@@ -26,10 +26,10 @@ PRESETS = {"warm": "10ff005f83ed4b4fe6269053b83e78d934abcfd6",
 PROTOCOL = Path(__file__).with_name("signature-portrait-opposed-grades-protocol.md")
 
 
-def prepare(source, executable, output, reverse):
+def prepare(source, executable, output, reverse, *, cohort=("arcade", "wall", "brick")):
     started = monotonic()
     entries = json.loads((source / "sources.json").read_bytes())
-    if [row["key"] for row in entries] != ["arcade", "wall", "brick"]:
+    if tuple(row["key"] for row in entries) != cohort:
         raise ValueError("Unexpected source cohort")
     presets = {phase: source / f"{phase.title()}.xmp" for phase in PRESETS}
     for phase, path in presets.items():
