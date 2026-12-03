@@ -1,0 +1,334 @@
+{
+  "driver": "f347632aab2a59567ff357b1201c425fb578d8b5636e3e4092a677268ac332a3",
+  "protocol": "7d9f23059afc2d04f4a0eda2828b6c70bbe91552f9555d454fb021efe2b3cec7",
+  "advance": false,
+  "control": {
+    "lattice": {
+      "unseen_max": 14
+    },
+    "affine_lattice": {
+      "unseen_max": 0
+    }
+  },
+  "verdicts": {
+    "gros": {
+      "cubic": {
+        "max_target_light_error": 3.10015873015873,
+        "regressions": [],
+        "passed": false
+      },
+      "lattice": {
+        "max_target_light_error": 2.71984126984127,
+        "regressions": [
+          "target-relit/screen_left"
+        ],
+        "passed": false
+      },
+      "affine_lattice": {
+        "max_target_light_error": 2.542063492063492,
+        "regressions": [
+          "target-relit/screen_right"
+        ],
+        "passed": false
+      }
+    },
+    "mit": {
+      "cubic": {
+        "max_target_light_error": 2.0976631393298057,
+        "regressions": [],
+        "passed": true
+      },
+      "lattice": {
+        "max_target_light_error": 0.9931657848324514,
+        "regressions": [],
+        "passed": true
+      },
+      "affine_lattice": {
+        "max_target_light_error": 1.8522927689594357,
+        "regressions": [],
+        "passed": true
+      }
+    }
+  },
+  "fit": {
+    "gros": {
+      "base": {
+        "lattice": {
+          "holdout_mae": 0.07421875,
+          "admitted": true
+        },
+        "affine_lattice": {
+          "holdout_mae": 0.06689453125,
+          "admitted": true
+        }
+      },
+      "captured": {
+        "lattice": {
+          "holdout_mae": 0.0927734375,
+          "admitted": true
+        },
+        "affine_lattice": {
+          "holdout_mae": 0.09871419270833333,
+          "admitted": true
+        }
+      }
+    },
+    "mit": {
+      "base": {
+        "lattice": {
+          "holdout_mae": 0.1064453125,
+          "admitted": true
+        },
+        "affine_lattice": {
+          "holdout_mae": 0.10457356770833333,
+          "admitted": true
+        }
+      },
+      "captured": {
+        "lattice": {
+          "holdout_mae": 0.12833658854166666,
+          "admitted": true
+        },
+        "affine_lattice": {
+          "holdout_mae": 0.14851888020833334,
+          "admitted": true
+        }
+      }
+    }
+  },
+  "gros_warm_target": {
+    "cubic": {
+      "cheek_right": {
+        "base": {
+          "mae": 4.376666666666667,
+          "projection": 0.8953756225473682,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 58.94913061275798,
+            "far_fraction": 0.9961904761904762,
+            "near_mae": 0.6666666666666666,
+            "far_mae": 4.390854047163798
+          }
+        },
+        "captured": {
+          "mae": 2.78984126984127,
+          "projection": 0.8112782365634474,
+          "near_native": {
+            "exact_fraction": 0.043333333333333335,
+            "distance_p50": 16.416448096005855,
+            "far_fraction": 0.5861904761904762,
+            "near_mae": 1.3187571921749137,
+            "far_mae": 3.8283238559436774
+          }
+        }
+      },
+      "screen_left": {
+        "base": {
+          "mae": 2.4607733859212897,
+          "projection": 0.7930993325990513,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 19.1049731745428,
+            "far_fraction": 0.7133670582182972,
+            "near_mae": 0.9381792800877454,
+            "far_mae": 3.07255608974359
+          }
+        },
+        "captured": {
+          "mae": 1.3072394181028324,
+          "projection": 0.8866049923839001,
+          "near_native": {
+            "exact_fraction": 0.06396295978736175,
+            "distance_p50": 21.563858652847824,
+            "far_fraction": 0.6620080596758982,
+            "near_mae": 0.4758159986470488,
+            "far_mae": 1.7317273237490827
+          }
+        }
+      },
+      "screen_right": {
+        "base": {
+          "mae": 2.261767204757859,
+          "projection": 0.8829475282846759,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 22.293496809607955,
+            "far_fraction": 1.0,
+            "near_mae": null,
+            "far_mae": 2.261767204757859
+          }
+        },
+        "captured": {
+          "mae": 1.5772868875672614,
+          "projection": 1.0007123901764976,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 18.35755975068582,
+            "far_fraction": 0.9921835174171623,
+            "near_mae": 1.0289855072463767,
+            "far_mae": 1.5816064394588114
+          }
+        }
+      }
+    },
+    "lattice": {
+      "cheek_right": {
+        "base": {
+          "mae": 3.1347619047619046,
+          "projection": 0.636851162240169,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 58.94913061275798,
+            "far_fraction": 0.9961904761904762,
+            "near_mae": 0.625,
+            "far_mae": 3.144359464627151
+          }
+        },
+        "captured": {
+          "mae": 3.0196825396825395,
+          "projection": 0.6455827589660479,
+          "near_native": {
+            "exact_fraction": 0.043333333333333335,
+            "distance_p50": 16.416448096005855,
+            "far_fraction": 0.5861904761904762,
+            "near_mae": 1.3716915995397008,
+            "far_mae": 4.183049011643651
+          }
+        }
+      },
+      "screen_left": {
+        "base": {
+          "mae": 2.7316585212495355,
+          "projection": 0.7418463697363016,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 19.1049731745428,
+            "far_fraction": 0.7133670582182972,
+            "near_mae": 0.7345697477315785,
+            "far_mae": 3.5340945512820516
+          }
+        },
+        "captured": {
+          "mae": 2.6804995855840406,
+          "projection": 0.7385617999141342,
+          "near_native": {
+            "exact_fraction": 0.06396295978736175,
+            "distance_p50": 21.563858652847824,
+            "far_fraction": 0.6620080596758982,
+            "near_mae": 0.46803652968036524,
+            "far_mae": 3.8100850494322844
+          }
+        }
+      },
+      "screen_right": {
+        "base": {
+          "mae": 2.727357689039932,
+          "projection": 0.8515052525841058,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 22.293496809607955,
+            "far_fraction": 1.0,
+            "near_mae": null,
+            "far_mae": 2.727357689039932
+          }
+        },
+        "captured": {
+          "mae": 2.2365902010761824,
+          "projection": 0.8747140489710539,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 18.35755975068582,
+            "far_fraction": 0.9921835174171623,
+            "near_mae": 1.326086956521739,
+            "far_mae": 2.2437632014614373
+          }
+        }
+      }
+    },
+    "affine_lattice": {
+      "cheek_right": {
+        "base": {
+          "mae": 3.559047619047619,
+          "projection": 0.9078402272582422,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 58.94913061275798,
+            "far_fraction": 0.9961904761904762,
+            "near_mae": 0.29166666666666663,
+            "far_mae": 3.571542383683875
+          }
+        },
+        "captured": {
+          "mae": 2.8701587301587304,
+          "projection": 0.7971428831568501,
+          "near_native": {
+            "exact_fraction": 0.043333333333333335,
+            "distance_p50": 16.416448096005855,
+            "far_fraction": 0.5861904761904762,
+            "near_mae": 1.3858841580360566,
+            "far_mae": 3.917952883834281
+          }
+        }
+      },
+      "screen_left": {
+        "base": {
+          "mae": 2.984423676012461,
+          "projection": 0.7720963945052838,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 19.1049731745428,
+            "far_fraction": 0.7133670582182972,
+            "near_mae": 0.8203210689001894,
+            "far_mae": 3.8539663461538463
+          }
+        },
+        "captured": {
+          "mae": 2.7991654519991997,
+          "projection": 0.7739614554080103,
+          "near_native": {
+            "exact_fraction": 0.06396295978736175,
+            "distance_p50": 21.563858652847824,
+            "far_fraction": 0.6620080596758982,
+            "near_mae": 0.5263825469304921,
+            "far_mae": 3.9595475542891676
+          }
+        }
+      },
+      "screen_right": {
+        "base": {
+          "mae": 3.2267346360804305,
+          "projection": 0.8662831699213744,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 22.293496809607955,
+            "far_fraction": 1.0,
+            "near_mae": null,
+            "far_mae": 3.22673463608043
+          }
+        },
+        "captured": {
+          "mae": 2.9698952138204473,
+          "projection": 0.9481913249183737,
+          "near_native": {
+            "exact_fraction": 0.0,
+            "distance_p50": 18.35755975068582,
+            "far_fraction": 0.9921835174171623,
+            "near_mae": 1.6340579710144925,
+            "far_mae": 2.9804190215219495
+          }
+        }
+      }
+    }
+  },
+  "gros_right_cheek_improvement": 0.8176190476190479,
+  "receipt_sha256": {
+    "affine-lattice-look-replay-a": {
+      "renders.json": "e140cbc84564f0d7338935b4d00ec70c425e6ebf1deb772e16e1291158d946f6",
+      "results.json": "2000f070347ea7da8fb055189242d9d7129315d55d05770d729c06450bc0bdf3"
+    },
+    "affine-lattice-look-replay-b": {
+      "renders.json": "13c59a6050872846e06d1c78670d72b1ae35757b2c8e2359cc83aac533bb49aa",
+      "results.json": "2000f070347ea7da8fb055189242d9d7129315d55d05770d729c06450bc0bdf3"
+    }
+  }
+}
