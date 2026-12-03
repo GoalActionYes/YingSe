@@ -1,0 +1,2069 @@
+{
+  "scope": "consumed-development-only",
+  "protocol_sha256": "57ceaee0f9debe768321637d26381466e502063912065ea465130c8116ec83bb",
+  "strength": 0.8,
+  "source_research_head": "f27b35916279ebf5687f6053b7f2c55bda7bbf10",
+  "alpha_candidate_head": "f066f95b1a62cecbc1d00261c17ddc6bbd4ca0f7",
+  "render_runs": {
+    "real-reference-regression-a2": {
+      "tag": "4606d1ded313fab16be9b22d635c14e230044668fe730dbe66e55822c0950e9c",
+      "checkpoint_sha256": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9"
+    },
+    "real-reference-regression-b2": {
+      "tag": "4606d1ded313fab16be9b22d635c14e230044668fe730dbe66e55822c0950e9c",
+      "checkpoint_sha256": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9"
+    },
+    "real-reference-regression-alpha2": {
+      "tag": "72dd659cea235e0bad2911d758859281f75b3d1d50bd0b96ec58a42693ad44eb",
+      "checkpoint_sha256": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9"
+    }
+  },
+  "forward_reverse_and_alpha_file_hashes": {
+    "identity-e921639e9406dec8895a76c08ec9de6fcad6b8f40490702ce377ce18cd2656e4.png": "e921639e9406dec8895a76c08ec9de6fcad6b8f40490702ce377ce18cd2656e4",
+    "identity-c5740aa0ec02adeb5b962183e652e3364ded1f72cdeb863354d6d391035d0e44.png": "c5740aa0ec02adeb5b962183e652e3364ded1f72cdeb863354d6d391035d0e44",
+    "identity-40eb31bb6e0a231352c264a98e3d9c78e73c3e97de088f109484ef598bdf5021.png": "40eb31bb6e0a231352c264a98e3d9c78e73c3e97de088f109484ef598bdf5021",
+    "identity-ccbaab761b8977d718c458631bd56b525dba043d7be6d5854a621eb67770a7ae.png": "ccbaab761b8977d718c458631bd56b525dba043d7be6d5854a621eb67770a7ae",
+    "identity-aaaf60dcdfab6a08de22f29f3394d8d6d08f3f318d41e700995aec068536b2c2.png": "aaaf60dcdfab6a08de22f29f3394d8d6d08f3f318d41e700995aec068536b2c2",
+    "identity-540b06eb81d9aa336a849689bac5e69bcc4385afd855b1f98e78e039c1d549f4.png": "540b06eb81d9aa336a849689bac5e69bcc4385afd855b1f98e78e039c1d549f4",
+    "identity-83daeb1920f1bed17afedae3147de8973b73c52f47ba59a5c5e3c20cab54649b.png": "83daeb1920f1bed17afedae3147de8973b73c52f47ba59a5c5e3c20cab54649b",
+    "cases/fuji-hk-yellow/off.png": "37a47163c5dcd3fdf6d114b3417eb10d7bc99446f2df7427432f19f22f35d563",
+    "cases/fuji-hk-yellow/on.png": "b901f8dceaa95ed2d747fc9888ab660f246defd5cd7dc8647322b04de7219018",
+    "cases/fuji-hk-metal/off.png": "01a64bb5276df5436cad7729e811f1c3db80353b935e0de9a12ab989e6bf2510",
+    "cases/fuji-hk-metal/on.png": "4ba971db10cc21cc00a292ef9fe477d14ee0f873a1ca36cf59bfa4e59a1428d7",
+    "cases/fuji-portrait/off.png": "1983323e1411f9b069878422e954be2e19b2361e1029a89e13644d5da75e758f",
+    "cases/fuji-portrait/on.png": "8adfbcc45bd9d2d3382578df33c5e6f13478f0708f11607f2d9f05a24264db0d",
+    "cases/fuji-cherry/off.png": "b8f3d6a1be9bfeff073659b9ed92e8bff7b0ffee956424360cabc8c0284eaf88",
+    "cases/fuji-cherry/on.png": "97bff7c9325f9b77b3ce901078a359204ab26d576929f5ee8292402868409835",
+    "cases/screen-zoom_video1/base-off.png": "8c6e67e8e7a4fa1bfc3e8bab0069285d6a2fab6274d69fc05062ae5cacad1dee",
+    "cases/screen-zoom_video1/base-on.png": "cdc91a276bebf5f53a4f4b07ce4a8207d282401a88e44a114bd81d19ed346c62",
+    "cases/screen-zoom_video1/captured-off.png": "24d469ecb0c8c5259f0b67b97ddbc4a0668d8416a3e6abfc3a9ea05d50487ebd",
+    "cases/screen-zoom_video1/captured-on.png": "ad1060c42c00fae56c3b763410276ace0ac0846780ab46b2797b9b54466b135a",
+    "cases/screen-zoom_video2/base-off.png": "8c02b989e52f7da6aeb83b929a8ea08c562887ca994e34d310cf5e562b583788",
+    "cases/screen-zoom_video2/base-on.png": "356e6d22d8b86954ea1b64112b48b7bc04f81144b729038ad46e5f4c44e3f1d0",
+    "cases/screen-zoom_video2/captured-off.png": "0072c02046cdbcd3c42fdd3dea5f8334b82a5b3a99eb5912728adf13a687ca75",
+    "cases/screen-zoom_video2/captured-on.png": "cbc66b9174d194be696cc7703fc5db577eef40f6dfacaea7c95ef3a83002b4f8",
+    "cases/mit-target-base/base-off.png": "501f6989ef5285ffcf1ad02938301034ef616958143189b88e9e0919db53f990",
+    "cases/mit-target-base/base-on.png": "8bdd47cf9d347d00d20c2dd10b997790440e96556645590ad2eb0afa5e98516e",
+    "cases/mit-target-base/captured-off.png": "4f1a2673c784d3b5a1ed8b5e06668e4c9cbb1f04a9d67ba86aa968388a509fc3",
+    "cases/mit-target-base/captured-on.png": "2c2e67615885de7c51555df3c6d451841552663a0cef49f70f1d32a8778357e5",
+    "cases/mit-target-relit/base-off.png": "04b9a3bc7e7f0427f519da02c154a3e1b9c79ac516e0c92198f0e056997c399f",
+    "cases/mit-target-relit/base-on.png": "8b2e0624e9117a7e0480c08c37f7e8bb08a7ef768dacd210ef6a8ac356dd9c35",
+    "cases/mit-target-relit/captured-off.png": "e99e0954dfb1b39cdae41cfd0baa66714ae482de3070db5a3027fdcd29214adb",
+    "cases/mit-target-relit/captured-on.png": "a78ca387c1c7f933a884e69d8375b8132ff80a62e7d31a1ef5d8002024c1fa6d",
+    "fuji-hk-yellow.png": "f1ac7904f4b63c09252594cc6aff6a6f42e60ff3313c86ca9fb389a103d7e137",
+    "fuji-hk-metal.png": "a40c2bd3f2acd1e92b384650ccb18679f74ea3febee18cb5b6c943edf32129fc",
+    "fuji-portrait.png": "17f7f6c12ef1d13862fbc920d4dde33ff6a35b1a7a8ee7b2b3e63a1ba182c755",
+    "fuji-cherry.png": "5ff959b881f0729ae5db6fe0b03b51a549775499ba48fea73d833bc6ff26a614",
+    "screen-zoom_video1.png": "c5e1a1515664832ff0744e537b4ba20674712ec1245d451c388351bdb0e6f288",
+    "screen-zoom_video2.png": "76e053bee1cf449328b989d7fbd3fe640b2d4c26adcc24de7a8089bfcf647c34",
+    "mit-target-base.png": "b5cd3ce497a15cd8a1317782d198d472cf5e842d64a19bcf92ec183afa3bdb95",
+    "mit-target-relit.png": "5bfd4c245a0be303779a69d861672d300eff88f81eef6281b3e162fd8e39cbb3"
+  },
+  "exact_identity_targets": 7,
+  "ordinary_reference_cases_passing": 0,
+  "ordinary_reference_cases_total": 8,
+  "compared_region_checks": 187,
+  "mit_independently_recomputed_wall_right": {
+    "base-off": 14.788212815990594,
+    "captured-off": 20.851925338036448
+  },
+  "mit_target_light_drift": {
+    "wall_left": {
+      "base-off": 14.245167908433215,
+      "base-on": 14.067325342835547,
+      "captured-off": 18.956862109923335,
+      "captured-on": 16.24651765468092
+    },
+    "wall_right": {
+      "base-off": 14.788212815990594,
+      "base-on": 16.133891828336274,
+      "captured-off": 20.851925338036448,
+      "captured-on": 18.706569664902997
+    },
+    "gray_probe": {
+      "base-off": 11.344781144781145,
+      "base-on": 11.743771043771044,
+      "captured-off": 17.75959595959596,
+      "captured-on": 14.384848484848485
+    },
+    "outside": {
+      "base-off": 7.371913266615345,
+      "base-on": 7.288378496279189,
+      "captured-off": 10.710546830895561,
+      "captured-on": 9.259001796253528
+    },
+    "whole": {
+      "base-off": 8.12585288888889,
+      "base-on": 7.998599777777778,
+      "captured-off": 11.543473111111112,
+      "captured-on": 9.911025111111112
+    }
+  },
+  "baseline_and_alpha_identical_scores": {
+    "fuji-hk-yellow": {
+      "whole": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 32.39024522569444,
+              "expected_change": 0.0,
+              "luma": -3.6883999999999992,
+              "luma_error": 5.39658597140842,
+              "red_minus_blue": 92.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 28.157637231143905,
+              "expected_change": 9.929064338589892,
+              "luma": -5.620199999999998,
+              "luma_error": 10.679285264756944,
+              "red_minus_blue": 99.0,
+              "projection": 2.0163613848765296,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 9.532941653404707,
+              "expected_change": 9.929064338589892,
+              "luma": -1.9358,
+              "luma_error": 6.7641138124819165,
+              "red_minus_blue": 6.0,
+              "projection": 0.12033342287978742,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      },
+      "bright_neutral": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 614,
+              "available": true,
+              "mae": 7.438653637350706,
+              "expected_change": 0.0,
+              "luma": 6.4079999999999995,
+              "luma_error": 6.501317589576547,
+              "red_minus_blue": 17.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 614,
+              "available": true,
+              "mae": 9.809989142236699,
+              "expected_change": 15.042345276872965,
+              "luma": 6.6979999999999995,
+              "luma_error": 8.701925407166122,
+              "red_minus_blue": 14.0,
+              "projection": 0.4103353965152122,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 614,
+              "available": true,
+              "mae": 15.053203040173724,
+              "expected_change": 15.042345276872965,
+              "luma": 0.3621999999999999,
+              "luma_error": 15.202576547231272,
+              "red_minus_blue": -3.0,
+              "projection": -0.024974857525980557,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      }
+    },
+    "fuji-hk-metal": {
+      "whole": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 24.388227297935956,
+              "expected_change": 0.0,
+              "luma": -2.8422000000000005,
+              "luma_error": 11.95849022623698,
+              "red_minus_blue": -60.0,
+              "projection": null,
+              "new_endpoints": 6.028163580246913e-06
+            },
+            "on": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 17.69200755931713,
+              "expected_change": 3.417105969087577,
+              "luma": 2.6906,
+              "luma_error": 11.240733335593895,
+              "red_minus_blue": -35.0,
+              "projection": -2.4874950178202067,
+              "new_endpoints": 2.2605613425925925e-06
+            },
+            "increment": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 8.947324399594907,
+              "expected_change": 3.417105969087577,
+              "luma": 5.4486,
+              "luma_error": 5.202757667371962,
+              "red_minus_blue": 24.0,
+              "projection": 0.638567951127679,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      },
+      "bright_neutral": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 33032,
+              "available": true,
+              "mae": 20.57306046661823,
+              "expected_change": 0.0,
+              "luma": -20.9288,
+              "luma_error": 20.30034131751029,
+              "red_minus_blue": -38.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 33032,
+              "available": true,
+              "mae": 14.76584322273351,
+              "expected_change": 2.933852022281424,
+              "luma": -13.2544,
+              "luma_error": 15.40910292443691,
+              "red_minus_blue": -22.0,
+              "projection": -3.543740620812504,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 33032,
+              "available": true,
+              "mae": 6.966053120206668,
+              "expected_change": 2.933852022281424,
+              "luma": 7.832,
+              "luma_error": 4.991570144102687,
+              "red_minus_blue": 16.0,
+              "projection": 2.7957524933508857,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      }
+    },
+    "fuji-portrait": {
+      "whole": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 18.04035328052662,
+              "expected_change": 0.0,
+              "luma": 17.6956,
+              "luma_error": 16.26001235487196,
+              "red_minus_blue": 10.0,
+              "projection": null,
+              "new_endpoints": 1.5070408950617283e-06
+            },
+            "on": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 21.04036533685378,
+              "expected_change": 5.079922146267361,
+              "luma": 17.2556,
+              "luma_error": 20.646496615487557,
+              "red_minus_blue": 8.0,
+              "projection": -1.1774483644698934,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 442368,
+              "available": true,
+              "mae": 4.204785759066358,
+              "expected_change": 5.079922146267361,
+              "luma": -0.4974,
+              "luma_error": 4.536836910897715,
+              "red_minus_blue": -1.0,
+              "projection": 0.20132573193524855,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      },
+      "bright_neutral": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 1231,
+              "available": true,
+              "mae": 8.491199566747902,
+              "expected_change": 0.0,
+              "luma": -0.43679999999999986,
+              "luma_error": 7.613264825345248,
+              "red_minus_blue": 4.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 1231,
+              "available": true,
+              "mae": 9.051448686704576,
+              "expected_change": 2.959924180882751,
+              "luma": 0.34140000000000015,
+              "luma_error": 8.334722339561333,
+              "red_minus_blue": 4.0,
+              "projection": 0.0973864168618267,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1231,
+              "available": true,
+              "mae": 2.7817492553479557,
+              "expected_change": 2.959924180882751,
+              "luma": 0.9278,
+              "luma_error": 2.3821122664500405,
+              "red_minus_blue": 0.0,
+              "projection": 0.08955503512880562,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      },
+      "face_skin": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 759,
+              "available": true,
+              "mae": 13.320597277119017,
+              "expected_change": 0.0,
+              "luma": 12.6418,
+              "luma_error": 11.950590777338604,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 759,
+              "available": true,
+              "mae": 12.57487922705314,
+              "expected_change": 4.912604303908652,
+              "luma": 14.360999999999999,
+              "luma_error": 11.610979710144926,
+              "red_minus_blue": -4.0,
+              "projection": 0.8621274896420905,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 759,
+              "available": true,
+              "mae": 3.386912604303909,
+              "expected_change": 4.912604303908652,
+              "luma": 1.7191999999999998,
+              "luma_error": 2.6074845849802375,
+              "red_minus_blue": -4.0,
+              "projection": 0.3311161583387411,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      }
+    },
+    "fuji-cherry": {
+      "whole": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 22.6795900132921,
+              "expected_change": 0.0,
+              "luma": -22.879199999999997,
+              "luma_error": 20.476305200195313,
+              "red_minus_blue": 7.0,
+              "projection": null,
+              "new_endpoints": 0.0006476508246527778
+            },
+            "on": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 25.53766632080078,
+              "expected_change": 4.911165873209636,
+              "luma": -26.8624,
+              "luma_error": 24.35173786671956,
+              "red_minus_blue": 3.0,
+              "projection": 0.6693506980288482,
+              "new_endpoints": 0.001186794704861111
+            },
+            "increment": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 4.785898844401042,
+              "expected_change": 4.911165873209636,
+              "luma": -3.9238,
+              "luma_error": 4.359585447692871,
+              "red_minus_blue": -5.0,
+              "projection": 0.2596291904798428,
+              "new_endpoints": 0.0007595486111111111
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      },
+      "bright_neutral": {
+        "edits": {
+          "reference": {
+            "off": {
+              "pixels": 10160,
+              "available": true,
+              "mae": 12.517125984251969,
+              "expected_change": 0.0,
+              "luma": -8.2182,
+              "luma_error": 8.659496732283467,
+              "red_minus_blue": 9.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 10160,
+              "available": true,
+              "mae": 15.418536745406824,
+              "expected_change": 3.6821522309711288,
+              "luma": -9.286399999999999,
+              "luma_error": 13.052447007874017,
+              "red_minus_blue": 6.0,
+              "projection": -1.572079993131453,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 10160,
+              "available": true,
+              "mae": 4.234612860892389,
+              "expected_change": 3.6821522309711288,
+              "luma": -1.0682,
+              "luma_error": 4.7379676377952755,
+              "red_minus_blue": -3.0,
+              "projection": -0.05035662385484471,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {},
+        "passed": false
+      }
+    },
+    "screen-zoom_video1": {
+      "whole": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 64.42966223996461,
+              "expected_change": 0.0,
+              "luma": -78.5812,
+              "luma_error": 67.85522532085011,
+              "red_minus_blue": 3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 61.67066823755491,
+              "expected_change": 5.962494090104929,
+              "luma": -78.5812,
+              "luma_error": 66.40184964254667,
+              "red_minus_blue": 7.0,
+              "projection": 4.0137686202176885,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 5.03800205511835,
+              "expected_change": 5.962494090104929,
+              "luma": 0.0,
+              "luma_error": 2.7798683690977306,
+              "red_minus_blue": 4.0,
+              "projection": 0.1752336529088153,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 65.41317839876159,
+              "expected_change": 0.0,
+              "luma": -79.2478,
+              "luma_error": 68.76739340856058,
+              "red_minus_blue": 7.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 61.908298922492676,
+              "expected_change": 5.962494090104929,
+              "luma": -78.73479999999999,
+              "luma_error": 66.54403928783857,
+              "red_minus_blue": 12.0,
+              "projection": 4.186400239020796,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 5.2468772877013174,
+              "expected_change": 5.962494090104929,
+              "luma": 0.5616000000000001,
+              "luma_error": 3.246260307810212,
+              "red_minus_blue": 5.0,
+              "projection": 0.13085449537615573,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 1.6864019033674964,
+          "on": 1.8065019331076135
+        },
+        "passed": false
+      },
+      "screen_left": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 80.49389808225442,
+              "expected_change": 0.0,
+              "luma": -83.509,
+              "luma_error": 84.015939638172,
+              "red_minus_blue": 2.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 78.9001972048358,
+              "expected_change": 5.220212066649518,
+              "luma": -83.73079999999999,
+              "luma_error": 84.27770631912887,
+              "red_minus_blue": 5.0,
+              "projection": 3.9221559110160333,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 4.240704221326703,
+              "expected_change": 5.220212066649518,
+              "luma": 0.06820000000000001,
+              "luma_error": 1.5536245562891193,
+              "red_minus_blue": 3.0,
+              "projection": 0.20580851052335883,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 81.65117608391209,
+              "expected_change": 0.0,
+              "luma": -84.9434,
+              "luma_error": 85.05914639458116,
+              "red_minus_blue": 5.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 79.58661293549402,
+              "expected_change": 5.220212066649518,
+              "luma": -84.44999999999999,
+              "luma_error": 84.67601270685073,
+              "red_minus_blue": 9.0,
+              "projection": 4.210757541380353,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 4.0125468004229905,
+              "expected_change": 5.220212066649518,
+              "luma": 0.4212,
+              "luma_error": 1.7299845151333275,
+              "red_minus_blue": 5.0,
+              "projection": 0.2698609490470634,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 1.4736631512761154,
+          "on": 1.8330618194289634
+        },
+        "passed": false
+      },
+      "screen_right": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 82.58122344944775,
+              "expected_change": 0.0,
+              "luma": -86.7268,
+              "luma_error": 86.47789666949873,
+              "red_minus_blue": 3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 80.5079297649391,
+              "expected_change": 4.661030869442085,
+              "luma": -86.73079999999999,
+              "luma_error": 86.05555158878505,
+              "red_minus_blue": 6.0,
+              "projection": 6.062512062822808,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 3.2820164259416598,
+              "expected_change": 4.661030869442085,
+              "luma": -0.4343999999999999,
+              "luma_error": 0.690994528462192,
+              "red_minus_blue": 4.0,
+              "projection": 0.2707594194345023,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 83.75157179269328,
+              "expected_change": 0.0,
+              "luma": -87.5182,
+              "luma_error": 87.58793974511471,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 81.05502690455961,
+              "expected_change": 4.661030869442085,
+              "luma": -87.02479999999998,
+              "luma_error": 86.40962914188614,
+              "red_minus_blue": 12.0,
+              "projection": 6.403769785823882,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 3.1234494477485133,
+              "expected_change": 4.661030869442085,
+              "luma": 0.4212,
+              "luma_error": 1.1961409515717927,
+              "red_minus_blue": 6.0,
+              "projection": 0.3176402994784389,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 1.775559331634098,
+          "on": 2.100877938261116
+        },
+        "passed": false
+      },
+      "cheek_left": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 49.27603174603175,
+              "expected_change": 0.0,
+              "luma": -55.913000000000004,
+              "luma_error": 53.69265752380952,
+              "red_minus_blue": -22.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 50.49142857142857,
+              "expected_change": 5.545873015873016,
+              "luma": -55.4878,
+              "luma_error": 54.90385295238095,
+              "red_minus_blue": -17.0,
+              "projection": -2.0875712346474957,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 3.9084126984126986,
+              "expected_change": 5.545873015873016,
+              "luma": 0.35300000000000004,
+              "luma_error": 1.2113718095238097,
+              "red_minus_blue": 5.0,
+              "projection": 0.2916416933678478,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 49.539206349206346,
+              "expected_change": 0.0,
+              "luma": -55.9852,
+              "luma_error": 53.625412952380955,
+              "red_minus_blue": -17.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 50.072539682539684,
+              "expected_change": 5.545873015873016,
+              "luma": -55.2792,
+              "luma_error": 54.59935761904761,
+              "red_minus_blue": -11.0,
+              "projection": -1.7248487833008816,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 3.487936507936508,
+              "expected_change": 5.545873015873016,
+              "luma": 0.7060000000000001,
+              "luma_error": 0.9828532380952382,
+              "red_minus_blue": 6.0,
+              "projection": 0.38140949838497,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 1.7253968253968255,
+          "on": 2.1576190476190478
+        },
+        "passed": false
+      },
+      "cheek_right": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 52.78523809523809,
+              "expected_change": 0.0,
+              "luma": -58.914199999999994,
+              "luma_error": 58.33154342857142,
+              "red_minus_blue": -24.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 53.574126984126984,
+              "expected_change": 5.51984126984127,
+              "luma": -58.275200000000005,
+              "luma_error": 59.24151476190475,
+              "red_minus_blue": -17.0,
+              "projection": -1.606473191211239,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 3.394920634920635,
+              "expected_change": 5.51984126984127,
+              "luma": 0.4212,
+              "luma_error": 0.9210960952380953,
+              "red_minus_blue": 7.0,
+              "projection": 0.3806051026567028,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 53.24269841269841,
+              "expected_change": 0.0,
+              "luma": -58.9904,
+              "luma_error": 58.34140009523809,
+              "red_minus_blue": -17.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 53.26904761904762,
+              "expected_change": 5.51984126984127,
+              "luma": -58.42479999999999,
+              "luma_error": 59.08138904761904,
+              "red_minus_blue": -10.0,
+              "projection": -1.1908477639612782,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 3.117777777777778,
+              "expected_change": 5.51984126984127,
+              "luma": 0.7742000000000002,
+              "luma_error": 0.7980020952380952,
+              "red_minus_blue": 7.0,
+              "projection": 0.4393413431238183,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 2.1914285714285713,
+          "on": 2.58984126984127
+        },
+        "passed": false
+      }
+    },
+    "screen-zoom_video2": {
+      "whole": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 60.98409237356638,
+              "expected_change": 0.0,
+              "luma": -75.2282,
+              "luma_error": 64.09154770629345,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 56.87146121202416,
+              "expected_change": 5.962494090104929,
+              "luma": -74.0196,
+              "luma_error": 61.24264829909407,
+              "red_minus_blue": 10.0,
+              "projection": 3.6508354813480515,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 5.676040522816008,
+              "expected_change": 5.962494090104929,
+              "luma": 1.2086,
+              "luma_error": 3.5250559460216873,
+              "red_minus_blue": 5.0,
+              "projection": 0.06250552564929207,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 59.07325696223768,
+              "expected_change": 0.0,
+              "luma": -72.8122,
+              "luma_error": 61.78308813312134,
+              "red_minus_blue": 11.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 57.88694466050512,
+              "expected_change": 5.962494090104929,
+              "luma": -74.95139999999999,
+              "luma_error": 62.235333443333644,
+              "red_minus_blue": 16.0,
+              "projection": 3.9306115930324865,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 4.265720320888239,
+              "expected_change": 5.962494090104929,
+              "luma": -2.294,
+              "luma_error": 2.7268901028321744,
+              "red_minus_blue": 5.0,
+              "projection": 0.3517885085069003,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 2.2020073625854075,
+          "on": 2.3786198107308443
+        },
+        "passed": false
+      },
+      "screen_left": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 77.70096315985023,
+              "expected_change": 0.0,
+              "luma": -80.65339999999999,
+              "luma_error": 80.7689619137443,
+              "red_minus_blue": 4.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 74.77544371088057,
+              "expected_change": 5.220212066649518,
+              "luma": -79.23740000000001,
+              "luma_error": 79.55390074594872,
+              "red_minus_blue": 8.0,
+              "projection": 3.8886417412161287,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 4.4659464403098115,
+              "expected_change": 5.220212066649518,
+              "luma": 1.2808,
+              "luma_error": 2.017402555088742,
+              "red_minus_blue": 4.0,
+              "projection": 0.19058259324084878,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 75.66906742118951,
+              "expected_change": 0.0,
+              "luma": -78.37259999999999,
+              "luma_error": 78.24697316299408,
+              "red_minus_blue": 8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 76.30681071193804,
+              "expected_change": 5.220212066649518,
+              "luma": -80.8792,
+              "luma_error": 81.06931353854068,
+              "red_minus_blue": 13.0,
+              "projection": 4.225534406197329,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 11663,
+              "available": true,
+              "mae": 4.284089285203922,
+              "expected_change": 5.220212066649518,
+              "luma": -2.5066,
+              "luma_error": 2.8263447654977276,
+              "red_minus_blue": 5.0,
+              "projection": 0.3726635766454903,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 2.329989425247935,
+          "on": 2.346880448140844
+        },
+        "passed": false
+      },
+      "screen_right": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 78.49085244973095,
+              "expected_change": 0.0,
+              "luma": -82.446,
+              "luma_error": 82.07137089209856,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 75.2085528178986,
+              "expected_change": 4.661030869442085,
+              "luma": -81.2374,
+              "luma_error": 80.34177593882752,
+              "red_minus_blue": 11.0,
+              "projection": 5.935428967019963,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 3.5998300764655906,
+              "expected_change": 4.661030869442085,
+              "luma": 1.2086,
+              "luma_error": 1.729760152931181,
+              "red_minus_blue": 5.0,
+              "projection": 0.2443475195855531,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 76.67063154913622,
+              "expected_change": 0.0,
+              "luma": -79.73479999999999,
+              "luma_error": 79.73683746813933,
+              "red_minus_blue": 11.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 76.7885868026055,
+              "expected_change": 4.661030869442085,
+              "luma": -82.5314,
+              "luma_error": 81.90897541206458,
+              "red_minus_blue": 16.0,
+              "projection": 6.34994519100432,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 11770,
+              "available": true,
+              "mae": 3.473435287453979,
+              "expected_change": 4.661030869442085,
+              "luma": -3.0092,
+              "luma_error": 2.1721379439252337,
+              "red_minus_blue": 5.0,
+              "projection": 0.4916750687254878,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 2.3732653639195695,
+          "on": 2.5925516850750494
+        },
+        "passed": false
+      },
+      "cheek_left": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 45.90047619047619,
+              "expected_change": 0.0,
+              "luma": -51.854,
+              "luma_error": 50.22745219047619,
+              "red_minus_blue": -16.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 45.91031746031746,
+              "expected_change": 5.545873015873016,
+              "luma": -50.4288,
+              "luma_error": 50.8540038095238,
+              "red_minus_blue": -11.0,
+              "projection": -1.602841934407428,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 3.8187301587301588,
+              "expected_change": 5.545873015873016,
+              "luma": 0.9186000000000002,
+              "luma_error": 0.7001824761904762,
+              "red_minus_blue": 6.0,
+              "projection": 0.34993828220421624,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 44.0315873015873,
+              "expected_change": 0.0,
+              "luma": -49.497,
+              "luma_error": 48.32638599999999,
+              "red_minus_blue": -10.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 45.789206349206346,
+              "expected_change": 5.545873015873016,
+              "luma": -50.22939999999999,
+              "luma_error": 50.323105047619045,
+              "red_minus_blue": -1.0,
+              "projection": -1.0612091504326726,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 2.9287301587301586,
+              "expected_change": 5.545873015873016,
+              "luma": -0.2257999999999999,
+              "luma_error": 1.9967190476190475,
+              "red_minus_blue": 9.0,
+              "projection": 0.5170558181576671,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 2.2936507936507935,
+          "on": 3.20015873015873
+        },
+        "passed": false
+      },
+      "cheek_right": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 48.964444444444446,
+              "expected_change": 0.0,
+              "luma": -54.5652,
+              "luma_error": 54.337210190476185,
+              "red_minus_blue": -16.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 48.52142857142857,
+              "expected_change": 5.51984126984127,
+              "luma": -53.56719999999999,
+              "luma_error": 54.73912257142857,
+              "red_minus_blue": -9.0,
+              "projection": -1.1355361924483882,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 3.515079365079365,
+              "expected_change": 5.51984126984127,
+              "luma": 0.9186000000000002,
+              "luma_error": 0.7291529523809523,
+              "red_minus_blue": 6.0,
+              "projection": 0.37755724732645735,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 47.15888888888889,
+              "expected_change": 0.0,
+              "luma": -52.5744,
+              "luma_error": 52.40055314285714,
+              "red_minus_blue": -9.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 48.79412698412698,
+              "expected_change": 5.51984126984127,
+              "luma": -53.5876,
+              "luma_error": 54.48727628571428,
+              "red_minus_blue": 2.0,
+              "projection": -0.510095603952208,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 2100,
+              "available": true,
+              "mae": 2.4984126984126984,
+              "expected_change": 5.51984126984127,
+              "luma": -0.8005999999999999,
+              "luma_error": 2.0867231428571427,
+              "red_minus_blue": 11.0,
+              "projection": 0.6165971395510916,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 2.5195238095238097,
+          "on": 3.8193650793650793
+        },
+        "passed": false
+      }
+    },
+    "mit-target-base": {
+      "wall_left": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 12.827502429543246,
+              "expected_change": 0.0,
+              "luma": 11.931799999999999,
+              "luma_error": 12.600407709750566,
+              "red_minus_blue": -2.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 9.805636540330418,
+              "expected_change": 5.8081200734261955,
+              "luma": 9.919799999999999,
+              "luma_error": 9.118362131519275,
+              "red_minus_blue": 9.0,
+              "projection": 0.5441045561220361,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 3.0420580930785013,
+              "expected_change": 5.8081200734261955,
+              "luma": -1.8676,
+              "luma_error": 3.4820455782312925,
+              "red_minus_blue": 11.0,
+              "projection": 0.7086147884742632,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 15.682863621639132,
+              "expected_change": 0.0,
+              "luma": 14.8464,
+              "luma_error": 16.128695724003887,
+              "red_minus_blue": 8.5,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 12.363567649281935,
+              "expected_change": 5.8081200734261955,
+              "luma": 12.906600000000001,
+              "luma_error": 12.200289925494006,
+              "red_minus_blue": 20.0,
+              "projection": 1.1905719073256882,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 3.319295972357197,
+              "expected_change": 5.8081200734261955,
+              "luma": -2.012,
+              "luma_error": 3.9284057985098797,
+              "red_minus_blue": 12.0,
+              "projection": 0.7736446120084354,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 4.394071914480078,
+          "on": 4.559010905949681
+        },
+        "passed": false
+      },
+      "wall_right": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 11.341490299823633,
+              "expected_change": 0.0,
+              "luma": 11.493400000000001,
+              "luma_error": 11.358614373897709,
+              "red_minus_blue": 5.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 6.608465608465608,
+              "expected_change": 6.288727219282775,
+              "luma": 8.553600000000001,
+              "luma_error": 6.29659708994709,
+              "red_minus_blue": 15.0,
+              "projection": 0.9257290475686489,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 4.7330246913580245,
+              "expected_change": 6.288727219282775,
+              "luma": -2.9398,
+              "luma_error": 5.062017283950617,
+              "red_minus_blue": 11.0,
+              "projection": 0.6324509086355783,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 14.098765432098766,
+              "expected_change": 0.0,
+              "luma": 15.1954,
+              "luma_error": 14.84224113756614,
+              "red_minus_blue": 14.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 9.835170487948266,
+              "expected_change": 6.288727219282775,
+              "luma": 12.3278,
+              "luma_error": 9.874625440917107,
+              "red_minus_blue": 26.0,
+              "projection": 1.5135553730317617,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 4.263594944150499,
+              "expected_change": 6.288727219282775,
+              "luma": -2.655,
+              "luma_error": 4.9676156966490295,
+              "red_minus_blue": 11.0,
+              "projection": 0.6516432358785464,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 4.1949588477366255,
+          "on": 4.291813639035861
+        },
+        "passed": false
+      },
+      "gray_probe": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 990,
+              "available": true,
+              "mae": 20.0989898989899,
+              "expected_change": 0.0,
+              "luma": 21.055,
+              "luma_error": 20.956733737373735,
+              "red_minus_blue": 14.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 990,
+              "available": true,
+              "mae": 15.765656565656565,
+              "expected_change": 4.557239057239057,
+              "luma": 18.6218,
+              "luma_error": 16.78531070707071,
+              "red_minus_blue": 20.0,
+              "projection": 1.75726333205744,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 990,
+              "available": true,
+              "mae": 4.333333333333333,
+              "expected_change": 4.557239057239057,
+              "luma": -2.4332,
+              "luma_error": 4.171423030303031,
+              "red_minus_blue": 6.0,
+              "projection": 0.43545419748360886,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 990,
+              "available": true,
+              "mae": 19.15858585858586,
+              "expected_change": 0.0,
+              "luma": 20.6166,
+              "luma_error": 20.338726868686873,
+              "red_minus_blue": 21.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 990,
+              "available": true,
+              "mae": 16.41919191919192,
+              "expected_change": 4.557239057239057,
+              "luma": 19.396,
+              "luma_error": 17.89340181818182,
+              "red_minus_blue": 28.0,
+              "projection": 2.4376643741742705,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 990,
+              "available": true,
+              "mae": 2.771043771043771,
+              "expected_change": 4.557239057239057,
+              "luma": -1.008,
+              "luma_error": 2.4453250505050503,
+              "red_minus_blue": 8.0,
+              "projection": 0.5722258578325452,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 2.951178451178451,
+          "on": 3.060942760942761
+        },
+        "passed": false
+      },
+      "outside": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 8.30685732614832,
+              "expected_change": 0.0,
+              "luma": 3.7702,
+              "luma_error": 8.008074948421863,
+              "red_minus_blue": 8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 6.324113163972286,
+              "expected_change": 2.934109828072877,
+              "luma": 2.9106,
+              "luma_error": 6.170463661277905,
+              "red_minus_blue": 12.0,
+              "projection": 1.3040398797767248,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 2.617033615601745,
+              "expected_change": 2.934109828072877,
+              "luma": -1.0762,
+              "luma_error": 2.4195779026943804,
+              "red_minus_blue": 4.0,
+              "projection": 0.5300506701340545,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 9.308137028483449,
+              "expected_change": 0.0,
+              "luma": 7.3318,
+              "luma_error": 8.372544089453426,
+              "red_minus_blue": 17.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 8.30369951244547,
+              "expected_change": 2.934109828072877,
+              "luma": 7.2596,
+              "luma_error": 7.435935527944571,
+              "red_minus_blue": 23.0,
+              "projection": 2.2947220796440204,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 1.598169617654606,
+              "expected_change": 2.934109828072877,
+              "luma": 0.2086,
+              "luma_error": 1.16540169530408,
+              "red_minus_blue": 5.0,
+              "projection": 0.6610858596797087,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 5.110132152938157,
+          "on": 5.016311521683346
+        },
+        "passed": false
+      },
+      "whole": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 8.834595777777778,
+              "expected_change": 0.0,
+              "luma": 5.7741999999999996,
+              "luma_error": 8.605685584133331,
+              "red_minus_blue": 8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 6.790127333333333,
+              "expected_change": 3.1058482222222223,
+              "luma": 4.553599999999999,
+              "luma_error": 6.6925812808,
+              "red_minus_blue": 12.0,
+              "projection": 1.2223121654599898,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 2.629995111111111,
+              "expected_change": 3.1058482222222223,
+              "luma": -1.1443999999999999,
+              "luma_error": 2.4706766633333332,
+              "red_minus_blue": 4.0,
+              "projection": 0.5916030787159393,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 10.164309777777778,
+              "expected_change": 0.0,
+              "luma": 8.1048,
+              "luma_error": 9.472122112800001,
+              "red_minus_blue": 17.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 8.990311111111112,
+              "expected_change": 3.1058482222222223,
+              "luma": 7.906599999999999,
+              "luma_error": 8.3589565708,
+              "red_minus_blue": 23.0,
+              "projection": 2.1811905034199106,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 1.7108013333333334,
+              "expected_change": 3.1058482222222223,
+              "luma": 0.06420000000000002,
+              "luma_error": 1.3155721982666666,
+              "red_minus_blue": 6.0,
+              "projection": 0.7128552088729166,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 5.121584666666666,
+          "on": 5.0685197777777775
+        },
+        "passed": false
+      }
+    },
+    "mit-target-relit": {
+      "wall_left": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 27.07267033797646,
+              "expected_change": 0.0,
+              "luma": 26.927799999999998,
+              "luma_error": 27.179144055717526,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 23.872961883165964,
+              "expected_change": 5.997354497354498,
+              "luma": 26.060200000000002,
+              "luma_error": 24.373577097505667,
+              "red_minus_blue": 10.0,
+              "projection": 0.9356674969708861,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 3.1997084548104957,
+              "expected_change": 5.997354497354498,
+              "luma": -0.8675999999999999,
+              "luma_error": 2.8055669582118568,
+              "red_minus_blue": 10.0,
+              "projection": 0.5439955924037695,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 34.639725731562464,
+              "expected_change": 0.0,
+              "luma": 35.055,
+              "luma_error": 35.63344347262714,
+              "red_minus_blue": 12.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 28.610085303962855,
+              "expected_change": 5.997354497354498,
+              "luma": 31.970799999999997,
+              "luma_error": 30.165334467120186,
+              "red_minus_blue": 25.0,
+              "projection": 1.8769176535536245,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 6174,
+              "available": true,
+              "mae": 6.029640427599611,
+              "expected_change": 5.997354497354498,
+              "luma": -3.5867999999999998,
+              "luma_error": 5.468109005506964,
+              "red_minus_blue": 13.0,
+              "projection": 0.6859432488728814,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 7.567055393586005,
+          "on": 6.60689990281827
+        },
+        "passed": false
+      },
+      "wall_right": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 26.129703115814227,
+              "expected_change": 0.0,
+              "luma": 26.5616,
+              "luma_error": 26.626496075837743,
+              "red_minus_blue": 8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 22.742357436801882,
+              "expected_change": 5.391828336272781,
+              "luma": 25.4814,
+              "luma_error": 23.656971737213404,
+              "red_minus_blue": 17.0,
+              "projection": 1.4786860828210886,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 3.3873456790123457,
+              "expected_change": 5.391828336272781,
+              "luma": -1.0802,
+              "luma_error": 2.9695243386243386,
+              "red_minus_blue": 9.0,
+              "projection": 0.5414899327844187,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 34.95069077013522,
+              "expected_change": 0.0,
+              "luma": 36.403999999999996,
+              "luma_error": 36.318054100529096,
+              "red_minus_blue": 20.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 28.541740152851265,
+              "expected_change": 5.391828336272781,
+              "luma": 32.392,
+              "luma_error": 30.416343783068783,
+              "red_minus_blue": 32.0,
+              "projection": 2.5208300254799223,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 4536,
+              "available": true,
+              "mae": 6.408950617283951,
+              "expected_change": 5.391828336272781,
+              "luma": -4.012,
+              "luma_error": 5.901710317460318,
+              "red_minus_blue": 12.0,
+              "projection": 0.6989361943430036,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 8.820987654320987,
+          "on": 6.768224573780129
+        },
+        "passed": false
+      },
+      "gray_probe": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 990,
+              "available": true,
+              "mae": 31.443771043771044,
+              "expected_change": 0.0,
+              "luma": 32.698,
+              "luma_error": 32.49310606060605,
+              "red_minus_blue": 13.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 990,
+              "available": true,
+              "mae": 27.50942760942761,
+              "expected_change": 4.4356902356902355,
+              "luma": 30.4774,
+              "luma_error": 29.03587656565657,
+              "red_minus_blue": 20.0,
+              "projection": 1.980335309859894,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 990,
+              "available": true,
+              "mae": 3.9343434343434343,
+              "expected_change": 4.4356902356902355,
+              "luma": -2.1483999999999996,
+              "luma_error": 3.457229494949495,
+              "red_minus_blue": 7.0,
+              "projection": 0.5357873747179515,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 990,
+              "available": true,
+              "mae": 36.91818181818182,
+              "expected_change": 0.0,
+              "luma": 39.1874,
+              "luma_error": 38.858390303030305,
+              "red_minus_blue": 22.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 990,
+              "available": true,
+              "mae": 30.804040404040403,
+              "expected_change": 4.4356902356902355,
+              "luma": 35.1072,
+              "luma_error": 33.22711090909091,
+              "red_minus_blue": 32.0,
+              "projection": 2.9642913365167654,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 990,
+              "available": true,
+              "mae": 6.1141414141414145,
+              "expected_change": 4.4356902356902355,
+              "luma": -4.0802,
+              "luma_error": 5.631279393939393,
+              "red_minus_blue": 10.0,
+              "projection": 0.7141339140473317,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 5.609090909090909,
+          "on": 5.053535353535353
+        },
+        "passed": false
+      },
+      "outside": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 11.891504490633821,
+              "expected_change": 0.0,
+              "luma": 9.6298,
+              "luma_error": 12.50792904095458,
+              "red_minus_blue": 9.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 9.960120092378753,
+              "expected_change": 2.516264562483962,
+              "luma": 9.4132,
+              "luma_error": 11.052273198768283,
+              "red_minus_blue": 13.0,
+              "projection": 1.7021272391093942,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 2.115400307929176,
+              "expected_change": 2.516264562483962,
+              "luma": -0.357,
+              "luma_error": 1.5623237608929947,
+              "red_minus_blue": 4.0,
+              "projection": 0.589188364931761,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 18.000052091352323,
+              "expected_change": 0.0,
+              "luma": 16.2636,
+              "luma_error": 19.253693848036953,
+              "red_minus_blue": 18.0,
+              "projection": null,
+              "new_endpoints": 5.388760585065435e-06
+            },
+            "on": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 15.22479420066718,
+              "expected_change": 2.516264562483962,
+              "luma": 15.540399999999998,
+              "luma_error": 17.222563105157814,
+              "red_minus_blue": 23.0,
+              "projection": 2.864044251946349,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1299000,
+              "available": true,
+              "mae": 2.855531434436746,
+              "expected_change": 2.516264562483962,
+              "luma": -0.5014000000000001,
+              "luma_error": 2.052121836951501,
+              "red_minus_blue": 5.0,
+              "projection": 0.6652574074470369,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 6.567857839363613,
+          "on": 5.983387477546831
+        },
+        "passed": false
+      },
+      "whole": {
+        "edits": {
+          "base": {
+            "off": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 13.666731333333333,
+              "expected_change": 0.0,
+              "luma": 11.1324,
+              "luma_error": 14.2489366592,
+              "red_minus_blue": 8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "on": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 11.618992888888888,
+              "expected_change": 2.8470615555555554,
+              "luma": 10.9066,
+              "luma_error": 12.678099093066665,
+              "red_minus_blue": 13.0,
+              "projection": 1.5303852506160602,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 2.2359393333333335,
+              "expected_change": 2.8470615555555554,
+              "luma": -0.361,
+              "luma_error": 1.7086023930666667,
+              "red_minus_blue": 5.0,
+              "projection": 0.5794410942902797,
+              "new_endpoints": 0.0
+            }
+          },
+          "captured": {
+            "off": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 19.954953555555555,
+              "expected_change": 0.0,
+              "luma": 17.8292,
+              "luma_error": 21.203698757466668,
+              "red_minus_blue": 17.0,
+              "projection": null,
+              "new_endpoints": 4.666666666666666e-06
+            },
+            "on": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 16.858448222222222,
+              "expected_change": 2.8470615555555554,
+              "luma": 16.9708,
+              "luma_error": 18.844512060133333,
+              "red_minus_blue": 24.0,
+              "projection": 2.643613486239099,
+              "new_endpoints": 0.0
+            },
+            "increment": {
+              "pixels": 1500000,
+              "available": true,
+              "mae": 3.171451111111111,
+              "expected_change": 2.8470615555555554,
+              "luma": -0.5736,
+              "luma_error": 2.3803812930666663,
+              "red_minus_blue": 5.0,
+              "projection": 0.6688485189379202,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "reference_light_drift": {
+          "off": 6.701313777777778,
+          "on": 6.0584797777777775
+        },
+        "passed": false
+      }
+    }
+  }
+}
