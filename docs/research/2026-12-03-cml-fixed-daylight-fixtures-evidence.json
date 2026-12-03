@@ -1,0 +1,1691 @@
+{
+  "publication": "https://cinematography.net/2024-LMU-tests/",
+  "setup": "https://cinematography.net/2024-LMU-tests/clTestSetup.html",
+  "usage": "Author publishing test media for local review; copyright reserved",
+  "inputs": [
+    {
+      "bytes": 100211,
+      "sha256": "3d513f65d7fa76197a233d5144e00ca302556f9365da658862a7cadf29120e45",
+      "url": "https://cinematography.net/2024-LMU-tests/leveled/Alexa35-Cineo-5600.jpg",
+      "filename": "cineo.jpg"
+    },
+    {
+      "bytes": 727,
+      "sha256": "402b62d5b776ff6e626f808bae371543976e42618bd69b2f0e1243cc38f3c9b3",
+      "url": "https://cinematography.net/2024-LMU-tests/Camera_Lighting_Data/CINEO_5600.csv",
+      "filename": "CINEO-meter.csv"
+    },
+    {
+      "bytes": 97562,
+      "sha256": "e6d8760c09ab60768d46e92929cd555f6283c3497b4eb3f70911cf4d496b0a1f",
+      "url": "https://cinematography.net/2024-LMU-tests/leveled/Alexa35-fos4-5600.jpg",
+      "filename": "fos4.jpg"
+    },
+    {
+      "bytes": 728,
+      "sha256": "841c35df8c6cc2620bdc1115092405f42ead55ef9a1f9bec528b3e77260b84c3",
+      "url": "https://cinematography.net/2024-LMU-tests/Camera_Lighting_Data/FOS4_5600.csv",
+      "filename": "FOS4-meter.csv"
+    },
+    {
+      "bytes": 107498,
+      "sha256": "ab6357885cd51724256dc2658280c252b61806c3d9c5f37842fcbcbdfdc8cfa3",
+      "url": "https://cinematography.net/2024-LMU-tests/leveled/Alexa35-Vortex-5600.jpg",
+      "filename": "vortex.jpg"
+    },
+    {
+      "bytes": 737,
+      "sha256": "a6dcc28aeb47b86deaee811dd94b695783f2a6d8e5dfeccf09454854860f44de",
+      "url": "https://cinematography.net/2024-LMU-tests/Camera_Lighting_Data/VORTEX_5600.csv",
+      "filename": "VORTEX-meter.csv"
+    }
+  ],
+  "meters": {
+    "fos4": {
+      "duv": -0.0018,
+      "cct": 4828,
+      "lux": 279
+    },
+    "vortex": {
+      "duv": 0.0006,
+      "cct": 5582,
+      "lux": 277
+    },
+    "cineo": {
+      "duv": -0.0006,
+      "cct": 5130,
+      "lux": 264
+    }
+  },
+  "source_cml_script_sha256": "b7e9bd3480bb76f9e7e4e01db76aa07047870742e8d22c0af179996cc7898db1",
+  "original_region_medians_vortex_minus_cineo": {
+    "portrait_a_left": [
+      77.0,
+      58.0,
+      48.0
+    ],
+    "portrait_a_right": [
+      14.0,
+      26.0,
+      32.0
+    ],
+    "portrait_b_left": [
+      57.0,
+      42.0,
+      31.0
+    ],
+    "portrait_b_right": [
+      13.0,
+      24.0,
+      25.0
+    ],
+    "mid_gray": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "white_strip": [
+      3.0,
+      3.0,
+      3.0
+    ]
+  },
+  "assessment": {
+    "whole": {
+      "passed": false,
+      "zero": 0.3343917367470553,
+      "peak": 0.3343917367470553,
+      "dy": 0,
+      "dx": 0,
+      "peak_gain": 0.0
+    },
+    "landmarks": {
+      "portrait_a": {
+        "passed": false,
+        "zero": 0.015262043709551028,
+        "peak": 0.06703178812100463,
+        "dy": 3,
+        "dx": 0,
+        "peak_gain": 0.0517697444114536
+      },
+      "portrait_b": {
+        "passed": false,
+        "zero": 0.029986473600500056,
+        "peak": 0.0391119422067769,
+        "dy": 1,
+        "dx": -1,
+        "peak_gain": 0.009125468606276842
+      },
+      "card": {
+        "passed": false,
+        "zero": 0.34976376322484104,
+        "peak": 0.9556003336192421,
+        "dy": 0,
+        "dx": -2,
+        "peak_gain": 0.6058365703944011
+      }
+    },
+    "window_centers": {
+      "portrait_a": [
+        719,
+        193
+      ],
+      "portrait_b": [
+        1258,
+        244
+      ],
+      "card": [
+        1170,
+        650
+      ]
+    },
+    "rectangles": {
+      "cineo": {
+        "portrait_a_left": [
+          694,
+          216,
+          716,
+          239
+        ],
+        "portrait_a_right": [
+          784,
+          217,
+          805,
+          240
+        ],
+        "portrait_b_left": [
+          1232,
+          269,
+          1258,
+          295
+        ],
+        "portrait_b_right": [
+          1339,
+          267,
+          1358,
+          287
+        ],
+        "mid_gray": [
+          1181,
+          610,
+          1270,
+          739
+        ],
+        "white_strip": [
+          1040,
+          559,
+          1130,
+          575
+        ]
+      },
+      "vortex": {
+        "portrait_a_left": [
+          714,
+          241,
+          736,
+          264
+        ],
+        "portrait_a_right": [
+          796,
+          240,
+          817,
+          263
+        ],
+        "portrait_b_left": [
+          1252,
+          242,
+          1277,
+          267
+        ],
+        "portrait_b_right": [
+          1350,
+          244,
+          1372,
+          265
+        ],
+        "mid_gray": [
+          1181,
+          610,
+          1270,
+          739
+        ],
+        "white_strip": [
+          1040,
+          559,
+          1130,
+          575
+        ]
+      }
+    },
+    "development": {
+      "presets": {
+        "warm": {
+          "git_blob": "10ff005f83ed4b4fe6269053b83e78d934abcfd6",
+          "sha256": "447d7561b1f7453cd8ffb9366faf62adb369a9c2d1b682a00eda66cc9657867f"
+        },
+        "cool": {
+          "git_blob": "f1ff84a4ced536588739d0125dc189b24be1c6c6",
+          "sha256": "b5537ba5e53c60b3ed49dd73cc91f86711166e3ee5955335785c2b2a5ea8413f"
+        }
+      },
+      "renderer": "6bb1b86403bf2889aae9093acd61b55b10531e3c9ccda2d32e67485d9484ca81",
+      "images": {
+        "cineo": {
+          "input": {
+            "key": "cineo",
+            "file": "cineo.jpg",
+            "bytes": 100211,
+            "sha256": "3d513f65d7fa76197a233d5144e00ca302556f9365da658862a7cadf29120e45"
+          },
+          "images": {
+            "off": {
+              "sha256": "b0e0909551c06726d39e216aaa3419cfd8fc76514c8fced9b9be52e1b3e47a60",
+              "size": [
+                1024,
+                576
+              ],
+              "icc": true
+            },
+            "warm": {
+              "sha256": "45870f724dc772f6e649ca2374053969407af85ed99c01fed608ae94c7df5cf6",
+              "size": [
+                1024,
+                576
+              ],
+              "icc": true
+            },
+            "cool": {
+              "sha256": "49c041874a3f7600aff6c4e81d85807288d5384339afa8c55d2921043736448b",
+              "size": [
+                1024,
+                576
+              ],
+              "icc": true
+            }
+          },
+          "alignment": {
+            "warm": {
+              "metrics": {
+                "shape": [
+                  576,
+                  1024,
+                  3
+                ],
+                "gradient_cosine": 0.9997054333354393,
+                "shift": [
+                  -0.0007361534572964956,
+                  -0.0008121717410176643
+                ],
+                "phase_response": 0.8400103934017229,
+                "same_coordinates": true
+              },
+              "admitted": true
+            },
+            "cool": {
+              "metrics": {
+                "shape": [
+                  576,
+                  1024,
+                  3
+                ],
+                "gradient_cosine": 0.9996411356416328,
+                "shift": [
+                  0.002063771502776035,
+                  -0.005451795733847575
+                ],
+                "phase_response": 0.8418301146707418,
+                "same_coordinates": true
+              },
+              "admitted": true
+            }
+          }
+        },
+        "vortex": {
+          "input": {
+            "key": "vortex",
+            "file": "vortex.jpg",
+            "bytes": 107498,
+            "sha256": "ab6357885cd51724256dc2658280c252b61806c3d9c5f37842fcbcbdfdc8cfa3"
+          },
+          "images": {
+            "off": {
+              "sha256": "f5abe1ee54180bb0497adb22ae81e08a5444d314345f698784c54c8e29422b43",
+              "size": [
+                1024,
+                576
+              ],
+              "icc": true
+            },
+            "warm": {
+              "sha256": "08ff5920b913b185a1c625bf18b677609ab3e4107f7294a372d0f2f6a3d78c2a",
+              "size": [
+                1024,
+                576
+              ],
+              "icc": true
+            },
+            "cool": {
+              "sha256": "a4aa656e67b0ab221b1a79f2fda5df222e9f794b37fa0e7f91855a8f2b02ed14",
+              "size": [
+                1024,
+                576
+              ],
+              "icc": true
+            }
+          },
+          "alignment": {
+            "warm": {
+              "metrics": {
+                "shape": [
+                  576,
+                  1024,
+                  3
+                ],
+                "gradient_cosine": 0.9996818887929333,
+                "shift": [
+                  0.0005711783638844281,
+                  -0.0019461108155098827
+                ],
+                "phase_response": 0.8240870204972632,
+                "same_coordinates": true
+              },
+              "admitted": true
+            },
+            "cool": {
+              "metrics": {
+                "shape": [
+                  576,
+                  1024,
+                  3
+                ],
+                "gradient_cosine": 0.9997224384895815,
+                "shift": [
+                  0.0033382627015612343,
+                  -0.0027989451108680896
+                ],
+                "phase_response": 0.8255201834219473,
+                "same_coordinates": true
+              },
+              "admitted": true
+            }
+          }
+        }
+      }
+    },
+    "scores": {
+      "cineo-to-vortex:portrait_a_left:warm": {
+        "mode": "regional",
+        "coverage": [
+          0.9476190476190476,
+          1.0
+        ],
+        "sample_count": [
+          199,
+          210
+        ],
+        "lamp_rgb8": [
+          78.0,
+          59.0,
+          48.5
+        ],
+        "edit_rgb8": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "cosine": 0.7145071476432053,
+        "ratio": 0.00916034804670776,
+        "mean_abs_channel": [
+          61.833333333333336,
+          0.3333333333333333
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:portrait_a_left:cool": {
+        "mode": "regional",
+        "coverage": [
+          0.9476190476190476,
+          1.0
+        ],
+        "sample_count": [
+          199,
+          210
+        ],
+        "lamp_rgb8": [
+          78.0,
+          59.0,
+          48.5
+        ],
+        "edit_rgb8": [
+          -3.0,
+          1.0,
+          4.0
+        ],
+        "cosine": 0.03413334905337785,
+        "ratio": 0.04670879344146442,
+        "mean_abs_channel": [
+          61.833333333333336,
+          2.6666666666666665
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:portrait_a_right:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          195,
+          208
+        ],
+        "lamp_rgb8": [
+          14.0,
+          26.0,
+          33.0
+        ],
+        "edit_rgb8": [
+          5.0,
+          0.0,
+          -7.0
+        ],
+        "cosine": -0.4226406049716744,
+        "ratio": 0.19425717247145283,
+        "mean_abs_channel": [
+          24.333333333333332,
+          4.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:portrait_a_right:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          195,
+          208
+        ],
+        "lamp_rgb8": [
+          14.0,
+          26.0,
+          33.0
+        ],
+        "edit_rgb8": [
+          -3.0,
+          0.0,
+          4.0
+        ],
+        "cosine": 0.40647487695943035,
+        "ratio": 0.11290968804428622,
+        "mean_abs_channel": [
+          24.333333333333332,
+          2.3333333333333335
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:portrait_b_left:warm": {
+        "mode": "regional",
+        "coverage": [
+          0.9869281045751634,
+          1.0
+        ],
+        "sample_count": [
+          302,
+          256
+        ],
+        "lamp_rgb8": [
+          56.0,
+          41.0,
+          31.0
+        ],
+        "edit_rgb8": [
+          2.0,
+          0.0,
+          -1.0
+        ],
+        "cosine": 0.4765530439922902,
+        "ratio": 0.029416854567425325,
+        "mean_abs_channel": [
+          42.666666666666664,
+          1.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:portrait_b_left:cool": {
+        "mode": "regional",
+        "coverage": [
+          0.9869281045751634,
+          1.0
+        ],
+        "sample_count": [
+          302,
+          256
+        ],
+        "lamp_rgb8": [
+          56.0,
+          41.0,
+          31.0
+        ],
+        "edit_rgb8": [
+          -4.0,
+          1.0,
+          4.0
+        ],
+        "cosine": -0.13511584230563278,
+        "ratio": 0.07557326773026918,
+        "mean_abs_channel": [
+          42.666666666666664,
+          3.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:portrait_b_right:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          156,
+          210
+        ],
+        "lamp_rgb8": [
+          13.0,
+          24.0,
+          25.5
+        ],
+        "edit_rgb8": [
+          5.0,
+          0.0,
+          -7.0
+        ],
+        "cosine": -0.35322707584420754,
+        "ratio": 0.23029782918476968,
+        "mean_abs_channel": [
+          20.833333333333332,
+          4.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:portrait_b_right:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          156,
+          210
+        ],
+        "lamp_rgb8": [
+          13.0,
+          24.0,
+          25.5
+        ],
+        "edit_rgb8": [
+          -3.0,
+          0.0,
+          5.0
+        ],
+        "cosine": 0.4063289786987936,
+        "ratio": 0.15610378842665518,
+        "mean_abs_channel": [
+          20.833333333333332,
+          2.6666666666666665
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:mid_gray:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          5015,
+          5015
+        ],
+        "lamp_rgb8": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "edit_rgb8": [
+          8.0,
+          1.0,
+          -5.0
+        ],
+        "cosine": 0.24343224778007377,
+        "ratio": 1.0954451150103321,
+        "mean_abs_channel": [
+          5.0,
+          4.666666666666667
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": true
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:mid_gray:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          5015,
+          5015
+        ],
+        "lamp_rgb8": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "edit_rgb8": [
+          -8.0,
+          0.0,
+          5.0
+        ],
+        "cosine": -0.18359701840863135,
+        "ratio": 1.089342309224546,
+        "mean_abs_channel": [
+          5.0,
+          4.333333333333333
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": true
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:white_strip:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          590,
+          590
+        ],
+        "lamp_rgb8": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "edit_rgb8": [
+          4.0,
+          0.0,
+          -5.0
+        ],
+        "cosine": -0.09016696346674323,
+        "ratio": 1.2322818340454906,
+        "mean_abs_channel": [
+          3.0,
+          3.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": true
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "cineo-to-vortex:white_strip:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          590,
+          590
+        ],
+        "lamp_rgb8": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "edit_rgb8": [
+          -2.0,
+          0.0,
+          1.0
+        ],
+        "cosine": -0.2581988897471611,
+        "ratio": 0.43033148291193524,
+        "mean_abs_channel": [
+          3.0,
+          1.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:portrait_a_left:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          0.9476190476190476
+        ],
+        "sample_count": [
+          210,
+          199
+        ],
+        "lamp_rgb8": [
+          -78.0,
+          -59.0,
+          -48.5
+        ],
+        "edit_rgb8": [
+          6.0,
+          0.0,
+          -3.0
+        ],
+        "cosine": -0.4403879599949133,
+        "ratio": 0.061449482789987915,
+        "mean_abs_channel": [
+          61.833333333333336,
+          3.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:portrait_a_left:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          0.9476190476190476
+        ],
+        "sample_count": [
+          210,
+          199
+        ],
+        "lamp_rgb8": [
+          -78.0,
+          -59.0,
+          -48.5
+        ],
+        "edit_rgb8": [
+          -6.0,
+          1.0,
+          5.0
+        ],
+        "cosine": 0.1937003333220891,
+        "ratio": 0.07212865264846562,
+        "mean_abs_channel": [
+          61.833333333333336,
+          4.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:portrait_a_right:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          208,
+          195
+        ],
+        "lamp_rgb8": [
+          -14.0,
+          -26.0,
+          -33.0
+        ],
+        "edit_rgb8": [
+          4.0,
+          0.0,
+          -6.0
+        ],
+        "cosine": 0.44468028540865434,
+        "ratio": 0.16284066789612692,
+        "mean_abs_channel": [
+          24.333333333333332,
+          3.3333333333333335
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:portrait_a_right:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          208,
+          195
+        ],
+        "lamp_rgb8": [
+          -14.0,
+          -26.0,
+          -33.0
+        ],
+        "edit_rgb8": [
+          -2.0,
+          0.0,
+          2.0
+        ],
+        "cosine": -0.30338898309553525,
+        "ratio": 0.06387136486221795,
+        "mean_abs_channel": [
+          24.333333333333332,
+          1.3333333333333333
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:portrait_b_left:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          0.9869281045751634
+        ],
+        "sample_count": [
+          256,
+          302
+        ],
+        "lamp_rgb8": [
+          -56.0,
+          -41.0,
+          -31.0
+        ],
+        "edit_rgb8": [
+          6.0,
+          0.0,
+          -3.0
+        ],
+        "cosine": -0.47655304399229026,
+        "ratio": 0.08825056370227598,
+        "mean_abs_channel": [
+          42.666666666666664,
+          3.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:portrait_b_left:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          0.9869281045751634
+        ],
+        "sample_count": [
+          256,
+          302
+        ],
+        "lamp_rgb8": [
+          -56.0,
+          -41.0,
+          -31.0
+        ],
+        "edit_rgb8": [
+          -6.0,
+          1.0,
+          5.0
+        ],
+        "cosine": 0.2339071094905165,
+        "ratio": 0.10358743420294302,
+        "mean_abs_channel": [
+          42.666666666666664,
+          4.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:portrait_b_right:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          210,
+          156
+        ],
+        "lamp_rgb8": [
+          -13.0,
+          -24.0,
+          -25.5
+        ],
+        "edit_rgb8": [
+          4.0,
+          0.0,
+          -7.0
+        ],
+        "cosine": 0.4200566181737559,
+        "ratio": 0.21583936902208797,
+        "mean_abs_channel": [
+          20.833333333333332,
+          3.6666666666666665
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:portrait_b_right:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          210,
+          156
+        ],
+        "lamp_rgb8": [
+          -13.0,
+          -24.0,
+          -25.5
+        ],
+        "edit_rgb8": [
+          -2.0,
+          0.0,
+          3.0
+        ],
+        "cosine": -0.3749675510519935,
+        "ratio": 0.0965263002708102,
+        "mean_abs_channel": [
+          20.833333333333332,
+          1.6666666666666667
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:mid_gray:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          5015,
+          5015
+        ],
+        "lamp_rgb8": [
+          -5.0,
+          -5.0,
+          -5.0
+        ],
+        "edit_rgb8": [
+          8.0,
+          1.0,
+          -6.0
+        ],
+        "cosine": -0.1723454968864278,
+        "ratio": 1.1604596790352806,
+        "mean_abs_channel": [
+          5.0,
+          5.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": true
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:mid_gray:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          5015,
+          5015
+        ],
+        "lamp_rgb8": [
+          -5.0,
+          -5.0,
+          -5.0
+        ],
+        "edit_rgb8": [
+          -8.0,
+          0.0,
+          5.0
+        ],
+        "cosine": 0.18359701840863135,
+        "ratio": 1.089342309224546,
+        "mean_abs_channel": [
+          5.0,
+          4.333333333333333
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": true
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:white_strip:warm": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          590,
+          590
+        ],
+        "lamp_rgb8": [
+          -3.0,
+          -3.0,
+          -3.0
+        ],
+        "edit_rgb8": [
+          4.0,
+          0.0,
+          -5.0
+        ],
+        "cosine": 0.09016696346674323,
+        "ratio": 1.2322818340454906,
+        "mean_abs_channel": [
+          3.0,
+          3.0
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": true,
+          "direction": false,
+          "amplitude": true
+        },
+        "passes": false,
+        "pixel_admitted": false
+      },
+      "vortex-to-cineo:white_strip:cool": {
+        "mode": "regional",
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "sample_count": [
+          590,
+          590
+        ],
+        "lamp_rgb8": [
+          -3.0,
+          -3.0,
+          -3.0
+        ],
+        "edit_rgb8": [
+          -1.0,
+          0.0,
+          1.0
+        ],
+        "cosine": 0.0,
+        "ratio": 0.2721655269759087,
+        "mean_abs_channel": [
+          3.0,
+          0.6666666666666666
+        ],
+        "camera_change_scale_for_amplitude": null,
+        "checks": {
+          "coverage": true,
+          "signal": false,
+          "direction": false,
+          "amplitude": false
+        },
+        "passes": false,
+        "pixel_admitted": false
+      }
+    },
+    "totals": {
+      "regional_or_pixel": 0,
+      "pixel": 0,
+      "tested": 24
+    }
+  },
+  "nfa_archive": {
+    "source": "https://cinematography.net/LED-Camera/data/Alexa_1.1.1.zip",
+    "archive_size": 814905441,
+    "rows": [
+      {
+        "slate": 1,
+        "member": "Alexa_1.1.1.drx",
+        "compressed": 380310,
+        "crc32": "c8050222",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "01.png",
+        "sha256": "b67093f203438495b98f79907b3ffbbcbbddb435cdcec91fa3f595f0737e5233"
+      },
+      {
+        "slate": 2,
+        "member": "Alexa_1.2.1.drx",
+        "compressed": 368416,
+        "crc32": "52ba0c95",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "02.png",
+        "sha256": "e3744dbc861f6bf430c18a516e9ac419ac11d22b03a08660d6f7d0cb65bc0494"
+      },
+      {
+        "slate": 3,
+        "member": "Alexa_1.3.1.drx",
+        "compressed": 379081,
+        "crc32": "ffce204d",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "03.png",
+        "sha256": "480286d129139c04fdc6061085edf0ee7f67f04417f76cf2b1502dc9f1e576f3"
+      },
+      {
+        "slate": 4,
+        "member": "Alexa_1.4.1.drx",
+        "compressed": 386146,
+        "crc32": "b7e3c1d6",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "04.png",
+        "sha256": "40f299a5554c0903af5784011265ec4ddf391c0f856de66752e2ce43c86a18a0"
+      },
+      {
+        "slate": 5,
+        "member": "Alexa_1.5.1.drx",
+        "compressed": 365702,
+        "crc32": "72b89c1d",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "05.png",
+        "sha256": "c6c18b38627b158cc22fcd5f3f126187f505beecc18adbe4cd6b680336d3cb06"
+      },
+      {
+        "slate": 6,
+        "member": "Alexa_1.6.1.drx",
+        "compressed": 381714,
+        "crc32": "2ca2518a",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "06.png",
+        "sha256": "aeae931d92f892b395c00327f01606b06ff339da01707809be026bd2f75c547c"
+      },
+      {
+        "slate": 7,
+        "member": "Alexa_1.7.1.drx",
+        "compressed": 379883,
+        "crc32": "1a8ec534",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "07.png",
+        "sha256": "93c8b4d3cb33ef4a0e7ec696d56dea7c036130d30ca0309f85078399a4025d4d"
+      },
+      {
+        "slate": 8,
+        "member": "Alexa_1.8.1.drx",
+        "compressed": 373369,
+        "crc32": "31f1a62c",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "08.png",
+        "sha256": "4d53dccbffdd492afb8cace0a017c35f3b711882422215f59214dfbcab270994"
+      },
+      {
+        "slate": 9,
+        "member": "Alexa_1.9.1.drx",
+        "compressed": 369011,
+        "crc32": "0004a01d",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "09.png",
+        "sha256": "947f347796889b105aec635e5c458424ca2a4f66646ff681baa954ad4bdf058e"
+      },
+      {
+        "slate": 10,
+        "member": "Alexa_1.10.1.drx",
+        "compressed": 386712,
+        "crc32": "aeccf55d",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "10.png",
+        "sha256": "26c20debae3101d2eb4377a2e0b582f0534b004348a0b89a1961ebd54baab9bd"
+      },
+      {
+        "slate": 11,
+        "member": "Alexa_1.11.1.drx",
+        "compressed": 384662,
+        "crc32": "8440be3c",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "11.png",
+        "sha256": "10b9c221d921a4f92e522ebb30fec32061cf54396a323e6ed91f5a874c890cac"
+      },
+      {
+        "slate": 12,
+        "member": "Alexa_1.12.1.drx",
+        "compressed": 374365,
+        "crc32": "85ec2223",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "12.png",
+        "sha256": "d6e2ff2c7f5d73321df63e5be1a3df726ea6ece5d1d62aabf684a9a604655c67"
+      },
+      {
+        "slate": 13,
+        "member": "Alexa_1.13.1.drx",
+        "compressed": 382230,
+        "crc32": "268f0f4c",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "13.png",
+        "sha256": "be549256320f39e88fe98fb17fd1de44a19c3b32e52d7a425b4089f4ae800eff"
+      },
+      {
+        "slate": 14,
+        "member": "Alexa_1.14.1.drx",
+        "compressed": 367530,
+        "crc32": "b1d4616f",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "14.png",
+        "sha256": "9c55c449b394fd50d152923c608af9ba57e2c0eecd38cf5bb93be286bf009fed"
+      },
+      {
+        "slate": 15,
+        "member": "Alexa_1.15.1.drx",
+        "compressed": 366182,
+        "crc32": "55848d1c",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "15.png",
+        "sha256": "1537efc15d75d56a52329efae79de98afb56831fa0acb73a2e5b93d5eb6ad224"
+      },
+      {
+        "slate": 16,
+        "member": "Alexa_1.16.1.drx",
+        "compressed": 376236,
+        "crc32": "85ce728d",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "16.png",
+        "sha256": "85aee126d37775d8ca693fc4c5e5725f0aa216156f23cfc571f6419ef7ddea75"
+      },
+      {
+        "slate": 17,
+        "member": "Alexa_1.17.1.drx",
+        "compressed": 378665,
+        "crc32": "aa8cf19b",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "17.png",
+        "sha256": "2c81374e82daf8eb5cb8e634867a771189e359927bb190c8c81344240ed4448d"
+      },
+      {
+        "slate": 18,
+        "member": "Alexa_1.18.1.drx",
+        "compressed": 367173,
+        "crc32": "53521dd8",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "18.png",
+        "sha256": "8594e704dfde467fc3dd0e9c48512888a9cf247099d3fa9392f3312d8b370b2d"
+      },
+      {
+        "slate": 19,
+        "member": "Alexa_1.19.1.drx",
+        "compressed": 368180,
+        "crc32": "8447415a",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "19.png",
+        "sha256": "3ede7d8c51e5d13663a727e184833b49929987853fed27d65d1046e5112f5c89"
+      },
+      {
+        "slate": 20,
+        "member": "Alexa_1.20.1.drx",
+        "compressed": 380293,
+        "crc32": "bd09149f",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "20.png",
+        "sha256": "a8236d7882e3e1ea64d464bc00d36bf34d94781a7972f8f4b1e44d9194b91053"
+      },
+      {
+        "slate": 21,
+        "member": "Alexa_1.21.1.drx",
+        "compressed": 387213,
+        "crc32": "2affcef9",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "21.png",
+        "sha256": "588c4660ab7cdf4f7bc2b345d2beb1d9a1931bde0b70669568680b9bf07e254c"
+      },
+      {
+        "slate": 22,
+        "member": "Alexa_1.22.1.drx",
+        "compressed": 377428,
+        "crc32": "2e63e5ff",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "22.png",
+        "sha256": "04e29b1f2fc9356a207635836d0a8debe13050c3c2b4146c001003122466949f"
+      },
+      {
+        "slate": 23,
+        "member": "Alexa_1.23.1.drx",
+        "compressed": 387880,
+        "crc32": "a68a5924",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "23.png",
+        "sha256": "b5459eaa92e297f6a87db7e2a232bfb74b603e3807e94870eb775fdaf0376fec"
+      },
+      {
+        "slate": 24,
+        "member": "Alexa_1.24.1.drx",
+        "compressed": 379251,
+        "crc32": "989c8b23",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "24.png",
+        "sha256": "ff4991a04273390f23eaeff54109092b7f6a0c5ffc01e5e52e5b19aaace271e8"
+      },
+      {
+        "slate": 25,
+        "member": "Alexa_1.25.1.drx",
+        "compressed": 378156,
+        "crc32": "df82498c",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "25.png",
+        "sha256": "a560f6afd019c664f7daf1efdcb35d495061588e05696788aca98017b0549aec"
+      },
+      {
+        "slate": 26,
+        "member": "Alexa_1.26.1.drx",
+        "compressed": 391069,
+        "crc32": "b5746b3f",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "26.png",
+        "sha256": "d465193038e04e2ea6d03cadc291092219c3ef8a4105cd9aed775e660ac6e73c"
+      },
+      {
+        "slate": 27,
+        "member": "Alexa_1.27.1.drx",
+        "compressed": 379489,
+        "crc32": "f62246a1",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "27.png",
+        "sha256": "3ad0a2e886f2e20e65e699e1f83782b43be0aaf28258f7eac2544247a21dab0c"
+      },
+      {
+        "slate": 28,
+        "member": "Alexa_1.28.1.drx",
+        "compressed": 371690,
+        "crc32": "669b23fc",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "28.png",
+        "sha256": "7adcceb1315f62b976bc5ff5b4726906461dca14bb429de96d685fd208602ab0"
+      },
+      {
+        "slate": 29,
+        "member": "Alexa_1.29.1.drx",
+        "compressed": 358187,
+        "crc32": "7370f5c3",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "29.png",
+        "sha256": "f39fbc59ae974c93960db0d7cf4ee1644cb17b540217b9e22a61a3c55d297fb2"
+      },
+      {
+        "slate": 30,
+        "member": "Alexa_1.30.1.drx",
+        "compressed": 368165,
+        "crc32": "f5400d0b",
+        "size": [
+          576,
+          324
+        ],
+        "preview": "30.png",
+        "sha256": "dc2bb5ea0d21549e2f37563f9f9ad810c199a6ce70c57a483b891a5d6bce7901"
+      }
+    ]
+  },
+  "nfa_zip_end_sha256": "68e7364b84744a1884016db2cdfda0def5656f3e26edeaf20ebc9e22714b2027",
+  "nfa_zip_end_range": "814839905-814905440/814905441",
+  "nfa_preview_geometry": {
+    "ids": [
+      2,
+      3,
+      5,
+      8,
+      9,
+      12,
+      14,
+      15,
+      18,
+      19,
+      22,
+      24,
+      25,
+      28,
+      29
+    ],
+    "center": {
+      "left_eye": [
+        91,
+        96
+      ],
+      "right_eye": [
+        272,
+        94
+      ]
+    },
+    "window_side": 47,
+    "count": 105,
+    "both": [],
+    "one": {},
+    "strongest": {
+      "left_eye": [
+        [
+          0.3817916230440154,
+          "3-29",
+          0,
+          -1
+        ],
+        [
+          0.31110554270938046,
+          "8-9",
+          -1,
+          1
+        ],
+        [
+          0.28309109322594134,
+          "8-25",
+          0,
+          2
+        ]
+      ],
+      "right_eye": [
+        [
+          0.20512776539464536,
+          "19-22",
+          3,
+          -1
+        ],
+        [
+          0.18805070493696982,
+          "18-25",
+          3,
+          -1
+        ],
+        [
+          0.18627120941719624,
+          "8-19",
+          -3,
+          2
+        ]
+      ]
+    },
+    "scope": "preliminary compressed preview geometry, not original-image qualification"
+  }
+}
