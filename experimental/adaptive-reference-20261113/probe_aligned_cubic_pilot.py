@@ -40,13 +40,13 @@ def thumbnail_pair(target, reference):
     return [np.asarray(Image.fromarray(rgb).resize(size, Image.Resampling.BILINEAR)) for rgb in (target, reference)]
 
 
-def learn(a, b, train):
+def learn(a, b, train, *, endpoint_margin=2):
     a, b = (rgb.reshape(-1, 3).astype(np.float64) / 255 for rgb in (a, b))
     x = design(a)
     nonlinear = np.diag([sum(powers) >= 2 for powers in POWERS]).astype(float)
     weights = []
     for channel in range(3):
-        usable = train & (b[:, channel] > 2 / 255) & (b[:, channel] < 253 / 255)
+        usable = train & (b[:, channel] > endpoint_margin / 255) & (b[:, channel] < (255 - endpoint_margin) / 255)
         u = x[usable]
         delta = (b[:, channel] - a[:, channel])[usable]
         regularizer = np.sqrt(RIDGE * u.shape[0]) * nonlinear
