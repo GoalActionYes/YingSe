@@ -1,0 +1,203 @@
+{
+  "reader": "0.39.0",
+  "fixtures_commit": "22beccc075707475b038d8789d0136c009e43143",
+  "reader_wheel_sha256": "2f6f888afcd30c2303ec8d25406d3135e17900e809e7c825c50e270c6c475ce2",
+  "protocol_sha256": "6c2c6b3f12bf89847fa8be46ff28acacf3c3f50dd5f73104edcadc841534938c",
+  "ordinary_inputs_passed": false,
+  "verified_by_family": {
+    "author-choice": 0,
+    "commons": 0,
+    "repid": 0,
+    "snow": 0
+  },
+  "technical_parent_check": {
+    "aspect_ratio_discrepancy": 0,
+    "matched": true,
+    "rgb8_mae_to_current": 28.923845759364323,
+    "rgb8_mae_to_earlier": 1.0675539134943874,
+    "size": [
+      1024,
+      683
+    ]
+  },
+  "technical_preview_sha256": "c7db65c745616211f59b7e5677f3582e010a5f768f0c91016a5615ea67ec185a",
+  "technical_grade": {
+    "geometry": {
+      "earlier": [
+        {
+          "gradient_cosine": 0.9972141448024258,
+          "phase_response": 0.8857720390023518,
+          "same_coordinates": true,
+          "shape": [
+            683,
+            1024,
+            3
+          ],
+          "shift": [
+            -0.002850968023551559,
+            0.003630199044891924
+          ]
+        },
+        true
+      ],
+      "parent": [
+        {
+          "gradient_cosine": 0.9971080452389472,
+          "phase_response": 0.8860122890368779,
+          "same_coordinates": true,
+          "shape": [
+            683,
+            1024,
+            3
+          ],
+          "shift": [
+            -0.0012527769806069955,
+            0.0019157913693561568
+          ]
+        },
+        true
+      ]
+    },
+    "panel": "5ccaa9eba4c96d7cafd27d299cf3c40e6e085f60791cb43ea2ca2e18646eafca",
+    "passed": true,
+    "renders": {
+      "4383-earlier": "39df2b8f934945524089d8ab63266e6883b81bf64655d44851b28b2a533d41f9",
+      "4383-parent": "ed514051b66128843ee4287fa2d94162837874b77d9b717b2bdff624ab43576e",
+      "4639-earlier": "e2de44e35ec5aaf74fa52d20f995410580ea1d0663fac776e790370a2350e48d",
+      "4639-parent": "f14f902e11168c5fa8174644bc30f66f4ec098b2dc382d628383c4b19439e486"
+    },
+    "targets": {
+      "4383": {
+        "fits": {
+          "earlier": {
+            "accepted": true,
+            "holdout_mae": 0.9095700265373353,
+            "holdout_p95": 3,
+            "holdout_pixels": 349696
+          },
+          "parent": {
+            "accepted": true,
+            "holdout_mae": 0.7046043801854563,
+            "holdout_p95": 3,
+            "holdout_pixels": 349696
+          }
+        },
+        "rgb8_mae": {
+          "face": 0.7147048038137147,
+          "pale": 0.6712115775624925,
+          "whole": 0.6846061983583388
+        },
+        "target_sha256": "e0dfddfe36f9985fe1f182adba4abbf19b2ed0b6677c9b60d9b6d0705afc7596"
+      },
+      "4639": {
+        "fits": {
+          "earlier": {
+            "accepted": true,
+            "holdout_mae": 0.9095700265373353,
+            "holdout_p95": 3,
+            "holdout_pixels": 349696
+          },
+          "parent": {
+            "accepted": true,
+            "holdout_mae": 0.7046043801854563,
+            "holdout_p95": 3,
+            "holdout_pixels": 349696
+          }
+        },
+        "rgb8_mae": {
+          "face": 0.6050566286009681,
+          "pale": 0.06727211570803902,
+          "whole": 0.7105560302734375
+        },
+        "target_sha256": "4f9080da5306a49811a92b464633beefbffe1cb540d5a9643e0f1a4a8cf045e0"
+      }
+    }
+  },
+  "fixtures": {
+    "A": {
+      "sha256": "f999fd78bfe8a83c96e468a078830ba94485bc1bc6fd086fb94a43bd29dd0f23",
+      "technical_accepted": false,
+      "reason": "manifest_not_found",
+      "trusted_accepted": false
+    },
+    "C": {
+      "sha256": "75a8da33f6eaf1e16bf3b42cd78913b22b2e6a671fda217a508b1ba4230ce864",
+      "technical_accepted": false,
+      "reason": "no_matching_parent_and_color_edit",
+      "tamper_codes": [],
+      "trusted_accepted": false,
+      "trust_codes": [
+        "signingCredential.untrusted"
+      ]
+    },
+    "CA": {
+      "sha256": "cafc48c53e651f7ba4622d1f72783827074211e42b9634cc863ec3be3c7651b3",
+      "technical_accepted": true,
+      "tamper_codes": [],
+      "trusted_accepted": false,
+      "trust_codes": [
+        "signingCredential.untrusted"
+      ]
+    },
+    "CI": {
+      "sha256": "45c5d9fd0e590216fcff8c86ef15f44ee7b88187b9f9f69b38ebe3dc8def2e3f",
+      "technical_accepted": false,
+      "reason": "no_matching_parent_and_color_edit",
+      "tamper_codes": [],
+      "trusted_accepted": false,
+      "trust_codes": [
+        "signingCredential.untrusted"
+      ]
+    },
+    "E-dat-CA": {
+      "sha256": "dae9d121060cec4b6f27ee8acda85ad461cf75f2261d90b463319b787342d7f9",
+      "technical_accepted": false,
+      "reason": "integrity_or_trust",
+      "tamper_codes": [
+        "assertion.dataHash.mismatch"
+      ],
+      "trusted_accepted": false,
+      "trust_codes": [
+        "assertion.dataHash.mismatch",
+        "signingCredential.untrusted"
+      ]
+    },
+    "E-sig-CA": {
+      "sha256": "0d4c2774f1b7e94b9613bb952b0a76b6a178d22ac6d206d257d2af1376cbbff2",
+      "technical_accepted": false,
+      "reason": "integrity_or_trust",
+      "tamper_codes": [
+        "claimSignature.mismatch"
+      ],
+      "trusted_accepted": false,
+      "trust_codes": [
+        "claimSignature.mismatch",
+        "signingCredential.untrusted"
+      ]
+    },
+    "E-uri-CA": {
+      "sha256": "56014faf6b97532252c9bb90dcf484923a8aa7bba197e84a8555044a35e4f3a6",
+      "technical_accepted": false,
+      "reason": "integrity_or_trust",
+      "tamper_codes": [
+        "assertion.hashedURI.mismatch"
+      ],
+      "trusted_accepted": false,
+      "trust_codes": [
+        "assertion.hashedURI.mismatch",
+        "signingCredential.untrusted"
+      ]
+    }
+  },
+  "verification": {
+    "artifacts_identical": 6,
+    "frozen_jpegs_without_app11": 20,
+    "independent_png_scores": 6,
+    "report_sha256": "46e0178321f8e9fa667618e0dda956095b7495f2b59921d01e829f7e5007b289",
+    "public_fixture_bytes_including_license": 1492764
+  },
+  "wall_seconds": [
+    20.96,
+    20.93
+  ]
+}
