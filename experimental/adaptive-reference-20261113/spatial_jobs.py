@@ -9,14 +9,16 @@ from temporal_grid import TemporalGrid
 from spatial_render import finish_spatial
 
 
-def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fixed_prepared=None):
+def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fixed_prepared=None,*,original_reference=None):
     if strength==0:
         graded=rgb
         if temporal is not None:temporal.reset()
     elif fixed_prepared is not None:
         graded=fixed_prepared.apply(rgb,1)
         if temporal is not None:temporal.reset()
-    elif np.array_equal(rgb,reference):
+    elif np.array_equal(rgb,reference) or (
+        original_reference is not None and np.array_equal(rgb,original_reference)
+    ):
         graded=rgb
         if temporal is not None:temporal.reset()
     else:
@@ -68,7 +70,8 @@ class SpatialJobs(JobManager):
                 selected=self.store.get_prepared(job['mapping_id'])
                 fixed=selected if isinstance(selected,PreparedAligned) else None
                 first,_=self.store.decode(source,0);height,width=first.shape[:2]
-                reference=self.store.get_media(self.store.get_mapping_record(job['mapping_id'])['reference_id']);ref,_=self.store.decode(reference)
+                reference=self.store.get_media(self.store.get_mapping_record(job['mapping_id'])['reference_id'])
+                ref,original_ref,_=self.store.decode_reference(reference)
                 duration=source['metadata'].get('duration_seconds',0)
                 log=(directory/'ffmpeg.log').open('wb');flags=getattr(subprocess,'CREATE_NO_WINDOW',0)
                 decoder_args=[str(media.ffmpeg_path()),'-v','error','-nostdin','-i',source['path'],'-an','-vf',f'fps=30,scale={width}:{height}','-pix_fmt','rgb24','-f','rawvideo','pipe:1']
@@ -92,7 +95,8 @@ class SpatialJobs(JobManager):
                     if len(raw)!=frame_size:raise ValueError('视频解码帧不完整')
                     rgb=np.frombuffer(raw,np.uint8).reshape(height,width,3)
                     with self.store.render_lock:
-                        output=grade_video_frame(self.store.engine,rgb,ref,job['strength'],job['adjustments'],temporal,fixed)
+                        output=grade_video_frame(self.store.engine,rgb,ref,job['strength'],job['adjustments'],
+                                                 temporal,fixed,original_reference=original_ref)
                     encoder.stdin.write(output.tobytes());count+=1
                     with self.lock:
                         job['progress']=min(.99,count/max(1,duration*30))
