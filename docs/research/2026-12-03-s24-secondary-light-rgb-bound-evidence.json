@@ -1,0 +1,116 @@
+{
+  "schema": "s24-secondary-light-rgb-bound/v1",
+  "scope": "offline_known_target_and_illuminant_annotations",
+  "resolution": [
+    2000,
+    1500
+  ],
+  "source_style": 1,
+  "desired_style": 3,
+  "strength": 0.8,
+  "maximum_zone_mae_rgb8": 3,
+  "minimum_held_improvement_rgb8": 0.5,
+  "previous_results_sha256": "319b02926c72e8ad4f6d68dd377f3eb98cfece2a5bda19879171b0c286647f0d",
+  "previous_export_sha256": "0fb2fec2716a000072ed18f308a4e42fb9a255df484286dc9d36999f3b5b1b71",
+  "protocol_sha256": "47337a1e52cf5413b0f82a1a83163ef45c72d5816182fb2789ce44cec56f3d7e",
+  "verification": {
+    "matching_artifacts": 7,
+    "exact_color_channel_conditions": 1782234,
+    "held_folds_recomputed": 4,
+    "results_sha256": "87eafb70e0ede15d551218a575fd71fba752fa0493006442ab4f90b3c2d22e0c"
+  },
+  "cases": {
+    "img_0002": {
+      "verdict": "excluded",
+      "inputs_sha256": {
+        "target": "6f0c290166956fbe83aa579d58a4d8d1f415905f9ff6ed7aa1e508d81ec3bf6f",
+        "expected": "ca9c997383d85e77fc0f15ba409711df64bc93539486e53f7c1563087382d3e8",
+        "quadratic": "64d7a4a7eef55993a797f120c6796c246c836baa5e2729b9c8135bf0b0eafef7",
+        "mask": "933111032a6c6e2459e5b9c27c94caed2d17eda523b28aa96638b723ace38a44"
+      },
+      "artifacts_sha256": {
+        "global": "a113c88c71c4da6e5a9d53a0ebf8b052c15334907e112c36330febf329c886e7",
+        "regional": "de67d6d993f61a2a720293af8223926c3dc71a5fa3ee514af4a798a4d1665cbc",
+        "panel": "9f4a40c75bacc441051dc1a53952b62153ba1473e27f1e260dad5300980ed17b"
+      },
+      "shared_exact_rgb": 66337,
+      "shared_subset_coverages": [
+        0.7932726412863561,
+        0.9917250233065218
+      ],
+      "held_exact_rgb": 4604,
+      "held_equal_zone_improvement_rgb8": [
+        0.6704281855346343,
+        0.696976679229796
+      ],
+      "held_repeatable": true,
+      "global_equal_zone_lower_bound_rgb8": 4.568557975079335,
+      "mae_rgb8": {
+        "quadratic": {
+          "whole": 8.334636777777778,
+          "primary": 8.371031546285392,
+          "secondary": 8.286489805526045,
+          "neutral_proxy": 6.657766350597096
+        },
+        "global": {
+          "whole": 4.703668888888889,
+          "primary": 5.540504351924906,
+          "secondary": 3.596611598233763,
+          "neutral_proxy": 3.8606824291479005
+        },
+        "regional": {
+          "whole": 4.080811111111111,
+          "primary": 5.026571792908777,
+          "secondary": 2.829655651947682,
+          "neutral_proxy": 3.3140538704368554
+        }
+      }
+    },
+    "img_0014": {
+      "verdict": "attainable",
+      "inputs_sha256": {
+        "target": "46b79ef4d51dde22b8cc631ba3638e7cd52f00882878ed7a6076d969dcefeb2a",
+        "expected": "f17e105cb6e712507daff08327922ae9f39558508f5a24f4a70f2c13de1c7a86",
+        "quadratic": "01d2501b7936349fee1867ac7ce4ac82cdfbc457f4eb1a0f2df07298c3dc5352",
+        "mask": "41fe29d2c53abeb0cab0a026d586a4230771345b292be7fc11bcb9b5517913bf"
+      },
+      "artifacts_sha256": {
+        "global": "dbb0de0d4a7d7ab5a8fe1bbe1a9c0813fc7ac007a785740cfeeb75717c989340",
+        "regional": "32cbd85c572e5782dae2e8cc092efec5b532ff808ffdcd68b7ebb9cfbfb95093",
+        "panel": "0743b085ec39e553ac67fc471616bcac97a64096933ecbe0ec1853e62c9bd5c8"
+      },
+      "shared_exact_rgb": 12067,
+      "shared_subset_coverages": [
+        0.41729191961569345,
+        0.7930648584123615
+      ],
+      "held_exact_rgb": 672,
+      "held_equal_zone_improvement_rgb8": [
+        0.1274986783392228,
+        0.1373819646025639
+      ],
+      "held_repeatable": false,
+      "global_equal_zone_lower_bound_rgb8": 1.971906852808925,
+      "mae_rgb8": {
+        "quadratic": {
+          "whole": 5.768923444444445,
+          "primary": 5.670763746303587,
+          "secondary": 8.111899551252293,
+          "neutral_proxy": 5.018099547511312
+        },
+        "global": {
+          "whole": 2.3693303333333335,
+          "primary": 2.4040868227564753,
+          "secondary": 1.5397268828613746,
+          "neutral_proxy": 0.2209716465771829
+        },
+        "regional": {
+          "whole": 2.194488222222222,
+          "primary": 2.22916139930707,
+          "secondary": 1.3668733558812476,
+          "neutral_proxy": 0.2208448990455911
+        }
+      }
+    }
+  }
+}
