@@ -97,7 +97,7 @@ def _video_precision(stream):
 def _image_working_rgb(image):
     rgb = image.convert('RGB')
     embedded = image.info.get('icc_profile')
-    if not embedded or image.mode not in ('RGB', 'RGBA', 'RGBX', 'P', 'PA', 'CMYK'):
+    if not embedded or image.mode not in ('RGB', 'RGBA', 'RGBX', 'P', 'PA', 'CMYK', 'L', 'LA'):
         return rgb
     try:
         from PIL import ImageCms
@@ -105,8 +105,13 @@ def _image_working_rgb(image):
         return rgb
     try:
         source = ImageCms.ImageCmsProfile(BytesIO(embedded))
-        color_input = image if image.mode == 'CMYK' else rgb
-        if source.profile.xcolor_space.strip() != color_input.mode:
+        if image.mode in ('L', 'LA'):
+            color_input = image.getchannel('L') if image.mode == 'LA' else image
+            expected_space = 'GRAY'
+        else:
+            color_input = image if image.mode == 'CMYK' else rgb
+            expected_space = color_input.mode
+        if source.profile.xcolor_space.strip() != expected_space:
             return rgb
         return ImageCms.profileToProfile(
             color_input, source, ImageCms.createProfile('sRGB'),
@@ -141,7 +146,7 @@ def probe_media(path) -> dict:
             with Image.open(path) as check:check.verify()
             return dict(kind='image',width=width,height=height,duration_seconds=None,
                         has_audio=False,exif_orientation=orientation,
-                        color_management='Usable embedded RGB or CMYK ICC to sRGB; otherwise Pillow RGB')
+                        color_management='Usable embedded RGB, CMYK or gray ICC to sRGB; otherwise Pillow RGB')
     except UnsupportedImageError:raise
     except (OSError,ValueError,Image.DecompressionBombError):pass
     _,_,log=_run(['-i',path])

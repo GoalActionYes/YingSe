@@ -4,6 +4,7 @@ import http.client
 import io
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -170,14 +171,76 @@ class HttpTests(unittest.TestCase):
             exported.append(result)
         np.testing.assert_array_equal(exported[0], exported[1])
 
+    def test_gray_icc_matches_colorimetric_srgb_in_preview_and_export(self):
+        # CC0 Compact ICC Profiles, sGrey-v2-nano, blob 0e9edfd403182dd3ca815935cc85f33ec5dbd746.
+        # Use a linear gray curve so treating the codes as already sRGB fails clearly.
+        profile = bytearray(base64.b64decode(
+            'AAABImxjbXMCEAAAbW50ckdSQVlYWVogB+IAAwAUAAkADgAdYWNzcE1TRlQA'
+            'AAAAc2F3c2N0cmwAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y1oYW5kDpwPgWaR'
+            'lx9g1IajPUb7XAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEZGVz'
+            'YwAAALQAAABfd3RwdAAAANAAAAAUa1RSQwAAAOQAAAA0Y3BydAAAARgAAAAK'
+            'ZGVzYwAAAAAAAAAFbkdyeQAAAAAAAAAAAAAAAFhZWiAAAAAAAADzVAABAAAA'
+            'ARbJY3VydgAAAAAAAAAUAAABBwK1BWsJNg5QFLEcgCXIMKE9GUtAWyds24Br'
+            'leOtUMbC4jH//3RleHQAAAAAMAA='))
+        tag = 132 + 2 * 12
+        signature, offset, _ = struct.unpack_from('>4sII', profile, tag)
+        self.assertEqual(signature, b'kTRC')
+        self.assertEqual(profile[offset:offset + 4], b'curv')
+        struct.pack_into('>I', profile, tag + 8, 14)
+        struct.pack_into('>IH', profile, offset + 8, 1, 256)
+        profile[84:100] = bytes(16)
+        profile = bytes(profile)
+
+        gray = Image.fromarray(np.tile(np.arange(0, 256, 8, dtype=np.uint8), (24, 1)))
+        expected = np.asarray(ImageCms.profileToProfile(
+            gray, ImageCms.ImageCmsProfile(io.BytesIO(profile)), ImageCms.createProfile('sRGB'),
+            renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC, outputMode='RGB',
+        ))
+        self.assertEqual(int(expected[0, 16, 0]), 188)
+        neutral = self.upload(self.encode(expected), 'gray-transformed-srgb.png')
+        with_alpha = gray.convert('LA')
+        with_alpha.putalpha(Image.fromarray(np.flip(np.asarray(gray), axis=1).copy()))
+
+        def pixels(data_url):
+            return np.array(Image.open(io.BytesIO(base64.b64decode(data_url.split(',')[1]))))
+
+        def render(target, reference):
+            analysis = self.post('/api/analyze', dict(target_id=target['id'], reference_id=reference['id']))
+            params = dict(mapping_id=analysis['mapping_id'], strength=.8)
+            preview = self.post('/api/preview', params)
+            job = self.post('/api/export', dict(params, media_id=target['id'], kind='png'), 202)
+            done = self.wait(job['id'])
+            self.assertEqual(done['status'], 'done', done)
+            status, _, raw = self.request('GET', done['result_url'])
+            self.assertEqual(status, 200)
+            result = np.array(Image.open(io.BytesIO(raw)))
+            np.testing.assert_array_equal(result, pixels(preview['after']))
+            return result
+
+        gray_target = render(neutral, self.reference)
+        gray_reference = render(self.target, neutral)
+        for image in (gray, with_alpha):
+            with self.subTest(mode=image.mode):
+                stream = io.BytesIO()
+                image.save(stream, format='PNG', icc_profile=profile)
+                tagged = self.upload(stream.getvalue(), f'linear-gray-{image.mode}.png')
+                frame = self.post('/api/frame', dict(media_id=tagged['id']))
+                np.testing.assert_array_equal(pixels(frame['image']), expected)
+                np.testing.assert_array_equal(render(tagged, self.reference), gray_target)
+                np.testing.assert_array_equal(render(self.target, tagged), gray_reference)
+
     def test_unusable_image_profile_retains_legacy_pixels(self):
-        for profile in (b'invalid ICC bytes', ImageCms.ImageCmsProfile(ImageCms.createProfile('LAB')).tobytes()):
-            stream = io.BytesIO()
-            Image.fromarray(self.rgb).save(stream, format='PNG', icc_profile=profile)
-            record = self.upload(stream.getvalue(), 'unusable-profile.png')
-            original = self.post('/api/frame', dict(media_id=record['id']))
-            raw = base64.b64decode(original['image'].split(',')[1])
-            np.testing.assert_array_equal(np.array(Image.open(io.BytesIO(raw))), self.rgb)
+        color = Image.fromarray(self.rgb)
+        for image, incompatible in ((color, 'LAB'), (color.convert('L'), 'sRGB')):
+            wrong = ImageCms.ImageCmsProfile(ImageCms.createProfile(incompatible)).tobytes()
+            for profile in (None, b'invalid ICC bytes', wrong):
+                with self.subTest(mode=image.mode, profile=profile is not None):
+                    stream = io.BytesIO()
+                    image.save(stream, format='PNG', icc_profile=profile)
+                    record = self.upload(stream.getvalue(), 'unusable-profile.png')
+                    original = self.post('/api/frame', dict(media_id=record['id']))
+                    raw = base64.b64decode(original['image'].split(',')[1])
+                    np.testing.assert_array_equal(np.array(Image.open(io.BytesIO(raw))), image.convert('RGB'))
 
     def test_project_restore_validates_owned_mapping_across_restart(self):
         # UI's serialized writer can finish an older snapshot before submitting

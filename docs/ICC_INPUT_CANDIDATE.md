@@ -32,3 +32,19 @@ node --test tests/reference_color/test_ui.cjs
 1. 从本分支启动源码时，按源码启动说明安装依赖和准备 FFmpeg，并给候选指定单独的数据目录。
 2. 使用本机便携包时，解压到单独目录，运行 `ReferenceColor.exe`。已核验 ZIP 的 SHA-256 为 `fd5f8346ab3c6a4ead340d7d1540291931f75950a011f527378103bc131bbb04`。
 3. 回到稳定版时，在候选目录运行 `ReferenceColor.exe --stop` 或停止源码服务，再从原 1.3 目录启动。两版分别使用自己的数据目录。 [稳定版源码](https://github.com/GoalActionYes/YingSe/tree/feature/adjustment-history-20261107)
+
+## 灰度 ICC 输入修复
+
+2026-12-03。候选提交 `4f3a732` 会跳过灰度图的 ICC。用带线性灰度配置的测试图通过正常上传接口复现，灰阶码值 128 被当成 sRGB 的 128 显示，按配置转换应为 188。现在让 8 位灰度和灰度加透明度图片的灰度通道先依嵌入 ICC 转入 sRGB，再用于预览、参考分析和导出。无配置、配置损坏或通道类型不匹配时仍走原兼容路径，透明度沿用现有 RGB 输出语义。[Pillow 色彩管理接口](https://pillow.readthedocs.io/en/stable/reference/ImageCms.html#PIL.ImageCms.profileToProfile)
+
+用已有开发人像制作等色的线性灰度 PNG 和 sRGB PNG。两种编码分别作为参考或目标，使用同一对内容、768 × 512 输入、80% 强度、默认手动设置。下表是两种输入编码所得结果之间的平均绝对差，单位为 8 位 RGB 码值。
+
+| 通过正常接口比较的位置 | 修复前 | 修复后 |
+| --- | ---: | ---: |
+| 原图预览 | 47.28 | 0 |
+| 灰度图作参考，彩色目标导出 PNG | 13.69 | 0 |
+| 灰度图作目标，彩色参考导出 PNG | 52.95 | 0 |
+
+这些测试图特意使用线性灰度，数值反映这批输入的编码差异。修复后，PNG 导出逐像素匹配预览。同一带音轨的合成片段分别以两种编码为参考，实际导出的 48 帧（160 × 90，24 fps）和解码音频逐值相同。这条视频仅核对参考色彩配置的端到端行为。源图、视频及完整对照保存在本机。
+
+验证了源码 Python 81 项与浏览器逻辑 14 项。回归覆盖灰度在参考和目标两侧、预览与 PNG 对应、无效配置、旧工程缓存及现有导出。灰度测试使用 [CC0 灰度配置](https://github.com/saucecontrol/Compact-ICC-Profiles/blob/bdd84663061bc4ae95ca70decff54f581e27f702/profiles/sGrey-v2-nano.icc) 制作固定线性曲线。用本节上方的源码命令复跑，体验本修订也从源码启动。上文便携包的 SHA-256 对应此前的候选构建。
