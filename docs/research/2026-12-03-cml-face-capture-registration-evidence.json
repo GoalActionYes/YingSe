@@ -1,0 +1,463 @@
+{
+  "capture_source": "https://cinematography.net/2024-LMU-tests/",
+  "setup": "https://cinematography.net/2024-LMU-tests/clTestSetup.html",
+  "script_sha256": "1e6bb84b0c2e7a48b90a57a6c869e86ac97fd9e4bc84faec4000e5c97eab2eb5",
+  "diagnostic": {
+    "landmarks": "25e5de04c431f54730a145a97f0f266fbc92ad421fbc030724967bd2f659bdea",
+    "holdout_max_px": 3.0,
+    "images": {
+      "cineo": "3d513f65d7fa76197a233d5144e00ca302556f9365da658862a7cadf29120e45",
+      "vortex": "ab6357885cd51724256dc2658280c252b61806c3d9c5f37842fcbcbdfdc8cfa3"
+    },
+    "author": "7bf3a89bbed2573b93baa87e99b5834a6292c57cd7a2183af7bf4405c4e50820",
+    "cases": {
+      "portrait_a": {
+        "author_same_frame": {
+          "affine": [
+            [
+              0.9999999999999982,
+              1.7763568394002505E-15,
+              1.0231815394945443E-12
+            ],
+            [
+              -1.7763568394002505E-15,
+              0.9999999999999982,
+              1.6484591469634324E-12
+            ]
+          ],
+          "errors": {
+            "nose_left": 1.6077746776921858E-13,
+            "nose_right": 1.8198773652309366E-13,
+            "mouth_left": 2.5421149729252077E-13,
+            "mouth_right": 2.0495186137532011E-13
+          },
+          "cheeks": {
+            "portrait_a_left": {
+              "box": [
+                694,
+                216,
+                716,
+                239
+              ],
+              "original": {
+                "passed": true,
+                "zero": 0.9499478371545422,
+                "peak": 0.9499478371545422,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              },
+              "aligned": {
+                "passed": true,
+                "zero": 0.9492984998394884,
+                "peak": 0.9492984998394884,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              }
+            },
+            "portrait_a_right": {
+              "box": [
+                784,
+                217,
+                805,
+                240
+              ],
+              "original": {
+                "passed": true,
+                "zero": 0.8239781987540421,
+                "peak": 0.8239781987540421,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              },
+              "aligned": {
+                "passed": true,
+                "zero": 0.8065194718580342,
+                "peak": 0.8065194718580342,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              }
+            }
+          },
+          "admitted": true,
+          "aligned_sha256": "fb53bfeedda2ec5fb719075b61500a2e1289f71a70beb13ae1879ec3490c9f45"
+        },
+        "known_movement": {
+          "affine": [
+            [
+              0.9877565043570643,
+              0.019520879532734625,
+              -8.4213074304281
+            ],
+            [
+              -0.019520879532734625,
+              0.9877565043570643,
+              23.881844020352872
+            ]
+          ],
+          "errors": {
+            "nose_left": 5.691442878088761E-13,
+            "nose_right": 4.963638160851638E-13,
+            "mouth_left": 1.0294781007061621E-12,
+            "mouth_right": 9.165725883006586E-13
+          },
+          "cheeks": {
+            "portrait_a_left": {
+              "box": [
+                694,
+                216,
+                716,
+                239
+              ],
+              "original": {
+                "passed": false,
+                "zero": 0.33990560021453775,
+                "peak": 0.4922354349321948,
+                "dy": -3,
+                "dx": 1,
+                "peak_gain": 0.15232983471765704
+              },
+              "aligned": {
+                "passed": true,
+                "zero": 0.9423493218900986,
+                "peak": 0.9423493218900986,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              }
+            },
+            "portrait_a_right": {
+              "box": [
+                784,
+                217,
+                805,
+                240
+              ],
+              "original": {
+                "passed": false,
+                "zero": -0.20229972915488154,
+                "peak": -0.012505710975347603,
+                "dy": 3,
+                "dx": -3,
+                "peak_gain": 0.18979401817953392
+              },
+              "aligned": {
+                "passed": true,
+                "zero": 0.8249338401210312,
+                "peak": 0.8249338401210312,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              }
+            }
+          },
+          "admitted": true,
+          "aligned_sha256": "573fb30c99307e01476dbf141e8b46c6a9face55f56ab547d1160202e8e59620"
+        },
+        "cross_capture": {
+          "affine": [
+            [
+              1.0285599356395818,
+              -0.01689460981495472,
+              -28.097747385360094
+            ],
+            [
+              0.01689460981495472,
+              1.0285599356395818,
+              -44.514682220427545
+            ]
+          ],
+          "errors": {
+            "nose_left": 1.4338116709600504,
+            "nose_right": 2.920780340334737,
+            "mouth_left": 1.3346466096401666,
+            "mouth_right": 3.7522175695443196
+          },
+          "cheeks": {
+            "portrait_a_left": {
+              "box": [
+                694,
+                216,
+                716,
+                239
+              ],
+              "original": {
+                "passed": false,
+                "zero": -0.17249517363591718,
+                "peak": 0.2722481891345771,
+                "dy": 3,
+                "dx": -3,
+                "peak_gain": 0.4447433627704943
+              },
+              "aligned": {
+                "passed": false,
+                "zero": 0.7269584388787231,
+                "peak": 0.8247672749506852,
+                "dy": 1,
+                "dx": -2,
+                "peak_gain": 0.09780883607196211
+              }
+            },
+            "portrait_a_right": {
+              "box": [
+                784,
+                217,
+                805,
+                240
+              ],
+              "original": {
+                "passed": false,
+                "zero": 0.038090711563737153,
+                "peak": 0.3153195960321832,
+                "dy": 1,
+                "dx": 2,
+                "peak_gain": 0.277228884468446
+              },
+              "aligned": {
+                "passed": false,
+                "zero": 0.233225717840598,
+                "peak": 0.4089604586809733,
+                "dy": 0,
+                "dx": 2,
+                "peak_gain": 0.1757347408403753
+              }
+            }
+          },
+          "admitted": false,
+          "aligned_sha256": "b065a8557ded2dee2a75298d8985067b8453e5dfadc125457cfd6578de184239"
+        }
+      },
+      "portrait_b": {
+        "author_same_frame": {
+          "affine": [
+            [
+              0.9999999999999943,
+              -0.0,
+              7.503331289626658E-12
+            ],
+            [
+              0.0,
+              0.9999999999999943,
+              1.4779288903810084E-12
+            ]
+          ],
+          "errors": {
+            "nose_left": 2.5421149729252077E-13,
+            "nose_right": 1.1368683772161603E-13,
+            "mouth_left": 3.639754730461873E-13,
+            "mouth_right": 2.8421709430404007E-13
+          },
+          "cheeks": {
+            "portrait_b_left": {
+              "box": [
+                1232,
+                269,
+                1258,
+                295
+              ],
+              "original": {
+                "passed": true,
+                "zero": 0.9344913625745891,
+                "peak": 0.9344913625745891,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              },
+              "aligned": {
+                "passed": true,
+                "zero": 0.9323184690983671,
+                "peak": 0.9323184690983671,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              }
+            },
+            "portrait_b_right": {
+              "box": [
+                1339,
+                267,
+                1358,
+                287
+              ],
+              "original": {
+                "passed": true,
+                "zero": 0.8320621745753277,
+                "peak": 0.8320621745753277,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              },
+              "aligned": {
+                "passed": true,
+                "zero": 0.7977135523421209,
+                "peak": 0.7977135523421209,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              }
+            }
+          },
+          "admitted": true,
+          "aligned_sha256": "d949e0dd417e551c8db821fcd8efd280071b78d71c5b5f61f501e417b00d168d"
+        },
+        "known_movement": {
+          "affine": [
+            [
+              0.9877565043570151,
+              0.019520879532592517,
+              -8.421307430329307
+            ],
+            [
+              -0.019520879532592517,
+              0.9877565043570151,
+              23.881844020169694
+            ]
+          ],
+          "errors": {
+            "nose_left": 6.380911137789189E-12,
+            "nose_right": 6.664269675719047E-12,
+            "mouth_left": 1.1506545823867777E-11,
+            "mouth_right": 1.2654014067258127E-11
+          },
+          "cheeks": {
+            "portrait_b_left": {
+              "box": [
+                1232,
+                269,
+                1258,
+                295
+              ],
+              "original": {
+                "passed": false,
+                "zero": -0.06495044337385587,
+                "peak": 0.23905042090971768,
+                "dy": -3,
+                "dx": 2,
+                "peak_gain": 0.30400086428357354
+              },
+              "aligned": {
+                "passed": true,
+                "zero": 0.9297273140948196,
+                "peak": 0.9297273140948196,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              }
+            },
+            "portrait_b_right": {
+              "box": [
+                1339,
+                267,
+                1358,
+                287
+              ],
+              "original": {
+                "passed": false,
+                "zero": 0.20022973210877706,
+                "peak": 0.20665691357156185,
+                "dy": -1,
+                "dx": 0,
+                "peak_gain": 0.006427181462784787
+              },
+              "aligned": {
+                "passed": true,
+                "zero": 0.7725946692174827,
+                "peak": 0.7725946692174827,
+                "dy": 0,
+                "dx": 0,
+                "peak_gain": 0.0
+              }
+            }
+          },
+          "admitted": true,
+          "aligned_sha256": "2d5712fafd0742b8a1c216d3af10129df1e6ad0a925eb671b473ed92f686d577"
+        },
+        "cross_capture": {
+          "affine": [
+            [
+              1.0100074617039045,
+              0.02690602642321238,
+              -26.576965281134107
+            ],
+            [
+              -0.02690602642321238,
+              1.0100074617039045,
+              58.80042136681064
+            ]
+          ],
+          "errors": {
+            "nose_left": 0.7482919329909538,
+            "nose_right": 1.5192182054394594,
+            "mouth_left": 2.130307473014907,
+            "mouth_right": 7.150681888457657
+          },
+          "cheeks": {
+            "portrait_b_left": {
+              "box": [
+                1232,
+                269,
+                1258,
+                295
+              ],
+              "original": {
+                "passed": false,
+                "zero": 0.17277685847734733,
+                "peak": 0.30606462902277065,
+                "dy": 2,
+                "dx": -3,
+                "peak_gain": 0.13328777054542332
+              },
+              "aligned": {
+                "passed": false,
+                "zero": 0.14492785564914115,
+                "peak": 0.5742870834892333,
+                "dy": -2,
+                "dx": 3,
+                "peak_gain": 0.4293592278400922
+              }
+            },
+            "portrait_b_right": {
+              "box": [
+                1339,
+                267,
+                1358,
+                287
+              ],
+              "original": {
+                "passed": false,
+                "zero": 0.10977464540473358,
+                "peak": 0.14160031205739482,
+                "dy": 1,
+                "dx": -1,
+                "peak_gain": 0.03182566665266123
+              },
+              "aligned": {
+                "passed": false,
+                "zero": 0.12076149498396747,
+                "peak": 0.377277374440653,
+                "dy": -3,
+                "dx": 1,
+                "peak_gain": 0.2565158794566855
+              }
+            }
+          },
+          "admitted": false,
+          "aligned_sha256": "67357b44bfb85ae602383a5bd450acd2ef726c22fad5d7d08f69a4fd10705812"
+        }
+      }
+    }
+  },
+  "verified_files": 7,
+  "heldout_rechecks": 8,
+  "source_access": {
+    "nfa_index": "https://cinematography.net/LED-Camera/Alexa-Studio-V-LEDs-2020.html",
+    "nfa_download_route_http_status": 404,
+    "pixel_cube": "https://yufanzhang82.github.io/PixelCube/",
+    "flashrelight_samples": "https://github.com/vivoCameraResearch/FlashRelight/blob/main/assets/samples.json",
+    "nfa_embed_http_status": 401
+  },
+  "landmark_line_endings": "LF-normalized digest; verified on distinct LF and CRLF input copies",
+  "script_hash_line_endings": "LF"
+}
