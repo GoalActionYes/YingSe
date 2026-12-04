@@ -12,6 +12,8 @@
 
 仅在验证工作台关闭时序平滑再导出，未遮侧 MAE 仍为 8.099–8.619，12 帧全部超线。关闭平滑后，硬切后和遮挡解除后的编码前输出与单片对应帧逐像素一致。说明这次遮挡期间的串扰已随当前帧重新计算网格发生，减少时间记忆不足以消除它。后续若尝试修正，需要使用可观测的遮挡线索，同时用真实切镜和光照变化做回归。这次遮挡由程序置入，底片有人物运动，未进行泛化的真实遮挡或自然度验收。
 
+补充核验（2026-12-04）。旧报告的课程片段及人物片实际取自同一段实拍视频。拼接前 30 帧与干净片最初 30 帧逐帧相同，之后 90 帧与完整干净片逐帧相同。该边界是同一素材回跳，原报告的误差和重置观测保留。 [原尺寸逐帧哈希复核](2026-12-04-ffmpeg-default-cut.md)
+
 ## 复现
 
 使用已有视觉环境，将仓库根目录设为 `PYTHONPATH`、`OPENBLAS_NUM_THREADS=2`，运行 `python experimental/adaptive-reference-20261113/probe_spatial_video_history.py outputs <新输出目录>`，另以 `--without-temporal` 运行归因对照。普通两遍的原报告与对应成片帧哈希相同。九个实际 MP4 分别解码检查，单片和遮挡臂各为 90 帧，硬切臂为 120 帧，均为 30 fps。用落盘图独立复算各帧读数，核对无损素材的对应像素。两次普通报告 SHA256 为 `4db8f242bcb3cbf383ba1d7560474368431a6bf51b1f1241b8eab33e02b2343e`，关闭平滑报告为 `5ccb44c3a03711f45fc2be91ac64d2e098eb396a46346bc14936c20b1fc5ef98`。产品代码和模型未改动，视频保留本机。[本机成片](../../outputs/adaptive-reference-20261113/spatial-video-history-v1) · [复现脚本](../../experimental/adaptive-reference-20261113/probe_spatial_video_history.py)
