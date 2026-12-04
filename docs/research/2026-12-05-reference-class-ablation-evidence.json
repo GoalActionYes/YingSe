@@ -1,0 +1,1159 @@
+{
+  "audit": {
+    "ablations": 38,
+    "comparisons": 8,
+    "exports": 60,
+    "fallback_states": 0,
+    "files_checked": 116,
+    "identical_files": 110,
+    "result_sha256": "08558ca97c13ddd2bbfaaff3c61d874377e821e162dae85c35f5142efaa0a727",
+    "reverse_result_sha256": "50bac3f8c3b650c324cddc3c8792b9ffbc772652af6a0ade37b6dea3b21ec60c",
+    "same": 8,
+    "scores": 24,
+    "workbench_tests_passed": 4
+  },
+  "budget_seconds": 240,
+  "cases": {
+    "film/01-from-02": {
+      "added": {
+        "class_effect": [
+          "screen_left/off/warm",
+          "screen_right/off/warm",
+          "whole/off/cold"
+        ],
+        "same_regions": []
+      },
+      "lost": {
+        "class_effect": [
+          "cheek_left/style_mae/cold",
+          "cheek_right/style/cold",
+          "cheek_right/style_mae/cold",
+          "cheek_right/style_projection/cold",
+          "screen_left/style/warm",
+          "screen_left/style_mae/warm",
+          "screen_left/style_projection/warm",
+          "screen_right/style_mae/warm"
+        ],
+        "same_regions": [
+          "screen_right/style_mae/warm"
+        ]
+      },
+      "passed": {
+        "13": false,
+        "class_effect": false,
+        "same_regions": false
+      },
+      "same_sha256": "5833ffa5e8ab7b00e5360e341d29fd51239e5f55aa20f7cbfcdedd45c24b6ba2",
+      "scores": {},
+      "states": {
+        "cold-off": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "04fae2d54f81f419824a088dde2954ec29260fd4dd7fcd78b17e7a3cbb64531b",
+          "fresh_sha256": "04fae2d54f81f419824a088dde2954ec29260fd4dd7fcd78b17e7a3cbb64531b",
+          "output_sha256": {
+            "class_effect": "40490557ef843d81f88931ac08f0f530331b06e0fac976d81bbccccbecbbb2e1",
+            "same_regions": "f73108e650aa3ce3a8383279d4d0dc1360ebbf581daf35d5163c262667718e8c"
+          },
+          "reference_sha256": "98a7dad504d33cb96e9e11361f306957e653685bd8e539288f5d49af50ea782d",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "9600e5fb59efc10013904e63e6492f8c85eff7f645e16d24663b1c397a9979ba",
+              "reference_support": 0.7763585960410557,
+              "target_support": 0.6659698038856305,
+              "whole_effect_mae": 1.6124496459960938
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "867d7595a7a7219cf4b9d6a952aa20b4e54d8a4c5a9b70e9c2987936c6cb3575",
+              "reference_support": 0.21553106671554254,
+              "target_support": 0.30475623167155425,
+              "whole_effect_mae": 4.614198472764757
+            }
+          ]
+        },
+        "cold-on": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "db487d6c49814c75649691cb0d0164e68a6d52e968a1df77cb97c4551bc13204",
+          "fresh_sha256": "db487d6c49814c75649691cb0d0164e68a6d52e968a1df77cb97c4551bc13204",
+          "output_sha256": {
+            "class_effect": "e2e7ed0ffe5a8dfc84ef4a6cd5f69b87dd0cd35bbca77a5bf736c95b4186c1d0",
+            "same_regions": "6da2693785969f38bd6a8810565c682d4519d7e5901eef9ea0a06282d648a2d1"
+          },
+          "reference_sha256": "eea5be65e1bbb866aa0224a539a05890be251d5a4ab71d5297ba3f834db269cc",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "a49b730ed75f696df73f735ba30757daea24089dee1c510bb40a91cb2168d655",
+              "reference_support": 0.7763757789589443,
+              "target_support": 0.6659698038856305,
+              "whole_effect_mae": 2.441336737738715
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "0fa6f0e5353f08255411fef5a61cabf580cc3f22abde1af2ae6b80ce0b8a1114",
+              "reference_support": 0.21533632697947214,
+              "target_support": 0.30475623167155425,
+              "whole_effect_mae": 4.610563490125868
+            }
+          ]
+        },
+        "warm-off": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "49a3322468f207f7b3b31d6b31c30da1496324e43bb90f0e65871b8ba29a20f5",
+          "fresh_sha256": "49a3322468f207f7b3b31d6b31c30da1496324e43bb90f0e65871b8ba29a20f5",
+          "output_sha256": {
+            "class_effect": "174017961c4b9c40210295f5b9bf3a8d42938b3df28932d93819e4ae369aeec1",
+            "same_regions": "600688ef3cc9b633e8ebe7b25c19a92c993094232904d72bf9aefff0dd57fc36"
+          },
+          "reference_sha256": "aad44854c04e674db249ae009af44f17524595189fc1dae3435df89ec5eb0b6e",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "22a98243059969a72f30c934c1088da7a4f82001a1c37cc1632ce1a37b16dd92",
+              "reference_support": 0.7791823222140762,
+              "target_support": 0.6659698038856305,
+              "whole_effect_mae": 2.27183108859592
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "7ba0340e5a5a6963712f1f63c239792861c7510a44171b07584317bf2e31ebd2",
+              "reference_support": 0.21329155975073313,
+              "target_support": 0.30475623167155425,
+              "whole_effect_mae": 7.344607883029514
+            }
+          ]
+        },
+        "warm-on": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "1289a0621b227e5a5bd3b4992766d28d2636072acb438959c1894cd1a14951c8",
+          "fresh_sha256": "1289a0621b227e5a5bd3b4992766d28d2636072acb438959c1894cd1a14951c8",
+          "output_sha256": {
+            "class_effect": "1faedb5fe2872f2bafdf89cddfb0ff8f196b4225c0003bd0a2a4ead7fdc32543",
+            "same_regions": "84b4497c28520da9f060c50ff68ecea4d3ae9b4ee4c062188eda483294fa9fd1"
+          },
+          "reference_sha256": "0001f2e3edca12501f3bc9012fdb4a9a2b7a4e14d36b6c85796b3fee4898260c",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "2ebe2c929fe098e5e8a37b69483663c4a238fef33bb8447d82befe3d7ee2fe21",
+              "reference_support": 0.7790906799853372,
+              "target_support": 0.6659698038856305,
+              "whole_effect_mae": 6.5949961344401045
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "bd660f0aabfc98df8bc0e4b22f4ac9403486dae97006f0d814b1d38db14fc32a",
+              "reference_support": 0.21286198680351906,
+              "target_support": 0.30475623167155425,
+              "whole_effect_mae": 3.9764700995551214
+            }
+          ]
+        }
+      }
+    },
+    "neg/mit-2": {
+      "added": {
+        "class_effect": [
+          "gray_probe/absolute/cold-off",
+          "gray_probe/absolute/cold-on",
+          "gray_probe/absolute/warm-off",
+          "gray_probe/absolute/warm-on",
+          "gray_probe/joint",
+          "gray_probe/lamp/off",
+          "outside/absolute/cold-off",
+          "outside/absolute/cold-on",
+          "outside/absolute/warm-off",
+          "outside/absolute/warm-on",
+          "outside/joint",
+          "outside/lamp/off",
+          "outside/lamp/on"
+        ],
+        "same_regions": [
+          "gray_probe/absolute/cold-off",
+          "gray_probe/absolute/cold-on",
+          "gray_probe/absolute/warm-off",
+          "gray_probe/absolute/warm-on",
+          "gray_probe/joint",
+          "gray_probe/lamp/off",
+          "outside/absolute/cold-off",
+          "outside/absolute/cold-on",
+          "outside/absolute/warm-off",
+          "outside/absolute/warm-on",
+          "outside/joint",
+          "outside/lamp/off",
+          "outside/lamp/on"
+        ]
+      },
+      "lost": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "passed": {
+        "13": false,
+        "class_effect": false,
+        "same_regions": false
+      },
+      "same_sha256": "540b06eb81d9aa336a849689bac5e69bcc4385afd855b1f98e78e039c1d549f4",
+      "scores": {},
+      "states": {
+        "cold-off": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "11fd5d7117e0b878c9a1c83dac25013522f3a6f88df6f563f9709a441a1a8d43",
+          "fresh_sha256": "11fd5d7117e0b878c9a1c83dac25013522f3a6f88df6f563f9709a441a1a8d43",
+          "output_sha256": {
+            "class_effect": "f24ad7551406b323ccd7a98c96d2f57fb15c8bdaa45af555fcd07a1a7fc60180",
+            "same_regions": "38f6d28471609a37518c8dbc47af073f35ce4ca4587774853dccd8a2fac16a7a"
+          },
+          "reference_sha256": "d50f4d5b767d0f3ad5200cd3054852a4a926632f63856ce5ffd74f9b007f8e83",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "7241fd965ebbde45c1e6e8a574a36637a8ee8525160f1eba3d3ad8cd392ca906",
+              "reference_support": 0.7729634959795322,
+              "target_support": 0.2025178702346041,
+              "whole_effect_mae": 6.078638444444445
+            }
+          ]
+        },
+        "cold-on": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "4c63bd140c5b30e5bb6f70027b29f7567987584b9d88e8baf12e887120306e16",
+          "fresh_sha256": "4c63bd140c5b30e5bb6f70027b29f7567987584b9d88e8baf12e887120306e16",
+          "output_sha256": {
+            "class_effect": "c6919339d3febf7955c2380311cc1aa6dab9d0bc967ff6a6eb88be0481c1e92f",
+            "same_regions": "8175724fd8d28768f93737c7b837b0435c5843afbcb976f1949d2a6bd0589612"
+          },
+          "reference_sha256": "5974442d5bd49aac32a0385decc7dda3ef8fe82563d9f24e0bbcb144f0ef8c27",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "302fbc8036668e368c05a4749eb4d8ccfbb36504f0037c349e84f28fa60189be",
+              "reference_support": 0.7727122167397661,
+              "target_support": 0.2025178702346041,
+              "whole_effect_mae": 5.761594
+            }
+          ]
+        },
+        "warm-off": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "8a64cec5a52d05c7d2787d6258bba99ffe17ab22e825ce10bb585702b8f9a717",
+          "fresh_sha256": "8a64cec5a52d05c7d2787d6258bba99ffe17ab22e825ce10bb585702b8f9a717",
+          "output_sha256": {
+            "class_effect": "287ebd0bdc722ae310d2cb080f714a353fdf5c185f151a052eb38646ce3f1a67",
+            "same_regions": "518cfc4caa782242686a6107c44a6ce2200b048cf332febe26d240e43d096a42"
+          },
+          "reference_sha256": "ad9c755f26c4d54d196afa6f413cba4b34a70d5f1baff39a8f31c4c7cd6a9e20",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "dfa92d58430e5d9f82fe362e0b968048038f8f423f04063d95581d5cfb1944c3",
+              "reference_support": 0.7755676626461988,
+              "target_support": 0.2025178702346041,
+              "whole_effect_mae": 5.1208044444444445
+            }
+          ]
+        },
+        "warm-on": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "ba826e23c7005f9e080c84712815dd139d69ac83796227f5e671df38019b8ffb",
+          "fresh_sha256": "ba826e23c7005f9e080c84712815dd139d69ac83796227f5e671df38019b8ffb",
+          "output_sha256": {
+            "class_effect": "3c4ba1740b27867d84501e22b71049b45d2aa297f9dff7bbaeba82a8f5d96b0c",
+            "same_regions": "4bd89a67e3a6b860f641f23a8625cf494cf0b0f0f78420965ada10942ea377e9"
+          },
+          "reference_sha256": "bbe38c49c40fe07e12142834f43a30dc392545207c3c5becc534f0efc0f28ba1",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "7cfb8736d6662f9fd571d53027b53bae4b4922633498d581747183fef1c4b0d0",
+              "reference_support": 0.7751564784356725,
+              "target_support": 0.2025178702346041,
+              "whole_effect_mae": 5.48374
+            }
+          ]
+        }
+      }
+    },
+    "public/buildings": {
+      "added": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "lost": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "passed": {
+        "13": false,
+        "class_effect": false,
+        "same_regions": false
+      },
+      "same_sha256": "29f390f0bb44f0bc17fd6a1b91d14068f03c9142b9826fc6f6184d70044c1e92",
+      "scores": {
+        "13": {
+          "edit_directions": {
+            "bluer_than_red": -0.22321428571428648,
+            "brighter": -3.007273214285714
+          },
+          "effect": false,
+          "preservation": false,
+          "protected_mae": {
+            "skin": 10.98611111111111,
+            "white_shoe": 7.157407407407407
+          }
+        },
+        "class_effect": {
+          "edit_directions": {
+            "bluer_than_red": 0.0,
+            "brighter": 0.0
+          },
+          "effect": false,
+          "preservation": false,
+          "protected_mae": {
+            "skin": 3.537037037037037,
+            "white_shoe": 0.0
+          }
+        },
+        "same_regions": {
+          "edit_directions": {
+            "bluer_than_red": 0.0,
+            "brighter": 0.0
+          },
+          "effect": false,
+          "preservation": false,
+          "protected_mae": {
+            "skin": 3.8564814814814814,
+            "white_shoe": 0.0
+          }
+        }
+      },
+      "states": {
+        "match": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "81a8c7006168502e1e3f331062651ef45a04eb6fe9853499b2689eddcc093f40",
+          "fresh_sha256": "81a8c7006168502e1e3f331062651ef45a04eb6fe9853499b2689eddcc093f40",
+          "output_sha256": {
+            "class_effect": "dcc399f83d806a0f189916e515c1f2886c73d62e49f9efae9bcdb3bbbb9311e5",
+            "same_regions": "6dcadb089bbc3b68aee61bbf58e0aeaef51e1b87a7c0a3c215825168f2e43778"
+          },
+          "reference_sha256": "617e24be56075a3553649e470cccb888f1419dbf2fa7f6c49c955afd83db1dc4",
+          "supported_classes": [
+            {
+              "category": 4,
+              "name": "tree",
+              "output_sha256": "3ec01b08a80109e44f0ae3dbfb97c8f9037afebd914c1370ac3fa70c4559bedc",
+              "reference_support": 0.21519151138716355,
+              "target_support": 0.17391304347826086,
+              "whole_effect_mae": 6.883152173913044
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "3d00616ef3dc7a3240ffe43f3af917af7d5efdb251c329ccffca996d123809c1",
+              "reference_support": 0.2881728778467909,
+              "target_support": 0.05357142857142857,
+              "whole_effect_mae": 6.4188664596273295
+            }
+          ]
+        }
+      }
+    },
+    "public/sky": {
+      "added": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "lost": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "passed": {
+        "13": false,
+        "class_effect": false,
+        "same_regions": false
+      },
+      "same_sha256": "8c7d6726a7e99178c6575edc090c2f6067626dd6e09f76fe4ae20f2117a1195c",
+      "scores": {
+        "13": {
+          "edit_directions": {
+            "bluer_than_red": 16.31818181818182,
+            "greener_than_red": 13.138636363636364
+          },
+          "effect": true,
+          "preservation": false,
+          "protected_mae": {
+            "black_shirt": 31.096153846153847,
+            "skin": 40.13703703703704
+          }
+        },
+        "class_effect": {
+          "edit_directions": {
+            "bluer_than_red": 17.052272727272726,
+            "greener_than_red": 12.186363636363636
+          },
+          "effect": true,
+          "preservation": false,
+          "protected_mae": {
+            "black_shirt": 32.2724358974359,
+            "skin": 39.214814814814815
+          }
+        },
+        "same_regions": {
+          "edit_directions": {
+            "bluer_than_red": 16.31818181818182,
+            "greener_than_red": 13.138636363636364
+          },
+          "effect": true,
+          "preservation": false,
+          "protected_mae": {
+            "black_shirt": 31.096153846153847,
+            "skin": 40.13703703703704
+          }
+        }
+      },
+      "states": {
+        "match": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "f3fced7fc51a9476497e083d353ae043205d736e4cbe35ff11cd2dc54f161d00",
+          "fresh_sha256": "f3fced7fc51a9476497e083d353ae043205d736e4cbe35ff11cd2dc54f161d00",
+          "output_sha256": {
+            "class_effect": "721a19356994e78bf32d2efb876fb98ebd846364a0b53484ea8f3bf4e4519bf0",
+            "same_regions": "f5cc8748b5914bdcfefa891d6458316519d0af3b42635397c6177993944b201f"
+          },
+          "reference_sha256": "4af03bdb37f637ebbc3c4a2e9f73f39c510cc61c0f4ee755b0b8509f57c2b2ab",
+          "supported_classes": [
+            {
+              "category": 2,
+              "name": "sky",
+              "output_sha256": "abc94255a49a93045c512334ac26d9248c8bb0d57fd4719929d8a758dc117725",
+              "reference_support": 0.6844583987441131,
+              "target_support": 0.6856357927786499,
+              "whole_effect_mae": 5.900793650793651
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "663e7de62a86ebc4c74f01907b4b6223730eff7eabf8f1740e38c7382bb56de5",
+              "reference_support": 0.13854003139717425,
+              "target_support": 0.2909471480900052,
+              "whole_effect_mae": 13.813928135356706
+            }
+          ]
+        }
+      }
+    },
+    "public/trees": {
+      "added": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "lost": {
+        "class_effect": [
+          "effect"
+        ],
+        "same_regions": [
+          "effect"
+        ]
+      },
+      "passed": {
+        "13": false,
+        "class_effect": false,
+        "same_regions": false
+      },
+      "same_sha256": "49a1aae7553113acb2367cec199787ff0171f4fc9a66865e2f1c0497faf8f4d3",
+      "scores": {
+        "13": {
+          "edit_directions": {
+            "greener": 17.678947368421053
+          },
+          "effect": true,
+          "preservation": false,
+          "protected_mae": {
+            "neutral_path": 26.798148148148147,
+            "skin": 31.99074074074074
+          }
+        },
+        "class_effect": {
+          "edit_directions": {
+            "greener": 0.0
+          },
+          "effect": false,
+          "preservation": false,
+          "protected_mae": {
+            "neutral_path": 0.0,
+            "skin": 6.787037037037037
+          }
+        },
+        "same_regions": {
+          "edit_directions": {
+            "greener": 0.0
+          },
+          "effect": false,
+          "preservation": false,
+          "protected_mae": {
+            "neutral_path": 0.0,
+            "skin": 31.99074074074074
+          }
+        }
+      },
+      "states": {
+        "match": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "115210e74dc471b60df058f939401776b0245f95203dd8910d2d99ed1c4a3095",
+          "fresh_sha256": "115210e74dc471b60df058f939401776b0245f95203dd8910d2d99ed1c4a3095",
+          "output_sha256": {
+            "class_effect": "99da8e5c12e65bbaec583205ca3c63d7bba4618d8554ef2a8359f70bf1dfe978",
+            "same_regions": "fcd2163e667fb8f5a41ba962247b3ad32142de6e968085ec5858815d3cf751fe"
+          },
+          "reference_sha256": "1db62c9a3a4b21ced529e1f923a11a3497a677a2a21f0948b77827fa987b78dd",
+          "supported_classes": [
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "7559e4f7fe51170a7c3622bfb8e7eb9af965b6a187be2bfe69443b1158baf7c6",
+              "reference_support": 0.29945054945054944,
+              "target_support": 0.1902145473574045,
+              "whole_effect_mae": 7.060875632304204
+            }
+          ]
+        }
+      }
+    },
+    "public/water": {
+      "added": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "lost": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "passed": {
+        "13": false,
+        "class_effect": false,
+        "same_regions": false
+      },
+      "same_sha256": "a9a4a522e39c68455a251142491bf5fbc6f7aaa2897e2467801f6e156daf9958",
+      "scores": {
+        "13": {
+          "edit_directions": {
+            "less_orange": -5.897832817337461
+          },
+          "effect": false,
+          "preservation": false,
+          "protected_mae": {
+            "skin": 21.21904761904762,
+            "white_dress": 21.609848484848484
+          }
+        },
+        "class_effect": {
+          "edit_directions": {
+            "less_orange": 0.0
+          },
+          "effect": false,
+          "preservation": false,
+          "protected_mae": {
+            "skin": 5.628571428571429,
+            "white_dress": 9.897727272727273
+          }
+        },
+        "same_regions": {
+          "edit_directions": {
+            "less_orange": 0.0
+          },
+          "effect": false,
+          "preservation": false,
+          "protected_mae": {
+            "skin": 19.8,
+            "white_dress": 21.06628787878788
+          }
+        }
+      },
+      "states": {
+        "match": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "5f01bf97e3df6883af9c7a085e9d4f9d015356b59c65fe8718ea4d03daa0ab11",
+          "fresh_sha256": "5f01bf97e3df6883af9c7a085e9d4f9d015356b59c65fe8718ea4d03daa0ab11",
+          "output_sha256": {
+            "class_effect": "7603ff92c8d23f72c2db4b5edccd099d72a6e41c63f62d03d91579729192a90a",
+            "same_regions": "62bcf1c309e1c480f72c317d6adaedc4e5780e9aa31cf2704f83fa36cd6587f6"
+          },
+          "reference_sha256": "299b2a10bea19705e9aeb74ad5594c6557794a584dbd27c624ef2f5b1aeec285",
+          "supported_classes": [
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "4eb8a3003262a91e3ee82f87922226dcdb5f1a3aee6f5e765a354a63a8e687d4",
+              "reference_support": 0.40620094191522765,
+              "target_support": 0.3169806384092098,
+              "whole_effect_mae": 5.953340310483168
+            }
+          ]
+        }
+      }
+    },
+    "skin/4-from-2": {
+      "added": {
+        "class_effect": [
+          "screen_left/off/cold",
+          "screen_left/on/cold",
+          "screen_right/off/cold",
+          "screen_right/on/cold"
+        ],
+        "same_regions": []
+      },
+      "lost": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "passed": {
+        "13": false,
+        "class_effect": false,
+        "same_regions": false
+      },
+      "same_sha256": "cc7bf0494ff3776fbd3cba3ccbb48bb42f28518d34aac14c0cd93a3b45529d3e",
+      "scores": {},
+      "states": {
+        "cold-off": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "0cd7dbb8093427f28ef6e328c88740d01e9853b42d0075ef207cf9a5d450fc29",
+          "fresh_sha256": "0cd7dbb8093427f28ef6e328c88740d01e9853b42d0075ef207cf9a5d450fc29",
+          "output_sha256": {
+            "class_effect": "8c98a6c2bf9e1bedc294639ddd2de0bd47456728aba3cfada9314ba9bb0ab98a",
+            "same_regions": "65a9669f4733df982618c18d0a96e61d660c000d3e1264e3862ab5f50bb5c5d4"
+          },
+          "reference_sha256": "d50f4d5b767d0f3ad5200cd3054852a4a926632f63856ce5ffd74f9b007f8e83",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "75cf9b7067f4f766024c8bc127b9dca0e75f021f75a642866e54e485bd31be0d",
+              "reference_support": 0.7729634959795322,
+              "target_support": 0.7589946546052632,
+              "whole_effect_mae": 0.6874113515739385
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "549d6dcc1a37640285451a91da8cbc76f1d78e8c5ded24add48f01c3698d9dd8",
+              "reference_support": 0.22112573099415206,
+              "target_support": 0.2337296692251462,
+              "whole_effect_mae": 5.578291334949975
+            }
+          ]
+        },
+        "cold-on": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "5ec87441dd812a94fac283f396334ad15928636988da7c0caadd3021ff7f6e13",
+          "fresh_sha256": "5ec87441dd812a94fac283f396334ad15928636988da7c0caadd3021ff7f6e13",
+          "output_sha256": {
+            "class_effect": "0afec845525027cb8da190215fcb8b8816e61e2e850714e088fa72cf58397a93",
+            "same_regions": "5bbea326e462cdca72109c5d5c2d7d0309956864dfc77f0196d443fcd3b09ad1"
+          },
+          "reference_sha256": "5974442d5bd49aac32a0385decc7dda3ef8fe82563d9f24e0bbcb144f0ef8c27",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "6ff5d8323413a87ed3370437e7a84934f5d975632e9320c95dc7ba11cc013016",
+              "reference_support": 0.7727122167397661,
+              "target_support": 0.7589946546052632,
+              "whole_effect_mae": 0.3314883975414836
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "13a812df6f213472a013a69cb9e0a57077ad82f413363b6e51654ee32daeeb7a",
+              "reference_support": 0.22135416666666666,
+              "target_support": 0.2337296692251462,
+              "whole_effect_mae": 5.613671589037335
+            }
+          ]
+        },
+        "warm-off": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "79c38e8d692452be0e1076952d7118cb5fafbe5387a5adf6296971c599dc10d9",
+          "fresh_sha256": "80841823e3f7e4c74effcd07c39fdd37ccd70681a7dec5e705f0d4f84ff4196d",
+          "output_sha256": {
+            "class_effect": "7becbd84c49d802196b9be443c0deaaf2fefdcbb8922c3831a6c792f23b66804",
+            "same_regions": "61e403378ffa22a8cfc5a8e73186c77529c6865b0ac954846dfd1d6a7be11162"
+          },
+          "reference_sha256": "ad9c755f26c4d54d196afa6f413cba4b34a70d5f1baff39a8f31c4c7cd6a9e20",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "d1c578c02992e933cdd258e999350602139014e968a8f6456b41e00b9d0a982b",
+              "reference_support": 0.7755676626461988,
+              "target_support": 0.7589946546052632,
+              "whole_effect_mae": 3.192632553227184
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "3e68554893c0bbc665c24620b32c2819ff5b0d68ee9783a22cec7b75f0434d23",
+              "reference_support": 0.21823030884502925,
+              "target_support": 0.2337296692251462,
+              "whole_effect_mae": 6.367087889671791
+            }
+          ]
+        },
+        "warm-on": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "26c2b9a07e7e3e21bed5117fc0f04eb93df274dae3956c894357478b9211205c",
+          "fresh_sha256": "26c2b9a07e7e3e21bed5117fc0f04eb93df274dae3956c894357478b9211205c",
+          "output_sha256": {
+            "class_effect": "57bb917c02aa77f7e1333cf8c4dce66d995a6c4beb856b51b6be312c6a47f7c9",
+            "same_regions": "76be3a802503601b5cdc7147f70e6a0be381d028bdf23dfd14dd68604ba94f8d"
+          },
+          "reference_sha256": "bbe38c49c40fe07e12142834f43a30dc392545207c3c5becc534f0efc0f28ba1",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "e456c0bcb5950c65f0b83819295e3b31b8426980baa1fb6e6f00c98fe185e6b3",
+              "reference_support": 0.7751564784356725,
+              "target_support": 0.7589946546052632,
+              "whole_effect_mae": 3.1681474766654465
+            },
+            {
+              "category": 12,
+              "name": "person",
+              "output_sha256": "1e65c0a5171156f8184d27b350c893f9b859d62ce606a8fbaa635780b7867ca0",
+              "reference_support": 0.21877855445906433,
+              "target_support": 0.2337296692251462,
+              "whole_effect_mae": 6.748640724133724
+            }
+          ]
+        }
+      }
+    },
+    "wall/beyond_rgb": {
+      "added": {
+        "class_effect": [
+          "guard_1/a_off_matches_original_mae",
+          "guard_1/a_on_matches_authored_mae",
+          "guard_1/b_off_matches_original_mae",
+          "guard_1/b_on_matches_authored_mae",
+          "guard_1/joint",
+          "guard_1/off_across_lights",
+          "guard_1/on_across_lights",
+          "outside/a_off_matches_original_mae",
+          "outside/a_on_matches_authored_mae",
+          "outside/b_off_matches_original_mae",
+          "outside/b_on_matches_authored_mae",
+          "outside/joint",
+          "outside/off_across_lights",
+          "outside/on_across_lights",
+          "wall_left/a_off_matches_original_mae"
+        ],
+        "same_regions": [
+          "guard_1/a_off_matches_original_mae",
+          "guard_1/a_on_matches_authored_mae",
+          "guard_1/b_off_matches_original_mae",
+          "guard_1/b_on_matches_authored_mae",
+          "guard_1/joint",
+          "guard_1/off_across_lights",
+          "guard_1/on_across_lights",
+          "outside/off_across_lights",
+          "outside/on_across_lights"
+        ]
+      },
+      "lost": {
+        "class_effect": [],
+        "same_regions": []
+      },
+      "passed": {
+        "13": false,
+        "class_effect": false,
+        "same_regions": false
+      },
+      "same_sha256": "f6a8cf04f4e3d275eef4a07be919f2a721da61de6d499c01b2874f84030981a4",
+      "scores": {},
+      "states": {
+        "base": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "beeab349f4303f44ddb397273fac39173b1c9315a4c2517caddf86649bddc5b0",
+          "fresh_sha256": "beeab349f4303f44ddb397273fac39173b1c9315a4c2517caddf86649bddc5b0",
+          "output_sha256": {
+            "class_effect": "fe7e75c3cbb38086123f8b63e924f08ed0daf2adbf0dabb877f5948a012d9f00",
+            "same_regions": "0d12c1ea4a3412d7f9d6a944bb1fc8e7bdf70d7818acd32aa8539c993fd0e8ed"
+          },
+          "reference_sha256": "26a3c70ffae42c93221dc99601bd701d7252fb89d1c016a3cddb98eae55c09e3",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "e21509154dd2ed75bbfeb692803b1d0fa3f7d5dd1bc71685125faa9a365283cd",
+              "reference_support": 0.2824503580729167,
+              "target_support": 0.2533823649088542,
+              "whole_effect_mae": 5.879745907253689
+            },
+            {
+              "category": 3,
+              "name": "floor",
+              "output_sha256": "bca4b7ad2af7aa626f4af333da96314306b5f7bc64b0f71225d0071bb0191a1d",
+              "reference_support": 0.04150390625,
+              "target_support": 0.043055216471354164,
+              "whole_effect_mae": 0.7469482421875
+            },
+            {
+              "category": 108,
+              "name": "plaything",
+              "output_sha256": "60cb53696c3fcb0606ab766b24a4aefb443ea196a49809b379f7c7a8ba779b24",
+              "reference_support": 0.029749552408854168,
+              "target_support": 0.017557779947916668,
+              "whole_effect_mae": 1.157610575358073
+            }
+          ]
+        },
+        "captured": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "681af1f725dee869d70c92296b23bf7d14815de4239083c4c391c001bf8f4307",
+          "fresh_sha256": "681af1f725dee869d70c92296b23bf7d14815de4239083c4c391c001bf8f4307",
+          "output_sha256": {
+            "class_effect": "94399403ca77bd7c28a4e378120b303975982a241cd14fd9e01fa4fcc5c2dce6",
+            "same_regions": "444e2c0260f1e16b747c3834ce34b6b17fe4be356a4b8b6b042eb13088f931d7"
+          },
+          "reference_sha256": "268ff8599c0ed43e366bde556bbc58613f5e5eae109a112bb25d5fdc684b0a4a",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "77419c2fc218cfe95e41af3b0beb1ce1531ea87abd16237e50eaabb01e2f321c",
+              "reference_support": 0.2894490559895833,
+              "target_support": 0.2533823649088542,
+              "whole_effect_mae": 4.370118882921007
+            },
+            {
+              "category": 3,
+              "name": "floor",
+              "output_sha256": "a9a5554bcf2cbd519608f2a3429fcdd414f95fccf850c316b166bc5c1db0d123",
+              "reference_support": 0.047846476236979164,
+              "target_support": 0.043055216471354164,
+              "whole_effect_mae": 2.3770374721950955
+            },
+            {
+              "category": 108,
+              "name": "plaything",
+              "output_sha256": "733eece43008c7471c51a15a0a27c6a6e0ebbf83fc548cec70fc5a46ce3215f6",
+              "reference_support": 0.0365447998046875,
+              "target_support": 0.017557779947916668,
+              "whole_effect_mae": 1.1577830844455295
+            }
+          ]
+        },
+        "captured_edited": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "cc12664231d7224a6926afca038909a4caca72e14619cfc41a1c6f20fdea2958",
+          "fresh_sha256": "cc12664231d7224a6926afca038909a4caca72e14619cfc41a1c6f20fdea2958",
+          "output_sha256": {
+            "class_effect": "1ae22a30918b1e543012215618fb10ad845ead3d0ecb189fa072d557507c9296",
+            "same_regions": "7b865e965a3fdf57447d4f55439746a27d5d2b7219be896a8bcdef331e29e164"
+          },
+          "reference_sha256": "c446f4d5483156f061d92f67097dd0f640c289ba70f428a5664c0fdb9bc7122c",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "fde4aae4147608bc71f3b3aa9dd43094a9c045702a370962de46af797741171e",
+              "reference_support": 0.2900238037109375,
+              "target_support": 0.2533823649088542,
+              "whole_effect_mae": 4.272433810763889
+            },
+            {
+              "category": 3,
+              "name": "floor",
+              "output_sha256": "91a6e4a7ae9f4bb28fd34801b03d57701adbb76efe4eccab6d04d6df21b178e2",
+              "reference_support": 0.048334757486979164,
+              "target_support": 0.043055216471354164,
+              "whole_effect_mae": 2.328364054361979
+            },
+            {
+              "category": 108,
+              "name": "plaything",
+              "output_sha256": "ee403f37538ebed2b4ce065899ff3aa9205ad49a8d08313013c4892eb8d7784a",
+              "reference_support": 0.035451253255208336,
+              "target_support": 0.017557779947916668,
+              "whole_effect_mae": 1.0395626491970487
+            }
+          ]
+        },
+        "edited": {
+          "baseline_max_difference": 0,
+          "baseline_sha256": "2fabc8f8ed6cdfd6bbebe90c04092c6964037f2e9aea898fd429ef055c46657e",
+          "fresh_sha256": "2fabc8f8ed6cdfd6bbebe90c04092c6964037f2e9aea898fd429ef055c46657e",
+          "output_sha256": {
+            "class_effect": "e00b49ec3fb84301d54827916af7abec4e1627d2da2a86f445f740d5faffae24",
+            "same_regions": "a20aaf6986f259736850f1892c0e5c7c784e7b8c733845a54fddb514cc883fa8"
+          },
+          "reference_sha256": "e1e5ee53d125891894b33b6f9a7fcd899a3166026f1a92a1de89e47c8461dcb0",
+          "supported_classes": [
+            {
+              "category": 0,
+              "name": "wall",
+              "output_sha256": "9c213a6aab8d86e6b6930289eddfcd858c36a2b21f9dcac6a10e1a7bd06a2b38",
+              "reference_support": 0.2831013997395833,
+              "target_support": 0.2533823649088542,
+              "whole_effect_mae": 5.952491760253906
+            },
+            {
+              "category": 3,
+              "name": "floor",
+              "output_sha256": "44b1df90c2be258ff7fa9390e0b26bba126b3bf9aaea58aec82833fcc0555df4",
+              "reference_support": 0.0419464111328125,
+              "target_support": 0.043055216471354164,
+              "whole_effect_mae": 0.7059601677788628
+            },
+            {
+              "category": 108,
+              "name": "plaything",
+              "output_sha256": "26a01a8e8dde13b838a4c09db8b0090a0adb1b42460dc874566a08c884650447",
+              "reference_support": 0.029551188151041668,
+              "target_support": 0.017557779947916668,
+              "whole_effect_mae": 1.1502244737413194
+            }
+          ]
+        }
+      }
+    }
+  },
+  "checkpoint_sha256": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+  "elapsed_seconds": [
+    130.453,
+    99.484
+  ],
+  "examples": {
+    "film/01-from-02": {
+      "13": {
+        "lamp_spill": {
+          "off": 10.580627705627705,
+          "on": 8.005411255411255
+        },
+        "passed": false,
+        "response": {
+          "cold": {
+            "off_matches_original_mae": 4.358225108225108,
+            "on_matches_authored_mae": 5.772186147186147,
+            "original_matches_authored_mae": 4.8685064935064934,
+            "passed": true,
+            "projection": 0.9004425261046803,
+            "response_mae": 1.533008658008658
+          },
+          "warm": {
+            "off_matches_original_mae": 6.246212121212121,
+            "on_matches_authored_mae": 8.88582251082251,
+            "original_matches_authored_mae": 4.8685064935064934,
+            "passed": false,
+            "projection": 2.501427855165348,
+            "response_mae": 8.081168831168831
+          }
+        }
+      },
+      "class_effect": {
+        "lamp_spill": {
+          "off": 7.490259740259741,
+          "on": 5.302489177489178
+        },
+        "passed": false,
+        "response": {
+          "cold": {
+            "off_matches_original_mae": 4.20508658008658,
+            "on_matches_authored_mae": 12.298160173160174,
+            "original_matches_authored_mae": 4.8685064935064934,
+            "passed": false,
+            "projection": -0.6522137204891766,
+            "response_mae": 8.093073593073592
+          },
+          "warm": {
+            "off_matches_original_mae": 10.694264069264069,
+            "on_matches_authored_mae": 12.575757575757576,
+            "original_matches_authored_mae": 4.8685064935064934,
+            "passed": false,
+            "projection": -0.050007629760425526,
+            "response_mae": 4.9561688311688314
+          }
+        }
+      },
+      "same_regions": {
+        "lamp_spill": {
+          "off": 10.580627705627705,
+          "on": 8.005411255411255
+        },
+        "passed": false,
+        "response": {
+          "cold": {
+            "off_matches_original_mae": 4.358225108225108,
+            "on_matches_authored_mae": 5.772186147186147,
+            "original_matches_authored_mae": 4.8685064935064934,
+            "passed": true,
+            "projection": 0.9004425261046803,
+            "response_mae": 1.533008658008658
+          },
+          "warm": {
+            "off_matches_original_mae": 6.246212121212121,
+            "on_matches_authored_mae": 8.88582251082251,
+            "original_matches_authored_mae": 4.8685064935064934,
+            "passed": false,
+            "projection": 2.501427855165348,
+            "response_mae": 8.081168831168831
+          }
+        }
+      }
+    },
+    "skin/4-from-2": {
+      "13": {
+        "lamp_spill": {
+          "off": 11.89937680498556,
+          "on": 8.93296853625171
+        },
+        "passed": false,
+        "response": {
+          "cold": {
+            "off_matches_original_mae": 5.606019151846785,
+            "on_matches_authored_mae": 12.361757105943152,
+            "original_matches_authored_mae": 15.476364189086487,
+            "passed": false,
+            "projection": 0.41874403732849186,
+            "response_mae": 7.365253077975376
+          },
+          "warm": {
+            "off_matches_original_mae": 9.661042711658308,
+            "on_matches_authored_mae": 12.934488524091806,
+            "original_matches_authored_mae": 15.476364189086487,
+            "passed": false,
+            "projection": 0.3313474143929013,
+            "response_mae": 10.142878856969144
+          }
+        }
+      },
+      "class_effect": {
+        "lamp_spill": {
+          "off": 7.691898464812281,
+          "on": 4.762425900592795
+        },
+        "passed": false,
+        "response": {
+          "cold": {
+            "off_matches_original_mae": 6.974464204286366,
+            "on_matches_authored_mae": 7.859249126006992,
+            "original_matches_authored_mae": 15.476364189086487,
+            "passed": false,
+            "projection": 0.4146318899572711,
+            "response_mae": 7.416172670618635
+          },
+          "warm": {
+            "off_matches_original_mae": 12.473932208542331,
+            "on_matches_authored_mae": 6.939656482748138,
+            "original_matches_authored_mae": 15.476364189086487,
+            "passed": false,
+            "projection": 0.33147577444863957,
+            "response_mae": 10.153822769417845
+          }
+        }
+      },
+      "same_regions": {
+        "lamp_spill": {
+          "off": 11.89937680498556,
+          "on": 8.93296853625171
+        },
+        "passed": false,
+        "response": {
+          "cold": {
+            "off_matches_original_mae": 5.606019151846785,
+            "on_matches_authored_mae": 12.361757105943152,
+            "original_matches_authored_mae": 15.476364189086487,
+            "passed": false,
+            "projection": 0.41874403732849186,
+            "response_mae": 7.365253077975376
+          },
+          "warm": {
+            "off_matches_original_mae": 9.661042711658308,
+            "on_matches_authored_mae": 12.934488524091806,
+            "original_matches_authored_mae": 15.476364189086487,
+            "passed": false,
+            "projection": 0.3313474143929013,
+            "response_mae": 10.142878856969144
+          }
+        }
+      }
+    },
+    "wall/beyond_rgb": {
+      "13": {
+        "errors": {
+          "a_off_matches_original_mae": 21.433012820512822,
+          "a_on_matches_authored_mae": 24.751346153846153,
+          "a_response_mae": 6.34025641025641,
+          "b_off_matches_original_mae": 19.174679487179485,
+          "b_on_matches_authored_mae": 22.44371794871795,
+          "b_response_mae": 6.310576923076923,
+          "off_across_lights": 3.420769230769231,
+          "on_across_lights": 3.450448717948718
+        },
+        "passed": false,
+        "projection": [
+          0.0039430167909037,
+          0.007895983157358507
+        ]
+      },
+      "class_effect": {
+        "errors": {
+          "a_off_matches_original_mae": 0.428525641025641,
+          "a_on_matches_authored_mae": 6.7710897435897435,
+          "a_response_mae": 6.342820512820513,
+          "b_off_matches_original_mae": 4.218589743589743,
+          "b_on_matches_authored_mae": 7.937884615384616,
+          "b_response_mae": 6.305192307692308,
+          "off_across_lights": 4.093269230769231,
+          "on_across_lights": 4.053974358974359
+        },
+        "passed": false,
+        "projection": [
+          0.004598693819721651,
+          0.008556634973952012
+        ]
+      },
+      "same_regions": {
+        "errors": {
+          "a_off_matches_original_mae": 19.690320512820513,
+          "a_on_matches_authored_mae": 23.010320512820513,
+          "a_response_mae": 6.342564102564102,
+          "b_off_matches_original_mae": 17.601858974358976,
+          "b_on_matches_authored_mae": 20.8775,
+          "b_response_mae": 6.316282051282052,
+          "off_across_lights": 3.13525641025641,
+          "on_across_lights": 3.1615384615384614
+        },
+        "passed": false,
+        "projection": [
+          0.0036574639725869295,
+          0.007219412019883232
+        ]
+      }
+    }
+  },
+  "model_manifest_sha256": "81bbf1a737682aeb5e19246e87fe58b0f4f2eff79e849cc137d2cec73c59e54e",
+  "passes": {
+    "13": [],
+    "class_effect": [],
+    "same_regions": []
+  },
+  "protocol_sha256_lf": "27834cfaca61bf4488b7c07420fcfe2e9b73efe0d0bad23d871aeb30c9064523",
+  "public_results_sha256": "e7167168924496c359c5bb6f9012ee52419bd988dd9b50bf59ee8d04352e93df",
+  "receipt_sha256": "68b9535c62672b61ebe620e193d5be8a215fcd28f829395dd070246284225279",
+  "scope": "eight used development directions including four public figure cases",
+  "script_sha256_lf": "971a858eaf00bc60f2819e2927f66ff18c8b63bf931a2f74b955f0d6d2763cec"
+}
