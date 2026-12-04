@@ -51,7 +51,7 @@ async function startServer(toolDir, sourceDir) {
     return [server, 'http://127.0.0.1:' + server.address().port];
 }
 
-async function shots(page, filename, decisions, output, name, grainOff) {
+async function shots(page, filename, decisions, output, name, overrides) {
     await page.evaluate(async source => {
         window.__lum_ready = false;
         await window.__lum.loadUrl('/photo/' + source);
@@ -61,10 +61,10 @@ async function shots(page, filename, decisions, output, name, grainOff) {
     const opening = await page.evaluate(() => window.__lum.getState());
     const frames = {};
     for (const [label, stock, offset] of decisions) {
-        const result = await page.evaluate(async ({opening, stock, offset, grainOff}) => {
+        const result = await page.evaluate(async ({opening, stock, offset, overrides}) => {
             const api = window.__lum;
-            api.patch({...opening, filmStockId: stock, grainSeed: 314159,
-                exposureEv: opening.exposureEv + offset, grainAmount: grainOff ? 0 : opening.grainAmount});
+            api.patch({...opening, ...overrides, filmStockId: stock, grainSeed: 314159,
+                exposureEv: opening.exposureEv + offset});
             await new Promise(resolve => setTimeout(resolve, 400));
             const blob = await api.exportBlob({format: 'png8', quality: 95, maxDim: 1100});
             const bmp = await createImageBitmap(blob);
@@ -74,10 +74,10 @@ async function shots(page, filename, decisions, output, name, grainOff) {
                 reader.readAsDataURL(blob);
             });
             return {base64, width: bmp.width, height: bmp.height, state: api.getState()};
-        }, {opening, stock, offset, grainOff});
+        }, {opening, stock, offset, overrides});
         if (result.state.filmStockId !== stock || result.state.exposureEv !== opening.exposureEv + offset
-            || result.state.grainAmount !== (grainOff ? 0 : opening.grainAmount)) {
-            throw new Error('Stock, exposure or grain setting did not apply: ' + label);
+            || Object.entries(overrides).some(([key, value]) => result.state[key] !== value)) {
+            throw new Error('Requested controls did not apply: ' + label);
         }
         const file = name + '-' + label + '.png';
         const buffer = Buffer.from(result.base64, 'base64');
@@ -114,9 +114,12 @@ async function main() {
             photos.reverse();
             decisions.reverse();
         }
+        const overrides = {};
+        if (flags.includes('--no-grain')) overrides.grainAmount = 0;
+        if (flags.includes('--no-halation')) overrides.halation = 0;
         const results = {};
         for (const [name, [filename]] of photos) {
-            results[name] = await shots(page, filename, decisions, output, name, flags.includes('--no-grain'));
+            results[name] = await shots(page, filename, decisions, output, name, overrides);
         }
         await writeFile(path.join(output, 'receipt.json'),
             JSON.stringify({tool: TOOL, source: PORTRAITS, photos: results}, null, 2) + '\n', {flag: 'wx'});
