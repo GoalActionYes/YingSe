@@ -88,6 +88,7 @@ def main():
     mode.add_argument('--require-aligned', action='store_true')
     mode.add_argument('--require-video-playback', action='store_true')
     mode.add_argument('--require-video-cuts', action='store_true')
+    mode.add_argument('--require-live-strength', action='store_true')
     parser.add_argument('--reference-padding', type=Path, help='Padded copy of the chosen reference fixture')
     args = parser.parse_args()
     if not args.run or Path(args.run).name != args.run or args.run in ('.', '..'):
@@ -115,7 +116,7 @@ def main():
             node, str(Path(__file__).with_suffix('.cjs')),
             f'http://127.0.0.1:{server.server_port}', str(fixtures), str(out),
             str(args.browser_executable.resolve()), str(args.playwright_module.resolve()),
-            'aligned' if args.require_aligned else 'cuts' if args.require_video_cuts else
+            'aligned' if args.require_aligned else 'live' if args.require_live_strength else 'cuts' if args.require_video_cuts else
             'playback' if args.require_video_playback else 'ordinary',
         ]
         if args.reference_padding is not None:
@@ -158,7 +159,12 @@ def main():
         report['browser_mp4_verified'] = dict(dimensions=[640, 360], frames=90, has_audio=True,
                                              duration_seconds=metadata['duration_seconds'],
                                              sha256=digest(video_path))
-        if args.require_video_playback or args.require_video_cuts:
+        if args.require_live_strength:
+            packed = probe_media(out / 'browser-live-source.mp4')
+            assert packed['has_audio'] and (packed['width'], packed['height']) == (960, 270)
+            report['live_preview_media'] = dict(width=packed['width'], height=packed['height'],
+                                                has_audio=True, duration_seconds=packed['duration_seconds'])
+        if args.require_video_playback or args.require_video_cuts or args.require_live_strength:
             clean_path = out / 'browser-video-auto.mp4'
             auto_video = subprocess.check_output(
                 [str(ffmpeg_path()), '-v', 'error', '-i', str(clean_path), '-an', '-f', 'rawvideo',

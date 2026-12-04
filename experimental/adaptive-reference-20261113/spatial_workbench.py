@@ -220,6 +220,34 @@ def reference_padding_assets(html, js):
     return html, js + '\n' + handler
 
 
+def live_strength_assets(html, js):
+    anchor = '<section class="video-review" id="export-video-review"'
+    markup = '''<section id="live-video-panel" class="live-video" hidden aria-label="播放时调整强度">
+  <button id="live-video-prepare" class="secondary" type="button">准备播放预览</button>
+  <p>播放时拖动右侧「强度」滑杆可即时预览参考调色。手动微调和原尺寸效果以正式导出为准。</p>
+  <p id="live-video-message" role="status"></p>
+  <div id="live-video-player" hidden>
+    <video id="live-video-source" preload="auto" playsinline></video>
+    <canvas id="live-video-canvas" aria-label="视频调色预览"></canvas>
+    <div class="time-row">
+      <button id="live-video-play" class="secondary" type="button">播放</button>
+      <input id="live-video-time" type="range" min="0" step="any" value="0" aria-label="预览播放进度">
+    </div>
+  </div>
+</section>
+'''
+    if html.count(anchor) != 1:
+        raise ValueError('视频实时预览入口发生变化')
+    html = html.replace(anchor, markup + anchor)
+    for name in ('setButtons', 'invalidateExport'):
+        hook = f'function {name}() {{'
+        if js.count(hook) != 1:
+            raise ValueError('视频实时预览的状态入口发生变化')
+        js = js.replace(hook, hook + '\n  window.strengthVideo?.sync();')
+    script = Path(__file__).with_name('spatial_live_strength.js').read_text(encoding='utf-8')
+    return html, js + '\n' + script
+
+
 def assets(enhanced=False):
     html=(WEB/'index.html').read_text(encoding='utf-8')
     html=html.replace('<title>映色 · 参考图调色</title>','<title>映色 · 局部参考调色研究版</title>')
@@ -250,6 +278,7 @@ def assets(enhanced=False):
         html,js=video_playback_assets(html,js)
         html,js=video_cut_assets(html,js)
         html,js=reference_padding_assets(html,js)
+        html,js=live_strength_assets(html,js)
     result={'/':(html.encode(),'text/html; charset=utf-8'),'/app.js':(js.encode(),'application/javascript; charset=utf-8')}
     if enhanced:
         stylesheet=(WEB/'styles.css').read_bytes()
@@ -261,7 +290,12 @@ def assets(enhanced=False):
                        b'.video-cut-tools p,.video-cut-tools ul{font-size:11px;color:#b8b8b8}'
                        b'.video-cut-tools p:empty,.video-cut-tools ul:empty{display:none}'
                        b'.video-cut-tools .time-row{flex-wrap:wrap}'
-                       b'.video-cut-tools li button{margin-left:12px}\n')
+                       b'.video-cut-tools li button{margin-left:12px}\n'
+                       b'.live-video{padding:10px 14px;border-top:1px solid var(--line)}'
+                       b'.live-video p{font-size:11px;color:#b8b8b8}.live-video p:empty{display:none}'
+                       b'.live-video video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}'
+                       b'.live-video canvas{display:block;max-width:100%;max-height:360px;margin:0 auto 8px}'
+                       b'.live-video input[type=range]{flex:1}\n')
         result['/styles.css']=(stylesheet,'text/css; charset=utf-8')
         for name in ['strength-preview','manual-worker','manual-preview']:
             result['/spatial-'+name+'.js']=(Path(__file__).with_name('spatial_'+name.replace('-','_')+'.js').read_bytes(),'application/javascript; charset=utf-8')
@@ -295,6 +329,17 @@ class SpatialHandler(Handler):
             manager=self.server.manager
             if manager.get_job(identifier)['kind']!='mp4':raise RequestError(404,'没有可播放的视频')
             return stream_mp4(self,manager.result_file(identifier))
+        if method=='POST' and self.path=='/api/video-strength-preview' and self.server.variant=='multiref-temporal-v1':
+            data = self.body(('mapping_id', 'media_id'), ('video_cut_frames',))
+            manager = self.server.manager
+            with self.server.operation_lock:
+                if self.server.stopping:
+                    raise RequestError(409, '服务正在关闭')
+                identifier = manager.start_export(
+                    self.identifier(data['mapping_id']), self.identifier(data['media_id']), 1, 'mp4',
+                    video_cut_frames=data.get('video_cut_frames', ()), strength_preview=True,
+                )
+            return self.json(self.job_public(manager.get_job(identifier)), 202)
         if method=='GET' and len(parts)==3 and parts[:2]==['api','projects']:
             store=self.server.store
             identifier=json.loads((store.root/'latest-project.json').read_text(encoding='utf-8'))['project_id'] if parts[2]=='latest' else parts[2]

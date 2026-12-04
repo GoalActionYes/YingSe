@@ -119,6 +119,16 @@ class SpatialJobTests(unittest.TestCase):
                 self.assertEqual(fixed_job['settings']['video_cut_frames_applied'], [])
 
                 with patch.object(PreparedSpatial, 'apply', side_effect=lambda rgb, _: rgb):
+                    preview = wait(api('video-strength-preview', {
+                        'mapping_id': mapping, 'media_id': target, 'video_cut_frames': [4],
+                    })['id'])
+                self.assertEqual(preview['status'], 'done', preview.get('error'))
+                self.assertEqual(preview['settings']['output_metadata']['width'], 96)
+                self.assertEqual(preview['settings']['preview_panel_width'], 48)
+                self.assertEqual(preview['settings']['frames'], 12)
+                self.assertEqual(preview['settings']['video_cut_frames_applied'], [4])
+
+                with patch.object(PreparedSpatial, 'apply', side_effect=lambda rgb, _: rgb):
                     invalid_job = wait(api('export', dict(base, video_cut_frames=[12]))['id'])
                 self.assertEqual(invalid_job['status'], 'error')
                 self.assertIsNone(invalid_job.get('result_url'))

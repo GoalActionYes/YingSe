@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const [url, fixtures, out, executablePath, modulePath, mode, paddedReference] = process.argv.slice(2);
-const playback = mode==='playback' || mode==='cuts';
+const cuts = mode==='cuts' || mode==='live';
+const playback = mode==='playback' || cuts;
 const {chromium} = require(modulePath);
 
 async function main() {
@@ -12,6 +13,7 @@ async function main() {
   let context,page;
   const report = {browser:browser.version(), page_errors:[], failed_requests:[]};
   const replacedVideoSources=new Set();
+  let liveRequests = 0;
   const settled = () => page.waitForFunction(() => state.mapping && !state.previewRunning && !state.previewNext && fastStrength.basis && !fastStrength.pending && !document.getElementById('after').hidden, null, {timeout:30000});
   const decoded = () => page.evaluate(async () => {await document.getElementById('after').decode();});
   async function authoritativePreview() {
@@ -38,6 +40,9 @@ async function main() {
   try {
     context = await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1});
     page = await context.newPage();
+    page.on('request', request => {
+      if(request.method()==='POST' && new URL(request.url()).pathname==='/api/video-strength-preview')liveRequests++;
+    });
     page.on('pageerror', error => report.page_errors.push(error.message));
     page.on('requestfailed', request => {
       const pathname=new URL(request.url()).pathname;
@@ -178,7 +183,7 @@ async function main() {
       await page.locator('#export-video-playback').waitFor({state:'visible'});
       await page.waitForFunction(()=>document.getElementById('export-video-playback').readyState>=2);
       replacedVideoSources.add(await page.locator('#export-video-playback').getAttribute('src'));
-      if(mode==='cuts'){
+      if(cuts){
         await page.locator('#video-cut-tools summary').click();
         await page.click('#cut-use-preview');
         assert.equal(await page.inputValue('#cut-time'),'1');
@@ -216,6 +221,47 @@ async function main() {
       await settled();
       report.playback={ordinary_mp4_playable:true,old_result_hidden_after_edit:true};
     }
+    if(mode==='live'){
+      const prepareAt = Date.now();
+      await page.click('#live-video-prepare');
+      await page.locator('#live-video-canvas').waitFor({state:'visible',timeout:60000});
+      const preparedMs = Date.now() - prepareAt;
+      const liveSource = await page.locator('#live-video-source').getAttribute('src');
+      const packed = await context.request.get(url+liveSource);
+      assert.equal(packed.status(),200);
+      fs.writeFileSync(path.join(out,'browser-live-source.mp4'),await packed.body());
+      await page.click('#live-video-play');
+      await page.waitForFunction(() => document.getElementById('live-video-source').currentTime > .25);
+      const measured = await page.evaluate(() => {
+        const video=document.getElementById('live-video-source');
+        const canvas=document.getElementById('live-video-canvas');
+        const ctx=canvas.getContext('2d');
+        const {width,height}=canvas;
+        const change=strength=>{
+          const control=document.getElementById('strength');
+          control.value=strength;
+          control.dispatchEvent(new Event('input',{bubbles:true}));
+          return ctx.getImageData(width/4,height/4,width/2,height/2).data;
+        };
+        const time=video.currentTime;
+        const before=change(0), full=change(100), half=change(50);
+        change(80);
+        let sum=0,error=0;
+        for(let i=0;i<before.length;i++){
+          if(i%4===3)continue;
+          sum+=Math.abs(before[i]-full[i]);
+          error=Math.max(error,Math.abs(half[i]-(before[i]+full[i])/2));
+        }
+        return {time, active:!video.paused, width, height,
+                exampleDifference:sum/(before.length*.75), maxMixError:error};
+      });
+      assert(measured.active && measured.exampleDifference>2 && measured.maxMixError<=2,JSON.stringify(measured));
+      await page.waitForFunction(time=>document.getElementById('live-video-source').currentTime>time+.15,measured.time);
+      assert.equal(liveRequests,1);
+      await page.click('#live-video-play');
+      replacedVideoSources.add(liveSource);
+      report.live_strength={...measured,preparedMs,preparations:liveRequests,continuousPlayback:true};
+    }
     report.mp4_export=await exportFile('mp4');
     if(playback){
       const player=page.locator('#export-video-playback');
@@ -238,7 +284,7 @@ async function main() {
       assert(track.played_to>1.35 && track.width===640 && track.height===360);
       Object.assign(report.playback,track);
       await player.screenshot({path:path.join(out,'video-playback.png')});
-      if(mode==='cuts'){
+      if(cuts){
         const href=await page.locator('#report-link').getAttribute('href');
         const response=await context.request.get(url+href);
         assert.equal(response.status(),200);
@@ -251,6 +297,7 @@ async function main() {
         await settled();
         assert.equal(await page.locator('#video-cut-tools').isVisible(),false);
         assert.equal(await page.locator('#cut-list li').count(),0);
+        if(mode==='live')assert.equal(await page.locator('#live-video-source').getAttribute('src'),null);
         report.video_cut_roundtrip.cleared_on_target_replacement=true;
       }
     }
