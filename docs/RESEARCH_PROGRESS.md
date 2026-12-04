@@ -6,6 +6,10 @@
 
 ## 先看当前状态
 
+按目标出现的颜色检查参考拟合，拦住两个偏色方向，却拒绝了六个达标方向中的五个。继续保留按目标肤色和浅色区的真成片评分，结束固定颜色覆盖准入。 [成片和判断](research/2026-12-04-authored-target-color-validation.md)
+
+另有独立视频工程修复。相同 3 秒视频的固定查色表导出由 44.39 秒缩至 32.25 秒，MP4 逐字节一致，原 40 秒回归通过。 [工程分支及验证](https://github.com/GoalActionYes/YingSe/blob/7712fffba7b0739b8344a5e45fbb4bc2cdc6de4d/docs/research/2026-12-04-video-full-strength-lut.md)
+
 已知参考编辑前后时，64 对按颜色选中的测量能重放两组 REPID 暖调，两组 Gold 200 未通过。按位置取样 0／4，完整参考 4／4；其中一个参考误差 2.42、目标整图 1.43 的案例，目标浅墙仍偏 6.44 RGB8。两遍 33 张 PNG 一致，结束把固定 64 点用于通用监督的路线。 [稀疏监督的成片与门槛](research/2026-12-04-authored-sparse-correspondence.md)
 
 同一批四个作者调色方向，外部 CanonCGT 用普通双图仅保住一个未编辑状态，有意编辑 0／4。室外人像脸部误差改善，浅色区反而退步。两遍 33 张 PNG 一致，结束用它整体替换的路线。优先收集评审者对具体画面位置和想迁移的变化的判断。 [外部成片、反馈与复现](research/2026-12-04-canon-authored-cross-scene.md)
