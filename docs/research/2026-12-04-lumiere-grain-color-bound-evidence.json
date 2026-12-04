@@ -1,0 +1,1590 @@
+{
+  "cases": {
+    "home-from-statue-portra": {
+      "grain": {
+        "oracle_sha256": "34306e4af9ad9403adf137d1c3ec1f5b9e01a50294ba341e7fba117b8f0b31b6",
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 2,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 299,
+              "full_mae": 0.02287581699346405,
+              "pixels": 306,
+              "repeated_mae": 0.5,
+              "repeated_pixels": 14
+            }
+          },
+          "cheek_right": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 369,
+              "full_mae": 0.30492898913951544,
+              "pixels": 399,
+              "repeated_mae": 2.212121212121212,
+              "repeated_pixels": 55
+            }
+          },
+          "light_material": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 1620,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 3733,
+              "full_mae": 1.7544588744588745,
+              "pixels": 7700,
+              "repeated_mae": 2.347408050970171,
+              "repeated_pixels": 5755
+            }
+          },
+          "neutral": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 5183,
+              "qualified_codes": 204,
+              "shared_codes": 18612,
+              "supported": false,
+              "target_coverage": 0.022843769420289217,
+              "weighted_median_difference": 0.8024310245031835
+            },
+            "within_target_bound": {
+              "distinct_codes": 29160,
+              "full_mae": 1.6177425966000996,
+              "pixels": 226889,
+              "repeated_mae": 1.6957164504564437,
+              "repeated_pixels": 216456
+            }
+          },
+          "pale": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 193,
+              "qualified_codes": 6,
+              "shared_codes": 4825,
+              "supported": false,
+              "target_coverage": 0.005707863839351728,
+              "weighted_median_difference": 1.1433506044905009
+            },
+            "within_target_bound": {
+              "distinct_codes": 7660,
+              "full_mae": 2.27371129447254,
+              "pixels": 33813,
+              "repeated_mae": 2.5652652652652654,
+              "repeated_pixels": 29970
+            }
+          },
+          "whole": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 11764,
+              "qualified_codes": 608,
+              "shared_codes": 56181,
+              "supported": false,
+              "target_coverage": 0.014590102939352598,
+              "weighted_median_difference": 0.6145018701122067
+            },
+            "within_target_bound": {
+              "distinct_codes": 135090,
+              "full_mae": 1.6020633345735664,
+              "pixels": 806300,
+              "repeated_mae": 1.713556051388583,
+              "repeated_pixels": 753838
+            }
+          }
+        }
+      },
+      "new_fit": {
+        "file": "home-from-statue-portra-replay.png",
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 0.5806973067547767,
+          "holdout_p95": 2.0,
+          "holdout_pixels": 403132
+        },
+        "sha256": "9234ac6c1b0e4014266cb250d3188bdfecdb22b2a48861875c0a8a7240cc67f5"
+      },
+      "new_scores": {
+        "passed": true,
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "expected_change": 10.224400871459695,
+            "luma": -8.6432,
+            "luma_error": 0.43616013071895415,
+            "mae": 0.5686274509803921,
+            "new_endpoints": 0.0,
+            "pixels": 306,
+            "projection": 0.9747130785723295,
+            "red_minus_blue": 4.0
+          },
+          "cheek_right": {
+            "available": true,
+            "expected_change": 10.040100250626567,
+            "luma": 14.7268,
+            "luma_error": 0.35751629072681707,
+            "mae": 0.6516290726817042,
+            "new_endpoints": 0.0,
+            "pixels": 399,
+            "projection": 1.0175739026937745,
+            "red_minus_blue": -4.0
+          },
+          "light_material": {
+            "available": true,
+            "expected_change": 10.288051948051947,
+            "luma": 10.4384,
+            "luma_error": 0.3629543896103896,
+            "mae": 0.3637229437229437,
+            "new_endpoints": 0.0,
+            "pixels": 7700,
+            "projection": 0.9921638469602105,
+            "red_minus_blue": -10.0
+          },
+          "neutral": {
+            "available": true,
+            "expected_change": 6.07946910897693,
+            "luma": -3.7913999999999994,
+            "luma_error": 0.23486625442396944,
+            "mae": 0.26612425752974656,
+            "new_endpoints": 8.6679683310635e-05,
+            "pixels": 226889,
+            "projection": 1.0083177431480461,
+            "red_minus_blue": 4.0
+          },
+          "pale": {
+            "available": true,
+            "expected_change": 6.467719516162423,
+            "luma": 6.0,
+            "luma_error": 0.2809714784254576,
+            "mae": 0.3101667011701614,
+            "new_endpoints": 0.0,
+            "pixels": 33813,
+            "projection": 1.0099763672577,
+            "red_minus_blue": 0.0
+          },
+          "whole": {
+            "available": true,
+            "expected_change": 7.411372524701311,
+            "luma": -1.2888,
+            "luma_error": 1.2332155674066725,
+            "mae": 1.2439336061846293,
+            "new_endpoints": 0.0009152920749100831,
+            "pixels": 806300,
+            "projection": 1.0038465427501524,
+            "red_minus_blue": 2.0
+          }
+        }
+      },
+      "no_grain": {
+        "oracle_sha256": "dc266d6b71bbc3773b13d347847350b39edc3fca03bd6dc1e36c936095357796",
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 2,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 299,
+              "full_mae": 0.0032679738562091504,
+              "pixels": 306,
+              "repeated_mae": 0.07142857142857142,
+              "repeated_pixels": 14
+            }
+          },
+          "cheek_right": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 369,
+              "full_mae": 0.014202172096908938,
+              "pixels": 399,
+              "repeated_mae": 0.10303030303030303,
+              "repeated_pixels": 55
+            }
+          },
+          "light_material": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 1620,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 3733,
+              "full_mae": 0.18891774891774893,
+              "pixels": 7700,
+              "repeated_mae": 0.25276571097596295,
+              "repeated_pixels": 5755
+            }
+          },
+          "neutral": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 5183,
+              "qualified_codes": 204,
+              "shared_codes": 18612,
+              "supported": false,
+              "target_coverage": 0.022843769420289217,
+              "weighted_median_difference": 0.23673548138143927
+            },
+            "within_target_bound": {
+              "distinct_codes": 29160,
+              "full_mae": 0.18532997780118618,
+              "pixels": 226889,
+              "repeated_mae": 0.1942627292998731,
+              "repeated_pixels": 216456
+            }
+          },
+          "pale": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 193,
+              "qualified_codes": 6,
+              "shared_codes": 4825,
+              "supported": false,
+              "target_coverage": 0.005707863839351728,
+              "weighted_median_difference": 0.7150259067357513
+            },
+            "within_target_bound": {
+              "distinct_codes": 7660,
+              "full_mae": 0.18172497757272843,
+              "pixels": 33813,
+              "repeated_mae": 0.20502724947169393,
+              "repeated_pixels": 29970
+            }
+          },
+          "whole": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 11764,
+              "qualified_codes": 608,
+              "shared_codes": 56181,
+              "supported": false,
+              "target_coverage": 0.014590102939352598,
+              "weighted_median_difference": 0.1608863198458574
+            },
+            "within_target_bound": {
+              "distinct_codes": 135090,
+              "full_mae": 0.18087891190210426,
+              "pixels": 806300,
+              "repeated_mae": 0.19346685450543308,
+              "repeated_pixels": 753838
+            }
+          }
+        }
+      },
+      "old_score": {
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 2.536662929263864,
+          "holdout_p95": 7.0,
+          "holdout_pixels": 403132
+        },
+        "pass": false,
+        "scores": {
+          "cheek_left": {
+            "available": true,
+            "expected_change": 10.260348583877995,
+            "luma": -8.6406,
+            "luma_error": 0.826321568627451,
+            "mae": 1.10239651416122,
+            "new_endpoints": 0.0,
+            "pixels": 306,
+            "projection": 0.9588844137635407,
+            "red_minus_blue": 4.0
+          },
+          "cheek_right": {
+            "available": true,
+            "expected_change": 10.401002506265664,
+            "luma": 14.5182,
+            "luma_error": 2.1942937343358393,
+            "mae": 3.0576441102756893,
+            "new_endpoints": 0.0,
+            "pixels": 399,
+            "projection": 0.9151699772488624,
+            "red_minus_blue": -4.0
+          },
+          "light_material": {
+            "available": true,
+            "expected_change": 10.539047619047619,
+            "luma": 10.2258,
+            "luma_error": 2.0829357922077922,
+            "mae": 3.0476190476190474,
+            "new_endpoints": 0.0,
+            "pixels": 7700,
+            "projection": 0.8766047071817008,
+            "red_minus_blue": -11.0
+          },
+          "neutral": {
+            "available": true,
+            "expected_change": 6.40428873443255,
+            "luma": -3.7913999999999994,
+            "luma_error": 1.324307815716055,
+            "mae": 1.8472145704140204,
+            "new_endpoints": 0.0,
+            "pixels": 226889,
+            "projection": 0.9091780632901427,
+            "red_minus_blue": 4.0
+          },
+          "pale": {
+            "available": true,
+            "expected_change": 6.730961464525478,
+            "luma": 6.0722,
+            "luma_error": 2.0121857865318074,
+            "mae": 2.8926546988830726,
+            "new_endpoints": 0.0,
+            "pixels": 33813,
+            "projection": 0.8072294471029711,
+            "red_minus_blue": 0.0
+          },
+          "whole": {
+            "available": true,
+            "expected_change": 7.646622431683824,
+            "luma": -1.2888,
+            "luma_error": 2.2787230417958577,
+            "mae": 2.7849857373186158,
+            "new_endpoints": 0.0008909008226879987,
+            "pixels": 806300,
+            "projection": 0.9155009781416698,
+            "red_minus_blue": 3.0
+          }
+        },
+        "sha256": "8ef2fbf299c7e119a3fd4444b440e8c047fdcd00461efb1d1ecd9828cfd5b0b3"
+      }
+    },
+    "home-from-statue-velvia": {
+      "grain": {
+        "oracle_sha256": "81f038ce964fbd216cfff51fc107a6750ea06f308b5f613af95edaa35c505d57",
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 2,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 299,
+              "full_mae": 0.018518518518518517,
+              "pixels": 306,
+              "repeated_mae": 0.40476190476190477,
+              "repeated_pixels": 14
+            }
+          },
+          "cheek_right": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 369,
+              "full_mae": 0.08020050125313283,
+              "pixels": 399,
+              "repeated_mae": 0.5818181818181818,
+              "repeated_pixels": 55
+            }
+          },
+          "light_material": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 1620,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 3733,
+              "full_mae": 0.4124242424242424,
+              "pixels": 7700,
+              "repeated_mae": 0.551810020272227,
+              "repeated_pixels": 5755
+            }
+          },
+          "neutral": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 5183,
+              "qualified_codes": 204,
+              "shared_codes": 18612,
+              "supported": false,
+              "target_coverage": 0.022843769420289217,
+              "weighted_median_difference": 0.8194739211524856
+            },
+            "within_target_bound": {
+              "distinct_codes": 29160,
+              "full_mae": 0.7463252956291403,
+              "pixels": 226889,
+              "repeated_mae": 0.7822975570092767,
+              "repeated_pixels": 216456
+            }
+          },
+          "pale": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 193,
+              "qualified_codes": 6,
+              "shared_codes": 4825,
+              "supported": false,
+              "target_coverage": 0.005707863839351728,
+              "weighted_median_difference": 0.9050086355785839
+            },
+            "within_target_bound": {
+              "distinct_codes": 7660,
+              "full_mae": 0.69223868531827,
+              "pixels": 33813,
+              "repeated_mae": 0.7810032254476699,
+              "repeated_pixels": 29970
+            }
+          },
+          "whole": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 11764,
+              "qualified_codes": 608,
+              "shared_codes": 56181,
+              "supported": false,
+              "target_coverage": 0.014590102939352598,
+              "weighted_median_difference": 0.5663323132721297
+            },
+            "within_target_bound": {
+              "distinct_codes": 135090,
+              "full_mae": 0.6137082971598661,
+              "pixels": 806300,
+              "repeated_mae": 0.6564182224828146,
+              "repeated_pixels": 753838
+            }
+          }
+        }
+      },
+      "new_fit": {
+        "file": "home-from-statue-velvia-replay.png",
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 1.9127440474418635,
+          "holdout_p95": 5.0,
+          "holdout_pixels": 403132
+        },
+        "sha256": "5b3c581b441d36aebe64eeed836a83ba1a4777fa39067633bc9f145079fa7505"
+      },
+      "new_scores": {
+        "passed": true,
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "expected_change": 15.793028322440087,
+            "luma": -18.081400000000002,
+            "luma_error": 1.1465176470588234,
+            "mae": 1.9531590413943356,
+            "new_endpoints": 0.0,
+            "pixels": 306,
+            "projection": 1.0555388332533375,
+            "red_minus_blue": 6.0
+          },
+          "cheek_right": {
+            "available": true,
+            "expected_change": 6.5588972431077694,
+            "luma": 1.3032,
+            "luma_error": 1.9862616541353382,
+            "mae": 2.6558061821219714,
+            "new_endpoints": 0.0,
+            "pixels": 399,
+            "projection": 0.8467510315678577,
+            "red_minus_blue": -17.0
+          },
+          "light_material": {
+            "available": true,
+            "expected_change": 8.982034632034631,
+            "luma": -7.9197999999999995,
+            "luma_error": 1.7512729350649352,
+            "mae": 1.5913852813852813,
+            "new_endpoints": 0.0,
+            "pixels": 7700,
+            "projection": 0.8861419693998458,
+            "red_minus_blue": -10.0
+          },
+          "neutral": {
+            "available": true,
+            "expected_change": 6.171542031566096,
+            "luma": -4.8648,
+            "luma_error": 1.368532630493325,
+            "mae": 1.4163445561486012,
+            "new_endpoints": 0.0,
+            "pixels": 226889,
+            "projection": 0.8626156046512141,
+            "red_minus_blue": 3.0
+          },
+          "pale": {
+            "available": true,
+            "expected_change": 3.9039422707242775,
+            "luma": 0.9948,
+            "luma_error": 1.2126556294916155,
+            "mae": 1.3157365510306687,
+            "new_endpoints": 0.0,
+            "pixels": 33813,
+            "projection": 0.8227573077161506,
+            "red_minus_blue": 0.0
+          },
+          "whole": {
+            "available": true,
+            "expected_change": 7.628746537682417,
+            "luma": -5.3662,
+            "luma_error": 1.4802509653974947,
+            "mae": 1.5849584521890114,
+            "new_endpoints": 0.0008909008226879987,
+            "pixels": 806300,
+            "projection": 0.9938557865280395,
+            "red_minus_blue": 1.0
+          }
+        }
+      },
+      "no_grain": {
+        "oracle_sha256": "d2af95f0bbb8bb855e38dcbb1061e5d0cddf28e86cbe6d2af06e0f43da239f0f",
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 2,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 299,
+              "full_mae": 0.007625272331154684,
+              "pixels": 306,
+              "repeated_mae": 0.16666666666666666,
+              "repeated_pixels": 14
+            }
+          },
+          "cheek_right": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 369,
+              "full_mae": 0.020050125313283207,
+              "pixels": 399,
+              "repeated_mae": 0.14545454545454545,
+              "repeated_pixels": 55
+            }
+          },
+          "light_material": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 1620,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 3733,
+              "full_mae": 0.09991341991341991,
+              "pixels": 7700,
+              "repeated_mae": 0.1336808572256009,
+              "repeated_pixels": 5755
+            }
+          },
+          "neutral": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 5183,
+              "qualified_codes": 204,
+              "shared_codes": 18612,
+              "supported": false,
+              "target_coverage": 0.022843769420289217,
+              "weighted_median_difference": 0.6361823911505562
+            },
+            "within_target_bound": {
+              "distinct_codes": 29160,
+              "full_mae": 0.21985199811361503,
+              "pixels": 226889,
+              "repeated_mae": 0.23044868241120597,
+              "repeated_pixels": 216456
+            }
+          },
+          "pale": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 193,
+              "qualified_codes": 6,
+              "shared_codes": 4825,
+              "supported": false,
+              "target_coverage": 0.005707863839351728,
+              "weighted_median_difference": 1.5043177892918826
+            },
+            "within_target_bound": {
+              "distinct_codes": 7660,
+              "full_mae": 0.1640394719979495,
+              "pixels": 33813,
+              "repeated_mae": 0.18507396285174063,
+              "repeated_pixels": 29970
+            }
+          },
+          "whole": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 11764,
+              "qualified_codes": 608,
+              "shared_codes": 56181,
+              "supported": false,
+              "target_coverage": 0.014590102939352598,
+              "weighted_median_difference": 0.35750311685367786
+            },
+            "within_target_bound": {
+              "distinct_codes": 135090,
+              "full_mae": 0.17696060192649551,
+              "pixels": 806300,
+              "repeated_mae": 0.18927585679328096,
+              "repeated_pixels": 753838
+            }
+          }
+        }
+      },
+      "old_score": {
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 2.125492394550668,
+          "holdout_p95": 5.0,
+          "holdout_pixels": 403132
+        },
+        "pass": true,
+        "scores": {
+          "cheek_left": {
+            "available": true,
+            "expected_change": 15.75599128540305,
+            "luma": -18.081400000000002,
+            "luma_error": 1.2799705882352939,
+            "mae": 2.1089324618736383,
+            "new_endpoints": 0.0,
+            "pixels": 306,
+            "projection": 1.0537582285081144,
+            "red_minus_blue": 6.0
+          },
+          "cheek_right": {
+            "available": true,
+            "expected_change": 6.529657477025898,
+            "luma": 1.3032,
+            "luma_error": 1.9898110275689225,
+            "mae": 2.736842105263158,
+            "new_endpoints": 0.0,
+            "pixels": 399,
+            "projection": 0.8404194447208677,
+            "red_minus_blue": -17.0
+          },
+          "light_material": {
+            "available": true,
+            "expected_change": 9.020562770562771,
+            "luma": -7.9197999999999995,
+            "luma_error": 1.7677094805194806,
+            "mae": 1.6690909090909092,
+            "new_endpoints": 0.0,
+            "pixels": 7700,
+            "projection": 0.8800713344445774,
+            "red_minus_blue": -9.0
+          },
+          "neutral": {
+            "available": true,
+            "expected_change": 6.226408801954554,
+            "luma": -4.8648,
+            "luma_error": 1.4344612528593277,
+            "mae": 1.5749110798672479,
+            "new_endpoints": 0.0,
+            "pixels": 226889,
+            "projection": 0.8502444757317119,
+            "red_minus_blue": 3.0
+          },
+          "pale": {
+            "available": true,
+            "expected_change": 3.871952602056408,
+            "luma": 0.9948,
+            "luma_error": 1.1974122438115518,
+            "mae": 1.439505515630083,
+            "new_endpoints": 0.0,
+            "pixels": 33813,
+            "projection": 0.7993017418461356,
+            "red_minus_blue": 0.0
+          },
+          "whole": {
+            "available": true,
+            "expected_change": 7.6642387035429325,
+            "luma": -5.3662,
+            "luma_error": 1.5375990142626814,
+            "mae": 1.719616767952375,
+            "new_endpoints": 0.0008909008226879987,
+            "pixels": 806300,
+            "projection": 0.986534272089491,
+            "red_minus_blue": 1.0
+          }
+        },
+        "sha256": "3699c4b1c5e14bd63f1473eb32d0242867a689ca6d6c75d5e1ea1fbb51eac2d5"
+      }
+    },
+    "statue-from-home-portra": {
+      "grain": {
+        "oracle_sha256": "4021569b2f1e9b3e8372e251213efa7e02644e38012911d42493ccfd7aacac19",
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 482,
+              "full_mae": 0.46484848484848484,
+              "pixels": 550,
+              "repeated_mae": 1.9973958333333333,
+              "repeated_pixels": 128
+            }
+          },
+          "cheek_right": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 414,
+              "full_mae": 0.22954545454545455,
+              "pixels": 440,
+              "repeated_mae": 2.02,
+              "repeated_pixels": 50
+            }
+          },
+          "light_material": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 841,
+              "qualified_codes": 8,
+              "shared_codes": 26,
+              "supported": true,
+              "target_coverage": 0.35041666666666665,
+              "weighted_median_difference": 1.6072136345620294
+            },
+            "within_target_bound": {
+              "distinct_codes": 229,
+              "full_mae": 0.85875,
+              "pixels": 2400,
+              "repeated_mae": 0.8960869565217391,
+              "repeated_pixels": 2300
+            }
+          },
+          "neutral": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 13164,
+              "qualified_codes": 204,
+              "shared_codes": 18612,
+              "supported": false,
+              "target_coverage": 0.057243244653557485,
+              "weighted_median_difference": 1.4948343968398665
+            },
+            "within_target_bound": {
+              "distinct_codes": 89258,
+              "full_mae": 1.287719344018971,
+              "pixels": 229966,
+              "repeated_mae": 1.6116184484547678,
+              "repeated_pixels": 183748
+            }
+          },
+          "pale": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 58,
+              "qualified_codes": 6,
+              "shared_codes": 4825,
+              "supported": false,
+              "target_coverage": 0.0006840187279610345,
+              "weighted_median_difference": 1.4195402298850575
+            },
+            "within_target_bound": {
+              "distinct_codes": 34237,
+              "full_mae": 1.8881000397045353,
+              "pixels": 84793,
+              "repeated_mae": 2.3882698093035977,
+              "repeated_pixels": 67035
+            }
+          },
+          "whole": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 17071,
+              "qualified_codes": 608,
+              "shared_codes": 56181,
+              "supported": false,
+              "target_coverage": 0.021172020339823888,
+              "weighted_median_difference": 1.2603440532677253
+            },
+            "within_target_bound": {
+              "distinct_codes": 349910,
+              "full_mae": 1.0869556409938401,
+              "pixels": 806300,
+              "repeated_mae": 1.4385149123728487,
+              "repeated_pixels": 609248
+            }
+          }
+        }
+      },
+      "new_fit": {
+        "file": "statue-from-home-portra-replay.png",
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 1.1494357513998723,
+          "holdout_p95": 3.0,
+          "holdout_pixels": 403132
+        },
+        "sha256": "2f04683094f93fbf02afd88fd761a51e4bca4b4d1c4757f6fe97662ff7b55586"
+      },
+      "new_scores": {
+        "passed": true,
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "expected_change": 10.415757575757576,
+            "luma": 15.948599999999999,
+            "luma_error": 1.1279647272727271,
+            "mae": 0.7884848484848485,
+            "new_endpoints": 0.0,
+            "pixels": 550,
+            "projection": 1.0674438653552256,
+            "red_minus_blue": -8.0
+          },
+          "cheek_right": {
+            "available": true,
+            "expected_change": 10.233333333333333,
+            "luma": 16.238599999999998,
+            "luma_error": 1.389315909090909,
+            "mae": 0.8575757575757575,
+            "new_endpoints": 0.0,
+            "pixels": 440,
+            "projection": 1.082441372763641,
+            "red_minus_blue": -8.0
+          },
+          "light_material": {
+            "available": true,
+            "expected_change": 1.5584722222222223,
+            "luma": 1.5026,
+            "luma_error": 0.7208614166666666,
+            "mae": 0.595,
+            "new_endpoints": 0.15958333333333333,
+            "pixels": 2400,
+            "projection": 1.0909659569349213,
+            "red_minus_blue": -1.0
+          },
+          "neutral": {
+            "available": true,
+            "expected_change": 6.354263963658396,
+            "luma": 0.0,
+            "luma_error": 1.3212038857918127,
+            "mae": 1.200029569588548,
+            "new_endpoints": 0.01936808049885635,
+            "pixels": 229966,
+            "projection": 1.1133566731465274,
+            "red_minus_blue": 0.0
+          },
+          "pale": {
+            "available": true,
+            "expected_change": 7.740855180655636,
+            "luma": 11.1484,
+            "luma_error": 2.265272225301617,
+            "mae": 1.9271598677563793,
+            "new_endpoints": 0.0018279810833441439,
+            "pixels": 84793,
+            "projection": 1.1977980293973751,
+            "red_minus_blue": -4.0
+          },
+          "whole": {
+            "available": true,
+            "expected_change": 9.234436727438093,
+            "luma": -5.0774,
+            "luma_error": 1.5860604960932652,
+            "mae": 1.5708937947000703,
+            "new_endpoints": 0.005576501715655877,
+            "pixels": 806300,
+            "projection": 0.9195110342640931,
+            "red_minus_blue": 3.0
+          }
+        }
+      },
+      "no_grain": {
+        "oracle_sha256": "eb2fa774801c97421f3603d26c7afca8691f9c1354ee9ca04c84f63a273f8d88",
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 482,
+              "full_mae": 0.015151515151515152,
+              "pixels": 550,
+              "repeated_mae": 0.06510416666666667,
+              "repeated_pixels": 128
+            }
+          },
+          "cheek_right": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 414,
+              "full_mae": 0.009848484848484848,
+              "pixels": 440,
+              "repeated_mae": 0.08666666666666667,
+              "repeated_pixels": 50
+            }
+          },
+          "light_material": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 841,
+              "qualified_codes": 8,
+              "shared_codes": 26,
+              "supported": true,
+              "target_coverage": 0.35041666666666665,
+              "weighted_median_difference": 1.6761791518034088
+            },
+            "within_target_bound": {
+              "distinct_codes": 229,
+              "full_mae": 0.08416666666666667,
+              "pixels": 2400,
+              "repeated_mae": 0.08782608695652173,
+              "repeated_pixels": 2300
+            }
+          },
+          "neutral": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 13164,
+              "qualified_codes": 204,
+              "shared_codes": 18612,
+              "supported": false,
+              "target_coverage": 0.057243244653557485,
+              "weighted_median_difference": 1.4467233870150917
+            },
+            "within_target_bound": {
+              "distinct_codes": 89258,
+              "full_mae": 0.15052225111538228,
+              "pixels": 229966,
+              "repeated_mae": 0.18838300280819384,
+              "repeated_pixels": 183748
+            }
+          },
+          "pale": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 58,
+              "qualified_codes": 6,
+              "shared_codes": 4825,
+              "supported": false,
+              "target_coverage": 0.0006840187279610345,
+              "weighted_median_difference": 0.7528735632183907
+            },
+            "within_target_bound": {
+              "distinct_codes": 34237,
+              "full_mae": 0.1643335338215812,
+              "pixels": 84793,
+              "repeated_mae": 0.20786653738097013,
+              "repeated_pixels": 67035
+            }
+          },
+          "whole": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 17071,
+              "qualified_codes": 608,
+              "shared_codes": 56181,
+              "supported": false,
+              "target_coverage": 0.021172020339823888,
+              "weighted_median_difference": 1.1388319372034443
+            },
+            "within_target_bound": {
+              "distinct_codes": 349910,
+              "full_mae": 0.14250072346934556,
+              "pixels": 806300,
+              "repeated_mae": 0.18859041528791778,
+              "repeated_pixels": 609248
+            }
+          }
+        }
+      },
+      "old_score": {
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 2.8024807424532576,
+          "holdout_p95": 7.0,
+          "holdout_pixels": 403132
+        },
+        "pass": false,
+        "scores": {
+          "cheek_left": {
+            "available": true,
+            "expected_change": 10.966060606060607,
+            "luma": 15.948599999999999,
+            "luma_error": 2.4624458181818176,
+            "mae": 3.223030303030303,
+            "new_endpoints": 0.0,
+            "pixels": 550,
+            "projection": 0.9679357082032359,
+            "red_minus_blue": -8.0
+          },
+          "cheek_right": {
+            "available": true,
+            "expected_change": 10.682575757575757,
+            "luma": 16.1664,
+            "luma_error": 2.6156381818181815,
+            "mae": 3.3045454545454547,
+            "new_endpoints": 0.0,
+            "pixels": 440,
+            "projection": 0.9947308298378613,
+            "red_minus_blue": -8.0
+          },
+          "light_material": {
+            "available": true,
+            "expected_change": 1.8197222222222222,
+            "luma": 1.4304,
+            "luma_error": 1.0549312499999999,
+            "mae": 1.278888888888889,
+            "new_endpoints": 0.09583333333333334,
+            "pixels": 2400,
+            "projection": 0.6336304522539636,
+            "red_minus_blue": 0.0
+          },
+          "neutral": {
+            "available": true,
+            "expected_change": 6.597723141681814,
+            "luma": -0.0722,
+            "luma_error": 1.8183396858666063,
+            "mae": 2.281479291141589,
+            "new_endpoints": 0.013378789328277513,
+            "pixels": 229966,
+            "projection": 0.967277975721969,
+            "red_minus_blue": 1.0
+          },
+          "pale": {
+            "available": true,
+            "expected_change": 7.941642195307002,
+            "luma": 10.3622,
+            "luma_error": 2.657961466158763,
+            "mae": 3.269467998537615,
+            "new_endpoints": 0.000927749539073587,
+            "pixels": 84793,
+            "projection": 0.9726085933209306,
+            "red_minus_blue": -4.0
+          },
+          "whole": {
+            "available": true,
+            "expected_change": 9.440601926495514,
+            "luma": -5.0774,
+            "luma_error": 2.1685373850923972,
+            "mae": 2.692377940386126,
+            "new_endpoints": 0.0038269461325395842,
+            "pixels": 806300,
+            "projection": 0.8608203562817612,
+            "red_minus_blue": 3.0
+          }
+        },
+        "sha256": "d99edccf75817533eaf65087354a3eb672eb72e1867437cab129b597bc019985"
+      }
+    },
+    "statue-from-home-velvia": {
+      "grain": {
+        "oracle_sha256": "f671f439a7f2a95645cbf8d8debce98e4c02c90ea485ee7e102aaefc3930ac64",
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 482,
+              "full_mae": 0.12303030303030303,
+              "pixels": 550,
+              "repeated_mae": 0.5286458333333334,
+              "repeated_pixels": 128
+            }
+          },
+          "cheek_right": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 414,
+              "full_mae": 0.06439393939393939,
+              "pixels": 440,
+              "repeated_mae": 0.5666666666666667,
+              "repeated_pixels": 50
+            }
+          },
+          "light_material": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 841,
+              "qualified_codes": 8,
+              "shared_codes": 26,
+              "supported": true,
+              "target_coverage": 0.35041666666666665,
+              "weighted_median_difference": 3.447086801426873
+            },
+            "within_target_bound": {
+              "distinct_codes": 229,
+              "full_mae": 0.60875,
+              "pixels": 2400,
+              "repeated_mae": 0.6352173913043478,
+              "repeated_pixels": 2300
+            }
+          },
+          "neutral": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 13164,
+              "qualified_codes": 204,
+              "shared_codes": 18612,
+              "supported": false,
+              "target_coverage": 0.057243244653557485,
+              "weighted_median_difference": 3.871644890104325
+            },
+            "within_target_bound": {
+              "distinct_codes": 89258,
+              "full_mae": 0.5742675004131046,
+              "pixels": 229966,
+              "repeated_mae": 0.7187125846267715,
+              "repeated_pixels": 183748
+            }
+          },
+          "pale": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 58,
+              "qualified_codes": 6,
+              "shared_codes": 4825,
+              "supported": false,
+              "target_coverage": 0.0006840187279610345,
+              "weighted_median_difference": 1.1896551724137931
+            },
+            "within_target_bound": {
+              "distinct_codes": 34237,
+              "full_mae": 0.47313654035907055,
+              "pixels": 84793,
+              "repeated_mae": 0.5984734342756272,
+              "repeated_pixels": 67035
+            }
+          },
+          "whole": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 17071,
+              "qualified_codes": 608,
+              "shared_codes": 56181,
+              "supported": false,
+              "target_coverage": 0.021172020339823888,
+              "weighted_median_difference": 3.0722668072559705
+            },
+            "within_target_bound": {
+              "distinct_codes": 349910,
+              "full_mae": 0.5054776964736037,
+              "pixels": 806300,
+              "repeated_mae": 0.6689667699634084,
+              "repeated_pixels": 609248
+            }
+          }
+        }
+      },
+      "new_fit": {
+        "file": "statue-from-home-velvia-replay.png",
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 2.025310154821084,
+          "holdout_p95": 4.0,
+          "holdout_pixels": 403132
+        },
+        "sha256": "a0ddd699d5b5fa091eaaea586707295ad93a093df0e5166fa954a91f8a028cb2"
+      },
+      "new_scores": {
+        "passed": false,
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "expected_change": 6.226666666666667,
+            "luma": -1.0486000000000002,
+            "luma_error": 1.1163727272727275,
+            "mae": 1.6575757575757575,
+            "new_endpoints": 0.0,
+            "pixels": 550,
+            "projection": 0.8305002537086231,
+            "red_minus_blue": -13.0
+          },
+          "cheek_right": {
+            "available": true,
+            "expected_change": 7.916666666666667,
+            "luma": -1.6182000000000003,
+            "luma_error": 1.8761077272727271,
+            "mae": 2.2416666666666667,
+            "new_endpoints": 0.0,
+            "pixels": 440,
+            "projection": 0.7890338011046804,
+            "red_minus_blue": -13.0
+          },
+          "light_material": {
+            "available": true,
+            "expected_change": 22.05263888888889,
+            "luma": -20.239,
+            "luma_error": 2.915519333333333,
+            "mae": 5.785555555555556,
+            "new_endpoints": 0.0,
+            "pixels": 2400,
+            "projection": 0.9408199714296658,
+            "red_minus_blue": 17.0
+          },
+          "neutral": {
+            "available": true,
+            "expected_change": 9.45406567347637,
+            "luma": -5.808599999999999,
+            "luma_error": 3.218733345798944,
+            "mae": 3.712118313141943,
+            "new_endpoints": 0.0,
+            "pixels": 229966,
+            "projection": 0.8285127791340233,
+            "red_minus_blue": 2.0
+          },
+          "pale": {
+            "available": true,
+            "expected_change": 8.034193074113823,
+            "luma": 0.4922000000000001,
+            "luma_error": 4.5961889660703115,
+            "mae": 4.7816525735221855,
+            "new_endpoints": 0.0,
+            "pixels": 84793,
+            "projection": 0.5933605566921555,
+            "red_minus_blue": -1.0
+          },
+          "whole": {
+            "available": true,
+            "expected_change": 9.801435776592665,
+            "luma": -7.933,
+            "luma_error": 2.6877393339947906,
+            "mae": 3.2015097771714416,
+            "new_endpoints": 1.0748687419901608e-05,
+            "pixels": 806300,
+            "projection": 0.8276208413700789,
+            "red_minus_blue": -1.0
+          }
+        }
+      },
+      "no_grain": {
+        "oracle_sha256": "1013c7abae9f2ac2597ee9d47c0d958dce322536587fc81d8aafa530aaae5b8b",
+        "regions": {
+          "cheek_left": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 482,
+              "full_mae": 0.02181818181818182,
+              "pixels": 550,
+              "repeated_mae": 0.09375,
+              "repeated_pixels": 128
+            }
+          },
+          "cheek_right": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 0,
+              "qualified_codes": 0,
+              "shared_codes": 0,
+              "supported": false,
+              "target_coverage": 0.0,
+              "weighted_median_difference": null
+            },
+            "within_target_bound": {
+              "distinct_codes": 414,
+              "full_mae": 0.013636363636363636,
+              "pixels": 440,
+              "repeated_mae": 0.12,
+              "repeated_pixels": 50
+            }
+          },
+          "light_material": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 841,
+              "qualified_codes": 8,
+              "shared_codes": 26,
+              "supported": true,
+              "target_coverage": 0.35041666666666665,
+              "weighted_median_difference": 3.4867221561632977
+            },
+            "within_target_bound": {
+              "distinct_codes": 229,
+              "full_mae": 0.30027777777777775,
+              "pixels": 2400,
+              "repeated_mae": 0.31333333333333335,
+              "repeated_pixels": 2300
+            }
+          },
+          "neutral": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 13164,
+              "qualified_codes": 204,
+              "shared_codes": 18612,
+              "supported": false,
+              "target_coverage": 0.057243244653557485,
+              "weighted_median_difference": 3.6318241669198823
+            },
+            "within_target_bound": {
+              "distinct_codes": 89258,
+              "full_mae": 0.23614650281635835,
+              "pixels": 229966,
+              "repeated_mae": 0.29554425989217115,
+              "repeated_pixels": 183748
+            }
+          },
+          "pale": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 58,
+              "qualified_codes": 6,
+              "shared_codes": 4825,
+              "supported": false,
+              "target_coverage": 0.0006840187279610345,
+              "weighted_median_difference": 1.5632183908045978
+            },
+            "within_target_bound": {
+              "distinct_codes": 34237,
+              "full_mae": 0.1059285554232071,
+              "pixels": 84793,
+              "repeated_mae": 0.13398970686954575,
+              "repeated_pixels": 67035
+            }
+          },
+          "whole": {
+            "available": true,
+            "cross_scene": {
+              "covered_pixels": 17071,
+              "qualified_codes": 608,
+              "shared_codes": 56181,
+              "supported": false,
+              "target_coverage": 0.021172020339823888,
+              "weighted_median_difference": 2.8357643567063042
+            },
+            "within_target_bound": {
+              "distinct_codes": 349910,
+              "full_mae": 0.17261399809830916,
+              "pixels": 806300,
+              "repeated_mae": 0.22844337062520792,
+              "repeated_pixels": 609248
+            }
+          }
+        }
+      },
+      "old_score": {
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 2.2034527979255762,
+          "holdout_p95": 5.0,
+          "holdout_pixels": 403132
+        },
+        "pass": false,
+        "scores": {
+          "cheek_left": {
+            "available": true,
+            "expected_change": 6.331515151515151,
+            "luma": -1.0486000000000002,
+            "luma_error": 1.289028,
+            "mae": 1.8733333333333333,
+            "new_endpoints": 0.0,
+            "pixels": 550,
+            "projection": 0.8190635179754615,
+            "red_minus_blue": -13.0
+          },
+          "cheek_right": {
+            "available": true,
+            "expected_change": 7.956060606060606,
+            "luma": -1.5460000000000003,
+            "luma_error": 2.0042822727272727,
+            "mae": 2.3848484848484848,
+            "new_endpoints": 0.0,
+            "pixels": 440,
+            "projection": 0.7812779561121929,
+            "red_minus_blue": -13.0
+          },
+          "light_material": {
+            "available": true,
+            "expected_change": 22.06597222222222,
+            "luma": -20.239,
+            "luma_error": 2.9209649166666667,
+            "mae": 5.728194444444444,
+            "new_endpoints": 0.0,
+            "pixels": 2400,
+            "projection": 0.9386660432580309,
+            "red_minus_blue": 17.0
+          },
+          "neutral": {
+            "available": true,
+            "expected_change": 9.498604141481785,
+            "luma": -5.8198,
+            "luma_error": 3.295547511371246,
+            "mae": 3.8359192228416377,
+            "new_endpoints": 0.0,
+            "pixels": 229966,
+            "projection": 0.8219046246626471,
+            "red_minus_blue": 2.0
+          },
+          "pale": {
+            "available": true,
+            "expected_change": 8.067753234347174,
+            "luma": 0.4974,
+            "luma_error": 4.664214647435519,
+            "mae": 4.880925705345174,
+            "new_endpoints": 0.0,
+            "pixels": 84793,
+            "projection": 0.5854068389222049,
+            "red_minus_blue": -1.0
+          },
+          "whole": {
+            "available": true,
+            "expected_change": 9.843965438835834,
+            "luma": -7.933,
+            "luma_error": 2.7435383938980533,
+            "mae": 3.3154268469138866,
+            "new_endpoints": 1.0748687419901608e-05,
+            "pixels": 806300,
+            "projection": 0.8226134492195686,
+            "red_minus_blue": -1.0
+          }
+        },
+        "sha256": "aba1c63efa3b5321fa492153fd560fcb764818fdca6214e73bb97ed6d8f66dca"
+      }
+    }
+  },
+  "checked": {
+    "independent_cross_scene": 24,
+    "independent_roi_bounds": 24,
+    "oracle_images": 8,
+    "replay_mae": 12
+  },
+  "native_pngs": {
+    "home-clean.png": "75480a0d03ac42adcced27538d74971c0f21836f1b4a18e1264d4ed6619bb111",
+    "home-portra.png": "496b656fae4572c93c83d29bf945dbeccf544f398b4e8fb1784c2bd5e597636e",
+    "home-velvia.png": "0a150e62964b21b1454dc9ad7608266e4e6de0091020ca08ffef215ce7185536",
+    "statue-clean.png": "4c8482876934cde04865513f95a2a67122a7395bc73a20254ec7fc7d273b9903",
+    "statue-portra.png": "ac10b88a2831c19cabfb58c3b5c22954175826ab1c48795b499d4220932470b5",
+    "statue-velvia.png": "7a7bb871e821c2a68b0016113b65e53493597e83963f297d7841f9071f3fde56"
+  },
+  "output_pngs": {
+    "compare.png": "92911849ac4c84d4ddf65a53545d604d7e788d1c8b335dd8dee7b1bad6fa84c8",
+    "home-from-statue-portra-grain-oracle.png": "34306e4af9ad9403adf137d1c3ec1f5b9e01a50294ba341e7fba117b8f0b31b6",
+    "home-from-statue-portra-no_grain-oracle.png": "dc266d6b71bbc3773b13d347847350b39edc3fca03bd6dc1e36c936095357796",
+    "home-from-statue-portra-replay.png": "9234ac6c1b0e4014266cb250d3188bdfecdb22b2a48861875c0a8a7240cc67f5",
+    "home-from-statue-velvia-grain-oracle.png": "81f038ce964fbd216cfff51fc107a6750ea06f308b5f613af95edaa35c505d57",
+    "home-from-statue-velvia-no_grain-oracle.png": "d2af95f0bbb8bb855e38dcbb1061e5d0cddf28e86cbe6d2af06e0f43da239f0f",
+    "home-from-statue-velvia-replay.png": "5b3c581b441d36aebe64eeed836a83ba1a4777fa39067633bc9f145079fa7505",
+    "statue-from-home-portra-grain-oracle.png": "4021569b2f1e9b3e8372e251213efa7e02644e38012911d42493ccfd7aacac19",
+    "statue-from-home-portra-no_grain-oracle.png": "eb2fa774801c97421f3603d26c7afca8691f9c1354ee9ca04c84f63a273f8d88",
+    "statue-from-home-portra-replay.png": "2f04683094f93fbf02afd88fd761a51e4bca4b4d1c4757f6fe97662ff7b55586",
+    "statue-from-home-velvia-grain-oracle.png": "f671f439a7f2a95645cbf8d8debce98e4c02c90ea485ee7e102aaefc3930ac64",
+    "statue-from-home-velvia-no_grain-oracle.png": "1013c7abae9f2ac2597ee9d47c0d958dce322536587fc81d8aafa530aaae5b8b",
+    "statue-from-home-velvia-replay.png": "a0ddd699d5b5fa091eaaea586707295ad93a093df0e5166fa954a91f8a028cb2"
+  },
+  "panel_sha256": "92911849ac4c84d4ddf65a53545d604d7e788d1c8b335dd8dee7b1bad6fa84c8",
+  "parent_sha256": "6c84e8bef44ef783ac17503962c9ca50e320990045b1c0009eb0e95b4e38dcd3",
+  "prediction_sha256": "9fa11fbfd6794758765db02fb82f8cedc51bbaa2d0665b838064de1098173845",
+  "protocol_sha256": "93d89fef19fe2c4af923daef4e5995d1118606cb0bcc9d20dd797e87dfce309a",
+  "region_sha256": "aff77c9bf33d47ec964db6145d6e4433e47e07b904e437b1d3277a4c94285522",
+  "results_sha256": {
+    "forward": "baa0df76a20da2b2333b200468def3ecc95b0f208991ef7abe58ada264a47bbf",
+    "reverse": "baa0df76a20da2b2333b200468def3ecc95b0f208991ef7abe58ada264a47bbf"
+  }
+}

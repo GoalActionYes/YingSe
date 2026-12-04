@@ -51,7 +51,7 @@ async function startServer(toolDir, sourceDir) {
     return [server, 'http://127.0.0.1:' + server.address().port];
 }
 
-async function shots(page, filename, decisions, output, name) {
+async function shots(page, filename, decisions, output, name, grainOff) {
     await page.evaluate(async source => {
         window.__lum_ready = false;
         await window.__lum.loadUrl('/photo/' + source);
@@ -61,10 +61,10 @@ async function shots(page, filename, decisions, output, name) {
     const opening = await page.evaluate(() => window.__lum.getState());
     const frames = {};
     for (const [label, stock, offset] of decisions) {
-        const result = await page.evaluate(async ({opening, stock, offset}) => {
+        const result = await page.evaluate(async ({opening, stock, offset, grainOff}) => {
             const api = window.__lum;
             api.patch({...opening, filmStockId: stock, grainSeed: 314159,
-                exposureEv: opening.exposureEv + offset});
+                exposureEv: opening.exposureEv + offset, grainAmount: grainOff ? 0 : opening.grainAmount});
             await new Promise(resolve => setTimeout(resolve, 400));
             const blob = await api.exportBlob({format: 'png8', quality: 95, maxDim: 1100});
             const bmp = await createImageBitmap(blob);
@@ -74,9 +74,10 @@ async function shots(page, filename, decisions, output, name) {
                 reader.readAsDataURL(blob);
             });
             return {base64, width: bmp.width, height: bmp.height, state: api.getState()};
-        }, {opening, stock, offset});
-        if (result.state.filmStockId !== stock || result.state.exposureEv !== opening.exposureEv + offset) {
-            throw new Error('Stock or exposure setting did not apply: ' + label);
+        }, {opening, stock, offset, grainOff});
+        if (result.state.filmStockId !== stock || result.state.exposureEv !== opening.exposureEv + offset
+            || result.state.grainAmount !== (grainOff ? 0 : opening.grainAmount)) {
+            throw new Error('Stock, exposure or grain setting did not apply: ' + label);
         }
         const file = name + '-' + label + '.png';
         const buffer = Buffer.from(result.base64, 'base64');
@@ -115,7 +116,7 @@ async function main() {
         }
         const results = {};
         for (const [name, [filename]] of photos) {
-            results[name] = await shots(page, filename, decisions, output, name);
+            results[name] = await shots(page, filename, decisions, output, name, flags.includes('--no-grain'));
         }
         await writeFile(path.join(output, 'receipt.json'),
             JSON.stringify({tool: TOOL, source: PORTRAITS, photos: results}, null, 2) + '\n', {flag: 'wx'});
