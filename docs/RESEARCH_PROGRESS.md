@@ -16,7 +16,7 @@
 
 把 13 号与 Grade Images 在参考版本变化时产生的颜色增量逐像素混合，四个真实作者方向仍全部未通过。REPID 1831 浅色区误差由 12.09 降至 3.60 RGB8，脸部风格幅度上界仍仅 68.2%。Gold 200 室外双颊即使允许反向放大仍缺颜色方向。 [具体成片和复算](research/2026-12-05-grade-images-increment-capacity.md)
 
-桥图的加暖和降饱和参考已与办公室白墙技术预配。此前限流的两张建筑参考已收到，实测升饱和和增反差，同时存在暖色变化。现在有四组技术预配及一组待配参考，正式画质验收仍为零组。 [原件与配对验证](research/2026-12-05-point-wolfe-neutral-pair.md)
+取得原登记的无人白墙公寓，并为 Joergenkock3 两版建筑参考固定第五组技术预配。右侧白墙有 41,400 个可测像素。前一组的桥图与办公室白墙配对继续保留，正式独立画质验收仍为零组。 [公寓预配与复验](research/2026-12-05-kockska-apartment-freeze.md) · [办公室预配](research/2026-12-05-point-wolfe-neutral-pair.md)
 
 Grade Images 的结构与裁切检查放行全部 24 个跨场景配方。Gold 200 两个未编辑方向通过，室内浅墙误差由 6.08 降至 1.04 RGB8。12 个有意编辑配方均未达到联合门槛，重新排序也无合格成片。 [实际成片和分项记录](research/2026-12-05-grade-images-safety-search.md)
 
