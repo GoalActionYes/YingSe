@@ -51,7 +51,29 @@ async function startServer(toolDir, sourceDir) {
     return [server, 'http://127.0.0.1:' + server.address().port];
 }
 
-async function shots(page, filename, decisions, output, name, overrides) {
+function observePreDisplay() {
+    const api = WebGL2RenderingContext.prototype;
+    const shaderSource = api.shaderSource;
+    const readPixels = api.readPixels;
+    const marker = 'vec3 c = uCsc * max(t.rgb, 0.0);';
+    window.yingseDecode = null;
+    api.shaderSource = function(shader, source) {
+        if (source.includes(marker)) {
+            source = source.replace(marker, marker +
+                ' if (uProof == 0 && uDither == 0.0) { o = vec4(c, t.a); return; }');
+        }
+        return shaderSource.call(this, shader, source);
+    };
+    api.readPixels = function(x, y, width, height, format, type, values, ...tail) {
+        const result = readPixels.call(this, x, y, width, height, format, type, values, ...tail);
+        if (window.yingseDecode && width === 733 && values instanceof Float32Array &&
+            format === this.RGBA && type === this.FLOAT && values.length >= width * height * 4) {
+            window.yingseDecode.push({height, values: values.slice(0, width * height * 4)});
+        }
+        return result;
+    };
+}
+async function shots(page, filename, decisions, output, name, overrides, mode) {
     await page.evaluate(async source => {
         window.__lum_ready = false;
         await window.__lum.loadUrl('/photo/' + source);
@@ -61,25 +83,38 @@ async function shots(page, filename, decisions, output, name, overrides) {
     const opening = await page.evaluate(() => window.__lum.getState());
     const frames = {};
     for (const [label, stock, offset] of decisions) {
-        const result = await page.evaluate(async ({opening, stock, offset, overrides}) => {
+        const result = await page.evaluate(async ({opening, stock, offset, overrides, mode}) => {
             const api = window.__lum;
             api.patch({...opening, ...overrides, filmStockId: stock, grainSeed: 314159,
                 exposureEv: opening.exposureEv + offset});
             await new Promise(resolve => setTimeout(resolve, 400));
-            const blob = await api.exportBlob({format: 'png8', quality: 95, maxDim: 1100});
+            if (mode === 'pre-display') window.yingseDecode = [];
+            const blob = await api.exportBlob({format: mode === 'png8' ? 'png8' : 'png16', quality: 95, maxDim: 1100});
             const bmp = await createImageBitmap(blob);
-            const base64 = await new Promise(resolve => {
+            let payload = blob;
+            if (mode === 'pre-display') {
+                const chunks = window.yingseDecode;
+                window.yingseDecode = null;
+                if (bmp.width !== 733 || bmp.height !== 1100 ||
+                    chunks.reduce((total, chunk) => total + chunk.height, 0) !== bmp.height) {
+                    throw new Error('Unexpected floating-point export extent');
+                }
+                payload = new Blob(chunks.map(chunk => chunk.values));
+            }
+            const base64 = await new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => resolve(reader.result.split(',')[1]);
-                reader.readAsDataURL(blob);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(payload);
             });
             return {base64, width: bmp.width, height: bmp.height, state: api.getState()};
-        }, {opening, stock, offset, overrides});
+        }, {opening, stock, offset, overrides, mode});
         if (result.state.filmStockId !== stock || result.state.exposureEv !== opening.exposureEv + offset
             || Object.entries(overrides).some(([key, value]) => result.state[key] !== value)) {
             throw new Error('Requested controls did not apply: ' + label);
         }
-        const file = name + '-' + label + '.png';
+        const extension = mode === 'pre-display' ? '.rgba-f32' : '.png';
+        const file = name + '-' + label + extension;
         const buffer = Buffer.from(result.base64, 'base64');
         await writeFile(path.join(output, file), buffer, {flag: 'wx'});
         frames[label] = {file, width: result.width, height: result.height, state: result.state,
@@ -103,6 +138,8 @@ async function main() {
             return url.origin === origin && route.request().method() === 'GET' ? route.continue() : route.abort();
         });
         const page = await ctx.newPage();
+        const mode = flags.includes('--pre-display') ? 'pre-display' : flags.includes('--native-16bit') ? 'png16' : 'png8';
+        if (mode === 'pre-display') await page.addInitScript(observePreDisplay);
         page.on('pageerror', error => process.stderr.write(error.message + '\n'));
         await page.goto(origin + '/');
         await page.waitForFunction(() => !!window.__lum, null, {timeout: 15000});
@@ -119,7 +156,7 @@ async function main() {
         if (flags.includes('--no-halation')) overrides.halation = 0;
         const results = {};
         for (const [name, [filename]] of photos) {
-            results[name] = await shots(page, filename, decisions, output, name, overrides);
+            results[name] = await shots(page, filename, decisions, output, name, overrides, mode);
         }
         await writeFile(path.join(output, 'receipt.json'),
             JSON.stringify({tool: TOOL, source: PORTRAITS, photos: results}, null, 2) + '\n', {flag: 'wx'});
