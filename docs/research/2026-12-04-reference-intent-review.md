@@ -1,5 +1,7 @@
 # 映色参考调色看图复核
 
+[打开本机看图复核](../../outputs/adaptive-reference-20261113/reference-intent-review-ready/看图复核.html)。页面会按顺序显示照片，点图可放大。可以只做一组，也可以导出已保存的部分。页面关闭后不会保留未导出的回答。当前没有真实评价结果。
+
 用两组照片做一次约 5–10 分钟的现场复核。请看图者指出目标图哪处该变、哪处该保留，再看补充信息会不会改变判断。照片和成片从项目本机打开。每组做完第一步再打开第二步，同一人的两次原话都保留。
 
 ## 第一步　只看目标原图和参考成片
@@ -32,3 +34,15 @@
 - 如果前后判断一致，但两张结果都没按这个意图出片，先核对评审者意图与离线对照的设定。如果一致，再检查渲染阶段。一个人的审美偏好用于定位具体案例。
 
 第一组用 Gold 200，原图和成片为 683 × 1024。第二组用 REPID，原图和成片为 768 × 512。两个方向均来自已用开发素材，不计入独立验收。当前无真人答复，正式候选仍须满足画质、真人与视频要求。 [相同素材的技术对照与复现](2026-12-04-canon-authored-cross-scene.md)
+
+## 本机复现与核验
+
+从项目根目录运行生成器。需要已有的 Gold 200、REPID 以及两组 80% 成片。页面打包了现有照片，完整 HTML、源照片、对照身份及实际反馈都留在本机。浏览器核验覆盖两组、分步显示、查看大图、窄屏并排、部分与完整导出、空白重开，未发出网络请求。两遍生成的文件逐字节一致，另从页面复算十份图片哈希。测试文字只存在隔离的浏览器会话和测试截图内。 [事前协议](../../experimental/adaptive-reference-20261113/reference-intent-review-page-protocol.md) · [验收回执](2026-12-04-reference-intent-review-page-evidence.json)
+
+~~~powershell
+$base = 'outputs/adaptive-reference-20261113'
+$research = 'experimental/adaptive-reference-20261113'
+& .tools/adaptive-env/Scripts/python.exe "$research/build_reference_intent_review.py" $base "$base/reference-intent-review-replay"
+~~~
+
+需要复验浏览器时，运行同目录的 verify_reference_intent_review.cjs，依次传入本次生成的目录、Edge 可执行文件、已有 Playwright 模块入口及新的核验目录。

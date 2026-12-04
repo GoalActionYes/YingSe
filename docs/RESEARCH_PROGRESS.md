@@ -6,6 +6,8 @@
 
 ## 先看当前状态
 
+两组参考意图复核已可在本机逐步完成。先记录用户想借的变化与想保留的位置，再补看参考原片，最后比较 13 号普通双图和已知参考前后的离线成片。十张嵌入图片身份逐一核对，暂时没有真人反馈；此处用于研发判断，独立验收沿用原标准。 [看图入口及使用说明](research/2026-12-04-reference-intent-review.md)
+
 课程候选合入透明 PNG 参考边和带有效 CMYK 配置的 JPEG 输入修复。两个原透明色干扰的成片差从 20.77、23.05 RGB8 降为 0。八个 CMYK 请求均恢复，逐帧预览和正式导出复测通过，普通输入的现有浏览器导出逐文件一致。自动跨场景正反例继续按独立画质目标验收。 [新候选、实测和回退](https://github.com/GoalActionYes/YingSe/blob/b1d1a43ebf3cf90d5b3e1ae82ddffef1d5a81412/docs/research/2026-12-04-old13-reference-input-integration.md)
 
 Don Mills 的两个调色版本已收到并核验，与既有开发和封存来源比对后未触发近重复预警，另固定一组跨场景人像预配。当前有冷暖和综合色彩两组可用参考身份，未运行候选；正式独立评估仍为 0 组。Vauxhall 续取遇到限流。 [原件、配对和后续评估条件](research/2026-12-04-documented-reference-don-mills.md)

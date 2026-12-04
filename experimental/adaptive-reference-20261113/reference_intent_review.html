@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>映色看图复核</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #191c20; color: #f1f2f4; font: 1rem/1.55 system-ui, sans-serif; }
+  main { max-width: 68rem; margin: auto; padding: 1.25rem; }
+  header { margin-bottom: 1.25rem; border-bottom: 1px solid #4f535c; }
+  h1 { margin: 0; font-size: 1.75rem; }
+  h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+  p { margin: .5rem 0 1rem; }
+  .muted { color: #c5c9d0; }
+  .pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+  figure button { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; }
+  figure { margin: 0; min-width: 0; padding: .7rem; background: #23282e; border-radius: .4rem; }
+  figcaption { margin-bottom: .45rem; font-weight: 600; }
+  img { display: block; width: 100%; height: 42vh; max-height: 27rem; min-height: 13rem; object-fit: contain; background: #141619; }
+  fieldset { padding: .5rem 0; border: 0; margin: 0; min-width: 0; }
+  label { display: block; margin: .65rem 0 .2rem; }
+  textarea, select, button { font: inherit; }
+  textarea, select { display: block; width: 100%; padding: .55rem; border: 1px solid #737985; border-radius: .35rem; background: #262b32; color: #fff; }
+  textarea { min-height: 3rem; resize: vertical; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .6rem; }
+  button { padding: .6rem 1rem; border: 1px solid #82908f; border-radius: .35rem; background: transparent; color: inherit; cursor: pointer; }
+  button[type=submit] { background: #b4dbd2; color: #132925; border-color: #b4dbd2; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #b4dbd2; outline-offset: 2px; }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+  footer { border-top: 1px solid #4f535c; margin-top: 1.5rem; padding-top: .7rem; font-size: .92rem; }
+  dialog { width: min(64rem, 94vw); max-height: 93vh; background: #23282e; color: #f1f2f4; border: 1px solid #737985; border-radius: .4rem; }
+  dialog::backdrop { background: rgba(0, 0, 0, .8); }
+  dialog img { height: 72vh; max-height: none; }
+  @media (max-width: 44rem) {
+    .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pictures img { height: 30vh; min-height: 8rem; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>映色看图复核</h1>
+  <p class="muted">看图约 5 分钟。先说想让照片哪里变、哪里保留，再看两份成片。</p>
+</header>
+<p id="progress" class="muted" aria-live="polite"></p>
+<h2 id="heading" tabindex="-1"></h2>
+<p id="prompt"></p>
+<p id="intent" class="muted" hidden></p>
+<div class="pictures" id="pictures"></div>
+<form id="questions">
+  <section id="step-0">
+    <label for="prefer">你想借参考图的哪种变化？请说出目标图的位置和方向。</label>
+    <textarea id="prefer" name="transfer" maxlength="500" required placeholder="可以写「说不准」或「我会保留原图」"></textarea>
+    <label for="protect">目标原图哪处最好保留？</label>
+    <textarea id="protect" name="preserve" maxlength="500" required placeholder="可以写「说不准」"></textarea>
+  </section>
+  <section id="step-1" hidden>
+    <label for="changed">看到参考调色前的样子后，你改变了刚才的判断吗？</label>
+    <select id="changed" name="changed" required>
+      <option value="">请选择</option><option value="yes">改变了</option><option value="no">保持原判断</option><option value="unsure">说不准</option>
+    </select>
+    <label for="reason">如果改变了，你现在想借什么、保留什么？可以补一句原因。</label>
+    <textarea id="reason" name="reason" maxlength="500" placeholder="可以留空"></textarea>
+  </section>
+  <section id="step-2" hidden>
+    <div class="choices">
+      <div><label for="carried">哪份成片借到了你想要的变化？</label><select name="transfer" id="carried" required></select></div>
+      <div><label for="preserved">哪份成片保住了你想保留的地方？</label><select name="preserve" id="preserved" required></select></div>
+    </div>
+    <label for="observed">你在哪里看到了这些差别？</label>
+    <textarea id="observed" name="note" maxlength="500" placeholder="可以留空"></textarea>
+  </section>
+  <div class="actions"><button type="submit" id="continue">保存回答</button></div>
+</form>
+<div class="actions"><button id="download" disabled>导出已保存的回答</button></div>
+<p id="message" role="status"></p>
+<footer class="muted">页面离线运行。导出文件仅含已保存的文字和选项。关闭前可以先导出。</footer>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <h2 id="detail-title"></h2>
+  <img id="detail-image" alt="">
+  <div class="actions"><button id="close-detail">关闭大图</button></div>
+</dialog>
+<script type="application/json" id="review-data">REVIEW_PAYLOAD</script>
+<script>
+  const {material_sha256, cases} = JSON.parse(document.getElementById('review-data').textContent);
+  const $ = id => document.getElementById(id);
+  const form = $('questions');
+  const answers = [];
+  const panels = [
+    ['target', 'reference'],
+    ['target', 'original', 'reference'],
+    ['target', 'reference', 'result1', 'result2'],
+  ];
+  const labels = {target: '目标原图', original: '参考原片', reference: '参考成片', result1: '结果一', result2: '结果二'};
+  const titles = ['先看两张图', '再看参考原片', '看两份成片'];
+  const prompts = ['', '现在补上这张参考调色前的照片。', '两份成片使用同一目标、同一参考成片及 80% 调色强度。'];
+  const next = ['保存并看参考原片', '保存并看成片', '保存并完成这组'];
+  const answerKeys = ['initial', 'after_reference_original', 'rendered'];
+  const options = [
+    ['', '请选择'], ['result1', '结果一'], ['result2', '结果二'],
+    ['both', '两份都做到'], ['neither', '两份都没有做到'], ['unsure', '无法判断'],
+  ];
+  let index = 0;
+  let step = 0;
+
+  for (const id of ['carried', 'preserved']) {
+    for (const [value, label] of options) $(id).add(new Option(label, value));
+  }
+
+  function picture(role) {
+    const image = new Image();
+    image.src = cases[index].assets[role];
+    image.alt = labels[role];
+    const title = document.createElement('figcaption');
+    title.textContent = labels[role];
+    const figure = document.createElement('figure');
+    const view = document.createElement('button');
+    view.type = 'button';
+    view.setAttribute('aria-label', '查看大图 ' + labels[role]);
+    view.addEventListener('click', () => {
+      $('detail-title').textContent = labels[role];
+      $('detail-image').src = image.src;
+      $('detail-image').alt = labels[role];
+      $('detail').showModal();
+    });
+    view.append(image);
+    figure.append(title, view);
+    return figure;
+  }
+
+  function render() {
+    const finished = index === cases.length;
+    $('progress').textContent = finished ? '已完成 ' + cases.length + ' 组' :
+      '第 ' + (index + 1) + ' 组，共 ' + cases.length + ' 组 · 第 ' + (step + 1) + ' 步';
+    $('heading').textContent = finished ? '复核已完成' : titles[step];
+    $('prompt').textContent = finished ? '可以导出并保存这次的回答。' : prompts[step];
+    $('intent').hidden = finished || step === 0;
+    if (!finished && step > 0) {
+      const initial = answers[index].initial;
+      const latest = answers[index].after_reference_original;
+      let summary = '起初想借「' + initial.transfer + '」，想保留「' + initial.preserve + '」。';
+      if (latest?.reason) summary += ' 补看参考原片后记录为「' + latest.reason + '」。';
+      $('intent').textContent = summary;
+    }
+    form.hidden = finished;
+    $('pictures').replaceChildren(...(finished ? [] : panels[step].map(picture)));
+    if (!finished) {
+      form.reset();
+      for (const [i] of panels.entries()) {
+        const section = $('step-' + i);
+        section.hidden = i !== step;
+        for (const field of section.querySelectorAll('textarea,select')) field.disabled = i !== step;
+      }
+      $('continue').textContent = next[step];
+    }
+    $('heading').focus();
+  }
+
+  $('close-detail').addEventListener('click', () => $('detail').close());
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = Object.fromEntries(Array.from(new FormData(form), ([key, value]) => [key, value.trim()]));
+    if (step === 0 && (!fields.transfer || !fields.preserve)) {
+      $('message').textContent = '请写一句判断，也可以写「说不准」。';
+      return;
+    }
+    $('message').textContent = '';
+    if (step === 0) answers.push({case: cases[index].alias});
+    answers[index][answerKeys[step]] = fields;
+    step += 1;
+    if (step === panels.length) {
+      step = 0;
+      index += 1;
+    }
+    $('download').disabled = false;
+    render();
+  });
+
+  $('download').addEventListener('click', () => {
+    const data = {schema_version: 1, scope: 'development_intent_diagnostic',
+      material_sha256, completed_cases: index, total_cases: cases.length, answers};
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '映色看图复核.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $('message').textContent = '已导出完成的 ' + index + ' 组及已确认的部分回答。';
+  });
+
+  render();
+</script>
+</body>
+</html>
