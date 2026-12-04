@@ -60,10 +60,11 @@ async function shots(page, filename, decisions, output, name) {
     await page.waitForTimeout(800);
     const opening = await page.evaluate(() => window.__lum.getState());
     const frames = {};
-    for (const [label, stock] of decisions) {
-        const result = await page.evaluate(async ({opening, stock}) => {
+    for (const [label, stock, offset] of decisions) {
+        const result = await page.evaluate(async ({opening, stock, offset}) => {
             const api = window.__lum;
-            api.patch({...opening, filmStockId: stock, grainSeed: 314159});
+            api.patch({...opening, filmStockId: stock, grainSeed: 314159,
+                exposureEv: opening.exposureEv + offset});
             await new Promise(resolve => setTimeout(resolve, 400));
             const blob = await api.exportBlob({format: 'png8', quality: 95, maxDim: 1100});
             const bmp = await createImageBitmap(blob);
@@ -73,8 +74,10 @@ async function shots(page, filename, decisions, output, name) {
                 reader.readAsDataURL(blob);
             });
             return {base64, width: bmp.width, height: bmp.height, state: api.getState()};
-        }, {opening, stock});
-        if (result.state.filmStockId !== stock) throw new Error('Stock setting did not apply: ' + label);
+        }, {opening, stock, offset});
+        if (result.state.filmStockId !== stock || result.state.exposureEv !== opening.exposureEv + offset) {
+            throw new Error('Stock or exposure setting did not apply: ' + label);
+        }
         const file = name + '-' + label + '.png';
         const buffer = Buffer.from(result.base64, 'base64');
         await writeFile(path.join(output, file), buffer, {flag: 'wx'});
@@ -85,7 +88,7 @@ async function shots(page, filename, decisions, output, name) {
 }
 
 async function main() {
-    const [toolDir, sourceDir, output, playwright, edge, reverse] = process.argv.slice(2);
+    const [toolDir, sourceDir, output, playwright, edge, ...flags] = process.argv.slice(2);
     const { chromium } = require(path.resolve(playwright));
     await mkdir(output);
     const [server, origin] = await startServer(toolDir, sourceDir);
@@ -103,8 +106,10 @@ async function main() {
         await page.goto(origin + '/');
         await page.waitForFunction(() => !!window.__lum, null, {timeout: 15000});
         const photos = Object.entries(PORTRAITS);
-        const decisions = Object.entries(STATES);
-        if (reverse === '--reverse') {
+        const levels = flags.includes('--coverage-bracket') ? [['low-', -1], ['', 0], ['high-', 1]] : [['', 0]];
+        const decisions = levels.flatMap(([prefix, offset]) =>
+            Object.entries(STATES).map(([label, stock]) => [prefix + label, stock, offset]));
+        if (flags.includes('--reverse')) {
             photos.reverse();
             decisions.reverse();
         }
