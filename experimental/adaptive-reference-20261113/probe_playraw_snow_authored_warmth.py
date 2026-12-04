@@ -113,27 +113,38 @@ def disable_added(source):
     return off, mismatch[0]
 
 
-def render(raw, cli, out, profile, limit):
+def render(raw, cli, out, profile, limit, *, opencl=False, shared_cache=None):
     out.mkdir()
     sidecar = out/"settings.xmp"
     sidecar.write_bytes(profile)
-    config, cache, dest = out/"config", out/"cache", out/"render.tif"
+    config, dest = out/"config", out/"render.tif"
+    cache = shared_cache if shared_cache is not None else out/"cache"
     config.mkdir()
-    cache.mkdir()
+    cache.mkdir(exist_ok=shared_cache is not None)
     environment = {key: val for key,val in os.environ.items() if key not in ("OMP_NUM_THREADS","OMP_THREAD_LIMIT")}
     args = [cli.as_posix(), raw.as_posix(), sidecar.as_posix(), dest.as_posix(),
             "--width", "1440", "--height", "1440", "--hq", "true", "--apply-custom-presets", "false",
             "--export_masks", "false", "--icc-type", "srgb", "--core",
-            "--configdir", config.as_posix(), "--cachedir", cache.as_posix(), "--disable-opencl", "-t", "2",
+            "--configdir", config.as_posix(), "--cachedir", cache.as_posix(), "-t", "2",
             "--conf", "write_sidecar_files=never", "--conf", "plugins/imageio/format/tiff/bpp=8"]
-    with (out/"editor.log").open("wb") as log:
+    args.extend(["-d", "opencl", "-d", "pipe", "--conf", "opencl=TRUE"] if opencl else ["--disable-opencl"])
+    log_path = out/"editor.log"
+    with log_path.open("wb") as log:
         subprocess.run(args, cwd=cli.parent, env=environment, stdout=log, stderr=subprocess.STDOUT, check=True,
                        timeout=max(1,limit-monotonic()))
     rgb, profile_info = rgb_bytes(dest.read_bytes(), "TIFF")
     image = Image.fromarray(rgb)
     path = out/"render.png"
     image.save(path)
-    return rgb, dict(sha256=sha(path.read_bytes()), pixels_sha256=sha(rgb.tobytes()), profile=profile_info)
+    receipt = dict(sha256=sha(path.read_bytes()), pixels_sha256=sha(rgb.tobytes()), profile=profile_info)
+    if opencl:
+        log = log_path.read_bytes()
+        demosaic = [line.strip() for line in log.decode("utf-8", errors="replace").splitlines()
+                    if re.search(r"\bCL\d+ \[export\]\s+demosaic\s", line)]
+        if not demosaic:
+            raise ValueError("Export log does not confirm GPU demosaicing")
+        receipt.update(log_sha256=sha(log), gpu_demosaic=demosaic)
+    return rgb, receipt
 
 
 def gradient_match(first, second):
@@ -172,7 +183,7 @@ def board(path, published, rendered):
     return sha(path.read_bytes())
 
 
-def run(source, cli, out):
+def run(source, cli, out, *, opencl=False, reverse=False):
     began = monotonic()
     if any(not item.as_posix().isascii() for item in (source,cli,out)):
         raise ValueError("Use an ASCII alias for existing darktable")
@@ -188,8 +199,10 @@ def run(source, cli, out):
     profiles = dict(on=original, off=off, technical=files["technical.xmp"])
     rendered, exports = {}, {}
     try:
-        for name, sidecar in profiles.items():
-            rendered[name],exports[name] = render(raw,cli,out/name,sidecar,began+180)
+        order = tuple(reversed(profiles)) if reverse else profiles
+        for name in order:
+            rendered[name],exports[name] = render(raw,cli,out/name,profiles[name],began+180,
+                                                  opencl=opencl, shared_cache=out/"cache" if opencl else None)
             print(name, exports[name]["pixels_sha256"], flush=True)
     except (ValueError,subprocess.SubprocessError) as error:
         write_json(out/"failure.json",dict(error=str(error),completed=sorted(exports),toggle_byte=byte))
@@ -202,7 +215,7 @@ def run(source, cli, out):
                 "technical_to_off": summarize(rendered["technical"],rendered["off"])}
     script = Path(__file__)
     write_json(out/"results.json",dict(
-        intake_sha256=sha((out/"intake.json").read_bytes()), toggle_byte=byte,
+        intake_sha256=sha((out/"intake.json").read_bytes()), toggle_byte=byte, opencl=opencl,
         one_byte=True, off_xmp_sha256=sha(off), on_xmp_sha256=sha(original), cli_sha256=CLI_SHA,
         source_sha256=sha(script.read_bytes()),
         protocol_sha256=sha(script.with_name("playraw-snow-authored-warmth-protocol.md").read_bytes()),
@@ -220,5 +233,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     for parameter in ("source","darktable","out"):
         parser.add_argument(parameter,type=Path)
+    parser.add_argument("--opencl", action="store_true")
+    parser.add_argument("--reverse", action="store_true")
     args=parser.parse_args()
-    run(args.source.absolute(),args.darktable.absolute(),args.out.absolute())
+    run(args.source.absolute(),args.darktable.absolute(),args.out.absolute(), opencl=args.opencl, reverse=args.reverse)
