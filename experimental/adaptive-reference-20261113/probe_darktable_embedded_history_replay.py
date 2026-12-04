@@ -16,7 +16,10 @@ from render_rawtherapee_sky_pair import check
 from triplet_color import to_srgb
 
 
-CLI_SHA = "3b0883da74c21d7deb83de8cc60a1d496d87b67c6f4b7d38c9c86a6f9aaaaacb"
+CLI_SHAS = {
+    "5.4.1": "3b0883da74c21d7deb83de8cc60a1d496d87b67c6f4b7d38c9c86a6f9aaaaacb",
+    "5.6.2": "3898eada14544a1ba7c146f60f2e7b9815079983399665e8f1b1fde5c4f0fec5",
+}
 RAW_SHA = "3b86ca1cb99687a76266010619ec9d21a945ffc0551ef550f9e74ac3396f8e77"
 REGIONS = {"cheek_left": (.42, .31, .48, .35), "cheek_right": (.63, .35, .69, .39),
            "light_sleeve": (.16, .75, .25, .81), "dark_background": (.06, .29, .15, .38)}
@@ -76,21 +79,22 @@ def switch_off(packet):
     return changed
 
 
-def run(base, cli, output, reverse):
+def run(base, cli, output, reverse, renderer="5.4.1"):
     if not all(path.is_absolute() and str(path).isascii() for path in (base, cli, output)):
         raise ValueError("Use absolute ASCII CLI paths")
     source = base / "warmer-author-choice-source"
     raw = base / "pixls-creator-gold200-source-a/statue.NEF"
     access(source)
     check(raw, RAW_SHA)
-    check(cli, CLI_SHA)
+    cli_sha = CLI_SHAS[renderer]
+    check(cli, cli_sha)
     output.mkdir()
     rejected = {name: embedded_match((source / f"warm-{name}.jpg").read_bytes(),
                                      history((source / f"warm-{name}.xmp").read_bytes()))["status"]
                 for name in ("base", "edit")}
     if set(rejected.values()) != {"no-edit-history"}:
         raise ValueError("Expected author files without embedded history to be rejected")
-    receipt = {"raw_sha256": RAW_SHA, "cli_sha256": CLI_SHA, "negative_controls": rejected, "cases": {}}
+    receipt = {"raw_sha256": RAW_SHA, "cli_sha256": cli_sha, "negative_controls": rejected, "cases": {}}
     boards = {}
     for name in (["simple", "complex"] if reverse else ["complex", "simple"]):
         jpeg = source / f"portrait-{name}.jpg"
@@ -139,6 +143,7 @@ if __name__ == "__main__":
     parser.add_argument("base", type=Path)
     parser.add_argument("cli", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--renderer", choices=tuple(CLI_SHAS), default="5.4.1")
     parser.add_argument("--reverse", action="store_true")
     args = parser.parse_args()
-    run(args.base.absolute(), args.cli.absolute(), args.output.absolute(), args.reverse)
+    run(args.base.absolute(), args.cli.absolute(), args.output.absolute(), args.reverse, args.renderer)
