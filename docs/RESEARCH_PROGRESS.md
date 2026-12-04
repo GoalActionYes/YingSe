@@ -6,6 +6,8 @@
 
 ## 先看当前状态
 
+用普通 JPEG 的九个输入核对内嵌编辑记录。删去或交换 XMP 不改可见像素，旧 13 号四对出片逐字节一致。精确匹配已知色轮的检查仍接收了被移入另一版本、另一照片的记录，错误版本使双颊误差约 8 RGB8。正确色表的中性和浅色区幅度也未过线。停止直接用内嵌记录触发自动调色。 [成片、复算和边界](research/2026-12-04-reference-xmp-binding.md)
+
 13 号「去掉参考黑边」已形成独立可逆候选。有边、去边、恢复用相同照片和正常出片入口复核，去边后的四张 PNG 与原本无边的对照逐像素一致，短视频画面和音轨一致。候选适用于可确认的纯黑上下边；普通无边参考的跨场景偏色仍需改善。固定色表视频的原限时回归有一次失败，独立性能修复另存。 [候选、证据与回退](https://github.com/GoalActionYes/YingSe/blob/ca8c3445037bec2a467c02781eca6c2ce5d091cd/docs/REFERENCE_BLACK_PADDING_CANDIDATE.md)
 
 旧 13 号的独立视频候选已允许标记已知切点。标记第 264 帧后，真实剪辑的 900 帧成片与离线已知切点重放逐字节一致；没有标记时与旧版逐字节一致。旧版仍可运行。 [实调、手动切点与播放](https://github.com/GoalActionYes/YingSe/blob/6e9628dcdb7eeada2cc095e94ea1d5aa439c9296/docs/OLD13_VIDEO_REVIEW.md)
