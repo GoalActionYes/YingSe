@@ -25,6 +25,16 @@ from aligned_spatial import PreparedAligned
 from reference_color_app.aligned_reference import fit_aligned,make_mapping
 
 
+def opaque_content_bounds(image):
+    if 'A' not in image.getbands() and 'transparency' not in image.info:
+        return None
+    alpha = image.getchannel('A') if 'A' in image.getbands() else image.convert('RGBA').getchannel('A')
+    bounds = alpha.getbbox()
+    if bounds is None or bounds == (0, 0, *image.size):
+        return None
+    return bounds if alpha.crop(bounds).getextrema() == (255, 255) else None
+
+
 class SpatialStore(Store):
     def __init__(self,root,engine,identity_tag=None):
         super().__init__(root);self.engine=engine;self.render_lock=threading.RLock();self.preview_lock=threading.RLock();self.preview_cache=OrderedDict()
@@ -54,21 +64,47 @@ class SpatialStore(Store):
             codefingerprint=fingerprint,decoder=decoder,spatial_engine=self.engine_tag)
         return identity,hashlib.sha256(json.dumps(identity,sort_keys=True,allow_nan=False).encode()).hexdigest()
 
-    def decode(self,record,time_seconds=0.):
+    def decode(self,record,time_seconds=0.,*,reference=False):
         if record['kind']=='video':return media.decode_frame(record['path'],time_seconds)
         media.decode_image(record['path'])  # Preserve the app's precision checks.
         with Image.open(record['path']) as image:
             oriented=ImageOps.exif_transpose(image);profile_bytes=oriented.info.get('icc_profile')
-            # The upload contract permits ordinary RGBA/palette/gray inputs.
-            # Match the existing RGB conversion; honor native gray ICCs before
-            # promotion rather than applying a gray profile to RGB channels.
-            if profile_bytes and oriented.mode in ('L','LA'):
-                profile=ImageCms.ImageCmsProfile(io.BytesIO(profile_bytes))
-                if profile.profile.xcolor_space.strip()=='GRAY':
-                    oriented=ImageCms.profileToProfile(oriented.getchannel('L'),profile,ImageCms.createProfile('sRGB'),outputMode='RGB',renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC)
+            bounds = opaque_content_bounds(oriented) if reference and image.format == 'PNG' else None
+            # Native gray and CMYK profiles must be applied to the original channels.
+            cmyk_profile = None
+            if profile_bytes and oriented.mode in ('L', 'LA', 'CMYK'):
+                profile = ImageCms.ImageCmsProfile(io.BytesIO(profile_bytes))
+                space = profile.profile.xcolor_space.strip()
+                if oriented.mode in ('L', 'LA') and space == 'GRAY':
+                    oriented = ImageCms.profileToProfile(
+                        oriented.getchannel('L'), profile, ImageCms.createProfile('sRGB'),
+                        outputMode='RGB', renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC,
+                    )
+                elif oriented.mode == 'CMYK' and space == 'CMYK':
+                    try:
+                        oriented = ImageCms.profileToProfile(
+                            oriented, profile, ImageCms.createProfile('sRGB'),
+                            outputMode='RGB', renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC,
+                        )
+                    except ImageCms.PyCMSError as exc:
+                        raise ValueError('Cannot honor embedded ICC profile') from exc
+                    cmyk_profile = ImageCms.getProfileDescription(profile).strip()
             normalized=oriented.convert('RGB')
             prepared,info=to_srgb(normalized)
-        return np.array(prepared),dict(record['metadata'],spatial_color_preparation=info)
+            if cmyk_profile is not None:
+                info.update(original_mode='CMYK', source_profile=cmyk_profile)
+        metadata = dict(record['metadata'], spatial_color_preparation=info)
+        if bounds is not None:
+            metadata['reference_content_bounds'] = list(bounds)
+        return np.array(prepared), metadata
+
+    def decode_reference(self, record):
+        rgb, metadata = self.decode(record, reference=True)
+        bounds = metadata.get('reference_content_bounds')
+        if bounds is None:
+            return rgb, None, metadata
+        left, top, right, bottom = bounds
+        return rgb[top:bottom, left:right], rgb, metadata
 
     def analyze(self,target_id,reference_id,time_seconds=0.):
         if isinstance(time_seconds,(bool,str)) or not math.isfinite(float(time_seconds)) or float(time_seconds)<0:raise ValueError('无效分析时间')
@@ -80,15 +116,18 @@ class SpatialStore(Store):
             try:
                 self._load(key,identity);self._grid(key);cache_hit=True
             except (ValueError,OSError,KeyError,EOFError,zipfile.BadZipFile,zlib.error):
-                rgb,meta=self.decode(target,time_seconds);ref,rmeta=self.decode(reference)
+                rgb,meta=self.decode(target,time_seconds);ref,original_ref,rmeta=self.decode_reference(reference)
+                exact_identity = np.array_equal(rgb, ref) or (
+                    original_ref is not None and np.array_equal(rgb, original_ref)
+                )
                 with self.render_lock:prepared=self.engine.prepare(rgb,ref)
                 grid=prepared.grid.detach().cpu().numpy().astype(np.float32)
                 cube=identity_cube();layers=np.stack([cube,cube])
                 aligned=dict(accepted=False,reason='Not enabled for this profile')
-                if getattr(self.engine,'profile',None)=='multiref-v1' and not np.array_equal(rgb,ref):
+                if getattr(self.engine,'profile',None)=='multiref-v1' and not exact_identity:
                     aligned=fit_aligned(rgb,ref)
                     if aligned['accepted']:layers=make_mapping(aligned).layers
-                diagnostics=dict(engine='spatial',exact_identity=bool(np.array_equal(rgb,ref)),model_identity=self.engine_tag,
+                diagnostics=dict(engine='spatial',exact_identity=exact_identity,model_identity=self.engine_tag,
                     certified_aligned=aligned,
                     grid_sha256=hashlib.sha256(grid.tobytes()).hexdigest(),grid_shape=list(grid.shape),
                     mapping_scope='Spatial bilateral grid; identity LUT is a project transport placeholder, never an export',
