@@ -1,0 +1,1250 @@
+{
+  "inputs": {
+    "profile_sha256": "cfbc55b431bcc11ca98b33dc772d251564d81127dcd93ea8821301924206d784",
+    "renderer_sha256": "9172a03896f0200daf621909b024f6cd65a24837cad56d0748730b2fa6d2fb6a",
+    "cases": {
+      "hill": {
+        "source_sha256": "d85d30466fcee80282a09be2a4a0984f4e3ebc050425a27de53e8f1ecf663345",
+        "images": {
+          "off": "3ef2f5c07e2ec1c604c7b6149cf7851d21f4fc85f861228929eff74b00ccdd86",
+          "on": "2f8c3d89b7586f89fcbaaa1fe74fd3683e9c9ab52e8099d7940fa34db16b6d52"
+        },
+        "alignment": {
+          "shape": [
+            681,
+            1024,
+            3
+          ],
+          "gradient_cosine": 0.9975444185762437,
+          "shift": [
+            0.01068731438880377,
+            0.0024298830479096978
+          ],
+          "phase_response": 0.8362870863926264,
+          "same_coordinates": true
+        },
+        "admitted": true
+      },
+      "wedding": {
+        "source_sha256": "f6481ca2db09eacfdb0f912d3c03565db2aac936b27575e7d0cfcabe0085e965",
+        "images": {
+          "off": "f1a73dd2d2a93b3d96ca5e8ffe8541c98155555278eec442da643662476891d0",
+          "on": "c1d93b564922cddebce1fa5b1ac93272eb805ec4aa4e47346991718a991eed68"
+        },
+        "alignment": {
+          "shape": [
+            682,
+            1024,
+            3
+          ],
+          "gradient_cosine": 0.9985074860481944,
+          "shift": [
+            -0.004717594487487986,
+            -0.0027339484625485966
+          ],
+          "phase_response": 0.8379535930146896,
+          "same_coordinates": true
+        },
+        "admitted": true
+      }
+    }
+  },
+  "regions_sha256": "5bfa7e484b4be409e7a85eadb331c388541bf4c359d614cb8f0a88d6f9cf94ac",
+  "versions": {
+    "stable": "c1d65198cfa49ea4655d4eceb03421f6cb6c688131576cee4ce9c36f77aa2ee1",
+    "13": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9"
+  },
+  "strength": 0.8,
+  "board_sha256": "1acedbcfd9dd90bb1a94ac360a3a9a3295aa93e01eb6eee61bfe40e359e8c09a",
+  "cases": {
+    "hill-from-wedding-off": {
+      "scores": {
+        "stable": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 9.046418984030836,
+            "expected_change": 0.0,
+            "luma": -8.490599999999999,
+            "luma_error": 8.646710109214391,
+            "red_minus_blue": -9.0,
+            "projection": null,
+            "new_endpoints": 0.023561781081742537
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 5.93703550214118,
+            "expected_change": 0.0,
+            "luma": 0.4501999999999998,
+            "luma_error": 3.693455039370078,
+            "red_minus_blue": -9.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 18.565656565656564,
+            "expected_change": 0.0,
+            "luma": 15.2587,
+            "luma_error": 16.399959469696967,
+            "red_minus_blue": -10.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 12.307929273747732,
+            "expected_change": 0.0,
+            "luma": 4.665399999999999,
+            "luma_error": 10.305792859855679,
+            "red_minus_blue": -16.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 5.384626562045917,
+            "expected_change": 0.0,
+            "luma": 1.6996,
+            "luma_error": 2.4090669572798604,
+            "red_minus_blue": -4.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          }
+        },
+        "13": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 10.435262940528634,
+            "expected_change": 0.0,
+            "luma": -1.274,
+            "luma_error": 9.078617932612884,
+            "red_minus_blue": -9.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 21.035384721646636,
+            "expected_change": 0.0,
+            "luma": 18.577599999999997,
+            "luma_error": 19.610687099046828,
+            "red_minus_blue": -4.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 40.73421717171717,
+            "expected_change": 0.0,
+            "luma": 41.35699999999999,
+            "luma_error": 39.28512803030303,
+            "red_minus_blue": -5.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 27.675739545090096,
+            "expected_change": 0.0,
+            "luma": 22.4476,
+            "luma_error": 26.943432029370804,
+            "red_minus_blue": -16.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 25.259953501888987,
+            "expected_change": 0.0,
+            "luma": 24.145200000000003,
+            "luma_error": 23.457618744551,
+            "red_minus_blue": -3.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          }
+        },
+        "half": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 5.232607818618454,
+            "expected_change": 0.0,
+            "luma": -0.5668,
+            "luma_error": 4.5520741562270555,
+            "red_minus_blue": -5.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 10.531765437215086,
+            "expected_change": 0.0,
+            "luma": 9.288799999999998,
+            "luma_error": 9.819683431413177,
+            "red_minus_blue": -2.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 20.58364898989899,
+            "expected_change": 0.0,
+            "luma": 20.7914,
+            "luma_error": 19.86559488636364,
+            "red_minus_blue": -2.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 13.906908047432164,
+            "expected_change": 0.0,
+            "luma": 11.294,
+            "luma_error": 13.533811748322572,
+            "red_minus_blue": -8.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 12.629032258064516,
+            "expected_change": 0.0,
+            "luma": 12.2888,
+            "luma_error": 11.728183522231909,
+            "red_minus_blue": -1.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          }
+        },
+        "original": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          }
+        }
+      },
+      "passes": {
+        "stable": false,
+        "13": false,
+        "half": false,
+        "original": true
+      },
+      "half_sha256": "085f1765ad059d603058141e60eb064160d94c4eb23868f5ed88bc0f2a6f9fbe"
+    },
+    "hill-from-wedding-on": {
+      "scores": {
+        "stable": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 9.416274703255016,
+            "expected_change": 4.4348714551211454,
+            "luma": 1.2824000000000002,
+            "luma_error": 9.037550874747614,
+            "red_minus_blue": -9.0,
+            "projection": 0.22394666548529393,
+            "new_endpoints": 0.003205973904796867
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 8.69697472026523,
+            "expected_change": 3.4091449095178894,
+            "luma": 9.0224,
+            "luma_error": 6.519154513054289,
+            "red_minus_blue": -9.0,
+            "projection": 2.0188095220046645,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 22.957070707070706,
+            "expected_change": 1.380050505050505,
+            "luma": 19.451600000000003,
+            "luma_error": 20.7653678030303,
+            "red_minus_blue": -10.5,
+            "projection": -4.262211884119264,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 18.23728742034857,
+            "expected_change": 1.7681985061400178,
+            "luma": 14.1628,
+            "luma_error": 18.274045423471325,
+            "red_minus_blue": -16.0,
+            "projection": -3.8727667287276675,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 8.544318512060448,
+            "expected_change": 3.5353095030514385,
+            "luma": 9.2968,
+            "luma_error": 5.6295943330427205,
+            "red_minus_blue": -5.0,
+            "projection": 3.0395393393266943,
+            "new_endpoints": 0.0
+          }
+        },
+        "13": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 10.656212237671317,
+            "expected_change": 4.4348714551211454,
+            "luma": 0.361,
+            "luma_error": 10.556271671083426,
+            "red_minus_blue": -9.0,
+            "projection": 0.4138370990006591,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 16.285357093521206,
+            "expected_change": 3.4091449095178894,
+            "luma": 17.429199999999998,
+            "luma_error": 15.117568951512638,
+            "red_minus_blue": -4.0,
+            "projection": 3.1909104997932234,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 38.250315656565654,
+            "expected_change": 1.380050505050505,
+            "luma": 38.569599999999994,
+            "luma_error": 36.998253977272725,
+            "red_minus_blue": -4.0,
+            "projection": -8.680164939733558,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 25.90315229775921,
+            "expected_change": 1.7681985061400178,
+            "luma": 20.6602,
+            "luma_error": 25.40253140903912,
+            "red_minus_blue": -15.0,
+            "projection": -5.651492546514925,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 19.3256320836966,
+            "expected_change": 3.5353095030514385,
+            "luma": 22.4332,
+            "luma_error": 17.750841848299913,
+            "red_minus_blue": -2.0,
+            "projection": 5.757774175211066,
+            "new_endpoints": 0.0
+          }
+        },
+        "half": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 6.55324010340186,
+            "expected_change": 4.4348714551211454,
+            "luma": 0.14839999999999998,
+            "luma_error": 7.008953618587096,
+            "red_minus_blue": -5.0,
+            "projection": 0.20968778639236033,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 7.074126260533223,
+            "expected_change": 3.4091449095178894,
+            "luma": 8.647,
+            "luma_error": 6.638683497720679,
+            "red_minus_blue": -2.0,
+            "projection": 1.5965478816546517,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 19.55618686868687,
+            "expected_change": 1.380050505050505,
+            "luma": 19.357,
+            "luma_error": 18.930660227272725,
+            "red_minus_blue": -2.0,
+            "projection": -4.375237893846479,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 13.117905220070051,
+            "expected_change": 1.7681985061400178,
+            "luma": 10.293999999999999,
+            "luma_error": 12.863785669072035,
+            "red_minus_blue": -8.0,
+            "projection": -2.873568178735682,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 7.927201394943331,
+            "expected_change": 3.5353095030514385,
+            "luma": 11.2888,
+            "luma_error": 7.156241761115954,
+            "red_minus_blue": -1.0,
+            "projection": 2.879276585889635,
+            "new_endpoints": 0.0
+          }
+        },
+        "original": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 4.4348714551211454,
+            "expected_change": 4.4348714551211454,
+            "luma": 0.0,
+            "luma_error": 4.7699625427335715,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 3.4091449095178894,
+            "expected_change": 3.4091449095178894,
+            "luma": 0.0,
+            "luma_error": 3.4191875507666802,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 1.380050505050505,
+            "expected_change": 1.380050505050505,
+            "luma": 0.0,
+            "luma_error": 1.3599541666666666,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 1.7681985061400178,
+            "expected_change": 1.7681985061400178,
+            "luma": 0.0,
+            "luma_error": 1.771638663121914,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 3.5353095030514385,
+            "expected_change": 3.5353095030514385,
+            "luma": 0.0,
+            "luma_error": 3.5198496076721884,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          }
+        }
+      },
+      "passes": {
+        "stable": false,
+        "13": false,
+        "half": false,
+        "original": false
+      },
+      "half_sha256": "4ebc4db119f747124cc0d6d0d0e81a2b7fc38a62bbc2d05f2c11683819479feb",
+      "known_pair": {
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 1.505010729777615,
+          "holdout_p95": 4.0,
+          "holdout_pixels": 349184
+        },
+        "scores": {
+          "whole": {
+            "pixels": 697344,
+            "available": true,
+            "mae": 2.111173729656143,
+            "expected_change": 4.4348714551211454,
+            "luma": 4.353,
+            "luma_error": 2.2325887435756244,
+            "red_minus_blue": 1.0,
+            "projection": 0.7225209834951206,
+            "new_endpoints": 1.4340124816446402e-06
+          },
+          "neutral": {
+            "pixels": 48260,
+            "available": true,
+            "mae": 1.391462909241608,
+            "expected_change": 3.4091449095178894,
+            "luma": 3.7874,
+            "luma_error": 1.379025370907584,
+            "red_minus_blue": 0.0,
+            "projection": 0.87501505553492,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 1056,
+            "available": true,
+            "mae": 3.6581439393939394,
+            "expected_change": 1.380050505050505,
+            "luma": -4.0,
+            "luma_error": 3.600614393939394,
+            "red_minus_blue": 0.0,
+            "projection": 1.0843730175512794,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 7899,
+            "available": true,
+            "mae": 2.677638519643837,
+            "expected_change": 1.7681985061400178,
+            "luma": -0.7874,
+            "luma_error": 2.699575338650462,
+            "red_minus_blue": 0.0,
+            "projection": 1.8279225182792251,
+            "new_endpoints": 0.0
+          },
+          "light_hair": {
+            "pixels": 2294,
+            "available": true,
+            "mae": 1.1251089799476897,
+            "expected_change": 3.5353095030514385,
+            "luma": 3.7874,
+            "luma_error": 1.092748212728858,
+            "red_minus_blue": 0.0,
+            "projection": 0.9194791249973683,
+            "new_endpoints": 0.0
+          }
+        },
+        "passed": false,
+        "sha256": "d620df96def5233d209edd0cb47d7e9f6d395092353a412f5160324727364066"
+      }
+    },
+    "wedding-from-hill-off": {
+      "scores": {
+        "stable": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 23.74745454163612,
+            "expected_change": 0.0,
+            "luma": -19.943799999999996,
+            "luma_error": 22.399608851207386,
+            "red_minus_blue": 17.0,
+            "projection": null,
+            "new_endpoints": 0.03457966764418377
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 28.518307768669914,
+            "expected_change": 0.0,
+            "luma": -28.2534,
+            "luma_error": 28.145123609605182,
+            "red_minus_blue": 27.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 28.378240036946522,
+            "expected_change": 0.0,
+            "luma": -28.2534,
+            "luma_error": 28.581539486597265,
+            "red_minus_blue": 27.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 17.401372212692966,
+            "expected_change": 0.0,
+            "luma": -18.598399999999998,
+            "luma_error": 18.92900857632933,
+            "red_minus_blue": 16.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 28.042148602979676,
+            "expected_change": 0.0,
+            "luma": -28.465999999999998,
+            "luma_error": 28.381414807939453,
+            "red_minus_blue": 27.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 22.511119257087,
+            "expected_change": 0.0,
+            "luma": -19.1564,
+            "luma_error": 19.144209970674485,
+            "red_minus_blue": 13.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          }
+        },
+        "13": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 16.29576097415689,
+            "expected_change": 0.0,
+            "luma": -7.075,
+            "luma_error": 15.105405420065065,
+            "red_minus_blue": 9.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 26.299583158645483,
+            "expected_change": 0.0,
+            "luma": -29.307199999999998,
+            "luma_error": 26.20527183935464,
+            "red_minus_blue": 15.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 30.882723651548098,
+            "expected_change": 0.0,
+            "luma": -31.525,
+            "luma_error": 30.93453276887255,
+            "red_minus_blue": 16.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 8.319039451114923,
+            "expected_change": 0.0,
+            "luma": -6.2888,
+            "luma_error": 7.664337907375642,
+            "red_minus_blue": 5.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 33.132324241991526,
+            "expected_change": 0.0,
+            "luma": -31.235,
+            "luma_error": 32.68466164500928,
+            "red_minus_blue": 16.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 8.204789833822092,
+            "expected_change": 0.0,
+            "luma": -4.7168,
+            "luma_error": 4.82977302052786,
+            "red_minus_blue": 8.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          }
+        },
+        "half": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 8.066836777553764,
+            "expected_change": 0.0,
+            "luma": -3.5736,
+            "luma_error": 7.484088134336052,
+            "red_minus_blue": 4.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 13.009603253772053,
+            "expected_change": 0.0,
+            "luma": -14.4384,
+            "luma_error": 12.959716334880225,
+            "red_minus_blue": 7.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 15.264464307477182,
+            "expected_change": 0.0,
+            "luma": -15.656199999999998,
+            "luma_error": 15.285712710951179,
+            "red_minus_blue": 8.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 4.136077758719268,
+            "expected_change": 0.0,
+            "luma": -3.1444,
+            "luma_error": 3.823510463121784,
+            "red_minus_blue": 2.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 16.377719072778333,
+            "expected_change": 0.0,
+            "luma": -15.2258,
+            "luma_error": 16.146011295159216,
+            "red_minus_blue": 8.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 4.075879765395895,
+            "expected_change": 0.0,
+            "luma": -2.5736,
+            "luma_error": 2.383191275659824,
+            "red_minus_blue": 4.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          }
+        },
+        "original": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 0.0,
+            "expected_change": 0.0,
+            "luma": 0.0,
+            "luma_error": 0.0,
+            "red_minus_blue": 0.0,
+            "projection": null,
+            "new_endpoints": 0.0
+          }
+        }
+      },
+      "passes": {
+        "stable": false,
+        "13": false,
+        "half": false,
+        "original": true
+      },
+      "half_sha256": "810a0ce43ffcfc72e117dfcf60a6597aa7fccb88143522f0f967e91ee271234f"
+    },
+    "wedding-from-hill-on": {
+      "scores": {
+        "stable": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 18.12190516556696,
+            "expected_change": 4.790644760355572,
+            "luma": -14.509399999999998,
+            "luma_error": 15.160532946526759,
+            "red_minus_blue": 18.0,
+            "projection": -0.6546951921631425,
+            "new_endpoints": 0.033031295821114366
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 14.897615089175137,
+            "expected_change": 4.359495549676406,
+            "luma": -14.817799999999998,
+            "luma_error": 11.795906603056192,
+            "red_minus_blue": 26.0,
+            "projection": 1.622454996709952,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 13.104425244225503,
+            "expected_change": 5.943055208112841,
+            "luma": -14.823,
+            "luma_error": 9.125753486828179,
+            "red_minus_blue": 26.0,
+            "projection": 2.157241916477017,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 16.238421955403087,
+            "expected_change": 2.2881646655231562,
+            "luma": -15.259799999999998,
+            "luma_error": 17.45677186963979,
+            "red_minus_blue": 19.0,
+            "projection": -4.507815339876409,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 12.308939026131657,
+            "expected_change": 7.9164405730877245,
+            "luma": -14.7508,
+            "luma_error": 6.923344923604168,
+            "red_minus_blue": 27.0,
+            "projection": 1.8576427527434383,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 23.33088954056696,
+            "expected_change": 6.101783968719452,
+            "luma": -13.513399999999999,
+            "luma_error": 19.554129838709674,
+            "red_minus_blue": 14.0,
+            "projection": -2.8410825179312083,
+            "new_endpoints": 0.0
+          }
+        },
+        "13": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 14.190518943212366,
+            "expected_change": 4.790644760355572,
+            "luma": -2.7128,
+            "luma_error": 12.73570163438187,
+            "red_minus_blue": 8.0,
+            "projection": 1.6450422919176702,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 21.024696284088225,
+            "expected_change": 4.359495549676406,
+            "luma": -26.5972,
+            "luma_error": 20.613470426623874,
+            "red_minus_blue": 14.0,
+            "projection": 3.800882711365991,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 22.438614890218794,
+            "expected_change": 5.943055208112841,
+            "luma": -28.379399999999997,
+            "luma_error": 22.117335529278193,
+            "red_minus_blue": 16.0,
+            "projection": 4.337094731699019,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 6.510005717552887,
+            "expected_change": 2.2881646655231562,
+            "luma": -2.2887999999999997,
+            "luma_error": 5.685184905660377,
+            "red_minus_blue": 4.0,
+            "projection": -1.1772082878953107,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 21.704364796039794,
+            "expected_change": 7.9164405730877245,
+            "luma": -26.736399999999996,
+            "luma_error": 20.842448350706835,
+            "red_minus_blue": 16.0,
+            "projection": 3.6637588602208853,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 9.344208211143695,
+            "expected_change": 6.101783968719452,
+            "luma": 0.2831999999999999,
+            "luma_error": 5.753160923753666,
+            "red_minus_blue": 8.0,
+            "projection": -0.5468273791791746,
+            "new_endpoints": 0.0
+          }
+        },
+        "half": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 7.4424629994501466,
+            "expected_change": 4.790644760355572,
+            "luma": -1.2888,
+            "luma_error": 6.646018966504766,
+            "red_minus_blue": 4.0,
+            "projection": 0.8124337733373624,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 8.811533735235864,
+            "expected_change": 4.359495549676406,
+            "luma": -13.153599999999997,
+            "luma_error": 8.57537979615735,
+            "red_minus_blue": 7.0,
+            "projection": 1.8766503083728718,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 8.109604813311012,
+            "expected_change": 5.943055208112841,
+            "luma": -13.940999999999999,
+            "luma_error": 7.918620957530741,
+            "red_minus_blue": 8.0,
+            "projection": 2.140952074572323,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 4.355060034305318,
+            "expected_change": 2.2881646655231562,
+            "luma": -1.1443999999999999,
+            "luma_error": 3.9076826758147516,
+            "red_minus_blue": 2.0,
+            "projection": -0.5870592511813886,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 6.7459422152410875,
+            "expected_change": 7.9164405730877245,
+            "luma": -13.225799999999998,
+            "luma_error": 6.3186082678851925,
+            "red_minus_blue": 8.0,
+            "projection": 1.811759194770524,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 7.704545454545454,
+            "expected_change": 6.101783968719452,
+            "luma": 0.14159999999999995,
+            "luma_error": 5.874170894428152,
+            "red_minus_blue": 4.0,
+            "projection": -0.2704036035918068,
+            "new_endpoints": 0.0
+          }
+        },
+        "original": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 4.790644760355572,
+            "expected_change": 4.790644760355572,
+            "luma": 0.0,
+            "luma_error": 4.734107787584768,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 4.359495549676406,
+            "expected_change": 4.359495549676406,
+            "luma": 0.0,
+            "luma_error": 4.366295490306631,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 5.943055208112841,
+            "expected_change": 5.943055208112841,
+            "luma": 0.0,
+            "luma_error": 5.954396001308522,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 2.2881646655231562,
+            "expected_change": 2.2881646655231562,
+            "luma": 0.0,
+            "luma_error": 2.229702572898799,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 7.9164405730877245,
+            "expected_change": 7.9164405730877245,
+            "luma": 0.0,
+            "luma_error": 7.898933771240897,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 6.101783968719452,
+            "expected_change": 6.101783968719452,
+            "luma": 0.0,
+            "luma_error": 6.026289076246334,
+            "red_minus_blue": 0.0,
+            "projection": 0.0,
+            "new_endpoints": 0.0
+          }
+        }
+      },
+      "passes": {
+        "stable": false,
+        "13": false,
+        "half": false,
+        "original": false
+      },
+      "half_sha256": "f78cf086e6759c04b2e8b5fabed7c064b703471ba03a4ac28e31aa6f1cfcaea7",
+      "known_pair": {
+        "fit": {
+          "accepted": true,
+          "holdout_mae": 1.1672517437591776,
+          "holdout_p95": 3.0,
+          "holdout_pixels": 348672
+        },
+        "scores": {
+          "whole": {
+            "pixels": 698368,
+            "available": true,
+            "mae": 2.3296805313721896,
+            "expected_change": 4.790644760355572,
+            "luma": 3.1444,
+            "luma_error": 2.5024105494524376,
+            "red_minus_blue": 0.0,
+            "projection": 0.5894634662208881,
+            "new_endpoints": 0.002156933498289345
+          },
+          "neutral": {
+            "pixels": 345855,
+            "available": true,
+            "mae": 3.182945646778756,
+            "expected_change": 4.359495549676406,
+            "luma": -0.7152,
+            "luma_error": 3.59791479492851,
+            "red_minus_blue": 0.0,
+            "projection": 0.3187677204388151,
+            "new_endpoints": 0.004333222496903808
+          },
+          "pale": {
+            "pixels": 207868,
+            "available": true,
+            "mae": 4.371437643119672,
+            "expected_change": 5.943055208112841,
+            "luma": -2.0,
+            "luma_error": 5.053010362345334,
+            "red_minus_blue": 2.0,
+            "projection": 0.282684650099479,
+            "new_endpoints": 5.772894336790656e-05
+          },
+          "skin_face": {
+            "pixels": 583,
+            "available": true,
+            "mae": 2.4568324757004003,
+            "expected_change": 2.2881646655231562,
+            "luma": 5.1404,
+            "luma_error": 2.4796813036020584,
+            "red_minus_blue": 1.0,
+            "projection": 1.777898945837877,
+            "new_endpoints": 0.0
+          },
+          "light_wall": {
+            "pixels": 14006,
+            "available": true,
+            "mae": 5.629039935265839,
+            "expected_change": 7.9164405730877245,
+            "luma": -2.0722,
+            "luma_error": 6.217975196344423,
+            "red_minus_blue": 2.0,
+            "projection": 0.2887695961888345,
+            "new_endpoints": 0.0
+          },
+          "light_cloth": {
+            "pixels": 2728,
+            "available": true,
+            "mae": 1.2878787878787878,
+            "expected_change": 6.101783968719452,
+            "luma": 4.8595999999999995,
+            "luma_error": 1.430815762463343,
+            "red_minus_blue": -1.0,
+            "projection": 0.7889207884166523,
+            "new_endpoints": 0.0
+          }
+        },
+        "passed": false,
+        "sha256": "baaec4b9a720bcc2a885c730dafc1d7da2d0d9a69fcf6eb68a5e66d055e0621d"
+      }
+    }
+  }
+}

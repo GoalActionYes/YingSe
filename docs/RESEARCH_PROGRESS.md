@@ -6,6 +6,8 @@
 
 ## 先看当前状态
 
+新增婚礼逆光合照和室外人像的同款暗部／高光对照。13 号让预期轻微提亮的脸变暗，已知参考前后图的三次重放也未通过两个方向。保留这组独立于暖调的开发反例。 [实拍输入与两版成片](research/2026-12-04-playraw-shadows-highlights-pair.md)
+
 按目标出现的颜色检查参考拟合，拦住两个偏色方向，却拒绝了六个达标方向中的五个。继续保留按目标肤色和浅色区的真成片评分，结束固定颜色覆盖准入。 [成片和判断](research/2026-12-04-authored-target-color-validation.md)
 
 另有独立视频工程修复。相同 3 秒视频的固定查色表导出由 44.39 秒缩至 32.25 秒，MP4 逐字节一致，原 40 秒回归通过。 [工程分支及验证](https://github.com/GoalActionYes/YingSe/blob/7712fffba7b0739b8344a5e45fbb4bc2cdc6de4d/docs/research/2026-12-04-video-full-strength-lut.md)
