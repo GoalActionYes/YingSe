@@ -30,6 +30,19 @@ def validate_rgb(rgb):
         raise ValueError('Expected nonempty RGB8 image')
 
 
+MONOCHROME_LUMA = np.array([.2126, .7152, .0722], dtype=np.float64)
+
+
+def monochrome_basis(graded):
+    validate_rgb(graded)
+    result = np.empty_like(graded)
+    for start in range(0, len(graded), 128):
+        band = slice(start, start + 128)
+        level = np.rint(graded[band] @ MONOCHROME_LUMA).astype(np.uint8)
+        result[band] = level[..., None]
+    return result
+
+
 def finish_spatial(rgb,graded,strength,adjustments=None):
     validate_rgb(rgb);validate_rgb(graded)
     if rgb.shape!=graded.shape:raise ValueError('Grade dimensions changed')

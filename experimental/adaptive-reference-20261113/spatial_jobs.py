@@ -6,10 +6,11 @@ from PIL import Image
 from reference_color_app.jobs import JobManager
 from reference_color_app import media
 from temporal_grid import TemporalGrid, normalize_video_cut_frames
-from spatial_render import finish_spatial
+from spatial_render import finish_spatial, monochrome_basis
 
 
-def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fixed_prepared=None,*,original_reference=None):
+def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fixed_prepared=None,*,
+                      original_reference=None,monochrome_reference=False):
     if strength==0:
         graded=rgb
         if temporal is not None:temporal.reset()
@@ -25,6 +26,8 @@ def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fi
         prepared=engine.prepare(rgb,reference)
         if temporal is not None:prepared=temporal.smooth(prepared,rgb)
         graded=prepared.apply(rgb,1)
+    if monochrome_reference and graded is not rgb:
+        graded = monochrome_basis(graded)
     return finish_spatial(rgb,graded,strength,adjustments)
 
 
@@ -75,6 +78,7 @@ class SpatialJobs(JobManager):
                 from aligned_spatial import PreparedAligned
                 selected=self.store.get_prepared(job['mapping_id'])
                 fixed=selected if isinstance(selected,PreparedAligned) else None
+                monochrome = self.store.monochrome_reference and selected.diagnostics['reference_monochrome']
                 first,_=self.store.decode(source,0);height,width=first.shape[:2]
                 strength_preview = job.get('strength_preview', False)
                 if strength_preview:
@@ -113,7 +117,8 @@ class SpatialJobs(JobManager):
                             temporal.reset()
                             applied_cuts.append(count)
                         output=grade_video_frame(self.store.engine,rgb,ref,job['strength'],job['adjustments'],
-                                                 temporal,fixed,original_reference=original_ref)
+                                                 temporal,fixed,original_reference=original_ref,
+                                                 monochrome_reference=monochrome)
                     if strength_preview:
                         output = np.concatenate((rgb, output), axis=1)
                     encoder.stdin.write(output.tobytes());count+=1

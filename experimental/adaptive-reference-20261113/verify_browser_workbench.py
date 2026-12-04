@@ -90,6 +90,8 @@ def main():
     mode.add_argument('--require-video-cuts', action='store_true')
     mode.add_argument('--require-live-strength', action='store_true')
     parser.add_argument('--reference-padding', type=Path, help='Padded copy of the chosen reference fixture')
+    parser.add_argument('--monochrome-reference', action='store_true',
+                        help='Run the same browser workflow with the black-and-white candidate enabled')
     args = parser.parse_args()
     if not args.run or Path(args.run).name != args.run or args.run in ('.', '..'):
         raise ValueError('Run must be a single directory name')
@@ -105,7 +107,7 @@ def main():
         raise RuntimeError('Existing Node executable required; this verifier installs nothing')
     out = ROOT / 'outputs/adaptive-reference-20261113/spatial-workbench' / args.run
     out.mkdir(parents=True, exist_ok=False)
-    server = make_spatial_workbench(out / 'data', enhanced=True)
+    server = make_spatial_workbench(out / 'data', enhanced=True, monochrome_reference=args.monochrome_reference)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     report = dict(checkpoint_sha256=server.store.engine.checkpoint_sha,
