@@ -20,6 +20,8 @@ from probe_warmth_development_workbench import (
 
 
 PROTOCOL = Path(__file__).with_name("two-direction-replay-protocol.md")
+SIGNED_PROTOCOL = PROTOCOL.with_name("signed-direction-replay-protocol.md")
+NONNEGATIVE_RESULT = "515413ab6c6de50e00ccbc4803d74df355c8fcc3271b47b369bedadb4e0887c9"
 PARENT = "target-anchored-response-gain-a"
 PARENT_RESULT = "0db6abe7dc642b937dab4ab81e61db3ddca8aeee218709ff29b01f08bded73ce"
 PARENT_EXPORTS = "f9198949f2bdada9b3d3b509048a04274f5835ccb9adef78ff61b3ec5de544da"
@@ -38,8 +40,8 @@ def intersection_indices(count, device):
     return torch.triu_indices(count, count, offset=1, device=device).unbind()
 
 
-def fit_vertices(slopes, desired, initial=None):
-    """Minimize L1 over two nonnegative gains, optionally constrained by both lamp gamuts."""
+def fit_vertices(slopes, desired, initial=None, *, signed=False):
+    """Minimize L1 over two gains, optionally constrained by both lamp gamuts."""
     count, width, _ = slopes.shape
     axes = torch.eye(2, dtype=slopes.dtype, device=slopes.device).expand(count, -1, -1)
     zero = torch.zeros_like(desired[:, :2])
@@ -58,7 +60,7 @@ def fit_vertices(slopes, desired, initial=None):
     first_gain = (a * v[..., 1] - u[..., 1] * b) / divisor
     second_gain = (u[..., 0] * b - a * v[..., 0]) / divisor
     gains = torch.stack((first_gain, second_gain), dim=-1)
-    valid = crossing & (gains >= 0).all(dim=-1)
+    valid = crossing if signed else crossing & (gains >= 0).all(dim=-1)
     changes = torch.bmm(gains, slopes.transpose(1, 2))
     if initial is not None:
         values = changes + initial[:, None]
@@ -70,7 +72,7 @@ def fit_vertices(slopes, desired, initial=None):
     return gains[sample, best], changes[sample, best], errors[sample, best] / width
 
 
-def independent_check(device):
+def independent_check(device, *, signed=False):
     rng = np.random.default_rng(20261204)
     rows = 36
     data = []
@@ -86,9 +88,9 @@ def independent_check(device):
         goal = rng.integers(0, 256, size=start.shape) - start
         tensors = [torch.as_tensor(array, device=device) for array in (slopes, goal, start)]
         for constrained in (False, True):
-            gains, values, losses = fit_vertices(*tensors[:2], tensors[2] if constrained else None)
+            gains, values, losses = fit_vertices(*tensors[:2], tensors[2] if constrained else None, signed=signed)
             errors = losses.cpu().numpy()
-            if not torch.isfinite(losses).all() or (gains < 0).any():
+            if not torch.isfinite(losses).all() or (not signed and (gains < 0).any()):
                 raise ValueError("Solver returned an invalid optimum")
             if constrained and (((values + tensors[2]) < -TOLERANCE) |
                                 ((values + tensors[2]) > 255 + TOLERANCE)).any():
@@ -102,14 +104,16 @@ def independent_check(device):
                     constraints += [np.c_[slope, np.zeros_like(identity)],
                                     np.c_[-slope, np.zeros_like(identity)]]
                     caps += [255 - original, original]
-                ref = linprog(objective, A_ub=np.concatenate(constraints), b_ub=np.concatenate(caps), method="highs")
+                limits = ([(None, None)] * 2 + [(0, None)] * width) if signed else (0, None)
+                ref = linprog(objective, A_ub=np.concatenate(constraints), b_ub=np.concatenate(caps),
+                              bounds=limits, method="highs")
                 if not ref.success or not np.isclose(errors[i], ref.fun, rtol=0, atol=TOLERANCE):
                     raise ValueError(f"Independent linear program mismatch at width {width}, row {i}")
                 data.append(abs(errors[i] - ref.fun))
     return {"linear_programs": len(data), "max_absolute_difference": float(max(data))}
 
 
-def replay(original, expected, frames, support, tag, device):
+def replay(original, expected, frames, support, tag, device, *, signed=False):
     base = original.reshape(-1, 3)
     desired = expected.reshape(-1, 3).astype(np.int16) - base
     direction = np.stack([
@@ -121,6 +125,8 @@ def replay(original, expected, frames, support, tag, device):
     output = np.empty((len(base), 2, 3), dtype=np.uint8)
     shared_wins = 0
     count_both = 0
+    negative_count = 0
+    max_abs_gain = 0.
     gain_tolerance = 1e-8
     for start in range(0, len(base), CHUNK):
         portion = slice(start, start + CHUNK)
@@ -130,7 +136,7 @@ def replay(original, expected, frames, support, tag, device):
         directions = direction[portion].reshape(-1, 6, 2)
         t_slopes, t_goal, t_base = (torch.as_tensor(x, dtype=torch.float64, device=device)
                                    for x in (directions, target, initial))
-        gains, changes, shared = fit_vertices(t_slopes, t_goal, t_base)
+        gains, changes, shared = fit_vertices(t_slopes, t_goal, t_base, signed=signed)
         shared, gains, changes = (x.cpu().numpy() for x in (shared, gains, changes))
         outside = ~area[portion]
         changes[outside] = 0
@@ -141,7 +147,7 @@ def replay(original, expected, frames, support, tag, device):
             raise ValueError("Mixed output exceeded RGB gamut")
         output[portion] = np.rint(pixel).reshape(-1, 2, 3).astype(np.uint8)
         lower[portion, 0] = shared
-        _, _, relaxed = fit_vertices(t_slopes.reshape(-1, 3, 2), t_goal.reshape(-1, 3))
+        _, _, relaxed = fit_vertices(t_slopes.reshape(-1, 3, 2), t_goal.reshape(-1, 3), signed=signed)
         lower[portion, 1:] = relaxed.cpu().numpy().reshape(-1, 2)
         old_losses = []
         for arm in range(2):
@@ -154,11 +160,16 @@ def replay(original, expected, frames, support, tag, device):
             raise ValueError("Mixed optimum is worse than a single feasible direction")
         shared_wins += np.count_nonzero(shared < previous - gain_tolerance)
         count_both += np.count_nonzero((gains > gain_tolerance).all(axis=1))
+        if signed:
+            negative_count += np.count_nonzero((gains < -gain_tolerance).any(axis=1))
+            max_abs_gain = max(max_abs_gain, float(np.abs(gains).max()))
     new_frames = {role: original for role in frames["13"]}
     for light, (_, on) in enumerate(lamps(tag)):
         new_frames[on] = output[:, light].reshape(original.shape).copy()
     stats = {"both_gains_pixels": int(count_both), "lower_than_single_pixels": int(shared_wins),
              "support_pixels": int(area.sum()), "total_pixels": len(area)}
+    if signed:
+        stats.update(negative_gain_pixels=int(negative_count), max_abs_gain=max_abs_gain)
     return new_frames, lower.reshape((*original.shape[:2], 3)), stats
 
 
@@ -214,10 +225,11 @@ def store_case(out, parent, archived, receipts, tag, case, original, mixture):
             files[role] = {"shape": list(original.shape), "output": identity, "reference": reference.sha256}
 
 
-def run(base, out, device, reverse):
+def run(base, out, device, reverse, signed):
     start = monotonic()
     torch.set_num_threads(2)
-    controls = independent_check(device)
+    controls = independent_check(device, signed=signed)
+    nonnegative = checked_json(base / "two-direction-replay-final-a/results.json", NONNEGATIVE_RESULT) if signed else None
     archives = {key: (base / folder, checked_json(base / folder / "results.json", tag))
                 for key, (folder, tag) in CHANNELS.items()}
     manifest = read_manifest()
@@ -244,8 +256,16 @@ def run(base, out, device, reverse):
         else:
             _, expected = evaluate(tag, base, original, {}, manifest, archives)
             areas, support = spatial_scope(tag, original, manifest, skin, film)
-            mixture, lower, stats = replay(original, expected, frames, support, tag, device)
-            fits[tag] = {"bounds": summarize(areas, lower), **stats}
+            mixture, lower, stats = replay(original, expected, frames, support, tag, device, signed=signed)
+            bounds = summarize(areas, lower)
+            if nonnegative is not None:
+                for zone, values in bounds.items():
+                    old = nonnegative["fits"][tag]["bounds"][zone]
+                    if (values["shared_min_mae"] > old["shared_min_mae"] + TOLERANCE or
+                        any(new > prior + TOLERANCE for new, prior in
+                            zip(values["per_lamp_min_mae"], old["per_lamp_min_mae"], strict=True))):
+                        raise ValueError(f"Signed span worsened the continuous optimum at {tag}/{zone}")
+            fits[tag] = {"bounds": bounds, **stats}
         store_case(out, parent, archived, receipts, tag, case, original, mixture)
         print(tag, f"{monotonic() - start:.2f}s", flush=True)
     write_report(out / "exports.json", receipts)
@@ -254,7 +274,9 @@ def run(base, out, device, reverse):
                                if tag.startswith(suite + "/")) for suite in CASE_COUNTS} for name in ARMS}
     if monotonic() - start > MACHINE_SECONDS:
         raise TimeoutError("Exceeded five-minute machine budget")
-    write_report(out / "results.json", {"protocol": digest(PROTOCOL), "driver": digest(Path(__file__)),
+    comparator = {"nonnegative_comparator": NONNEGATIVE_RESULT} if signed else {}
+    write_report(out / "results.json", {"protocol": digest(SIGNED_PROTOCOL if signed else PROTOCOL),
+                                       "driver": digest(Path(__file__)), **comparator,
                                        "parent": PARENT_RESULT, "receipt": digest(out / "exports.json"),
                                        "solver_check": controls, "complete": counts,
                                        "fits": fits, "cases": measurements, "changes": changes})
@@ -267,4 +289,5 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--signed", action="store_true")
     run(**vars(parser.parse_args()))
