@@ -10,9 +10,10 @@ async function main() {
   const browser = await chromium.launch({executablePath, headless:true});
   let context,page;
   const report = {browser:browser.version(), page_errors:[], failed_requests:[]};
+  const replacedVideoSources=new Set();
   const settled = () => page.waitForFunction(() => state.mapping && !state.previewRunning && !state.previewNext && fastStrength.basis && !fastStrength.pending && !document.getElementById('after').hidden, null, {timeout:30000});
   const decoded = () => page.evaluate(async () => {await document.getElementById('after').decode();});
-  async function exportFile(kind) {
+  async function exportFile(kind, name = "browser-export."+kind) {
     await page.selectOption('#format',kind);
     const settings=await page.evaluate(()=>({mapping_id:state.mapping,media_id:state.target.id,strength:effectiveStrength(),adjustments:controls.snapshot()}));
     await page.click('#export');
@@ -22,14 +23,19 @@ async function main() {
     assert.equal(response.status(),200);
     const bytes = await response.body();
     assert(bytes.length>100);
-    fs.writeFileSync(path.join(out,'browser-export.'+kind),bytes);
+    fs.writeFileSync(path.join(out,name),bytes);
     return {bytes:bytes.length,download_link_visible:true,settings};
   }
   try {
     context = await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1});
     page = await context.newPage();
     page.on('pageerror', error => report.page_errors.push(error.message));
-    page.on('requestfailed', request => report.failed_requests.push({path:new URL(request.url()).pathname,error:request.failure()?.errorText}));
+    page.on('requestfailed', request => {
+      const pathname=new URL(request.url()).pathname;
+      const error=request.failure()?.errorText;
+      if(error==='net::ERR_ABORTED' && replacedVideoSources.has(pathname))return;
+      report.failed_requests.push({path:pathname,error});
+    });
     await page.goto(url,{waitUntil:'networkidle'});
     assert.match(await page.title(),/自适应/);
     await page.setInputFiles('#target-file',path.join(fixtures,'target.png'));
@@ -113,7 +119,50 @@ async function main() {
     }
     report.video_import_and_frame_select=true;
     await page.screenshot({path:path.join(out,'video.png'),fullPage:true});
+    if(mode==='playback'){
+      await page.click('#tab-basic');
+      await page.click('#manual-reset');
+      await page.locator('#strength-number').fill('80');
+      await page.locator('#strength-number').blur();
+      await settled();
+      const initial = await exportFile('mp4','browser-video-auto.mp4');
+      assert.equal(initial.settings.strength,.8);
+      assert.equal(initial.settings.adjustments.basic.brightness,0);
+      await page.locator('#export-video-playback').waitFor({state:'visible'});
+      await page.waitForFunction(()=>document.getElementById('export-video-playback').readyState>=2);
+      replacedVideoSources.add(await page.locator('#export-video-playback').getAttribute('src'));
+      await page.locator('#adjust-brightness-number').fill('18');
+      await page.locator('#adjust-brightness-number').blur();
+      await page.locator('#export-video-playback').waitFor({state:'hidden'});
+      assert.equal(await page.locator('#export-video-playback').getAttribute('src'),null);
+      await page.locator('#adjust-temperature-number').fill('12');
+      await page.locator('#adjust-temperature-number').blur();
+      await settled();
+      report.playback={ordinary_mp4_playable:true,old_result_hidden_after_edit:true};
+    }
     report.mp4_export=await exportFile('mp4');
+    if(mode==='playback'){
+      const player=page.locator('#export-video-playback');
+      await player.waitFor({state:'visible'});
+      await page.waitForFunction(()=>document.getElementById('export-video-playback').readyState>=2);
+      assert.equal(report.mp4_export.settings.adjustments.basic.brightness,18);
+      assert.equal(report.mp4_export.settings.adjustments.basic.temperature,12);
+      const track=await player.evaluate(async video=>{
+        await new Promise((resolve,reject)=>{
+          video.addEventListener('seeked',resolve,{once:true});
+          video.addEventListener('error',()=>reject(Error('Media error while seeking')),{once:true});
+          video.currentTime=1.25;
+        });
+        video.muted=true;
+        await video.play();
+        await new Promise(resolve=>setTimeout(resolve,260));
+        video.pause();
+        return {width:video.videoWidth,height:video.videoHeight,duration:video.duration,played_to:video.currentTime};
+      });
+      assert(track.played_to>1.35 && track.width===640 && track.height===360);
+      Object.assign(report.playback,track);
+      await player.screenshot({path:path.join(out,'video-playback.png')});
+    }
     assert.deepEqual(report.page_errors,[]);
     assert.deepEqual(report.failed_requests,[]);
     report.passed=true;

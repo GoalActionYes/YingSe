@@ -22,6 +22,7 @@ from spatial_render import SpatialEngine,finish_spatial
 from spatial_store import SpatialStore
 from spatial_jobs import SpatialJobs
 from spatial_build import build_tag
+from spatial_video_playback import stream_mp4
 
 
 def strength_preview_script(js):
@@ -45,6 +46,48 @@ def strength_preview_script(js):
     once("      image('before',result.before);image('after',result.after);","      fastStrength.serverApplied(); image('before',result.before);image('after',result.after);")
     once('} catch(error) {if(request.generation', '} catch(error) {if(request.generation===state.generation && request.mapping===state.mapping)fastStrength.clear();if(request.generation')
     return js
+
+
+def video_playback_assets(html, js):
+    display = '<div class="status" id="status"'
+    if html.count(display) != 1:
+        raise ValueError('视频成片显示入口发生变化，需重新适配')
+    player = ('<section class="video-review" id="export-video-review" aria-labelledby="export-video-title" hidden>'
+              '<h3 id="export-video-title">播放调色成片</h3>'
+              '<video id="export-video-playback" controls preload="metadata" playsinline></video>'
+              '<p id="export-video-error" hidden>无法在此播放，请使用完成文件下载。</p></section>\n')
+    html = html.replace(display, player + display)
+    changes = {
+        'function invalidateExport() {':
+            'function invalidateExport() {\n  clearExportPlayback();',
+        "state.job='starting';state.exportStale=false;":
+            "clearExportPlayback();state.job='starting';state.exportStale=false;",
+        "$('result-links').hidden=false;}else{":
+            "$('result-links').hidden=false;if(job.kind==='mp4')showExportPlayback(id);}else{",
+    }
+    for before, after in changes.items():
+        if js.count(before) != 1:
+            raise ValueError('视频成片状态脚本发生变化，需重新适配')
+        js = js.replace(before, after)
+    js += '''
+function clearExportPlayback() {
+  $('export-video-review').hidden=true;
+  const video=$('export-video-playback');
+  if(!video.hasAttribute('src'))return;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+}
+function showExportPlayback(id) {
+  $('export-video-error').hidden=true;
+  $('export-video-playback').src='/api/jobs/'+id+'/play';
+  $('export-video-review').hidden=false;
+}
+$('export-video-playback').addEventListener('error',()=>{
+  if(!$('export-video-review').hidden)$('export-video-error').hidden=false;
+});
+'''
+    return html, js
 
 
 def assets(enhanced=False):
@@ -74,8 +117,14 @@ def assets(enhanced=False):
         if html.count('<script src="/app.js" defer></script>')!=1:raise ValueError('预览脚本入口发生变化')
         html=html.replace('<script src="/app.js" defer></script>','<script src="/spatial-strength-preview.js" defer></script><script src="/app.js" defer></script>')
         js=strength_preview_script(js)
+        html,js=video_playback_assets(html,js)
     result={'/':(html.encode(),'text/html; charset=utf-8'),'/app.js':(js.encode(),'application/javascript; charset=utf-8')}
     if enhanced:
+        stylesheet=(WEB/'styles.css').read_bytes()
+        stylesheet += (b'\n.video-review{padding:0 16px 12px}.video-review h3{font-size:13px;margin:8px 0}'
+                       b'.video-review video{display:block;width:100%;max-height:420px;background:#151515}'
+                       b'.video-review p{font-size:12px;margin:8px 0}\n')
+        result['/styles.css']=(stylesheet,'text/css; charset=utf-8')
         for name in ['strength-preview','manual-worker','manual-preview']:
             result['/spatial-'+name+'.js']=(Path(__file__).with_name('spatial_'+name.replace('-','_')+'.js').read_bytes(),'application/javascript; charset=utf-8')
     return result
@@ -89,6 +138,12 @@ class SpatialHandler(Handler):
         if method=='GET' and self.path=='/api/health':
             return self.json(dict(app='spatial-reference-workbench',version=1,pid=os.getpid(),build=self.server.build_tag,variant=self.server.variant,instance=hashlib.sha256(str(self.server.store.root).encode()).hexdigest(),active_exports=len(self.server.manager.active_jobs())))
         parts=self.path.strip('/').split('/')
+        if (method=='GET' and len(parts)==4 and parts[:2]==['api','jobs'] and parts[3]=='play'
+                and self.server.variant=='multiref-temporal-v1'):
+            identifier=self.identifier(parts[2])
+            manager=self.server.manager
+            if manager.get_job(identifier)['kind']!='mp4':raise RequestError(404,'没有可播放的视频')
+            return stream_mp4(self,manager.result_file(identifier))
         if method=='GET' and len(parts)==3 and parts[:2]==['api','projects']:
             store=self.server.store
             identifier=json.loads((store.root/'latest-project.json').read_text(encoding='utf-8'))['project_id'] if parts[2]=='latest' else parts[2]

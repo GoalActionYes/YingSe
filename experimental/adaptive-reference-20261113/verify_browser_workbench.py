@@ -84,7 +84,9 @@ def main():
     parser.add_argument('--fixtures', required=True, type=Path)
     parser.add_argument('--browser-executable', required=True, type=Path)
     parser.add_argument('--playwright-module', required=True, type=Path)
-    parser.add_argument('--require-aligned', action='store_true')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--require-aligned', action='store_true')
+    mode.add_argument('--require-video-playback', action='store_true')
     args = parser.parse_args()
     if not args.run or Path(args.run).name != args.run or args.run in ('.', '..'):
         raise ValueError('Run must be a single directory name')
@@ -111,7 +113,7 @@ def main():
             node, str(Path(__file__).with_suffix('.cjs')),
             f'http://127.0.0.1:{server.server_port}', str(fixtures), str(out),
             str(args.browser_executable.resolve()), str(args.playwright_module.resolve()),
-            'aligned' if args.require_aligned else 'ordinary',
+            'aligned' if args.require_aligned else 'playback' if args.require_video_playback else 'ordinary',
         ]
         try:
             result = run_owned_browser(command)
@@ -151,6 +153,27 @@ def main():
         report['browser_mp4_verified'] = dict(dimensions=[640, 360], frames=90, has_audio=True,
                                              duration_seconds=metadata['duration_seconds'],
                                              sha256=digest(video_path))
+        if args.require_video_playback:
+            clean_path = out / 'browser-video-auto.mp4'
+            auto_video = subprocess.check_output(
+                [str(ffmpeg_path()), '-v', 'error', '-i', str(clean_path), '-an', '-f', 'rawvideo',
+                 '-pix_fmt', 'rgb24', 'pipe:1'], timeout=30,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            assert len(auto_video)==len(decoded_video.stdout)
+            baseline=np.frombuffer(auto_video,np.uint8).reshape(90,360,640,3)
+            manual=np.frombuffer(decoded_video.stdout,np.uint8).reshape(baseline.shape)
+            luma = np.array([.2126,.7152,.0722], np.float32)
+            differences = manual.astype(np.float32) - baseline
+            y = differences @ luma
+            per_frame = np.abs(differences).mean(axis=(1,2,3))
+            assert per_frame.min() > 2 and y.mean() > 2
+            assert probe_media(clean_path)['has_audio']
+            report['video_manual_comparison']=dict(
+                reference_strength=.8, brightness=18, temperature=12,
+                adjusted_minus_auto_abs_rgb8_mean=float(per_frame.mean()),
+                adjusted_minus_auto_abs_rgb8_min_frame=float(per_frame.min()),
+                adjusted_minus_auto_mean_luma_rgb8=float(y.mean()),
+                baseline_sha256=digest(clean_path), adjusted_sha256=digest(video_path))
         report['passed'] = report['browser']['passed']
         report['scope'] = 'Fresh headless browser with isolated app data; not visible desktop or subjective color acceptance'
         report['verifier_sha256'] = {p.name: digest(p) for p in
