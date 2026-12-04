@@ -6,6 +6,8 @@
 
 ## 先看当前状态
 
+课程候选合入透明 PNG 参考边和带有效 CMYK 配置的 JPEG 输入修复。两个原透明色干扰的成片差从 20.77、23.05 RGB8 降为 0。八个 CMYK 请求均恢复，逐帧预览和正式导出复测通过，普通输入的现有浏览器导出逐文件一致。自动跨场景正反例继续按独立画质目标验收。 [新候选、实测和回退](https://github.com/GoalActionYes/YingSe/blob/b1d1a43ebf3cf90d5b3e1ae82ddffef1d5a81412/docs/research/2026-12-04-old13-reference-input-integration.md)
+
 Don Mills 的两个调色版本已收到并核验，与既有开发和封存来源比对后未触发近重复预警，另固定一组跨场景人像预配。当前有冷暖和综合色彩两组可用参考身份，未运行候选；正式独立评估仍为 0 组。Vauxhall 续取遇到限流。 [原件、配对和后续评估条件](research/2026-12-04-documented-reference-don-mills.md)
 
 课程候选合并了手动参考去边、视频切点、成片回看和固定色表提速，并新增边播边调克隆强度。带音轨的 3 秒预览约 2.9 秒准备好，播放中调强度仅用一次预览任务。普通全尺寸 PNG、带和不带微调的 MP4 与旧路径逐字节一致。固定查色表的 40 秒回归通过。 [使用说明、验证及回退](https://github.com/GoalActionYes/YingSe/blob/5a862147457d8105ba9c313517ea14153af53873/docs/OLD13_COURSE_COMBINED.md)
