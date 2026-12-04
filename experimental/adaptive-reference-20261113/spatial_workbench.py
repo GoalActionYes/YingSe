@@ -24,6 +24,7 @@ from spatial_jobs import SpatialJobs
 from spatial_build import build_tag
 from spatial_video_playback import stream_mp4
 from temporal_grid import normalize_video_cut_frames
+from reference_black_padding import toggle_reference_padding
 
 
 def strength_preview_script(js):
@@ -190,6 +191,35 @@ $('cut-time').addEventListener('keydown',event=>{
     return html, js
 
 
+def reference_padding_assets(html, js):
+    anchor = '<div class="strength-row">'
+    if html.count(anchor) != 1:
+        raise ValueError('参考图工具入口发生变化，需重新适配')
+    html = html.replace(anchor, '<button id="reference-black-padding" class="quiet" type="button" hidden>'
+                        '去掉参考黑边</button>\n' + anchor)
+    replacements = {
+        "$('analyze').disabled=!state.target || !state.reference || waiting;":
+            "const padding=$('reference-black-padding');padding.hidden=!state.reference;\n"
+            "  padding.disabled=waiting;\n"
+            "  padding.textContent=state.reference?.metadata?.uncropped_reference_id"
+            "?'恢复参考原图':'去掉参考黑边';\n"
+            "  $('analyze').disabled=!state.target || !state.reference || waiting;",
+        "function invalidate(message='素材已更改，等待分析。')":
+            "function invalidate(message='素材已更改，等待分析。',keepHistory=false)",
+        "controls.clearSample();controls.resetHistory(); state.mapping=null;":
+            "controls.clearSample();if(keepHistory!==true)controls.resetHistory(); state.mapping=null;",
+        "async function analyze(){": "async function analyze(keepHistory=false){",
+        "invalidate('正在分析两份素材并生成颜色映射，请稍候…');":
+            "invalidate('正在分析两份素材并生成颜色映射，请稍候…',keepHistory);",
+    }
+    for before, after in replacements.items():
+        if js.count(before) != 1:
+            raise ValueError('参考图工具脚本发生变化，需重新适配')
+        js = js.replace(before, after)
+    handler = Path(__file__).with_name('reference_black_padding.js').read_text(encoding='utf-8')
+    return html, js + '\n' + handler
+
+
 def assets(enhanced=False):
     html=(WEB/'index.html').read_text(encoding='utf-8')
     html=html.replace('<title>映色 · 参考图调色</title>','<title>映色 · 局部参考调色研究版</title>')
@@ -219,6 +249,7 @@ def assets(enhanced=False):
         js=strength_preview_script(js)
         html,js=video_playback_assets(html,js)
         html,js=video_cut_assets(html,js)
+        html,js=reference_padding_assets(html,js)
     result={'/':(html.encode(),'text/html; charset=utf-8'),'/app.js':(js.encode(),'application/javascript; charset=utf-8')}
     if enhanced:
         stylesheet=(WEB/'styles.css').read_bytes()
@@ -276,6 +307,13 @@ class SpatialHandler(Handler):
             return self.json(dict(id=project['id'],mapping_id=None if needs_analysis else record['id'],needs_analysis=needs_analysis,
                 strength=project['strength'],output_settings=project['output_settings'],analysis_time=record['analysis_time'],
                 target=public_media(target),reference=public_media(reference)))
+        if method=='POST' and self.path=='/api/reference-black-padding' and self.server.variant=='multiref-temporal-v1':
+            data=self.body(('reference_id',))
+            store=self.server.store
+            reference=store.get_media(self.identifier(data['reference_id']))
+            if reference['kind']!='image':raise RequestError(400,'参考素材必须是图片')
+            result,rows=toggle_reference_padding(store,reference)
+            return self.json(dict(media=public_media(result),rows_per_edge=rows))
         if method=='POST' and self.path=='/api/frame':
             data=self.body(('media_id',),('time_seconds',));source=self.server.store.get_media(self.identifier(data['media_id']))
             rgb,meta=self.server.store.decode(source,self.number(data.get('time_seconds',0)))

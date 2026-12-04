@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const [url, fixtures, out, executablePath, modulePath, mode] = process.argv.slice(2);
+const [url, fixtures, out, executablePath, modulePath, mode, paddedReference] = process.argv.slice(2);
 const playback = mode==='playback' || mode==='cuts';
 const {chromium} = require(modulePath);
 
@@ -14,6 +14,14 @@ async function main() {
   const replacedVideoSources=new Set();
   const settled = () => page.waitForFunction(() => state.mapping && !state.previewRunning && !state.previewNext && fastStrength.basis && !fastStrength.pending && !document.getElementById('after').hidden, null, {timeout:30000});
   const decoded = () => page.evaluate(async () => {await document.getElementById('after').decode();});
+  async function authoritativePreview() {
+    const expected = await page.evaluate(async () => (await api('/api/preview',{
+      mapping_id:state.mapping,strength:effectiveStrength(),adjustments:controls.snapshot(),interactive:true
+    })).after);
+    await page.waitForFunction(src => document.getElementById('after').src === src, expected);
+    await decoded();
+    return expected;
+  }
   async function exportFile(kind, name = "browser-export."+kind) {
     await page.selectOption('#format',kind);
     const settings=await page.evaluate(()=>({mapping_id:state.mapping,media_id:state.target.id,strength:effectiveStrength(),adjustments:controls.snapshot()}));
@@ -81,6 +89,30 @@ async function main() {
     assert(matches,'Latest UI preview does not match the final server render');
     report.latest_preview_matches_server=true;
 
+    let paddedPreview;
+    if(paddedReference){
+      const normalPreview = await authoritativePreview();
+      await page.setInputFiles('#reference-file', paddedReference);
+      await settled(); await decoded();
+      paddedPreview = await authoritativePreview();
+      assert(paddedPreview!==normalPreview,'The padded input must expose a real regression');
+      await page.locator('#adjust-brightness-number').fill('16');
+      await page.locator('#adjust-brightness-number').blur();
+      await settled();
+      await page.click('#reference-black-padding');
+      await page.waitForFunction(() => state.reference?.metadata?.uncropped_reference_id && state.mapping);
+      await settled(); await decoded();
+      assert.equal(await page.inputValue('#adjust-brightness-number'),'16');
+      await page.click('#manual-undo');
+      assert.equal(await page.inputValue('#adjust-brightness-number'),'0');
+      await settled();
+      assert(await authoritativePreview()===normalPreview,'Crop must restore the unpadded preview');
+      await page.click('#manual-redo');
+      assert.equal(await page.inputValue('#adjust-brightness-number'),'16');
+      await page.click('#manual-undo');
+      await settled();
+      report.reference_padding={restored_unpadded_preview:true,manual_history_retained:true};
+    }
     await page.locator('#adjust-brightness-number').fill('18');
     await page.locator('#adjust-brightness-number').blur();
     await settled();
@@ -107,6 +139,20 @@ async function main() {
     assert.equal(await page.inputValue('#adjust-brightness-number'),'18');
     assert.equal(await page.inputValue('#strength'),'10');
     report.project_restore=true;
+    if(paddedReference){
+      assert.equal(await page.locator('#reference-black-padding').textContent(),'恢复参考原图');
+      await page.locator('#adjust-brightness-number').fill('0');
+      await page.locator('#adjust-brightness-number').blur();
+      await settled();
+      await page.click('#reference-black-padding');
+      await page.waitForFunction(() => !state.reference?.metadata?.uncropped_reference_id && state.mapping);
+      await settled(); await decoded();
+      assert(await authoritativePreview()===paddedPreview,'Restoring must return the padded preview');
+      await page.click('#reference-black-padding');
+      await page.waitForFunction(() => state.reference?.metadata?.uncropped_reference_id && state.mapping);
+      await settled();
+      report.reference_padding.reversible_after_restore=true;
+    }
 
     await page.setInputFiles('#target-file',path.join(fixtures,'input-audio.mp4'));
     await settled(); await decoded();
@@ -143,6 +189,17 @@ async function main() {
         await page.locator('#cut-time').fill('1.5');
         await page.click('#cut-add');
         await page.getByRole('button',{name:/移除切镜 1\.500/}).click();
+        if(paddedReference){
+          await page.click('#reference-black-padding');
+          await page.waitForFunction(() => !state.reference?.metadata?.uncropped_reference_id && state.mapping);
+          await settled();
+          assert.match(await page.locator('#cut-list li').textContent(),/帧 30/);
+          await page.click('#reference-black-padding');
+          await page.waitForFunction(() => state.reference?.metadata?.uncropped_reference_id && state.mapping);
+          await settled();
+          assert.match(await page.locator('#cut-list li').textContent(),/帧 30/);
+          report.reference_padding.retained_video_cuts=true;
+        }
         await page.waitForFunction(()=>document.getElementById('save-state').textContent.includes('已保存'));
         await page.reload({waitUntil:'networkidle'});
         await settled();

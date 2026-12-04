@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import numpy as np
 from reference_color_app.contracts import Mapping, FeaturePacket
 from reference_color_app.lut import apply_mapping, cube_text, build_mapping, _identity_cube, _sample
@@ -22,6 +23,16 @@ class LUTTests(unittest.TestCase):
         np.testing.assert_array_equal(apply_mapping(x,m,.4),np.rint((x/255*.5+np.array([.2,.4,.6])*.5)*255).astype(np.uint8))
         np.testing.assert_allclose(apply_mapping(x,m,.9),[[128,128,128]],atol=1)
         np.testing.assert_array_equal(apply_mapping(x,m,1),[[204,153,102]])
+    def test_full_strength_only_samples_full_grade_layer(self):
+        mapping = self.identity()
+        rng = np.random.default_rng(4)
+        mapping.layers[1] = rng.random(mapping.layers[1].shape, dtype=np.float32)
+        pixels = rng.integers(0, 256, size=(13, 17, 3), dtype=np.uint8)
+        expected = np.rint(_sample(mapping.layers[1], pixels.astype(np.float32) / 255) * 255).astype(np.uint8)
+        with patch('reference_color_app.lut._sample', wraps=_sample) as sample:
+            np.testing.assert_array_equal(apply_mapping(pixels, mapping, 1), expected)
+        self.assertEqual(sample.call_count, 1)
+
     def test_cube_order_and_unquantized(self):
         lines=cube_text(self.identity(),.5).splitlines();data=np.array([[float(x) for x in line.split()] for line in lines if line and line[0].isdigit()])
         np.testing.assert_allclose(data[1],[1/63,0,0],atol=1e-8)

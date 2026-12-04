@@ -118,6 +118,8 @@ def _sample(cube,rgb):
 
 def _compose(layers,rgb,strength):
     t=F(strength);rgb=np.asarray(rgb,np.float32)
+    if t == F(1):
+        return _sample(layers[1], rgb)
     first=_sample(layers[0],rgb)
     area=bool(t>=F(.80001))
     res=_sample(layers[1],rgb) if area else first
