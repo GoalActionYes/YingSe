@@ -55,9 +55,9 @@ def order(row):
                 sha256=sha(fields.encode()) if fields else None)
 
 
-def rgb_bytes(data, image_format):
+def rgb_bytes(data, image_format, *, expected_size=SIZE):
     with Image.open(io.BytesIO(data)) as opened:
-        if opened.format != image_format or opened.size != SIZE or not opened.info.get("icc_profile"):
+        if opened.format != image_format or opened.size != expected_size or not opened.info.get("icc_profile"):
             raise ValueError("Unexpected public or rendered image encoding or dimensions")
         profile = opened.info["icc_profile"]
         if image_format == "TIFF" and tuple(opened.tag_v2[258]) != (8, 8, 8):
@@ -113,7 +113,7 @@ def disable_added(source):
     return off, mismatch[0]
 
 
-def render(raw, cli, out, profile, limit, *, opencl=False, shared_cache=None):
+def render(raw, cli, out, profile, limit, *, opencl=False, shared_cache=None, output_size=SIZE):
     out.mkdir()
     sidecar = out/"settings.xmp"
     sidecar.write_bytes(profile)
@@ -123,7 +123,7 @@ def render(raw, cli, out, profile, limit, *, opencl=False, shared_cache=None):
     cache.mkdir(exist_ok=shared_cache is not None)
     environment = {key: val for key,val in os.environ.items() if key not in ("OMP_NUM_THREADS","OMP_THREAD_LIMIT")}
     args = [cli.as_posix(), raw.as_posix(), sidecar.as_posix(), dest.as_posix(),
-            "--width", "1440", "--height", "1440", "--hq", "true", "--apply-custom-presets", "false",
+            "--width", str(max(output_size)), "--height", str(max(output_size)), "--hq", "true", "--apply-custom-presets", "false",
             "--export_masks", "false", "--icc-type", "srgb", "--core",
             "--configdir", config.as_posix(), "--cachedir", cache.as_posix(), "-t", "2",
             "--conf", "write_sidecar_files=never", "--conf", "plugins/imageio/format/tiff/bpp=8"]
@@ -132,7 +132,7 @@ def render(raw, cli, out, profile, limit, *, opencl=False, shared_cache=None):
     with log_path.open("wb") as log:
         subprocess.run(args, cwd=cli.parent, env=environment, stdout=log, stderr=subprocess.STDOUT, check=True,
                        timeout=max(1,limit-monotonic()))
-    rgb, profile_info = rgb_bytes(dest.read_bytes(), "TIFF")
+    rgb, profile_info = rgb_bytes(dest.read_bytes(), "TIFF", expected_size=output_size)
     image = Image.fromarray(rgb)
     path = out/"render.png"
     image.save(path)
