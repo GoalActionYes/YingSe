@@ -32,3 +32,28 @@ $py = './.tools/adaptive-env/Scripts/python.exe'
 # $fixtures 指向已有带音轨 640×360 短片和相应的图片。$edge、$playwright 指向本机已安装程序。
 & $py "$root/verify_browser_workbench.py" --run old13-browser-repro --fixtures $fixtures --browser-executable $edge --playwright-module $playwright --require-video-playback
 ```
+
+## 手动标记漏掉的切镜
+
+在 13 号候选的视频预览下展开「切镜标记」。输入新镜头开始的秒数，或者使用当前选定的预览时刻，再点「添加」。列表同时显示时间和导出的 30 fps 帧号。添加或移除后重新导出 MP4。标记保存在当前项目中，更换目标视频会清空。适用于已知切点，普通视频仍沿用旧版自动平滑策略。 [切镜失效原因和重置测量](https://github.com/GoalActionYes/YingSe/blob/2dab8b212629f4019ae53ecc5999af07abd50e80/docs/research/2026-12-04-transnetv2-cut-replay.md)
+
+重置只处理上一帧沿用的调色，色彩克隆强度、手动微调、导出编码和音轨仍按原设置走。无空间平滑的固定映射和克隆强度为 0 的路径会在记录里显示无切点应用。MP4 导出报告记录本次实际应用的帧号。同图保持、图片微调和 PNG 导出使用自有的既有路径。
+
+这份候选使用独立数据目录。需要并行保留之前的演示时，从候选工作树启动以下命令，并打开命令输出的本地地址。回退可以继续使用之前的演示实例，或从主项目启动原 13 号。普通 CUBE 无法记录切镜状态。
+
+```powershell
+$main = 'E:/Projects/创新联合大作业'
+$research = 'experimental/adaptive-reference-20261113'
+$env:PYTHONPATH = ".;$research;$main/.tools/tf-convert-env/Lib/site-packages"
+& "$main/.tools/adaptive-env/Scripts/python.exe" "$research/spatial_workbench.py" --multiref --data-dir dev-data/spatial-multiref-manual-cuts
+```
+
+运行原有浏览器验证命令时，将 `--require-video-playback` 换成 `--require-video-cuts`，同一组测试会追加切点的保存恢复、删除、换素材隔离和应用检查。
+
+### 成片对照
+
+在 30 秒实拍剪辑上，使用同一权重、参考和 80% 强度，普通浏览工作台的 HTTP 接口各导出一次。900 帧无标记成片与原旧版文件逐字节一致。标记 8.800 秒（第 264 帧）后，900 帧成片与已知切点诊断产生的文件逐字节一致，重置由工作台的实际帧计数触发。当前实测中，普通导出 66.39 秒，带标记导出 64.84 秒，均从提交导出到任务完成，包括解码、逐帧推理、渲染与编码，分析在计时之前。这是一组功能测量，无法据此归因速度变化或外推长视频性能。 [本轮哈希和浏览器证据](research/2026-12-04-old13-video-cuts-evidence.json)
+
+浏览器用另一段 3 秒带音轨视频通过了标记、去重、移除、刷新恢复、实际应用、导出播放、拖动和换素材清空。照片预览、微调撤销重做和 PNG 导出也通过。实拍剪辑和短片均已用于开发，未计入最终独立评估。
+
+候选的空间导出、平滑、项目恢复和播放 13 项测试通过，原参考调色测试集 90 项通过。第一次运行参考调色测试时，独立工作树缺少已有冻结素材。将缺少的目录指向主项目的原始证据后，整套重跑通过。

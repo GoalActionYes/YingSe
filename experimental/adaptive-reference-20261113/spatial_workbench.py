@@ -23,6 +23,7 @@ from spatial_store import SpatialStore
 from spatial_jobs import SpatialJobs
 from spatial_build import build_tag
 from spatial_video_playback import stream_mp4
+from temporal_grid import normalize_video_cut_frames
 
 
 def strength_preview_script(js):
@@ -90,6 +91,105 @@ $('export-video-playback').addEventListener('error',()=>{
     return html, js
 
 
+def video_cut_assets(html, js):
+    marker = '<section class="video-review" id="export-video-review"'
+    controls = '''<details id="video-cut-tools" class="video-cut-tools" hidden>
+  <summary>切镜标记</summary>
+  <p>在新镜头开始处重置调色平滑，避免沿用上一镜头的颜色。</p>
+  <div class="time-row">
+    <label for="cut-time">时间（秒）</label>
+    <input id="cut-time" type="number" min="0" step="any">
+    <button id="cut-use-preview" type="button" class="quiet">使用预览时刻</button>
+    <button id="cut-add" type="button" class="secondary">添加</button>
+  </div>
+  <p id="cut-message" role="status"></p>
+  <ul id="cut-list" aria-label="已标记的切镜"></ul>
+</details>
+'''
+    if html.count(marker) != 1:
+        raise ValueError('切镜标记入口发生变化，需重新适配')
+    html = html.replace(marker, controls + marker)
+    hooks = {
+        'function setButtons() {':
+            "function setButtons() {\n  $('video-cut-tools').hidden=state.target?.kind!=='video';",
+        'function showMedia(which, record) {':
+            "function showMedia(which, record) {\n  if(which==='target' && state.target?.id!==record.id)resetVideoCuts();",
+        "adjustments:controls.snapshot()}}};":
+            "adjustments:controls.snapshot(),...videoCutSettings($('format').value)}}};",
+        "kind,adjustments:controls.snapshot()});":
+            "kind,adjustments:controls.snapshot(),...videoCutSettings(kind)});",
+        "state.mapping=project.mapping_id;$('strength').value":
+            "setVideoCuts(project.output_settings.video_cut_frames ?? []);\n    state.mapping=project.mapping_id;$('strength').value",
+    }
+    for before, after in hooks.items():
+        if js.count(before) != 1:
+            raise ValueError('切镜设置脚本发生变化，需重新适配')
+        js = js.replace(before, after)
+    js += '''
+function videoCutSettings(kind) {
+  const frames=state.videoCutFrames ?? [];
+  return kind==='mp4' && frames.length ? {video_cut_frames:[...frames]} : {};
+}
+function setVideoCuts(frames) {
+  state.videoCutFrames=frames;
+  const list=$('cut-list');
+  list.replaceChildren();
+  for(const frame of frames) {
+    const item=document.createElement('li');
+    const label=`${(frame/30).toFixed(3)} 秒 · 帧 ${frame}`;
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='quiet';
+    remove.textContent='移除';
+    remove.setAttribute('aria-label','移除切镜 '+label);
+    remove.addEventListener('click',()=>{
+      changeVideoCuts(state.videoCutFrames.filter(value=>value!==frame),'已移除 '+label);
+      $('cut-add').focus();
+    });
+    item.append(label,remove);
+    list.append(item);
+  }
+}
+function resetVideoCuts() {
+  setVideoCuts([]);
+  $('cut-time').value='';
+  $('cut-message').textContent='';
+}
+function changeVideoCuts(frames, message) {
+  setVideoCuts(frames);
+  $('cut-message').textContent=message;
+  invalidateExport();
+  scheduleSave();
+}
+function addVideoCut() {
+  if(state.target?.kind!=='video')return;
+  const input=$('cut-time');
+  const time=input.valueAsNumber;
+  const duration=state.target.metadata.duration_seconds;
+  const frame=Math.round(time*30);
+  if(!Number.isSafeInteger(frame) || frame<1 || time>=duration || frame/30>=duration) {
+    $('cut-message').textContent='请输入视频范围内的切镜时间，首帧已自动重置。';
+    return;
+  }
+  const frames=state.videoCutFrames ?? [];
+  if(frames.includes(frame)) {
+    $('cut-message').textContent='这个切镜已标记。';
+    return;
+  }
+  changeVideoCuts([...frames,frame].sort((a,b)=>a-b),'已标记切镜，导出时生效。');
+}
+$('cut-use-preview').addEventListener('click',()=>{
+  $('cut-time').value=$('frame-time').value;
+  $('cut-time').focus();
+});
+$('cut-add').addEventListener('click',addVideoCut);
+$('cut-time').addEventListener('keydown',event=>{
+  if(event.key==='Enter')addVideoCut();
+});
+'''
+    return html, js
+
+
 def assets(enhanced=False):
     html=(WEB/'index.html').read_text(encoding='utf-8')
     html=html.replace('<title>映色 · 参考图调色</title>','<title>映色 · 局部参考调色研究版</title>')
@@ -118,12 +218,19 @@ def assets(enhanced=False):
         html=html.replace('<script src="/app.js" defer></script>','<script src="/spatial-strength-preview.js" defer></script><script src="/app.js" defer></script>')
         js=strength_preview_script(js)
         html,js=video_playback_assets(html,js)
+        html,js=video_cut_assets(html,js)
     result={'/':(html.encode(),'text/html; charset=utf-8'),'/app.js':(js.encode(),'application/javascript; charset=utf-8')}
     if enhanced:
         stylesheet=(WEB/'styles.css').read_bytes()
         stylesheet += (b'\n.video-review{padding:0 16px 12px}.video-review h3{font-size:13px;margin:8px 0}'
                        b'.video-review video{display:block;width:100%;max-height:420px;background:#151515}'
-                       b'.video-review p{font-size:12px;margin:8px 0}\n')
+                       b'.video-review p{font-size:12px;margin:8px 0}\n'
+                       b'.video-cut-tools{padding:10px 14px;border-top:1px solid var(--line)}'
+                       b'.video-cut-tools summary{cursor:pointer;width:fit-content}'
+                       b'.video-cut-tools p,.video-cut-tools ul{font-size:11px;color:#b8b8b8}'
+                       b'.video-cut-tools p:empty,.video-cut-tools ul:empty{display:none}'
+                       b'.video-cut-tools .time-row{flex-wrap:wrap}'
+                       b'.video-cut-tools li button{margin-left:12px}\n')
         result['/styles.css']=(stylesheet,'text/css; charset=utf-8')
         for name in ['strength-preview','manual-worker','manual-preview']:
             result['/spatial-'+name+'.js']=(Path(__file__).with_name('spatial_'+name.replace('-','_')+'.js').read_bytes(),'application/javascript; charset=utf-8')
@@ -131,6 +238,19 @@ def assets(enhanced=False):
 
 
 class SpatialHandler(Handler):
+    def export_extra_fields(self):
+        return ('video_cut_frames',) if self.server.variant=='multiref-temporal-v1' else ()
+
+    def project_extra_fields(self):
+        return self.export_extra_fields()
+
+    def normalize_project_extras(self, settings):
+        if 'video_cut_frames' in settings:
+            cuts = normalize_video_cut_frames(settings['video_cut_frames'])
+            if settings['kind'] != 'mp4':
+                raise ValueError('切镜标记仅用于 MP4 项目')
+            settings['video_cut_frames'] = cuts
+
     def handle_route(self,method):
         self.guard()
         if method=='GET' and self.path in self.server.assets:

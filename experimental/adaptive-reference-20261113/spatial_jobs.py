@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from reference_color_app.jobs import JobManager
 from reference_color_app import media
-from temporal_grid import TemporalGrid
+from temporal_grid import TemporalGrid, normalize_video_cut_frames
 from spatial_render import finish_spatial
 
 
@@ -32,10 +32,14 @@ class SpatialJobs(JobManager):
     def temporal_state(self):
         return TemporalGrid(relative_cut=True) if self.temporal_enabled else None
 
-    def start_export(self,mapping_id,media_id,strength,kind,adjustments=None):
+    def start_export(self,mapping_id,media_id,strength,kind,adjustments=None,*,video_cut_frames=()):
         if kind=='cube':raise ValueError('局部调色无法完整导出为普通CUBE，请选择PNG或MP4')
+        cuts = normalize_video_cut_frames(video_cut_frames)
+        if cuts and (kind != 'mp4' or not self.temporal_enabled):
+            raise ValueError('切镜标记仅用于支持视频平滑的 MP4 导出')
         self.store.get_prepared(mapping_id)
-        return super().start_export(mapping_id,media_id,strength,kind,adjustments)
+        return self._start_export(mapping_id,media_id,strength,kind,adjustments,
+                                  {'video_cut_frames': cuts} if cuts else None)
 
     def get_job(self,job_id):
         # Progress is maintained by the Python frame loop, not FFmpeg out_time.
@@ -80,6 +84,8 @@ class SpatialJobs(JobManager):
                     encoder=subprocess.Popen(encoder_args,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=log,creationflags=flags)
                     self.encoders[identifier]=encoder
                 count=0;frame_size=width*height*3;temporal=self.temporal_state() if fixed is None else None
+                cuts = set(job.get('video_cut_frames', ()))
+                applied_cuts = []
                 while True:
                     with self.lock:
                         if job['status']=='cancelled':return
@@ -92,6 +98,9 @@ class SpatialJobs(JobManager):
                     if len(raw)!=frame_size:raise ValueError('视频解码帧不完整')
                     rgb=np.frombuffer(raw,np.uint8).reshape(height,width,3)
                     with self.store.render_lock:
+                        if count in cuts and temporal is not None and job['strength'] > 0:
+                            temporal.reset()
+                            applied_cuts.append(count)
                         output=grade_video_frame(self.store.engine,rgb,ref,job['strength'],job['adjustments'],temporal,fixed)
                     encoder.stdin.write(output.tobytes());count+=1
                     with self.lock:
@@ -100,10 +109,14 @@ class SpatialJobs(JobManager):
                 encoder.stdin.close();encoder.stdin=None
                 if decoder.wait(timeout=30) or encoder.wait(timeout=120):raise ValueError('视频编解码失败，请查看导出记录')
                 if count==0:raise ValueError('视频未解码出任何帧')
+                if cuts and max(cuts) >= count:
+                    raise ValueError(f'切镜标记超出实际视频范围，最后一帧为 {count - 1}。请删除超出范围的标记后重试。')
                 settings=dict(width=width,height=height,frames=count,fps=30,frame_rate_policy='Resampled to constant 30fps',
                     algorithm='Certified same-frame fixed affine LUT' if fixed is not None else 'Recompute spatial grid per frame from constant reference',audio='First optional source audio track, AAC',
                     temporal=temporal.settings() if temporal is not None else None,
                     encoding='Lossy H264 CRF18/YUV420p, SDR BT709 limited',output_metadata=media.probe_media(partial))
+                if cuts:
+                    settings.update(video_cut_frames=sorted(cuts),video_cut_frames_applied=applied_cuts)
             with self.lock:
                 if job['status']=='cancelled':return
                 os.replace(partial,directory/('result.'+kind));job.update(status='done',settings=settings,progress=1.);self._persist(job)

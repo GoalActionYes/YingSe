@@ -87,6 +87,7 @@ def main():
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--require-aligned', action='store_true')
     mode.add_argument('--require-video-playback', action='store_true')
+    mode.add_argument('--require-video-cuts', action='store_true')
     args = parser.parse_args()
     if not args.run or Path(args.run).name != args.run or args.run in ('.', '..'):
         raise ValueError('Run must be a single directory name')
@@ -113,7 +114,8 @@ def main():
             node, str(Path(__file__).with_suffix('.cjs')),
             f'http://127.0.0.1:{server.server_port}', str(fixtures), str(out),
             str(args.browser_executable.resolve()), str(args.playwright_module.resolve()),
-            'aligned' if args.require_aligned else 'playback' if args.require_video_playback else 'ordinary',
+            'aligned' if args.require_aligned else 'cuts' if args.require_video_cuts else
+            'playback' if args.require_video_playback else 'ordinary',
         ]
         try:
             result = run_owned_browser(command)
@@ -153,7 +155,7 @@ def main():
         report['browser_mp4_verified'] = dict(dimensions=[640, 360], frames=90, has_audio=True,
                                              duration_seconds=metadata['duration_seconds'],
                                              sha256=digest(video_path))
-        if args.require_video_playback:
+        if args.require_video_playback or args.require_video_cuts:
             clean_path = out / 'browser-video-auto.mp4'
             auto_video = subprocess.check_output(
                 [str(ffmpeg_path()), '-v', 'error', '-i', str(clean_path), '-an', '-f', 'rawvideo',

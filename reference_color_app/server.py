@@ -135,6 +135,15 @@ class Handler(BaseHTTPRequestHandler):
         self.server.store._record('media', value)
         return value
 
+    def export_extra_fields(self):
+        return ()
+
+    def project_extra_fields(self):
+        return ()
+
+    def normalize_project_extras(self, settings):
+        pass
+
     def handle_route(self, method):
         self.guard()
         parsed = urlsplit(self.path)
@@ -250,11 +259,13 @@ class Handler(BaseHTTPRequestHandler):
             after = apply_mapping(rgb, effective, effective_strength)
             return self.json(dict(mapping_id=identifier, strength=strength, before=before, after=png(after), metadata=public_metadata(metadata)))
         if path == '/api/export':
-            data = self.body(('mapping_id', 'media_id', 'strength', 'kind'), ('adjustments',))
+            extra_fields = self.export_extra_fields()
+            data = self.body(('mapping_id', 'media_id', 'strength', 'kind'), ('adjustments', *extra_fields))
             if not isinstance(data['kind'], str): raise RequestError(400, '导出格式无效')
             with self.server.operation_lock:
                 if self.server.stopping: raise RequestError(409, '服务正在关闭')
-                identifier = manager.start_export(self.identifier(data['mapping_id']), self.identifier(data['media_id']), self.number(data['strength'], 1), data['kind'], data.get('adjustments'))
+                extra = {field: data[field] for field in extra_fields if field in data}
+                identifier = manager.start_export(self.identifier(data['mapping_id']), self.identifier(data['media_id']), self.number(data['strength'], 1), data['kind'], data.get('adjustments'), **extra)
             return self.json(self.job_public(manager.get_job(identifier)), 202)
         parts = path.strip('/').split('/')
         if len(parts) == 4 and parts[:2] == ['api', 'jobs'] and parts[3] == 'cancel':
@@ -264,11 +275,12 @@ class Handler(BaseHTTPRequestHandler):
             data = self.body(('mapping_id', 'strength', 'output_settings'))
             settings = data['output_settings']
             if (not isinstance(settings, dict) or 'kind' not in settings
-                    or set(settings) - {'kind', 'clone_enabled', 'adjustments'}
+                    or set(settings) - {'kind', 'clone_enabled', 'adjustments', *self.project_extra_fields()}
                     or settings['kind'] not in ('png', 'mp4', 'cube')
                     or ('clone_enabled' in settings and not isinstance(settings['clone_enabled'], bool))):
                 raise RequestError(400, '输出设置无效')
             if 'adjustments' in settings: settings['adjustments'] = normalize(settings['adjustments'])
+            self.normalize_project_extras(settings)
             project = store.save_project(self.identifier(data['mapping_id']), self.number(data['strength'], 1), settings)
             _json(store.root / 'latest-project.json', dict(project_id=project['id']))
             return self.json(dict(project_id=project['id']), 201)

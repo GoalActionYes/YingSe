@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const [url, fixtures, out, executablePath, modulePath, mode] = process.argv.slice(2);
+const playback = mode==='playback' || mode==='cuts';
 const {chromium} = require(modulePath);
 
 async function main() {
@@ -119,7 +120,7 @@ async function main() {
     }
     report.video_import_and_frame_select=true;
     await page.screenshot({path:path.join(out,'video.png'),fullPage:true});
-    if(mode==='playback'){
+    if(playback){
       await page.click('#tab-basic');
       await page.click('#manual-reset');
       await page.locator('#strength-number').fill('80');
@@ -131,6 +132,24 @@ async function main() {
       await page.locator('#export-video-playback').waitFor({state:'visible'});
       await page.waitForFunction(()=>document.getElementById('export-video-playback').readyState>=2);
       replacedVideoSources.add(await page.locator('#export-video-playback').getAttribute('src'));
+      if(mode==='cuts'){
+        await page.locator('#video-cut-tools summary').click();
+        await page.click('#cut-use-preview');
+        assert.equal(await page.inputValue('#cut-time'),'1');
+        await page.click('#cut-add');
+        await page.locator('#export-video-playback').waitFor({state:'hidden'});
+        await page.click('#cut-add');
+        assert.equal(await page.locator('#cut-list li').count(),1);
+        await page.locator('#cut-time').fill('1.5');
+        await page.click('#cut-add');
+        await page.getByRole('button',{name:/移除切镜 1\.500/}).click();
+        await page.waitForFunction(()=>document.getElementById('save-state').textContent.includes('已保存'));
+        await page.reload({waitUntil:'networkidle'});
+        await settled();
+        await page.locator('#video-cut-tools summary').click();
+        assert.match(await page.locator('#cut-list li').textContent(),/帧 30/);
+        await page.locator('#video-cut-tools').screenshot({path:path.join(out,'video-cut-tools.png')});
+      }
       await page.locator('#adjust-brightness-number').fill('18');
       await page.locator('#adjust-brightness-number').blur();
       await page.locator('#export-video-playback').waitFor({state:'hidden'});
@@ -141,7 +160,7 @@ async function main() {
       report.playback={ordinary_mp4_playable:true,old_result_hidden_after_edit:true};
     }
     report.mp4_export=await exportFile('mp4');
-    if(mode==='playback'){
+    if(playback){
       const player=page.locator('#export-video-playback');
       await player.waitFor({state:'visible'});
       await page.waitForFunction(()=>document.getElementById('export-video-playback').readyState>=2);
@@ -162,6 +181,21 @@ async function main() {
       assert(track.played_to>1.35 && track.width===640 && track.height===360);
       Object.assign(report.playback,track);
       await player.screenshot({path:path.join(out,'video-playback.png')});
+      if(mode==='cuts'){
+        const href=await page.locator('#report-link').getAttribute('href');
+        const response=await context.request.get(url+href);
+        assert.equal(response.status(),200);
+        const job=await response.json();
+        assert.deepEqual(job.settings.video_cut_frames,[30]);
+        assert.deepEqual(job.settings.video_cut_frames_applied,[30]);
+        report.video_cut_roundtrip={frames:job.settings.video_cut_frames_applied,retained_after_reload:true};
+        replacedVideoSources.add(await player.getAttribute('src'));
+        await page.setInputFiles('#target-file',path.join(fixtures,'target.png'));
+        await settled();
+        assert.equal(await page.locator('#video-cut-tools').isVisible(),false);
+        assert.equal(await page.locator('#cut-list li').count(),0);
+        report.video_cut_roundtrip.cleared_on_target_replacement=true;
+      }
     }
     assert.deepEqual(report.page_errors,[]);
     assert.deepEqual(report.failed_requests,[]);

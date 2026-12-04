@@ -26,6 +26,9 @@ class JobManager:
         with self.lock: return [copy.deepcopy(j) for j in self.jobs.values() if j['status'] in ('queued','running')]
     def has_active_jobs(self): return bool(self.active_jobs())
     def start_export(self,mapping_id,media_id,strength,kind,adjustments=None):
+        return self._start_export(mapping_id,media_id,strength,kind,adjustments)
+
+    def _start_export(self,mapping_id,media_id,strength,kind,adjustments,extra_job_fields=None):
         if kind not in ('png','mp4','cube'): raise ValueError('Unknown export kind')
         strength=float(_strength(strength)); record=self.store.get_mapping_record(mapping_id)
         if record['target_id']!=media_id: raise ValueError('Mapping belongs to a different source ID')
@@ -35,6 +38,8 @@ class JobManager:
         identifier=uuid.uuid4().hex
         with self.lock:
             self.jobs[identifier]=dict(id=identifier,status='queued',kind=kind,mapping_id=mapping_id,media_id=media_id,strength=strength,adjustments=adjustments,error=None,settings={},progress=0.0,diagnostics=record['diagnostics'])
+            if extra_job_fields:
+                self.jobs[identifier].update(extra_job_fields)
             self._persist(self.jobs[identifier])
         threading.Thread(target=self._run,args=(identifier,mapping,source),daemon=True).start(); return identifier
     def get_job(self,job_id):

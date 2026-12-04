@@ -7,6 +7,12 @@ from spatial_render import PreparedSpatial,validate_rgb
 from training_checks import finite_output
 
 
+def normalize_video_cut_frames(frames):
+    if not isinstance(frames, (list, tuple)) or any(type(frame) is not int or frame <= 0 for frame in frames):
+        raise ValueError('切镜标记必须是大于 0 的整数帧')
+    return sorted(set(frames))
+
+
 class TemporalGrid:
     def __init__(self,alpha=.2,cut_threshold=.16,relative_cut=False,relative_threshold=.85,minimum_change=.03,contrast_floor=.03):
         for value in [alpha,cut_threshold,minimum_change,contrast_floor]:
