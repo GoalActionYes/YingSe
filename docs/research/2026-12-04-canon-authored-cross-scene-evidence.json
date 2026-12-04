@@ -1,0 +1,2003 @@
+{
+  "strength": 0.8,
+  "baseline": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+  "external_model": {
+    "author_repo": "https://github.com/Jinwon-Ko/CanonCGT",
+    "author_commit": "229a7d3ec24af19ea5d97bb136f0317762bb9261",
+    "stage": "Author final self-supervised refinement",
+    "checkpoint_name": "SSL_updated_251111.pth",
+    "checkpoint_sha256": "5630c6dd5ceefa0d36d69ad298a5b87f1260dd02620a60af84cb4e259b4ad362",
+    "source_download": "Official README public Drive package",
+    "all_inference_weights_loaded": true,
+    "inference_state_keys": 1183,
+    "epoch": 17,
+    "torch_version": "2.6.0+cu124",
+    "device": "cuda",
+    "limitation": "Two global LUT stages, not per-region semantic grading or recovered Jianying code"
+  },
+  "manifests": {
+    "gold_exports": [
+      "pixls-creator-gold200-run-a/exports.json",
+      "a5b285d17bb015a236a57b502fc858842662a7b8d1ad7154bc94ed3b5aabeb1b"
+    ],
+    "gold_report": [
+      "pixls-creator-gold200-run-a/results.json",
+      "2cc0b4b5aa60d877ac43b0e15eb708e7a978cc479beccad1a8adf8ccd1a885ca"
+    ],
+    "gold_inputs": [
+      "pixls-creator-gold200-prepared-a/sources.json",
+      "956b5447ca88b8c26c79b67de32593dee1c1062405b67b3424995ecebb9b1ede"
+    ],
+    "repid_report": [
+      "repid-replay-c/results.json",
+      "18199cb8d7d272d453320b32856e2df897f9a9c7149fbc5b1890c28cdb38990f"
+    ],
+    "repid_exports": [
+      "repid-replay-c/render-receipt.json",
+      "cb00031a1ca4a3f533e4c738ef93f963b4bd59419676ba11dd9b26bd75a69c37"
+    ]
+  },
+  "board_sha256": "585e24179210232f2d59ff40cf79897d3e99b1121f2193974a20b6f8de8af84d",
+  "cases": {
+    "gold-home": {
+      "unchanged": {
+        "passed": {
+          "13": false,
+          "13-half": false,
+          "CanonCGT": false,
+          "known-pair": true
+        },
+        "scores": {
+          "13": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 4.934351551061494,
+              "expected_change": 0.0,
+              "luma": 0.37139999999999984,
+              "luma_error": 4.844580724400622,
+              "red_minus_blue": -3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 5.4552009614100685,
+              "expected_change": 0.0,
+              "luma": 5.2848,
+              "luma_error": 5.023295660301776,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 5.4993181818181816,
+              "expected_change": 0.0,
+              "luma": 5.2848,
+              "luma_error": 5.082055327272727,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 2.5767195767195767,
+              "expected_change": 0.0,
+              "luma": 1.6522000000000001,
+              "luma_error": 1.6518,
+              "red_minus_blue": -5.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 1.9583333333333333,
+              "expected_change": 0.0,
+              "luma": -1.0051999999999999,
+              "luma_error": 2.163398611111111,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 6.082239583333333,
+              "expected_change": 0.0,
+              "luma": 6.0,
+              "luma_error": 5.97442565625,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "13-half": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 2.5034811188384576,
+              "expected_change": 0.0,
+              "luma": 0.35300000000000004,
+              "luma_error": 2.4798924462962115,
+              "red_minus_blue": -1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 2.856189077313393,
+              "expected_change": 0.0,
+              "luma": 3.0,
+              "luma_error": 2.710169911425647,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 2.881181818181818,
+              "expected_change": 0.0,
+              "luma": 3.0,
+              "luma_error": 2.7439515272727273,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 1.3796296296296295,
+              "expected_change": 0.0,
+              "luma": 1.0774,
+              "luma_error": 0.9375071428571429,
+              "red_minus_blue": -3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 1.0347222222222223,
+              "expected_change": 0.0,
+              "luma": -0.5025999999999999,
+              "luma_error": 1.1312715277777778,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 3.1470833333333332,
+              "expected_change": 0.0,
+              "luma": 3.0,
+              "luma_error": 3.1163030000000003,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "CanonCGT": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 16.48931023898853,
+              "expected_change": 0.0,
+              "luma": 21.4224,
+              "luma_error": 19.578863065634152,
+              "red_minus_blue": 18.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 25.104761056957614,
+              "expected_change": 0.0,
+              "luma": 29.4104,
+              "luma_error": 29.324419575377224,
+              "red_minus_blue": 21.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 25.281015151515152,
+              "expected_change": 0.0,
+              "luma": 29.4104,
+              "luma_error": 29.56227176363636,
+              "red_minus_blue": 22.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 16.92989417989418,
+              "expected_change": 0.0,
+              "luma": 20.682,
+              "luma_error": 20.904596825396823,
+              "red_minus_blue": 30.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 11.13425925925926,
+              "expected_change": 0.0,
+              "luma": 10.1204,
+              "luma_error": 11.866149999999998,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 22.3746875,
+              "expected_change": 0.0,
+              "luma": 28.1176,
+              "luma_error": 27.635631,
+              "red_minus_blue": 27.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "known-pair": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "png_sha256": {
+          "13": "5e4d067588a91086ca64b5aefa78ed07a3e85e490901c06e64f1f9943467c584",
+          "13-half": "4b8390ef0b367915bc937b602806cf8a7e8aed401d624074375a440382129c88",
+          "CanonCGT": "342b8e9c5ebb062319b17063798dfbc4fe349dd1dedd1d6a65ed4b7e78b5b679",
+          "known-pair": "ca496027eef654c33915f0a09bb947d05e234c1e520dac307f238144f5bd485e"
+        }
+      },
+      "authored": {
+        "passed": {
+          "13": false,
+          "13-half": false,
+          "CanonCGT": false,
+          "known-pair": true
+        },
+        "scores": {
+          "13": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 11.80833352397511,
+              "expected_change": 18.666389759486336,
+              "luma": -7.286,
+              "luma_error": 11.318437905495058,
+              "red_minus_blue": -5.0,
+              "projection": 0.3668441810561473,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 14.195635079598226,
+              "expected_change": 19.263200842717467,
+              "luma": -5.2218,
+              "luma_error": 13.23968542306494,
+              "red_minus_blue": 4.0,
+              "projection": 0.2591554372768876,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 14.116787878787878,
+              "expected_change": 19.113939393939393,
+              "luma": -5.2218,
+              "luma_error": 13.134969181818184,
+              "red_minus_blue": 4.0,
+              "projection": 0.25704827275872344,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 6.060846560846561,
+              "expected_change": 10.911375661375661,
+              "luma": 2.2740999999999993,
+              "luma_error": 3.3974825396825397,
+              "red_minus_blue": -10.0,
+              "projection": 0.40974170962317724,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 15.804398148148149,
+              "expected_change": 25.011574074074073,
+              "luma": -10.4172,
+              "luma_error": 15.980015972222223,
+              "red_minus_blue": -18.0,
+              "projection": 0.38028175351966903,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 18.07921875,
+              "expected_change": 23.64734375,
+              "luma": -5.574800000000001,
+              "luma_error": 17.083965250000002,
+              "red_minus_blue": 3.0,
+              "projection": 0.22899556157235146,
+              "new_endpoints": 0.0
+            }
+          },
+          "13-half": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 15.207231900469742,
+              "expected_change": 18.666389759486336,
+              "luma": -3.643,
+              "luma_error": 14.933693125171578,
+              "red_minus_blue": -3.0,
+              "projection": 0.18046757669607466,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 16.84540288719752,
+              "expected_change": 19.263200842717467,
+              "luma": -2.5748,
+              "luma_error": 15.95638552543731,
+              "red_minus_blue": 2.0,
+              "projection": 0.12353093930483595,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 16.732924242424243,
+              "expected_change": 19.113939393939393,
+              "luma": -2.5748,
+              "luma_error": 15.823394745454546,
+              "red_minus_blue": 2.0,
+              "projection": 0.12231196360484363,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 8.273809523809524,
+              "expected_change": 10.911375661375661,
+              "luma": 1.0825999999999998,
+              "luma_error": 2.2919547619047624,
+              "red_minus_blue": -5.0,
+              "projection": 0.2041238250130937,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 20.439814814814813,
+              "expected_change": 25.011574074074073,
+              "luma": -5.1705,
+              "luma_error": 21.035347222222224,
+              "red_minus_blue": -9.0,
+              "projection": 0.187773181216832,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 21.088333333333335,
+              "expected_change": 23.64734375,
+              "luma": -2.7874000000000003,
+              "luma_error": 20.1523451875,
+              "red_minus_blue": 1.0,
+              "projection": 0.1060091539564244,
+              "new_endpoints": 0.0
+            }
+          },
+          "CanonCGT": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 25.370196780441677,
+              "expected_change": 18.666389759486336,
+              "luma": 9.7754,
+              "luma_error": 28.354236186001554,
+              "red_minus_blue": 21.0,
+              "projection": -0.20206573459063606,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 23.982908265456,
+              "expected_change": 19.263200842717467,
+              "luma": 8.4826,
+              "luma_error": 27.18358522277118,
+              "red_minus_blue": 20.0,
+              "projection": -0.07801204584183417,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 23.714242424242425,
+              "expected_change": 19.113939393939393,
+              "luma": 8.4826,
+              "luma_error": 26.962406736363636,
+              "red_minus_blue": 20.0,
+              "projection": -0.06730322573542147,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 21.358465608465607,
+              "expected_change": 10.911375661375661,
+              "luma": 16.1072,
+              "luma_error": 17.27347857142857,
+              "red_minus_blue": 30.0,
+              "projection": -0.8267387049645781,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 26.41087962962963,
+              "expected_change": 25.011574074074073,
+              "luma": -0.9541999999999998,
+              "luma_error": 27.414643749999996,
+              "red_minus_blue": 22.0,
+              "projection": -0.060118617271802746,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 25.391822916666666,
+              "expected_change": 23.64734375,
+              "luma": 6.5508,
+              "luma_error": 29.671883531249996,
+              "red_minus_blue": 25.0,
+              "projection": 0.05345486631009726,
+              "new_endpoints": 0.0
+            }
+          },
+          "known-pair": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 1.0869355096998536,
+              "expected_change": 18.666389759486336,
+              "luma": -19.8138,
+              "luma_error": 0.9433970185532576,
+              "red_minus_blue": -9.0,
+              "projection": 0.9924668858628727,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 1.44009732793282,
+              "expected_change": 19.263200842717467,
+              "luma": -18.529,
+              "luma_error": 0.8124411536920818,
+              "red_minus_blue": 21.0,
+              "projection": 0.9814440483833691,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 1.4350606060606061,
+              "expected_change": 19.113939393939393,
+              "luma": -18.529,
+              "luma_error": 0.7942106363636363,
+              "red_minus_blue": 21.0,
+              "projection": 0.982568123411096,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 1.2037037037037037,
+              "expected_change": 10.911375661375661,
+              "luma": -0.17340000000000033,
+              "luma_error": 0.9176190476190477,
+              "red_minus_blue": -22.0,
+              "projection": 0.9181961022135238,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 1.4953703703703705,
+              "expected_change": 25.011574074074073,
+              "luma": -28.1479,
+              "luma_error": 1.2696902777777777,
+              "red_minus_blue": -28.0,
+              "projection": 0.9721861397187864,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 1.60828125,
+              "expected_change": 23.64734375,
+              "luma": -21.7416,
+              "luma_error": 1.0110923125,
+              "red_minus_blue": 20.0,
+              "projection": 0.9628444008823022,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "png_sha256": {
+          "13": "38473b314de1f741f4f8798a4e50ace9448c85800fef541fe32cec1502d2ed07",
+          "13-half": "4b19d276ec44c98c9cd4a3fa39816c88d9c48705276f3043a15d92018cdd869f",
+          "CanonCGT": "89a557341d9033869255c3c774a4320dfdc48ec55e326a8ee9c1c420bb5d494d",
+          "known-pair": "276bc49c877ef83a4509bae0ef4e9afcdc96711e466e2c644d9020323c8a4de0"
+        }
+      }
+    },
+    "gold-statue": {
+      "unchanged": {
+        "passed": {
+          "13": false,
+          "13-half": true,
+          "CanonCGT": false,
+          "known-pair": true
+        },
+        "scores": {
+          "13": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 5.661760023944607,
+              "expected_change": 0.0,
+              "luma": -3.7754,
+              "luma_error": 4.4649299706030385,
+              "red_minus_blue": 2.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 5.9564432023448415,
+              "expected_change": 0.0,
+              "luma": -0.9449999999999998,
+              "luma_error": 3.4075544119150676,
+              "red_minus_blue": 13.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 5.482235852331906,
+              "expected_change": 0.0,
+              "luma": -0.8727999999999998,
+              "luma_error": 2.6277617096786634,
+              "red_minus_blue": 13.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 1.1997282608695652,
+              "expected_change": 0.0,
+              "luma": 1.2178,
+              "luma_error": 0.9750972826086957,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 1.6314655172413792,
+              "expected_change": 0.0,
+              "luma": -0.4292,
+              "luma_error": 0.5058717672413793,
+              "red_minus_blue": 3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 4.825383141762452,
+              "expected_change": 0.0,
+              "luma": -0.6601999999999998,
+              "luma_error": 0.5758345977011493,
+              "red_minus_blue": 13.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "13-half": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 2.789811245577111,
+              "expected_change": 0.0,
+              "luma": -1.7873999999999999,
+              "luma_error": 2.1881401228495605,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 2.9379593969757902,
+              "expected_change": 0.0,
+              "luma": -0.3661999999999999,
+              "luma_error": 1.7023486861388502,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 2.6990703236508122,
+              "expected_change": 0.0,
+              "luma": -0.3661999999999999,
+              "luma_error": 1.3153678509431777,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 0.5901268115942029,
+              "expected_change": 0.0,
+              "luma": 0.6429999999999999,
+              "luma_error": 0.6412736413043478,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 0.7180316091954023,
+              "expected_change": 0.0,
+              "luma": -0.0722,
+              "luma_error": 0.20679956896551727,
+              "red_minus_blue": 2.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 2.313505747126437,
+              "expected_change": 0.0,
+              "luma": -0.29399999999999993,
+              "luma_error": 0.3315766666666666,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "CanonCGT": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 8.156188518027086,
+              "expected_change": 0.0,
+              "luma": -4.1588,
+              "luma_error": 7.657232456476483,
+              "red_minus_blue": -5.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 17.293150653806393,
+              "expected_change": 0.0,
+              "luma": 18.349,
+              "luma_error": 18.073324365222728,
+              "red_minus_blue": 7.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 17.911892913628822,
+              "expected_change": 0.0,
+              "luma": 18.349,
+              "luma_error": 18.666831886741505,
+              "red_minus_blue": 7.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 9.131340579710145,
+              "expected_change": 0.0,
+              "luma": -9.0092,
+              "luma_error": 9.133722010869565,
+              "red_minus_blue": 7.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 7.034123563218391,
+              "expected_change": 0.0,
+              "luma": -3.8005999999999993,
+              "luma_error": 6.500020905172414,
+              "red_minus_blue": 9.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 17.653065134099617,
+              "expected_change": 0.0,
+              "luma": 18.349,
+              "luma_error": 18.360421551724137,
+              "red_minus_blue": 7.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "known-pair": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "png_sha256": {
+          "13": "4a1fdeb2dd39b0fb181ad934eedeeec271b9915b6eda6dc141044be30c5cf481",
+          "13-half": "411b77b78103a33466d6e54aa6a00ab4894e29e8fa160928bbc00b43a8b7f57f",
+          "CanonCGT": "a585d20be20ff15383954bb464a7ebe7a4ade43f72c47c81f9d255fbccf69b01",
+          "known-pair": "9ea52d560fc2be618d642db3d1594861a1ca44e2a09f76f69450e0b66439c1ec"
+        }
+      },
+      "authored": {
+        "passed": {
+          "13": false,
+          "13-half": false,
+          "CanonCGT": false,
+          "known-pair": true
+        },
+        "scores": {
+          "13": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 12.60597681033431,
+              "expected_change": 18.021449582875793,
+              "luma": -7.271599999999999,
+              "luma_error": 11.233149861308108,
+              "red_minus_blue": -4.0,
+              "projection": 0.3222211725000376,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 12.437590175295094,
+              "expected_change": 20.044386126353338,
+              "luma": -7.013199999999999,
+              "luma_error": 12.457364159367438,
+              "red_minus_blue": 10.0,
+              "projection": 0.383022446952721,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 11.816263549743471,
+              "expected_change": 19.08513675114763,
+              "luma": -6.941,
+              "luma_error": 11.837480546233076,
+              "red_minus_blue": 10.0,
+              "projection": 0.38509022019835276,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 25.2169384057971,
+              "expected_change": 31.60144927536232,
+              "luma": -6.6338,
+              "luma_error": 25.618688043478254,
+              "red_minus_blue": -6.0,
+              "projection": 0.20019435121784432,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 25.100933908045977,
+              "expected_change": 32.26975574712644,
+              "luma": -6.7782,
+              "luma_error": 25.61854525862069,
+              "red_minus_blue": -3.0,
+              "projection": 0.21674903245615423,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 10.749521072796934,
+              "expected_change": 17.636494252873565,
+              "luma": -6.941,
+              "luma_error": 10.909600632183908,
+              "red_minus_blue": 9.0,
+              "projection": 0.3971982074799769,
+              "new_endpoints": 0.0
+            }
+          },
+          "13-half": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 14.8603920738775,
+              "expected_change": 18.021449582875793,
+              "luma": -3.5616,
+              "luma_error": 13.42669560561173,
+              "red_minus_blue": -2.0,
+              "projection": 0.1578320564851588,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 16.41368733172012,
+              "expected_change": 20.044386126353338,
+              "luma": -3.5065999999999997,
+              "luma_error": 16.450820667325583,
+              "red_minus_blue": 5.0,
+              "projection": 0.18390174286042402,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 15.643302601293575,
+              "expected_change": 19.08513675114763,
+              "luma": -3.4344,
+              "luma_error": 15.586749033676657,
+              "red_minus_blue": 5.0,
+              "projection": 0.18320559877586437,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 28.485960144927535,
+              "expected_change": 31.60144927536232,
+              "luma": -3.2808,
+              "luma_error": 28.96340896739131,
+              "red_minus_blue": -3.0,
+              "projection": 0.09776766031726036,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 28.773706896551722,
+              "expected_change": 32.26975574712644,
+              "luma": -3.353,
+              "luma_error": 29.009468103448278,
+              "red_minus_blue": -1.0,
+              "projection": 0.10591062028298151,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 14.355938697318008,
+              "expected_change": 17.636494252873565,
+              "luma": -3.4344,
+              "luma_error": 14.403150689655172,
+              "red_minus_blue": 4.0,
+              "projection": 0.18921603505162113,
+              "new_endpoints": 0.0
+            }
+          },
+          "CanonCGT": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 11.837078967636652,
+              "expected_change": 18.021449582875793,
+              "luma": -2.8504,
+              "luma_error": 11.147267739121979,
+              "red_minus_blue": 4.0,
+              "projection": 0.4086053878562462,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 21.510923281415085,
+              "expected_change": 20.044386126353338,
+              "luma": 3.2767999999999997,
+              "luma_error": 22.693438294536655,
+              "red_minus_blue": 8.0,
+              "projection": 0.024198573325538812,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 22.0323265054199,
+              "expected_change": 19.08513675114763,
+              "luma": 3.992,
+              "luma_error": 23.1220348262161,
+              "red_minus_blue": 8.0,
+              "projection": -0.06106008948702806,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 12.345561594202898,
+              "expected_change": 31.60144927536232,
+              "luma": -20.5078,
+              "luma_error": 11.45626875,
+              "red_minus_blue": 4.0,
+              "projection": 0.609925858609489,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 17.340158045977013,
+              "expected_change": 32.26975574712644,
+              "luma": -17.086599999999997,
+              "luma_error": 16.224049784482755,
+              "red_minus_blue": 8.0,
+              "projection": 0.47054261658637925,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 20.26484674329502,
+              "expected_change": 17.636494252873565,
+              "luma": 3.992,
+              "luma_error": 21.47664683908046,
+              "red_minus_blue": 8.0,
+              "projection": -0.047356521108853654,
+              "new_endpoints": 0.0
+            }
+          },
+          "known-pair": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 1.605606012079063,
+              "expected_change": 18.021449582875793,
+              "luma": -15.0772,
+              "luma_error": 1.2844224778092972,
+              "red_minus_blue": -5.0,
+              "projection": 1.0024799143786944,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 1.8562080365359055,
+              "expected_change": 20.044386126353338,
+              "luma": -19.239,
+              "luma_error": 1.241154582325074,
+              "red_minus_blue": 19.0,
+              "projection": 1.0103340583469573,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 1.8671192891769215,
+              "expected_change": 19.08513675114763,
+              "luma": -19.239,
+              "luma_error": 1.2854877136133933,
+              "red_minus_blue": 19.0,
+              "projection": 1.0065996826953985,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 1.991394927536232,
+              "expected_change": 31.60144927536232,
+              "luma": -33.2258,
+              "luma_error": 1.0053913043478262,
+              "red_minus_blue": 7.0,
+              "projection": 1.0522422371984632,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 2.09375,
+              "expected_change": 32.26975574712644,
+              "luma": -33.017199999999995,
+              "luma_error": 0.9006717672413793,
+              "red_minus_blue": 13.5,
+              "projection": 1.0409538231421187,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 1.9626436781609196,
+              "expected_change": 17.636494252873565,
+              "luma": -18.3112,
+              "luma_error": 1.0887631034482759,
+              "red_minus_blue": 20.0,
+              "projection": 1.0616539318064322,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "png_sha256": {
+          "13": "1317d2b7fd0822a9ab317cb75dab6ad972411ab48f5d2092a4e0df357ee97daf",
+          "13-half": "4c167c26dcbb775de44833a101f78c28177645f33e610ebbc95483691934a7a0",
+          "CanonCGT": "a5a9c92e116a4dfd4c4b737d84f869d1f81962a8ffc86881591fa80bfed3a601",
+          "known-pair": "0be88cc9b9f3507f05376565fcbae44b417ac3e08cf667a03d515537e6e9ccb6"
+        }
+      }
+    },
+    "repid-0804": {
+      "unchanged": {
+        "passed": {
+          "13": false,
+          "13-half": false,
+          "CanonCGT": false,
+          "known-pair": true
+        },
+        "scores": {
+          "13": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 12.937889099121094,
+              "expected_change": 0.0,
+              "luma": -8.895199999999999,
+              "luma_error": 9.518464222208658,
+              "red_minus_blue": 24.0,
+              "projection": null,
+              "new_endpoints": 1.1867947048611111e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 10.222443559096945,
+              "expected_change": 0.0,
+              "luma": 1.9879999999999998,
+              "luma_error": 5.8120224878264715,
+              "red_minus_blue": 25.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 9.165554432086282,
+              "expected_change": 0.0,
+              "luma": 3.3948000000000005,
+              "luma_error": 4.7773025278058645,
+              "red_minus_blue": 24.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 12.969368075022059,
+              "expected_change": 0.0,
+              "luma": -9.040799999999999,
+              "luma_error": 9.559550558943485,
+              "red_minus_blue": 24.0,
+              "projection": null,
+              "new_endpoints": 1.2146230200560288e-05
+            }
+          },
+          "13-half": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 6.454516092936198,
+              "expected_change": 0.0,
+              "luma": -4.4475999999999996,
+              "luma_error": 4.75769748840332,
+              "red_minus_blue": 12.0,
+              "projection": null,
+              "new_endpoints": 5.086263020833333e-06
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 5.151394422310757,
+              "expected_change": 0.0,
+              "luma": 1.1364,
+              "luma_error": 2.9986779548472775,
+              "red_minus_blue": 13.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 4.598685540950455,
+              "expected_change": 0.0,
+              "luma": 2.0549999999999997,
+              "luma_error": 2.5032839973036736,
+              "red_minus_blue": 12.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 6.469424034439768,
+              "expected_change": 0.0,
+              "luma": -4.4475999999999996,
+              "luma_error": 4.776936606048301,
+              "red_minus_blue": 12.0,
+              "projection": null,
+              "new_endpoints": 5.205527228811552e-06
+            }
+          },
+          "CanonCGT": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 4.002411736382379,
+              "expected_change": 0.0,
+              "luma": -1.7151999999999998,
+              "luma_error": 4.037030754089355,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 6.781684027777777e-06
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 3.305666223992917,
+              "expected_change": 0.0,
+              "luma": 4.1456,
+              "luma_error": 3.830555555555555,
+              "red_minus_blue": -1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 4.613886080215706,
+              "expected_change": 0.0,
+              "luma": 4.787399999999999,
+              "luma_error": 4.520772585102798,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 4.017884456382453,
+              "expected_change": 0.0,
+              "luma": -2.0,
+              "luma_error": 4.050066504254216,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 6.940702971748736e-06
+            }
+          },
+          "known-pair": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "png_sha256": {
+          "13": "753b0cdb02bf5909bb2af1e3c0d33d0a0b8d3861f95f167b91b947445cc68870",
+          "13-half": "aebcaba4f89a6e8ebcca970a63f3ac239a9e9ca4454b696bc705e2b10d8c2fec",
+          "CanonCGT": "1934585c2ad43bf3c1b5d646456db7969f0b2667f9460c200cbb50844f10315d",
+          "known-pair": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40"
+        }
+      },
+      "authored": {
+        "passed": {
+          "13": false,
+          "13-half": false,
+          "CanonCGT": false,
+          "known-pair": true
+        },
+        "scores": {
+          "13": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 15.200611538357204,
+              "expected_change": 14.68080563015408,
+              "luma": 0.11120000000000005,
+              "luma_error": 16.152200827026366,
+              "red_minus_blue": 42.0,
+              "projection": 0.5785813440828663,
+              "new_endpoints": 4.492865668402778e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 8.901136195956914,
+              "expected_change": 14.84041611332448,
+              "luma": 8.754199999999999,
+              "luma_error": 9.322383001328022,
+              "red_minus_blue": 42.0,
+              "projection": 0.8090688626449811,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 7.357656443096281,
+              "expected_change": 15.381125716211661,
+              "luma": 11.3054,
+              "luma_error": 7.7020792180653865,
+              "red_minus_blue": 42.0,
+              "projection": 0.8680829340215853,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 15.29942713172847,
+              "expected_change": 14.677167950262923,
+              "luma": -0.13299999999999956,
+              "luma_error": 16.25626382080493,
+              "red_minus_blue": 42.0,
+              "projection": 0.5743800124578231,
+              "new_endpoints": 4.5982157187835374e-05
+            }
+          },
+          "13-half": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 13.799276563856337,
+              "expected_change": 14.68080563015408,
+              "luma": 0.11000000000000024,
+              "luma_error": 15.838708886718749,
+              "red_minus_blue": 21.0,
+              "projection": 0.2926977549824377,
+              "new_endpoints": 1.1020236545138889e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 10.804190644828095,
+              "expected_change": 14.84041611332448,
+              "luma": 4.3948,
+              "luma_error": 12.68580376272687,
+              "red_minus_blue": 21.0,
+              "projection": 0.4108901962659325,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 10.031120098865296,
+              "expected_change": 15.381125716211661,
+              "luma": 5.757,
+              "luma_error": 12.033739359622512,
+              "red_minus_blue": 21.0,
+              "projection": 0.44169477165297205,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 13.846698090699372,
+              "expected_change": 14.677167950262923,
+              "luma": -0.08939999999999988,
+              "luma_error": 15.887136841338132,
+              "red_minus_blue": 21.0,
+              "projection": 0.2905678867609423,
+              "new_endpoints": 1.1278642329091696e-05
+            }
+          },
+          "CanonCGT": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 11.973228454589844,
+              "expected_change": 14.68080563015408,
+              "luma": 4.6114,
+              "luma_error": 10.419641723124185,
+              "red_minus_blue": 3.0,
+              "projection": 0.3264536148818911,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 12.841449018739855,
+              "expected_change": 14.84041611332448,
+              "luma": 12.067,
+              "luma_error": 7.446194023904381,
+              "red_minus_blue": 1.0,
+              "projection": 0.4428900717303003,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 10.59465228625997,
+              "expected_change": 15.381125716211661,
+              "luma": 18.8556,
+              "luma_error": 3.3050180788675427,
+              "red_minus_blue": 2.0,
+              "projection": 0.7263918270847327,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 11.956297863738383,
+              "expected_change": 14.677167950262923,
+              "luma": 4.4252,
+              "luma_error": 10.454071850851232,
+              "red_minus_blue": 3.0,
+              "projection": 0.325226914536631,
+              "new_endpoints": 0.0
+            }
+          },
+          "known-pair": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.7692769368489584,
+              "expected_change": 14.68080563015408,
+              "luma": 16.1112,
+              "luma_error": 0.49164588775634765,
+              "red_minus_blue": 31.0,
+              "projection": 0.9765714178789104,
+              "new_endpoints": 3.2212999131944445e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 0.6609119079238601,
+              "expected_change": 14.84041611332448,
+              "luma": 17.392,
+              "luma_error": 0.5842414342629482,
+              "red_minus_blue": 33.0,
+              "projection": 0.9798463541637711,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 0.7618245140995393,
+              "expected_change": 15.381125716211661,
+              "luma": 19.247600000000002,
+              "luma_error": 0.45399650825749915,
+              "red_minus_blue": 34.0,
+              "projection": 0.9926270336759365,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 0.7732619829067837,
+              "expected_change": 14.677167950262923,
+              "luma": 16.1112,
+              "luma_error": 0.49150624845460916,
+              "red_minus_blue": 31.0,
+              "projection": 0.9763473951980978,
+              "new_endpoints": 3.2100751244337904e-05
+            }
+          }
+        },
+        "png_sha256": {
+          "13": "abbabaa01c6396e697cb06cd49981405e0c90380507b3e46b833ad9870787ee0",
+          "13-half": "c42fe78add43573bb8933896d1b4fafc4d1a2fcafe3b9593ec21c69e95a8e698",
+          "CanonCGT": "4cb8fc343a770bf4dbd8ce6075ac4ca03be30194582e12efa0eef64ab9a29586",
+          "known-pair": "2daebc685b712e547810e68534bccc44c4a390a238a77ea4267743e57d2678f1"
+        }
+      }
+    },
+    "repid-1831": {
+      "unchanged": {
+        "passed": {
+          "13": false,
+          "13-half": false,
+          "CanonCGT": true,
+          "known-pair": true
+        },
+        "scores": {
+          "13": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 11.113449096679688,
+              "expected_change": 0.0,
+              "luma": 10.941,
+              "luma_error": 10.610744561767577,
+              "red_minus_blue": -15.0,
+              "projection": null,
+              "new_endpoints": 5.1710340711805555e-05
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 11.742895954181657,
+              "expected_change": 0.0,
+              "luma": 12.4436,
+              "luma_error": 12.041726059182025,
+              "red_minus_blue": -11.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 12.900768512818477,
+              "expected_change": 0.0,
+              "luma": 13.221799999999998,
+              "luma_error": 13.15180080227178,
+              "red_minus_blue": -7.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 11.11847369134798,
+              "expected_change": 0.0,
+              "luma": 10.8688,
+              "luma_error": 10.524765388527257,
+              "red_minus_blue": -16.0,
+              "projection": null,
+              "new_endpoints": 6.082579492333956e-05
+            }
+          },
+          "13-half": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 5.622262742784288,
+              "expected_change": 0.0,
+              "luma": 5.506600000000001,
+              "luma_error": 5.377919627888997,
+              "red_minus_blue": -7.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 5.9360697065374355,
+              "expected_change": 0.0,
+              "luma": 6.2218,
+              "luma_error": 6.079231514795507,
+              "red_minus_blue": -6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 6.656433067895228,
+              "expected_change": 0.0,
+              "luma": 6.646999999999999,
+              "luma_error": 6.7983865679051565,
+              "red_minus_blue": -3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 5.627056111297245,
+              "expected_change": 0.0,
+              "luma": 5.506600000000001,
+              "luma_error": 5.338882255420476,
+              "red_minus_blue": -8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "CanonCGT": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 2.6864089965820312,
+              "expected_change": 0.0,
+              "luma": -1.4292,
+              "luma_error": 2.0604704010009764,
+              "red_minus_blue": 3.0,
+              "projection": null,
+              "new_endpoints": 9.579128689236111e-05
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 2.484188755904741,
+              "expected_change": 0.0,
+              "luma": -0.22179999999999991,
+              "luma_error": 1.2551225934356416,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 2.2117348796261362,
+              "expected_change": 0.0,
+              "luma": 2.2126,
+              "luma_error": 2.3405964294934174,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 2.6959248711689723,
+              "expected_change": 0.0,
+              "luma": -1.4292,
+              "luma_error": 2.1188087349830087,
+              "red_minus_blue": 3.0,
+              "projection": null,
+              "new_endpoints": 0.00011267729223503885
+            }
+          },
+          "known-pair": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "png_sha256": {
+          "13": "bc8949a32c57cb71b1378ff0ddff34017b8426f6ee9258bd2d8d3f348b34b5b9",
+          "13-half": "ad33ec5044d5196b9365a9d2d49b3c06486fe3e6f3090c41a29ed347d8f55273",
+          "CanonCGT": "0c0e54becab46d4690536c950fc75ab9a356794c7eb4f2601fc097ca6b4917ee",
+          "known-pair": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56"
+        }
+      },
+      "authored": {
+        "passed": {
+          "13": false,
+          "13-half": false,
+          "CanonCGT": false,
+          "known-pair": true
+        },
+        "scores": {
+          "13": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 9.362300448947483,
+              "expected_change": 12.873816596137154,
+              "luma": 16.847599999999996,
+              "luma_error": 4.857922004191081,
+              "red_minus_blue": 9.0,
+              "projection": 0.7157338872960881,
+              "new_endpoints": 0.00011867947048611111
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 8.543566585897153,
+              "expected_change": 17.235577746775338,
+              "luma": 17.9158,
+              "luma_error": 1.337328239958881,
+              "red_minus_blue": 11.0,
+              "projection": 0.7005525295506189,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 7.39737606820634,
+              "expected_change": 15.73858649244395,
+              "luma": 16.847599999999996,
+              "luma_error": 1.120913171952261,
+              "red_minus_blue": 11.0,
+              "projection": 0.730151599772188,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 9.479747004578886,
+              "expected_change": 12.540244739067312,
+              "luma": 16.7846,
+              "luma_error": 5.176459628224763,
+              "red_minus_blue": 9.0,
+              "projection": 0.7131376291338076,
+              "new_endpoints": 0.00013960018506995963
+            }
+          },
+          "13-half": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 9.796695285373264,
+              "expected_change": 12.873816596137154,
+              "luma": 8.5026,
+              "luma_error": 6.803602627563477,
+              "red_minus_blue": 5.0,
+              "projection": 0.36279542467991516,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 12.26921947279536,
+              "expected_change": 17.235577746775338,
+              "luma": 8.991999999999999,
+              "luma_error": 9.12656942506792,
+              "red_minus_blue": 6.0,
+              "projection": 0.3548821580290942,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 11.069563317910122,
+              "expected_change": 15.73858649244395,
+              "luma": 8.8516,
+              "luma_error": 8.658572512262447,
+              "red_minus_blue": 5.0,
+              "projection": 0.3735521121313354,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 9.661196333700282,
+              "expected_change": 12.540244739067312,
+              "luma": 8.4986,
+              "luma_error": 6.737262371966687,
+              "red_minus_blue": 4.0,
+              "projection": 0.3617163611069724,
+              "new_endpoints": 0.0
+            }
+          },
+          "CanonCGT": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 9.331776089138454,
+              "expected_change": 12.873816596137154,
+              "luma": 16.4212,
+              "luma_error": 4.715651793416341,
+              "red_minus_blue": 9.0,
+              "projection": 0.8707007939375447,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 9.149594928653597,
+              "expected_change": 17.235577746775338,
+              "luma": 22.1994,
+              "luma_error": 3.013625280857625,
+              "red_minus_blue": 11.0,
+              "projection": 0.8764159084948182,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 10.558783618298682,
+              "expected_change": 15.73858649244395,
+              "luma": 25.059,
+              "luma_error": 7.503847254602139,
+              "red_minus_blue": 9.0,
+              "projection": 1.0638554554010757,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 9.484021761674564,
+              "expected_change": 12.540244739067312,
+              "luma": 16.279600000000002,
+              "luma_error": 5.040407368496625,
+              "red_minus_blue": 9.0,
+              "projection": 0.8758922258729657,
+              "new_endpoints": 0.0
+            }
+          },
+          "known-pair": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.5750401814778646,
+              "expected_change": 12.873816596137154,
+              "luma": 14.536399999999999,
+              "luma_error": 0.4203665491739909,
+              "red_minus_blue": 30.0,
+              "projection": 1.0059197293590612,
+              "new_endpoints": 0.0009977552625868055
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 0.47038451183395746,
+              "expected_change": 17.235577746775338,
+              "luma": 18.6728,
+              "luma_error": 0.3700839929510243,
+              "red_minus_blue": 36.0,
+              "projection": 0.9977580517577461,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 0.40471698737679634,
+              "expected_change": 15.73858649244395,
+              "luma": 17.6768,
+              "luma_error": 0.3316787576702346,
+              "red_minus_blue": 32.0,
+              "projection": 1.0153222126679535,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 0.5860535426538394,
+              "expected_change": 12.540244739067312,
+              "luma": 14.1598,
+              "luma_error": 0.4252797701383238,
+              "red_minus_blue": 29.0,
+              "projection": 1.0069999152139482,
+              "new_endpoints": 0.0011606758244388073
+            }
+          }
+        },
+        "png_sha256": {
+          "13": "7be9356f8209126950eb281f1a673929351462b2ed784ea175d682e887a9d53c",
+          "13-half": "4ac42e0ceac013124b1ff706bb7b1517562686bc217cb8cf32f55c54b2c1b080",
+          "CanonCGT": "002ad177be11c757298822c6de87d87a451a2a89400564f92862fedd01468130",
+          "known-pair": "5676110d50ccb495cb51b30c6727e64ea1819a83531ced15920c8a20839bac2c"
+        }
+      }
+    }
+  }
+}
