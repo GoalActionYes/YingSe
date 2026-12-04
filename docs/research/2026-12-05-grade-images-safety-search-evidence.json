@@ -1,0 +1,533 @@
+{
+  "upstream_commit": "02c857d4c6b25872c7a9d49f26683faecd8735ea",
+  "upstream_blobs": {
+    "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "requirements.txt": "61102651111df2236976ce29b37c9fd09d5530d9",
+    "skills/grade-images/assets/recipes/neutral-correction.json": "5f4ce43b43004f0113f04a8f62427aecdfbd3b39",
+    "skills/grade-images/scripts/analyze.py": "139f39163c9cb1ff8ea5ec638d9093e9f567fd8c",
+    "skills/grade-images/scripts/batch.py": "7a2e10f241bc87b83b62f4e7ce2a33648c896d5c",
+    "skills/grade-images/scripts/batch_render.py": "cd4db434c4edf0f541550b56805fc0d8647d99ea",
+    "skills/grade-images/scripts/benchmark.py": "a43e37d698707746c41c34b8127190500d981bbf",
+    "skills/grade-images/scripts/compare.py": "2f3c6b54167aa7ba9bd868fe4278917a5bb4401f",
+    "skills/grade-images/scripts/correct.py": "7b47fcf97f6ca6107895cf1d00d0913f147ecb8f",
+    "skills/grade-images/scripts/grade.py": "49c6a175c3b6612f8a8be544da2e2850b6a28926",
+    "skills/grade-images/scripts/grade_core.py": "ba69379954710db5533dcda5b7488a80e898e270",
+    "skills/grade-images/scripts/match.py": "e52998e1256867ead79a7315ad89fe6f47cf934b",
+    "skills/grade-images/scripts/preview.py": "9c18bddf76411036bb68c667dea06f8eb63a5ffe",
+    "skills/grade-images/scripts/raw_check.py": "783d72315767d5e8204f7fe788a02a6fe78ea209",
+    "skills/grade-images/scripts/regress.py": "f6157ba0a518f18fb15e28afda9599546fb7c491",
+    "skills/grade-images/scripts/route_documentary.py": "69c1598faecdfdc744686800418b18d8d220d4c0",
+    "skills/grade-images/scripts/route_film.py": "fa7bb292666734f2eefcf9ea64adeffc3e94a887",
+    "skills/grade-images/scripts/route_scene.py": "d5940e6e42730f1550b336dfc2a395a44b9de810",
+    "skills/grade-images/scripts/scene.py": "c847c5b7a3c6db9db4fa4faeff61a5d000f6344b",
+    "skills/grade-images/scripts/search_match.py": "65fd225302cc50b1f69860407c880ae91d89ece8",
+    "skills/grade-images/scripts/v4.py": "02ec122bc024432690a5e77f6c8c1b4e9077f2f2",
+    "skills/grade-images/scripts/variants.py": "64c2fe6c96decf6a6438f276b0f335ad9bc472b1"
+  },
+  "script_sha256": "188a4b546b046806fdc171751218244348581bc107624023a4814c660afd3039",
+  "protocol_sha256": "cc1040b73f81550f592cbae55373d3ba5330bf002d874dc3f548a52ec7162342",
+  "baseline": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+  "strength": 0.8,
+  "old_archive_sha256": "a061c5e2883060eecd13d1173cd06109b43bc0648d24d2a492e343f9cdcb4d65",
+  "board_sha256": "a673b64cf8cdddff81db29bfd17fa512af6947fb4d107d63be1356237a9a8be7",
+  "complete_pass": {
+    "gold-home": false,
+    "gold-statue": false,
+    "repid-0804": false,
+    "repid-1831": false
+  },
+  "verifier_sha256": "3b47e651c818233cfc9e1661d47fe3a0974aaede7bcdec6a34238f8210627001",
+  "verification": {
+    "pngs_byte_identical": 25,
+    "pngs_with_icc_time_only_difference": 60,
+    "recalculated_selected_regions": 40,
+    "scored_already_saved_alternatives": 24,
+    "same_scores_and_final_output_hashes_in_both_orders": true,
+    "result_hashes": [
+      "4fe9e89aea3f87c4813fc96923976a449a7545f93f1fdfbe4af4d37972a4f201",
+      "eaed1ef895ff272b3aacce6a4c82c35258b5db8a681c3b11e6aa7525b701e4ad"
+    ]
+  },
+  "cases": {
+    "gold-home": {
+      "authored": {
+        "search_status": "pass",
+        "selected_strength": 0.79,
+        "alternatives": [
+          {
+            "strength": 0.5,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.65,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.79,
+            "structure_status": "safe",
+            "passed": false
+          }
+        ],
+        "scores": {
+          "whole": {
+            "mae": 12.624195968307712,
+            "projection": 0.31781429435308567,
+            "passed": false,
+            "available": true
+          },
+          "neutral": {
+            "mae": 6.881693149953265,
+            "projection": 0.7205690668608605,
+            "passed": false,
+            "available": true
+          },
+          "pale": {
+            "mae": 6.57669696969697,
+            "projection": 0.7391886774263167,
+            "passed": false,
+            "available": true
+          },
+          "cheek_left": {
+            "mae": 10.296296296296296,
+            "projection": 0.08014444413815916,
+            "passed": false,
+            "available": true
+          },
+          "cheek_right": {
+            "mae": 16.96412037037037,
+            "projection": 0.3243105408575603,
+            "passed": false,
+            "available": true
+          },
+          "light_material": {
+            "mae": 8.813072916666666,
+            "projection": 0.6099716410116082,
+            "passed": false,
+            "available": true
+          }
+        },
+        "passed": false,
+        "output_sha256": "bce7280331bd9d0a0de97c4eb89cdac94b691ee727ed16d5c354d1bb73335702",
+        "recipe_sha256": "e0849de6697453ad4c69fe5e2f760761101416924cb46adc901a94de0f52f113"
+      },
+      "identity": {
+        "search_status": "pass",
+        "selected_strength": 0.5,
+        "identity_exact": true,
+        "changed_pixels": 0
+      },
+      "unchanged": {
+        "search_status": "pass",
+        "selected_strength": 0.79,
+        "alternatives": [
+          {
+            "strength": 0.5,
+            "structure_status": "safe",
+            "passed": true
+          },
+          {
+            "strength": 0.65,
+            "structure_status": "safe",
+            "passed": true
+          },
+          {
+            "strength": 0.79,
+            "structure_status": "safe",
+            "passed": true
+          }
+        ],
+        "scores": {
+          "whole": {
+            "mae": 0.6321576454978038,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "neutral": {
+            "mae": 1.0070325366092492,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "pale": {
+            "mae": 1.0203939393939394,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "cheek_left": {
+            "mae": 0.3333333333333333,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "cheek_right": {
+            "mae": 0.9861111111111112,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "light_material": {
+            "mae": 1.0431770833333334,
+            "projection": null,
+            "passed": true,
+            "available": true
+          }
+        },
+        "passed": true,
+        "output_sha256": "b6219b8256b7fc321efb378b9a7324f05c9627d001589fff300dd735422c7b9b",
+        "recipe_sha256": "c4769f185ae0b53d2d5eb77b2ecc9f4964bdc5e05607929b8529e27495571ced"
+      }
+    },
+    "gold-statue": {
+      "authored": {
+        "search_status": "pass",
+        "selected_strength": 0.79,
+        "alternatives": [
+          {
+            "strength": 0.5,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.65,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.79,
+            "structure_status": "safe",
+            "passed": false
+          }
+        ],
+        "scores": {
+          "whole": {
+            "mae": 12.204435185608833,
+            "projection": 0.35108857820275796,
+            "passed": false,
+            "available": true
+          },
+          "neutral": {
+            "mae": 11.042557058950502,
+            "projection": 0.6284753188549902,
+            "passed": false,
+            "available": true
+          },
+          "pale": {
+            "mae": 9.568915634764496,
+            "projection": 0.7341536023387845,
+            "passed": false,
+            "available": true
+          },
+          "cheek_left": {
+            "mae": 18.712409420289855,
+            "projection": 0.40172486705836835,
+            "passed": false,
+            "available": true
+          },
+          "cheek_right": {
+            "mae": 18.57147988505747,
+            "projection": 0.40855375155583884,
+            "passed": false,
+            "available": true
+          },
+          "light_material": {
+            "mae": 9.207662835249042,
+            "projection": 0.7868721107423742,
+            "passed": false,
+            "available": true
+          }
+        },
+        "passed": false,
+        "output_sha256": "0f7a5f55bfbe142ff28715dd61b3dedb8fffcc892c14a73f2dca9997f06415cd",
+        "recipe_sha256": "f15221d84c80113bed12e83cf06fa36d92f5d6e305faf93f76e7b14a6ca3ea76"
+      },
+      "identity": {
+        "search_status": "pass",
+        "selected_strength": 0.5,
+        "identity_exact": true,
+        "changed_pixels": 0
+      },
+      "unchanged": {
+        "search_status": "pass",
+        "selected_strength": 0.79,
+        "alternatives": [
+          {
+            "strength": 0.5,
+            "structure_status": "safe",
+            "passed": true
+          },
+          {
+            "strength": 0.65,
+            "structure_status": "safe",
+            "passed": true
+          },
+          {
+            "strength": 0.79,
+            "structure_status": "safe",
+            "passed": true
+          }
+        ],
+        "scores": {
+          "whole": {
+            "mae": 1.3112517729685211,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "neutral": {
+            "mae": 1.206377878509026,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "pale": {
+            "mae": 1.2832105337602386,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "cheek_left": {
+            "mae": 1.3491847826086956,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "cheek_right": {
+            "mae": 1.319683908045977,
+            "projection": null,
+            "passed": true,
+            "available": true
+          },
+          "light_material": {
+            "mae": 1.3250957854406131,
+            "projection": null,
+            "passed": true,
+            "available": true
+          }
+        },
+        "passed": true,
+        "output_sha256": "eb2642d1802619e9f075678b872d9061bd6a66ddb7c9a05c54a348af8cd5005e",
+        "recipe_sha256": "0b373b75494a89da3cb88b69c42f45e179c7c709c54cc89995dd18c581e9e874"
+      }
+    },
+    "repid-0804": {
+      "authored": {
+        "search_status": "pass",
+        "selected_strength": 0.79,
+        "alternatives": [
+          {
+            "strength": 0.5,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.65,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.79,
+            "structure_status": "safe",
+            "passed": false
+          }
+        ],
+        "scores": {
+          "whole": {
+            "mae": 10.143575032552084,
+            "projection": 0.4813856965817192,
+            "passed": false,
+            "available": true
+          },
+          "face": {
+            "mae": 7.225911170134277,
+            "projection": 0.7409294138708232,
+            "passed": false,
+            "available": true
+          },
+          "pale": {
+            "mae": 9.384574766880126,
+            "projection": 0.8204210883471439,
+            "passed": false,
+            "available": true
+          },
+          "outside": {
+            "mae": 10.192105644439932,
+            "projection": 0.47668668711830287,
+            "passed": false,
+            "available": true
+          }
+        },
+        "passed": false,
+        "output_sha256": "4c2ffce2cac5e6ad54d262f1579c8240e868508e6fa0bf7c8ce945378eb81419",
+        "recipe_sha256": "1b9036f92c93a7e484d5f40e82deba93c5585e27f0c9b145a05a8a351e97d7ab"
+      },
+      "identity": {
+        "search_status": "pass",
+        "selected_strength": 0.5,
+        "identity_exact": false,
+        "changed_pixels": 308
+      },
+      "unchanged": {
+        "search_status": "pass",
+        "selected_strength": 0.79,
+        "alternatives": [
+          {
+            "strength": 0.5,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.65,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.79,
+            "structure_status": "safe",
+            "passed": false
+          }
+        ],
+        "scores": {
+          "whole": {
+            "mae": 6.304414537217882,
+            "projection": null,
+            "passed": false,
+            "available": true
+          },
+          "face": {
+            "mae": 9.396045447838276,
+            "projection": null,
+            "passed": false,
+            "available": true
+          },
+          "pale": {
+            "mae": 11.222345803842265,
+            "projection": null,
+            "passed": false,
+            "available": true
+          },
+          "outside": {
+            "mae": 6.2568207589485185,
+            "projection": null,
+            "passed": false,
+            "available": true
+          }
+        },
+        "passed": false,
+        "output_sha256": "2efa2df69d5e6a8a6271110ae653a0bab4917d1e56aca0fb6cbee6e075d99193",
+        "recipe_sha256": "9828cf4b4cdf72c2f8ec517eb2cfe248682d187f5f0380fb44d6acd31c406b84"
+      }
+    },
+    "repid-1831": {
+      "authored": {
+        "search_status": "pass",
+        "selected_strength": 0.79,
+        "alternatives": [
+          {
+            "strength": 0.5,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.65,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.79,
+            "structure_status": "safe",
+            "passed": false
+          }
+        ],
+        "scores": {
+          "whole": {
+            "mae": 8.210271199544271,
+            "projection": 0.5005155769994519,
+            "passed": false,
+            "available": true
+          },
+          "face": {
+            "mae": 9.700014685366034,
+            "projection": 0.47222371867980395,
+            "passed": false,
+            "available": true
+          },
+          "pale": {
+            "mae": 9.072025736243223,
+            "projection": 0.7479824914922569,
+            "passed": false,
+            "available": true
+          },
+          "outside": {
+            "mae": 8.083499856411239,
+            "projection": 0.5112653206207133,
+            "passed": false,
+            "available": true
+          }
+        },
+        "passed": false,
+        "output_sha256": "d323874209714b1bb47d50a06dc6a7a8d1a99c22f36d90fe96fa78e4e98b53eb",
+        "recipe_sha256": "f71f96cebe1d7d85fc068dbd5c2c6a4b2584f4119779d821ae092ba560b7e5a7"
+      },
+      "identity": {
+        "search_status": "pass",
+        "selected_strength": 0.5,
+        "identity_exact": false,
+        "changed_pixels": 2320
+      },
+      "unchanged": {
+        "search_status": "pass",
+        "selected_strength": 0.79,
+        "alternatives": [
+          {
+            "strength": 0.5,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.65,
+            "structure_status": "safe",
+            "passed": false
+          },
+          {
+            "strength": 0.79,
+            "structure_status": "safe",
+            "passed": false
+          }
+        ],
+        "scores": {
+          "whole": {
+            "mae": 5.564023335774739,
+            "projection": null,
+            "passed": false,
+            "available": true
+          },
+          "face": {
+            "mae": 7.093631446263798,
+            "projection": null,
+            "passed": false,
+            "available": true
+          },
+          "pale": {
+            "mae": 8.420299064678197,
+            "projection": null,
+            "passed": false,
+            "available": true
+          },
+          "outside": {
+            "mae": 5.502009245520829,
+            "projection": null,
+            "passed": false,
+            "available": true
+          }
+        },
+        "passed": false,
+        "output_sha256": "a5db5e09bb959250db0858d21c828e8c297d16c766653d13c61f86aa77d571e1",
+        "recipe_sha256": "c6377052fdb4a335a13e2fda4c511a419c52b8764cd7018a95eada79aaf60fc1"
+      }
+    }
+  }
+}
