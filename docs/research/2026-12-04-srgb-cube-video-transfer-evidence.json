@@ -1,0 +1,127 @@
+{
+  "measurement": "8-bit RGB mean absolute error against decoded sRGB plus CPU trilinear lookup before delivery encoding",
+  "scope": "Known global sRGB CUBE; 1920x1080, 30 fps, BT.709 limited H.264 CRF 18, 190 frames, no audio",
+  "limits": {
+    "stable_pixels_min": 1000,
+    "stable_source_channel_delta_max": 2,
+    "temporal_residual_max": 1.5,
+    "whole_or_dark_max": 3
+  },
+  "input": {
+    "frames": 190,
+    "sequence_sha256": "ec1e07e4cc5d88671224f817e71dc2e74d833d734f5ae7808c5b79f3d3524f10",
+    "decoded_timeline_sha256": "6ea81225756b77ccbf0d1842285c0a46c30b16747545c169b65ef6a69a26b2b8"
+  },
+  "lookup_sha256": "ecd67f6c6396fc7ec4b8c36f33ddb285d4586ba6fd127614cd1c3f676843eaaf",
+  "compare_sha256": "21e0f8126391321a4a1993777ca8c27f35be487ba7c3769061c0415c26533849",
+  "both_scores_sha256": "eba770210a93015828abd990bd7ce091afb3365a8fbb733125cdc726690e42b8",
+  "cut_first_street_frame": 104,
+  "sampled_frames": 46,
+  "comparable_adjacent_pairs": 40,
+  "exports": {
+    "stock": {
+      "media_sha256": "7a8e56bbd7653f5a70176f754933f73b682d8b51e5cc392ca2f43161e75a7601",
+      "decoded_timeline_sha256": "c7a4b8cbd9608ef5109833d630d458f1212d03eb3b15d5583c8fa48a304147e8",
+      "max_whole_error": 2.676823398919753,
+      "max_dark_error": 2.6803855151581075,
+      "sampled_cut_neighbors": [
+        {
+          "frame": 103,
+          "whole": 1.6621322016460904,
+          "dark": 2.186623204411991
+        },
+        {
+          "frame": 104,
+          "whole": 2.1081187307098768,
+          "dark": 2.1844224198002817
+        }
+      ],
+      "max_stable_temporal_residual_change": 1.7229962972746689,
+      "failed_temporal": [
+        {
+          "frame": 105,
+          "stable_pixels": 459670,
+          "residual_jump": 1.6354036591467793
+        },
+        {
+          "frame": 106,
+          "stable_pixels": 457884,
+          "residual_jump": 1.5704283180892977
+        },
+        {
+          "frame": 108,
+          "stable_pixels": 446698,
+          "residual_jump": 1.7229962972746689
+        },
+        {
+          "frame": 109,
+          "stable_pixels": 454774,
+          "residual_jump": 1.5805586950881096
+        }
+      ],
+      "missing_temporal_checks": [],
+      "passed": false
+    },
+    "sRGB-aware": {
+      "media_sha256": "db3d280fe6e10f4f3f951c3949fab0b3c810928ac19208933945aac600e69148",
+      "decoded_timeline_sha256": "cd307c93c0931d63b6fcdb5478c9a1611df82be56a2f4da91d5f6873ec4392ea",
+      "max_whole_error": 2.4587985468106996,
+      "max_dark_error": 2.3590870928200625,
+      "sampled_cut_neighbors": [
+        {
+          "frame": 103,
+          "whole": 1.6530367476851853,
+          "dark": 1.5986246483882152
+        },
+        {
+          "frame": 104,
+          "whole": 1.7796624228395062,
+          "dark": 1.6976626532075898
+        }
+      ],
+      "max_stable_temporal_residual_change": 1.6985039855413129,
+      "failed_temporal": [
+        {
+          "frame": 105,
+          "stable_pixels": 459670,
+          "residual_jump": 1.628477676013952
+        },
+        {
+          "frame": 106,
+          "stable_pixels": 457884,
+          "residual_jump": 1.567345295606165
+        },
+        {
+          "frame": 108,
+          "stable_pixels": 446698,
+          "residual_jump": 1.6985039855413129
+        },
+        {
+          "frame": 109,
+          "stable_pixels": 454774,
+          "residual_jump": 1.567353601275945
+        }
+      ],
+      "missing_temporal_checks": [],
+      "passed": false
+    }
+  },
+  "timings_seconds": {
+    "stock_first": {
+      "verification_setup_with_probe_and_cube_read": 1.4210000000020955,
+      "stock_job_end_to_end": 4.906999999991967,
+      "srgb_aware_ffmpeg_end_to_end": 3.422000000005937,
+      "decode_and_input_transfer": 0.8439999999973224,
+      "lookup": 1.0310000000026776,
+      "output_transfer_and_encode": 2.235000000000582
+    },
+    "srgb_conversion_first": {
+      "verification_setup_with_probe_and_cube_read": 1.3289999999979045,
+      "srgb_aware_ffmpeg_end_to_end": 3.437000000005355,
+      "stock_job_end_to_end": 4.73399999999674,
+      "decode_and_input_transfer": 0.8439999999973224,
+      "lookup": 0.9689999999973224,
+      "output_transfer_and_encode": 2.2660000000032596
+    }
+  }
+}
