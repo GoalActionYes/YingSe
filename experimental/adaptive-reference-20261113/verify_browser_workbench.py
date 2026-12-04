@@ -85,6 +85,7 @@ def main():
     parser.add_argument('--browser-executable', required=True, type=Path)
     parser.add_argument('--playwright-module', required=True, type=Path)
     parser.add_argument('--require-aligned', action='store_true')
+    parser.add_argument('--reference-padding', type=Path, help='Padded copy of the chosen reference fixture')
     args = parser.parse_args()
     if not args.run or Path(args.run).name != args.run or args.run in ('.', '..'):
         raise ValueError('Run must be a single directory name')
@@ -113,6 +114,8 @@ def main():
             str(args.browser_executable.resolve()), str(args.playwright_module.resolve()),
             'aligned' if args.require_aligned else 'ordinary',
         ]
+        if args.reference_padding is not None:
+            command.append(str(args.reference_padding.resolve(strict=True)))
         try:
             result = run_owned_browser(command)
         except subprocess.TimeoutExpired as error:

@@ -13,6 +13,7 @@ from probe_openstill_look_intake import apply_table, read_tables
 from probe_target_mirror_chroma import STRENGTH, CHECKPOINT, checked_rgb, digest, json_to, panel, save
 from probe_warmth_development_workbench import Case, Picture, STABLE_SHA, export_cases, read_export, research13, stable
 from spatial_render import finish_spatial
+from reference_black_padding import trim_bars
 
 
 PROTOCOL = Path(__file__).with_name("reference-black-bars-protocol.md")
@@ -28,20 +29,6 @@ FILES = {
 FAMILIES = ("fuji", "screen")
 STATES = ("off", "on")
 VARIANTS = ("original", "padded", "trimmed")
-
-
-def trim_bars(frame):
-    height = frame.shape[0]
-    rows = np.flatnonzero(np.any(frame != 0, axis=(1, 2)))
-    if not rows.size:
-        return frame
-    start, stop = int(rows[0]), int(rows[-1]) + 1
-    if start != height - stop or start < max(8, height * .02) or start * 2 > height * .40:
-        return frame
-    edge_content = np.any(frame[[start, stop - 1]] != 0, axis=-1).mean(axis=1)
-    if np.min(edge_content) < .25:
-        return frame
-    return frame[start:stop]
 
 
 def pad(frame, top, bottom):

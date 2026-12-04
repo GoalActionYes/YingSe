@@ -9,6 +9,7 @@ def build_tag(enhanced=False):
     files.extend([base/'aligned_spatial.py',base/'frame_transfer.py'])
     files += [root/'reference_color_app'/name for name in ['aligned_reference.py','lut.py','adjustments.py','web/index.html','web/app.js','web/styles.css','web/adjustments.js','web/history.js']]
     if enhanced:
+        files.extend([base/'reference_black_padding.py',base/'reference_black_padding.js'])
         files.extend([base/'temporal_grid.py',base/'spatial_strength_preview.js',base/'spatial_manual_worker.js',base/'spatial_manual_preview.js']);digest.update(b'multiref-temporal-v1')
     for path in files:digest.update(path.name.encode()+b'\0'+path.read_bytes())
     return digest.hexdigest()
