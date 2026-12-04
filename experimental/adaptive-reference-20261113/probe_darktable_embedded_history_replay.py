@@ -67,11 +67,12 @@ def measure(frame, before):
             for name, area in areas.items()}
 
 
-def switch_off(packet):
+def switch_off(packet, operation="colorbalancergb"):
+    marker = f'darktable:operation="{operation}"'.encode("ascii")
     module = [record for record in re.findall(rb"<rdf:li\b[^>]*>", packet, re.DOTALL)
-              if b'darktable:operation="colorbalancergb"' in record and b'darktable:enabled="1"' in record]
+              if marker in record and b'darktable:enabled="1"' in record]
     if len(module) != 1:
-        raise ValueError("Expected exactly one enabled color balance record")
+        raise ValueError(f"Expected exactly one enabled {operation} record")
     active, = module
     changed = packet.replace(active, active.replace(b'darktable:enabled="1"', b'darktable:enabled="0"'), 1)
     if sum(a != b for a, b in zip(packet, changed, strict=True)) != 1:
