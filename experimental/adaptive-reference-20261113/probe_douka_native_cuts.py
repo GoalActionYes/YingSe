@@ -21,7 +21,28 @@ CUTS = (46, 264, 622, 730)
 CONTINUOUS = {"scarf_motion": (80, 115), "defocus": (700, 727)}
 
 
-def run(base, source, out):
+def replay_temporal_class(reset_at):
+    class ReplayTemporalGrid(TemporalGrid):
+        def __init__(self):
+            super().__init__(relative_cut=True)
+            self.frame_index = 0
+
+        def smooth(self, prepared, frame):
+            at_boundary = self.frame_index == reset_at
+            if at_boundary:
+                self.reset()
+            result = super().smooth(prepared, frame)
+            if at_boundary:
+                result.diagnostics["temporal_reset_reason"] = "diagnostic_reset"
+            self.frame_index += 1
+            return result
+
+    return ReplayTemporalGrid
+
+
+def run(base, source, out, reset_at=None):
+    if reset_at is not None and not 1 <= reset_at < 900:
+        raise ValueError("Diagnostic reset requires a noninitial frame in the clip")
     if digest(source.read_bytes()) != SOURCE_SHA:
         raise ValueError("Changed DOUKA Paris source")
     out.mkdir()
@@ -33,13 +54,17 @@ def run(base, source, out):
     server = make_spatial_workbench(out / "workbench", enhanced=True)
     if server.store.engine.checkpoint_sha != CHECKPOINT:
         raise ValueError("Changed old 13 checkpoint")
+    temporal_class = TemporalGrid
+    if reset_at is not None:
+        temporal_class = replay_temporal_class(reset_at)
+        server.manager.temporal_state = temporal_class
     worker = threading.Thread(target=server.serve_forever, daemon=True)
     worker.start()
     url = f"http://127.0.0.1:{server.server_port}"
     indices = tuple(index for cut in CUTS for index in range(cut, cut + 5))
     try:
         start = monotonic()
-        rendered, evidence = export(url, clip, ref, out / "existing", indices, TemporalGrid)
+        rendered, evidence = export(url, clip, ref, out / "existing", indices, temporal_class)
         analysis_and_complete_export_elapsed = monotonic() - start
         before = decode(clip, cfr=False)
         actual = decode(out / "existing/result.mp4", cfr=False)
@@ -70,6 +95,8 @@ def run(base, source, out):
                       registered_cuts=CUTS, first_frame_scores=cut_records,
                       continuous_intervals=CONTINUOUS, continuous_resets=controls, rows=rows,
                       last_frame=899, export_record=evidence)
+        if reset_at is not None:
+            result["diagnostic_reset_at"] = reset_at
         (out / "report.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     finally:
         server.shutdown()
@@ -82,5 +109,6 @@ if __name__ == "__main__":
     parser.add_argument("base", type=Path, help="Project outputs directory")
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--diagnostic-reset-at", type=int, help="Replay a known cut for offline diagnosis")
     args = parser.parse_args()
-    run(args.base.resolve(), args.source.resolve(), args.output.resolve())
+    run(args.base.resolve(), args.source.resolve(), args.output.resolve(), args.diagnostic_reset_at)

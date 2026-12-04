@@ -1,0 +1,308 @@
+{
+  "admitted": false,
+  "failed_controls": [
+    "controlled-occlusion",
+    "controlled-relight"
+  ],
+  "matching_reverse_order": true,
+  "missed_native_cuts": [],
+  "native_continuous_events": [],
+  "native_continuous_windows": [
+    [
+      80,
+      115
+    ],
+    [
+      700,
+      727
+    ]
+  ],
+  "repeat_timing": {
+    "forward": {
+      "clips": {
+        "bedroom-to-street": {
+          "decode_seconds": 0.7350000000005821,
+          "inference_seconds": 6.60899999999674
+        },
+        "continuous-motion": {
+          "decode_seconds": 0.15600000000267755,
+          "inference_seconds": 2.827999999994063
+        },
+        "controlled-occlusion": {
+          "decode_seconds": 0.15700000000651926,
+          "inference_seconds": 2.7960000000020955
+        },
+        "controlled-relight": {
+          "decode_seconds": 0.15599999998812564,
+          "inference_seconds": 2.8280000000086147
+        },
+        "douka": {
+          "decode_seconds": 0.6870000000053551,
+          "inference_seconds": 26.155999999988126
+        },
+        "people-occlusion": {
+          "decode_seconds": 0.14100000000325963,
+          "inference_seconds": 5.764999999999418
+        },
+        "similar-cut": {
+          "decode_seconds": 0.17199999999138527,
+          "inference_seconds": 4.359000000011292
+        },
+        "street-occlusion": {
+          "decode_seconds": 0.21900000001187436,
+          "inference_seconds": 2.9059999999881256
+        }
+      },
+      "model_load_seconds": 7.030999999988126
+    },
+    "reverse": {
+      "clips": {
+        "bedroom-to-street": {
+          "decode_seconds": 0.7810000000026776,
+          "inference_seconds": 5.51600000000326
+        },
+        "continuous-motion": {
+          "decode_seconds": 0.17199999999138527,
+          "inference_seconds": 2.764999999999418
+        },
+        "controlled-occlusion": {
+          "decode_seconds": 0.15699999999196734,
+          "inference_seconds": 2.7030000000086147
+        },
+        "controlled-relight": {
+          "decode_seconds": 0.1409999999887077,
+          "inference_seconds": 2.7030000000086147
+        },
+        "douka": {
+          "decode_seconds": 0.6869999999908032,
+          "inference_seconds": 24.828000000008615
+        },
+        "people-occlusion": {
+          "decode_seconds": 0.125,
+          "inference_seconds": 5.827999999994063
+        },
+        "similar-cut": {
+          "decode_seconds": 0.15600000000267755,
+          "inference_seconds": 4.3439999999973224
+        },
+        "street-occlusion": {
+          "decode_seconds": 0.23500000000058208,
+          "inference_seconds": 3.811999999990803
+        }
+      },
+      "model_load_seconds": 6.73399999999674
+    }
+  },
+  "results": {
+    "bedroom-to-street": {
+      "expected": [
+        104
+      ],
+      "frames": 190,
+      "input_sha256": "ec1e07e4cc5d88671224f817e71dc2e74d833d734f5ae7808c5b79f3d3524f10",
+      "model_rgb24_sha256": "09aa1984f44a1720666a30307b50f0b99ce1e7dda3efb20cfded4b9df4e5683d",
+      "raw_above_threshold": [
+        103
+      ],
+      "scene_starts": [
+        104
+      ],
+      "score_peak": 0.9761910438537598,
+      "score_peak_index": 103,
+      "scores": {
+        "103": [
+          0.9761910438537598,
+          0.9138391613960266
+        ],
+        "104": [
+          0.0017913776682689786,
+          0.002769305370748043
+        ]
+      }
+    },
+    "continuous-motion": {
+      "expected": [],
+      "frames": 90,
+      "input_sha256": "6a3b208229c566bdecc6c76f9b05516ce0b01be8dd7e2a1a348d954a3cd4e2d3",
+      "model_rgb24_sha256": "301c88680388b6e9aa165fe602ea9c023db282b907d2d8ffc8198fbac194b6e3",
+      "raw_above_threshold": [],
+      "scene_starts": [],
+      "score_peak": 0.0005215692799538374,
+      "score_peak_index": 40,
+      "scores": {}
+    },
+    "controlled-occlusion": {
+      "expected": [],
+      "frames": 90,
+      "input_sha256": "60d77d631d4c52f6683187a0e4fef6e3ca12331301f223a63c78166ff73329f1",
+      "model_rgb24_sha256": "8e68b38fb6f4752f146a800a167b72eb584177d0c2defe42cb43f7dd053dce7e",
+      "raw_above_threshold": [
+        23,
+        35
+      ],
+      "scene_starts": [
+        24,
+        36
+      ],
+      "score_peak": 0.7052391767501831,
+      "score_peak_index": 35,
+      "scores": {
+        "23": [
+          0.5843124985694885,
+          0.35305023193359375
+        ],
+        "24": [
+          0.003064976306632161,
+          0.006857774686068296
+        ],
+        "35": [
+          0.7052391767501831,
+          0.4436740577220917
+        ],
+        "36": [
+          0.0009229296119883657,
+          0.0018374696373939514
+        ]
+      }
+    },
+    "controlled-relight": {
+      "expected": [],
+      "frames": 90,
+      "input_sha256": "aea51440d593ab194c89d10b8dc11883c6fc3ddb7cefe8d3c6a36008a0e7463b",
+      "model_rgb24_sha256": "8a451007ca6baa3d76780217fc0a5b93229384764243f919a95a23f869c92501",
+      "raw_above_threshold": [
+        23,
+        35
+      ],
+      "scene_starts": [
+        24,
+        36
+      ],
+      "score_peak": 0.6089164018630981,
+      "score_peak_index": 35,
+      "scores": {
+        "23": [
+          0.5872882008552551,
+          0.4251243472099304
+        ],
+        "24": [
+          0.023984530940651894,
+          0.057817984372377396
+        ],
+        "35": [
+          0.6089164018630981,
+          0.558161199092865
+        ],
+        "36": [
+          0.008795928210020065,
+          0.03605189919471741
+        ]
+      }
+    },
+    "douka": {
+      "expected": [
+        46,
+        264,
+        622,
+        730
+      ],
+      "frames": 900,
+      "input_sha256": "b77389bdd2306ba8af712d8bfed1e22577077725e851b6e33cd60263a737a86e",
+      "model_rgb24_sha256": "19648fac20902cc3bc99215ea4ab4fe7dc3ae15aa6fd11c313defff165cad936",
+      "raw_above_threshold": [
+        45,
+        263,
+        621,
+        729
+      ],
+      "scene_starts": [
+        46,
+        264,
+        622,
+        730
+      ],
+      "score_peak": 0.9791595935821533,
+      "score_peak_index": 45,
+      "scores": {
+        "263": [
+          0.9121406078338623,
+          0.7966496348381042
+        ],
+        "264": [
+          0.09225019067525864,
+          0.2490696907043457
+        ],
+        "45": [
+          0.9791595935821533,
+          0.889380693435669
+        ],
+        "46": [
+          0.005106012802571058,
+          0.006973213516175747
+        ],
+        "621": [
+          0.9075996279716492,
+          0.7741209268569946
+        ],
+        "622": [
+          0.0013257917016744614,
+          0.0035308143123984337
+        ],
+        "729": [
+          0.9334999322891235,
+          0.8219932317733765
+        ],
+        "730": [
+          0.02219069004058838,
+          0.014082476496696472
+        ]
+      }
+    },
+    "people-occlusion": {
+      "expected": [],
+      "frames": 200,
+      "input_sha256": "1be76d5d19b066e8ad7c565d88a98e11a8f8d456a707508a7aa35390def70e30",
+      "model_rgb24_sha256": "0b17d3df4bc267107ae79ca32bbb1729df827258ccfedee7f3eac9576f382079",
+      "raw_above_threshold": [],
+      "scene_starts": [],
+      "score_peak": 0.007295751012861729,
+      "score_peak_index": 73,
+      "scores": {}
+    },
+    "similar-cut": {
+      "expected": [
+        30
+      ],
+      "frames": 120,
+      "input_sha256": "ec9cc266aac2dfecfe4b6759bcc85e1935a15e7ccfa05928e3347baaa87df72b",
+      "model_rgb24_sha256": "a80069f2a6a1c2cb88c06fe0c407710f7e1759d268afa2deb212cb38f0d1d60d",
+      "raw_above_threshold": [],
+      "scene_starts": [],
+      "score_peak": 0.0008744968217797577,
+      "score_peak_index": 70,
+      "scores": {
+        "30": [
+          9.079086885321885e-05,
+          0.0007633797940798104
+        ]
+      }
+    },
+    "street-occlusion": {
+      "expected": [],
+      "frames": 86,
+      "input_sha256": "aeba09546f01df7d14964f809592fb0d603cdf1e593eff6b35cdc4f3e9bf73e5",
+      "model_rgb24_sha256": "bfab1a534189fbc49bbb0d272f97b1c95e6528e377119c9470020f23088174b7",
+      "raw_above_threshold": [],
+      "scene_starts": [],
+      "score_peak": 0.0037238027434796095,
+      "score_peak_index": 84,
+      "scores": {}
+    }
+  },
+  "tf_version": "2.20.0",
+  "weight_sha256": {
+    "saved_model.pb": "8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554",
+    "variables/variables.data-00000-of-00001": "b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367",
+    "variables/variables.index": "8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f"
+  }
+}
