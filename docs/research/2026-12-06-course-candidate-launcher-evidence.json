@@ -1,0 +1,232 @@
+{
+  "scope": "Course launcher and existing 13 workbench behavior on this Windows machine",
+  "course_docs_baseline": "8b38c76febceabc40218312e076375940d7e890c",
+  "product_baseline": "88d71acca5c8227650242f04d1ba51e660f41b9b",
+  "launch": {
+    "distinct_roots_and_processes": true,
+    "stop_leaves_ordinary_mode_healthy": true,
+    "course_relaunch_succeeded": true,
+    "repeat_reuses_endpoint": true,
+    "legacy_build": "4891384511b799ac5595f2c2c9a48ae54132cd5c77b772fbb82b8a5b8decd9eb",
+    "course_build": "3f69f26b65f287e4ba683fa39341757e811305e64101a1ea1ba668756df7e774",
+    "course_variant": "multiref-temporal-v1"
+  },
+  "regression": {
+    "stable": 92,
+    "spatial": 18,
+    "initial_parallel_http_test_error": "WinError 10053",
+    "single_http_retest_passed": true
+  },
+  "browser": {
+    "edge_version": "158.0.4370.61",
+    "model_sha256": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+    "aligned": {
+      "fixtures": {
+        "target.png": "0a9dac8e75ddc7cc53bc7bba7a6b2764686b70e2281e77661d756583f9c582e7",
+        "reference.png": "1a49e23f5995365a8f0ff08da903cdca2f0c5cf783a4f7f8ef36c4c433f29b49",
+        "input-audio.mp4": "2517228729b5b2296799034aa1a016f17fd823ccbb88e9a7a182ceaf4c5b1514"
+      },
+      "passed": true,
+      "png": {
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "exact_renderer_match": true,
+        "sha256": "1bb91eb8147012ef31796c38cdead1bfc229a35e7c98c1ae84cea43328f29c93"
+      },
+      "mp4": {
+        "dimensions": [
+          640,
+          360
+        ],
+        "frames": 90,
+        "has_audio": true,
+        "duration_seconds": 3.02,
+        "sha256": "27ea12c155f497c00f2e661edac99036b4d21042974658a3be0849442b83be5b"
+      }
+    },
+    "monochrome": {
+      "fixtures": {
+        "target.png": "0a9dac8e75ddc7cc53bc7bba7a6b2764686b70e2281e77661d756583f9c582e7",
+        "reference.png": "560704feaff9acb99b114e023e4f74e025ed78c4a33c289f4402b7d70f44fa04",
+        "input-audio.mp4": "2517228729b5b2296799034aa1a016f17fd823ccbb88e9a7a182ceaf4c5b1514"
+      },
+      "passed": true,
+      "png": {
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "exact_renderer_match": true,
+        "sha256": "53b9c995eda7b6a91c5e6702fda977b74b6801fbd5565f2f546b7d201c26a2b6"
+      },
+      "mp4": {
+        "dimensions": [
+          640,
+          360
+        ],
+        "frames": 90,
+        "has_audio": true,
+        "duration_seconds": 3.02,
+        "sha256": "3362c0ea270493690dd679201f9843838df78909047464a8b87fa1a797c138cc"
+      },
+      "live_strength": {
+        "time": 0.264801,
+        "active": true,
+        "width": 480,
+        "height": 270,
+        "exampleDifference": 27.590267489711934,
+        "maxMixError": 0.5,
+        "preparedMs": 10126,
+        "preparations": 1,
+        "continuousPlayback": true
+      },
+      "cut_roundtrip": {
+        "frames": [
+          30
+        ],
+        "retained_after_reload": true,
+        "cleared_on_target_replacement": true
+      },
+      "undo_redo": true,
+      "project_restore": true
+    }
+  },
+  "long_clip": {
+    "source_sha256": "b77389bdd2306ba8af712d8bfed1e22577077725e851b6e33cd60263a737a86e",
+    "reference_sha256": "822af4aaf8e5ce80a62a6933a64a9516127e5cf2a05acaf5cfafaf0ba5e6346a",
+    "frames": 900,
+    "fps": 30,
+    "has_audio": false,
+    "cut_applied": [
+      264
+    ],
+    "strength": 0.8,
+    "analysis_seconds": 1.8077207999886014,
+    "preview_seconds": 54.16755810001632,
+    "preview_sha256": "e4ad4fecd40e58ccf5b0630e37ee23bd502a9f23dff1ada8055f2cf8ee9a2f47",
+    "export_seconds": 55.65229410000029,
+    "export_sha256": "548e0d99ff084e0b71deec37d3accc2d8e3619a6411249c6c53322c41e9ce4d5",
+    "comparisons": {
+      "preview_vs_480": {
+        "mean": 1.3133256029949705,
+        "p95": 1.5283476080246914,
+        "max": 2.0459027777777776,
+        "max_frame": 648,
+        "above_count": 0,
+        "above_intervals": [],
+        "key_frames": {
+          "0": 1.2218158436213993,
+          "46": 1.0709053497942387,
+          "80": 1.2395010288065844,
+          "264": 0.9948816872427984,
+          "622": 1.3051286008230452,
+          "700": 1.5803317901234568,
+          "730": 1.140843621399177,
+          "899": 1.5846656378600823
+        }
+      },
+      "preview_vs_640_resized": {
+        "mean": 1.7404471507773203,
+        "p95": 1.9495756172839507,
+        "max": 2.4706893004115225,
+        "max_frame": 645,
+        "above_count": 0,
+        "above_intervals": [],
+        "key_frames": {
+          "0": 1.7436574074074074,
+          "46": 1.5555504115226337,
+          "80": 1.6545833333333333,
+          "264": 1.5792335390946501,
+          "622": 1.8972196502057612,
+          "700": 1.9198251028806583,
+          "730": 1.6280324074074075,
+          "899": 1.995167181069959
+        }
+      },
+      "export_480_vs_640_resized": {
+        "mean": 1.7574619284407866,
+        "p95": 1.9808514660493826,
+        "max": 2.502932098765432,
+        "max_frame": 645,
+        "above_count": 0,
+        "above_intervals": [],
+        "key_frames": {
+          "0": 1.5793364197530864,
+          "46": 1.5488631687242798,
+          "80": 1.6908076131687242,
+          "264": 1.5632150205761317,
+          "622": 1.8920704732510287,
+          "700": 1.997255658436214,
+          "730": 1.6037062757201646,
+          "899": 1.9878677983539095
+        }
+      }
+    }
+  },
+  "fixed_export": {
+    "seconds": 22.53006610000739,
+    "decoded_frames": 90,
+    "decoded_sha256": "a5efe6edb0f12815f1d26404795d402a376fa494a095f68f8fa58bccfc12aa3b",
+    "stages": {
+      "media_probe": {
+        "calls": 2,
+        "seconds": 0.09420129997306503
+      },
+      "initial_decode": {
+        "calls": 2,
+        "seconds": 0.20615959996939637
+      },
+      "decoder_spawn": {
+        "calls": 1,
+        "seconds": 0.01344109998899512
+      },
+      "encoder_spawn": {
+        "calls": 1,
+        "seconds": 0.011456999985966831
+      },
+      "decoder_read": {
+        "calls": 91,
+        "seconds": 0.13872720013023354
+      },
+      "lut": {
+        "calls": 90,
+        "seconds": 11.355837099661585
+      },
+      "adjustments_inclusive": {
+        "calls": 180,
+        "seconds": 8.498247899929993
+      },
+      "aligned_image": {
+        "calls": 90,
+        "seconds": 11.941441699804273
+      },
+      "grade": {
+        "calls": 90,
+        "seconds": 21.304551499924855
+      },
+      "encoder_write": {
+        "calls": 90,
+        "seconds": 0.07875919991056435
+      },
+      "encoder_close": {
+        "calls": 1,
+        "seconds": 2.889998722821474E-05
+      },
+      "decoder_wait": {
+        "calls": 1,
+        "seconds": 1.680001150816679E-05
+      },
+      "encoder_wait": {
+        "calls": 1,
+        "seconds": 0.13365209999028593
+      },
+      "worker": {
+        "calls": 1,
+        "seconds": 22.24582979999832
+      }
+    },
+    "prior_course_run_seconds": 27.263092400011374
+  }
+}
