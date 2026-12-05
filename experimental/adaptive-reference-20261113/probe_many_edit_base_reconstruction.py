@@ -14,7 +14,7 @@ from torch import nn
 
 import probe_gros_capture_opposed_grades as gros
 import probe_mit_raw_crossed_opposed as mit
-from probe_commons_authored_portrait_replay import admit, pixels, replay
+from probe_commons_authored_portrait_replay import admit, fit_replay, pixels, render_replay
 from probe_lutbench_shared_look_coverage import measure
 from probe_rawmakase_warm_portraits import areas_for
 from probe_signature_portrait_opposed_grades import PHASES, passed_image
@@ -201,14 +201,14 @@ def inputs(base, family, reverse):
     return pictures, cases, bounds, prior, checked_json(prior / "exports.json", archive_sha)["13"]
 
 
-def output_case(cases, models, prior, exports, out):
+def output_case(cases, models, prior, exports, out, predictor=predict_base):
     estimated, image_checks, records = {}, {}, {}
     for target, case in cases.items():
         original = pixels(case.target)
         records[target] = {}
-        for arm, model in models.items():
+        for arm in models:
             # The normal same-image branch precedes learning or transfer.
-            identical = choose_render(original, original, model, original, None)[0]
+            identical = choose_render(original, original, original, (None, {}))[0]
             np.testing.assert_array_equal(identical, original)
             image_checks[target, arm] = save(out / f"{target}-{arm}-identity.png", identical)
         for key, ref in case.references.items():
@@ -221,12 +221,12 @@ def output_case(cases, models, prior, exports, out):
             for arm, model in models.items():
                 identity = (key, arm, ref.sha256)
                 if identity not in estimated:
-                    base = predict_base(model, edited)
+                    base = predictor(model, edited)
                     estimated[identity] = dict(path=out / f"{key}-{arm}-base.png")
                     estimated[identity]["sha256"] = save(estimated[identity]["path"], base)
+                    estimated[identity]["fit"] = fit_replay(base, edited)
                 estimate = estimated[identity]
-                before = pixels(Picture(estimate["path"], estimate["sha256"]))
-                frame, fit = choose_render(original, edited, model, legacy, before)
+                frame, fit = choose_render(original, edited, legacy, estimate["fit"])
                 path = out / f"{target}-from-{key}-{arm}.png"
                 records[target][key][arm] = {"sha256": save(path, frame), "fit": fit,
                                              "base_sha256": estimate["sha256"]}
@@ -234,13 +234,12 @@ def output_case(cases, models, prior, exports, out):
     return records, estimated, image_checks
 
 
-def choose_render(original, reference, model, fallback, before):
+def choose_render(original, reference, fallback, fitted):
     if np.array_equal(original, reference):
         return original, {"route": "identity"}
-    base = predict_base(model, reference) if before is None else before
-    frame, check = replay(base, reference, original)
-    route = "13-fallback" if frame is None else "learned-base"
-    return fallback if frame is None else frame, dict(check, route=route)
+    mapping, check = fitted
+    route = "13-fallback" if mapping is None else "learned-base"
+    return fallback if mapping is None else render_replay(original, mapping), dict(check, route=route)
 
 
 def evaluate(pictures, cases, bounds, prior, baselines, outputs, estimates, out):
@@ -287,7 +286,7 @@ def report_counts(run):
     return dict(counts)
 
 
-def run(base, bank, out, reverse, *, trainer=train, protocol=PROTOCOL):
+def run(base, bank, out, reverse, *, trainer=train, predictor=predict_base, protocol=PROTOCOL):
     started = monotonic()
     out.mkdir()
     models, receipt = trainer(bank, out, reverse)
@@ -296,7 +295,7 @@ def run(base, bank, out, reverse, *, trainer=train, protocol=PROTOCOL):
         pictures, cases, bounds, prior, baseline = inputs(base, name, reverse)
         folder = out / name
         folder.mkdir()
-        outputs, estimates, identities = output_case(cases, models, prior, baseline, folder)
+        outputs, estimates, identities = output_case(cases, models, prior, baseline, folder, predictor)
         write_json(folder / "exports.json", outputs)
         scores, base_errors = evaluate(pictures, cases, bounds, prior, baseline, outputs, estimates, folder)
         summary = report_counts(scores)

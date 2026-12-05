@@ -88,7 +88,7 @@ def admit(before, after):
     return result, result["same_coordinates"] and max(map(abs, result["shift"])) <= 1
 
 
-def replay(reference_before, reference_after, target):
+def fit_replay(reference_before, reference_after):
     yy, xx = np.indices(reference_before.shape[:2])
     train = (xx // 16 + yy // 16) % 2 == 0
     coefficients = learn(reference_before, reference_after, train.ravel())
@@ -99,9 +99,16 @@ def replay(reference_before, reference_after, target):
     error = np.abs(reference_render.astype(np.int16) - reference_after)[~train]
     fit = {"accepted": bool(error.mean() <= 3), "holdout_mae": float(error.mean()),
            "holdout_p95": float(np.quantile(error, .95)), "holdout_pixels": int((~train).sum())}
-    if not fit["accepted"]:
-        return None, fit
-    return finish_spatial(target, apply_mapping(target, mapping, 1), STRENGTH), fit
+    return (mapping if fit["accepted"] else None), fit
+
+
+def render_replay(target, mapping):
+    return finish_spatial(target, apply_mapping(target, mapping, 1), STRENGTH)
+
+
+def replay(reference_before, reference_after, target):
+    mapping, fit = fit_replay(reference_before, reference_after)
+    return (None if mapping is None else render_replay(target, mapping)), fit
 
 
 def regions(segmenter, original):
