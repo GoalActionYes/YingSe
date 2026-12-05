@@ -1,0 +1,129 @@
+{
+  "method": {
+    "package": "colortrans 1.1.0",
+    "wheel_bytes": 6889,
+    "wheel_license": "MIT",
+    "paper_code_entry_checked": "https://github.com/yangwj21/LG-IR",
+    "wheel_sha256": "87b9d7ffea3ddffb20d57d0404906f6e822795f2178463730ef385351a23b05b",
+    "baseline": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+    "strength": 0.8,
+    "controls": {
+      "identity": true,
+      "global_shift": [
+        10,
+        0,
+        -10
+      ],
+      "both_arms_exact": true
+    },
+    "protocol_sha256": "ff3730ce79f2ad38625cbc1e8e6814e5c6e4ff73bc7fed05ed41c217f5b3ff6d",
+    "script_sha256": "28101b44dc23ea572bd81d218d17a6d9d86e1332119db9f095e4a1354f89d407"
+  },
+  "scope": {
+    "development_only": true,
+    "cases": 8,
+    "input_pairs_per_method": 24,
+    "same_image_inputs_per_method": 7,
+    "actual_axis_changes": 9
+  },
+  "independent_recompute_examples": {
+    "fuji_bright_neutral_off": {
+      "13": {
+        "mae": 8.491199566747902,
+        "projection": null
+      },
+      "pccm": {
+        "mae": 163.88166802057947,
+        "projection": null
+      },
+      "aligned": {
+        "mae": 35.017330083942596,
+        "projection": null
+      }
+    },
+    "fuji_face_skin_off": {
+      "13": {
+        "mae": 13.320597277119017,
+        "projection": null
+      },
+      "pccm": {
+        "mae": 110.42380324989021,
+        "projection": null
+      },
+      "aligned": {
+        "mae": 62.008783487044354,
+        "projection": null
+      }
+    },
+    "fuji_face_skin_increment": {
+      "13": {
+        "mae": 3.386912604303909,
+        "projection": 0.3311161583387411
+      },
+      "pccm": {
+        "mae": 5.796662274923144,
+        "projection": 0.0225752508361204
+      },
+      "aligned": {
+        "mae": 4.370223978919631,
+        "projection": 0.5146882643637998
+      }
+    },
+    "mit_wall_right_off": {
+      "13": {
+        "mae": 26.129703115814227,
+        "projection": null
+      },
+      "pccm": {
+        "mae": 57.449074074074076,
+        "projection": null
+      },
+      "aligned": {
+        "mae": 57.449074074074076,
+        "projection": null
+      }
+    },
+    "mit_wall_right_increment": {
+      "13": {
+        "mae": 3.3873456790123457,
+        "projection": 0.5414899327844187
+      },
+      "pccm": {
+        "mae": 1.8785273368606703,
+        "projection": 1.0513511163532712
+      },
+      "aligned": {
+        "mae": 1.8785273368606703,
+        "projection": 1.0513511163532712
+      }
+    }
+  },
+  "arms": {
+    "aligned": {
+      "passed_directions": [],
+      "regressions_vs_13": 101,
+      "notable_target_light_regressions": 15,
+      "complete_pass": false
+    },
+    "pccm": {
+      "passed_directions": [],
+      "regressions_vs_13": 113,
+      "notable_target_light_regressions": 15,
+      "complete_pass": false
+    }
+  },
+  "replay": {
+    "identical_png": 78,
+    "receipts_sha256": {
+      "predictions.json": "01afbd8b09c80708dd5f35a3745e7ac1bc77d336bb24ec4b19e3a6ac7905c959",
+      "results.json": "894ae4528ee29ce593a741bc3f4ef983dd829cfe2c86331d00111d5f32ae2960"
+    },
+    "recomputed_example_scores": 15,
+    "identity_outputs_verified": 14,
+    "wall_seconds": [
+      72.51,
+      81.48
+    ],
+    "workbench_tests_passed": 4
+  }
+}
