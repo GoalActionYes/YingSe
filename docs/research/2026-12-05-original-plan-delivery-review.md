@@ -40,3 +40,7 @@
 复用课程分支的 `probe_live_preview_parity.py`，在探针启动工作台时同时传入 `enhanced=True` 与 `monochrome_reference=True`。预览 SHA-256 为 `e4ad4fecd40e58ccf5b0630e37ee23bd502a9f23dff1ada8055f2cf8ee9a2f47`，同尺寸导出为 `548e0d99ff084e0b71deec37d3accc2d8e3619a6411249c6c53322c41e9ce4d5`，均与旧课程候选的对应测例一致。教室电脑、独立彩色画质和完整视频性能仍待验收。 [原始探针与帧数证据](https://github.com/GoalActionYes/YingSe/blob/342e9828d9a600a8ce478ae1eec12bf5a1d8d926/docs/research/2026-12-04-old13-preview-parity.md)
 
 报告执行版第六节固定第一轮的三个开发来源。D65 等白色块检查同光未编辑、只换内容时的误染。Gros `3-from-2` 和 `4-from-3` 检查实拍换灯后目标脸颊和白幕是否稳定。Clemons 09 和 10 的五个实拍状态各自配同一个轻暖开关，检查所需的暖调方向、幅度及保色。用相同输入比较 1.3、13 号、13 号减半与候选，沿用对应案例的原门槛。三类案例支持初筛，完整开发回归及独立评价按原规则执行。 [等白色块](2026-12-05-equal-white-spectrum-contrast.md) · [Gros 两版实际出片](2026-12-01-portrait-product-comparison.md) · [Clemons 暖调对照](2026-12-01-clemons-frontal-warmth.md) · [统一开发验证](2026-11-29-warmth-development-workbench.md)
+
+### 报告后的彩色研发复核
+
+加入参考编辑前后和目标的显示前工作数据后，另一张日落的亮中性色误差为 0.22 RGB8，保住了约 98% 预期颜色变化。室内人像的亮中性色误差为 0.21，脸部仍以 3.0036 略超原定上限 3。这一组研究说明采用额外显影信息时可以更好重放实际编辑。下一步先测其中多少信息能从普通显示图恢复，再决定要不要做普通双图候选。报告的自动跨场景效果和正式验收判断以普通用户输入为准。 [受控结果、对照图和下一步](2026-12-05-native-balance-transfer.md)

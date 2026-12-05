@@ -1,0 +1,161 @@
+{
+  "archive_sha256": "b48676082ed12c080be59ad403d1c62f8869adfbf3eb87de03fc255fd4612019",
+  "controls": {
+    "portrait": {
+      "0": {
+        "counts": {
+          "colorin": 1,
+          "colorout": 1,
+          "finalscale": 1,
+          "sigmoid": 1
+        },
+        "mae": 0.0003769941129819424,
+        "maximum": 1,
+        "p99": 0.0,
+        "passed": true
+      },
+      "1": {
+        "counts": {
+          "colorin": 1,
+          "colorout": 1,
+          "finalscale": 1,
+          "sigmoid": 1
+        },
+        "mae": 0.0003479212420693021,
+        "maximum": 1,
+        "p99": 0.0,
+        "passed": true
+      }
+    },
+    "sony": {
+      "0": {
+        "counts": {
+          "agx": 1,
+          "colorin": 1,
+          "colorout": 1,
+          "finalscale": 1,
+          "watermark": 1
+        },
+        "mae": 0.0005455576429618768,
+        "maximum": 1,
+        "p99": 0.0,
+        "passed": true
+      },
+      "1": {
+        "counts": {
+          "agx": 1,
+          "colorin": 1,
+          "colorout": 1,
+          "finalscale": 1,
+          "watermark": 1
+        },
+        "mae": 0.0005016457416911046,
+        "maximum": 1,
+        "p99": 0.0,
+        "passed": true
+      }
+    }
+  },
+  "darktable_cli_sha256": "3898eada14544a1ba7c146f60f2e7b9815079983399665e8f1b1fde5c4f0fec5",
+  "forward_reverse_matching_output_sha256": {
+    "compare.png": "c033838f4d03e5d07e241e9059269e4bf7ffe7b58457aecc3be459be2d88bb26",
+    "portrait-candidate.png": "02bf870a0c4f2ce96412c2bae81bae489b2cfdcf28c6f45e07ca89c4f5a7b516",
+    "results.json": "1d9b9cc30eceb8e68c390ac2e519ee90c5f789b43f7c885df2f470f48f79f013",
+    "sony-candidate.png": "1658d77afbea1de1dfef2e81c17c7119d9c9e86d62fffc740c4d87ce748dec41"
+  },
+  "frozen_gates": {
+    "control_maximum_mean_rgb8": 0.5,
+    "control_p99_rgb8": 2,
+    "maximum_region_mae_rgb8": 3,
+    "style_projection": [
+      0.75,
+      1.25
+    ]
+  },
+  "linear_profile_sha256": "accd4c4726edf30bbdd520a2f5275999c242ac50e6206ae4d0447ba064064050",
+  "probe_sha256": "ef09405cbd5037028959ec1222c1ee2137b85ce4152c47d545b9a5fe4f6f3bc7",
+  "protocol_sha256": "ea893e99ec1b6220163b00b85174e8786e38d8cba76a880b83369f761182d85a",
+  "replication": {
+    "checked_decoded_native_and_replay_frames": 12,
+    "full_reverse_wall_seconds": 113.815,
+    "matching_float_frames": 6,
+    "recomputed_available_regions": 5,
+    "recomputed_replay_controls": 4
+  },
+  "results": {
+    "portrait": {
+      "joint_pass": false,
+      "regions": {
+        "face": {
+          "mae": 3.003639477627917,
+          "pixels": 6228,
+          "projection": 0.8355268908113188
+        },
+        "pale": {
+          "mae": 0.20985898803175732,
+          "pixels": 2813,
+          "projection": 1.0021478473770404
+        },
+        "whole": {
+          "mae": 1.0249740727183991,
+          "pixels": 699392,
+          "projection": 0.9422894238343047
+        }
+      }
+    },
+    "sony": {
+      "joint_pass": true,
+      "regions": {
+        "face": {
+          "available": false
+        },
+        "pale": {
+          "mae": 0.22281602861361227,
+          "pixels": 48089,
+          "projection": 0.9761840190974428
+        },
+        "whole": {
+          "mae": 0.9641736162023461,
+          "pixels": 698368,
+          "projection": 0.9069467018203253
+        }
+      }
+    }
+  },
+  "scope": "offline development, native before-and-after reference and target off-state; no independent human or product acceptance",
+  "source_git_sha256_lf": {
+    "probe": "ff9c21e2506657f661a3171cdb8f1f42e0ac30510d61dd3ca58008a74f4da0f8",
+    "protocol": "d8e150d571ab7a2e0a78846a80cac5271d21f074f04ba991f7e5fc7e2a191dd7"
+  },
+  "source_field": {
+    "max_feature": [
+      1.3303020000457764,
+      0.5255056023597717,
+      0.3961254060268402
+    ],
+    "min_feature": [
+      -1.002192497253418,
+      0.2850188612937927,
+      0.11995495855808258
+    ],
+    "training_samples": 115265,
+    "validation_component_mae": [
+      0.004514637868851423,
+      0.004724906757473946,
+      0.005715527106076479
+    ],
+    "validation_samples": 115263
+  },
+  "target_off_outside_reference_grid": {
+    "portrait": {
+      "outside_grid": 7729631,
+      "pixels": 24224520,
+      "zero_total_unchanged": 0
+    },
+    "sony": {
+      "outside_grid": 6855754,
+      "pixels": 17150120,
+      "zero_total_unchanged": 0
+    }
+  }
+}
