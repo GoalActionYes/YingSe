@@ -26,6 +26,10 @@ from spatial_render import finish_spatial
 
 HERE = Path(__file__).resolve().parent
 PROTOCOL = HERE / "equalizer-crossed-capture-protocol.md"
+PRESETS = {
+    "snow": ("DSC01834-2", PROTOCOL),
+    "grass": ("DSC09067", HERE / "equalizer-crossed-positive-coverage-protocol.md"),
+}
 INPUTS = "fd0f302e257e80e3bb1389261a7dadff881133c24c384ffe44448df4e0ff07d2"
 PREVIOUS = "8d6c991507df4220cf7aac5dd57d0999aec50fac39aaecc085ad8e585b2aea88"
 COHORT = ("copyroom-0", "copyroom-4", "living-0", "living-4")
@@ -37,7 +41,7 @@ def save_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def native(base, cli, out, reverse):
+def native(base, cli, out, reverse, author_name="snow"):
     start = monotonic()
     if not all(path.is_absolute() and str(path).isascii() for path in (base, cli, out)):
         raise ValueError("Native decoding requires absolute ASCII paths")
@@ -52,7 +56,7 @@ def native(base, cli, out, reverse):
     for room in ROOMS:
         if camera_fields(files[f"{room}-0"]) != camera_fields(files[f"{room}-4"]):
             raise ValueError(f"Capture settings differ for {room}")
-    ref_name = "DSC01834-2"
+    ref_name, protocol = PRESETS[author_name]
     donor = base / "darktable-info-equalizer-source-20261205" / f"{ref_name}.zip"
     check(donor, SOURCES[ref_name][0])
     with ZipFile(donor) as archive:
@@ -88,7 +92,7 @@ def native(base, cli, out, reverse):
         old_alignment = admit(original, earlier) if original.shape == earlier.shape else ({}, False)
         align[key] = {"on_off": geometry_metrics, "existing_regions_admitted": old_alignment[1],
                       "existing_regions_alignment": old_alignment[0]}
-    save_json(out / "native-results.json", {"sources": INPUTS, "protocol": digest(PROTOCOL), "author": author,
+    save_json(out / "native-results.json", {"sources": INPUTS, "protocol": digest(protocol), "author": author,
                                            "author_zip": SOURCES[ref_name][0], "align": align, "outputs": receipts})
     print(f"Native development {monotonic() - start:.2f}s", flush=True)
 
@@ -125,7 +129,9 @@ def regions(original, expected, rectangles):
 def compare(source, out, reverse):
     torch.set_num_threads(4)
     native_manifest = json.loads((source / "native-results.json").read_bytes())
-    if native_manifest["sources"] != INPUTS or native_manifest["protocol"] != digest(PROTOCOL):
+    matching = [protocol for archive, protocol in PRESETS.values()
+                if native_manifest["author_zip"] == SOURCES[archive][0]]
+    if len(matching) != 1 or native_manifest["sources"] != INPUTS or native_manifest["protocol"] != digest(matching[0]):
         raise ValueError("Wrong RAW cohort or settings")
     native_paths = native_manifest["outputs"]
     order = tuple(reversed(COHORT)) if reverse else COHORT
@@ -186,7 +192,7 @@ def compare(source, out, reverse):
             boards[tag]["native"] = expected
         print(key, native_edits[key]["edited_pixels"], flush=True)
 
-    report = {"native_manifest_sha256": digest(source / "native-results.json"), "protocol": digest(PROTOCOL),
+    report = {"native_manifest_sha256": digest(source / "native-results.json"), "protocol": native_manifest["protocol"],
               "weights": CHECKPOINT, "score": scores, "paired_outputs": hashes,
               "native_edits": native_edits, "single": {key: fit for key, (_, fit) in single.items()},
               "both_lamps": {key: fit for key, (_, fit) in pooled.items()},
@@ -201,6 +207,7 @@ if __name__ == "__main__":
     run_native.add_argument("base", type=Path)
     run_native.add_argument("cli", type=Path)
     run_native.add_argument("out", type=Path)
+    run_native.add_argument("--author", dest="author_name", choices=tuple(PRESETS), default="snow")
     run_compare = command.add_parser("compare")
     run_compare.add_argument("source", type=Path)
     run_compare.add_argument("out", type=Path)

@@ -1,0 +1,841 @@
+{
+  "coverage_run_sha256": "2c9a4172d6e5da7ace35edd9d26c635827c2d6ad83822aa0c4e86071e756a281",
+  "coverage_sample_checks": 1104,
+  "grass_protocol_sha256": "daa62d273d993b9bf7eedfa5f3c04fa8f3f5e89a390be89a74d15c35a2a398f6",
+  "grass_source_admission": {
+    "both_lamps": {
+      "copyroom": {
+        "accepted": true,
+        "reference_errors": {
+          "copyroom-0": 0.8163957800316765,
+          "copyroom-4": 0.9364016051413255
+        }
+      },
+      "living": {
+        "accepted": true,
+        "reference_errors": {
+          "living-0": 0.5877040692007798,
+          "living-4": 0.6085278843810916
+        }
+      }
+    },
+    "single": {
+      "copyroom-0": {
+        "accepted": true,
+        "reference_errors": {
+          "copyroom-0": 0.6695135462353801
+        }
+      },
+      "copyroom-4": {
+        "accepted": true,
+        "reference_errors": {
+          "copyroom-4": 0.8595358567860624
+        }
+      },
+      "living-0": {
+        "accepted": true,
+        "reference_errors": {
+          "living-0": 0.5811127482334308
+        }
+      },
+      "living-4": {
+        "accepted": true,
+        "reference_errors": {
+          "living-4": 0.6154789915326511
+        }
+      }
+    }
+  },
+  "runs": {
+    "grass": {
+      "cases": {
+        "copyroom-0-from-living-0": {
+          "both_sides_active": true,
+          "ordinary": {
+            "all_edited_projection": 0.06040191863911338,
+            "joint": false,
+            "preserved_rgb8_mae": 14.270697662180474
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.5920703368314552,
+              "covered": 4613,
+              "covered_fraction": 0.019953457791926917,
+              "inside": {
+                "pixels": 4613,
+                "projection": 0.4986466135066206,
+                "rgb8_mae": 2.2276898619842473
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 226575,
+                "projection": 0.5956467525484381,
+                "rgb8_mae": 1.1445702306079664
+              },
+              "preserved_rgb8_mae": 0.6913780023066837
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.5363561017409629,
+              "covered": 2664,
+              "covered_fraction": 0.011523089433707633,
+              "inside": {
+                "pixels": 2664,
+                "projection": 0.42467780477318856,
+                "rgb8_mae": 3.0421671671671673
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 228524,
+                "projection": 0.5395622534810222,
+                "rgb8_mae": 1.3240753706394077
+              },
+              "preserved_rgb8_mae": 0.6628514293983766
+            }
+          }
+        },
+        "copyroom-0-from-living-4": {
+          "both_sides_active": true,
+          "ordinary": {
+            "all_edited_projection": -0.03603126573315417,
+            "joint": false,
+            "preserved_rgb8_mae": 14.214870216152926
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.5920703368314552,
+              "covered": 4613,
+              "covered_fraction": 0.019953457791926917,
+              "inside": {
+                "pixels": 4613,
+                "projection": 0.4986466135066206,
+                "rgb8_mae": 2.2276898619842473
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 226575,
+                "projection": 0.5956467525484381,
+                "rgb8_mae": 1.1445702306079664
+              },
+              "preserved_rgb8_mae": 0.6913780023066837
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.6056486214722507,
+              "covered": 4552,
+              "covered_fraction": 0.019689603266605533,
+              "inside": {
+                "pixels": 4552,
+                "projection": 0.46408036151106574,
+                "rgb8_mae": 2.2254686584651435
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 226636,
+                "projection": 0.6108380577852723,
+                "rgb8_mae": 1.0593859757496602
+              },
+              "preserved_rgb8_mae": 0.7197072353562861
+            }
+          }
+        },
+        "copyroom-4-from-living-0": {
+          "both_sides_active": true,
+          "ordinary": {
+            "all_edited_projection": 0.011140490866323686,
+            "joint": false,
+            "preserved_rgb8_mae": 26.63202924732051
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.4758805861003362,
+              "covered": 10450,
+              "covered_fraction": 0.4918109939759036,
+              "inside": {
+                "pixels": 10450,
+                "projection": 0.4463181186438676,
+                "rgb8_mae": 2.8490271132376397
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 10798,
+                "projection": 0.4810838136694794,
+                "rgb8_mae": 5.0959745631907145
+              },
+              "preserved_rgb8_mae": 0.5921472256423713
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.4033571293145776,
+              "covered": 8954,
+              "covered_fraction": 0.4214043674698795,
+              "inside": {
+                "pixels": 8954,
+                "projection": 0.38000220458308326,
+                "rgb8_mae": 3.091616409798228
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 12294,
+                "projection": 0.4069183795156258,
+                "rgb8_mae": 5.328642698335231
+              },
+              "preserved_rgb8_mae": 0.569981295709451
+            }
+          }
+        },
+        "copyroom-4-from-living-4": {
+          "both_sides_active": true,
+          "ordinary": {
+            "all_edited_projection": 0.02082431942506623,
+            "joint": false,
+            "preserved_rgb8_mae": 26.691020931312192
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.4758805861003362,
+              "covered": 10450,
+              "covered_fraction": 0.4918109939759036,
+              "inside": {
+                "pixels": 10450,
+                "projection": 0.4463181186438676,
+                "rgb8_mae": 2.8490271132376397
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 10798,
+                "projection": 0.4810838136694794,
+                "rgb8_mae": 5.0959745631907145
+              },
+              "preserved_rgb8_mae": 0.5921472256423713
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.42083840285109825,
+              "covered": 10189,
+              "covered_fraction": 0.47952748493975905,
+              "inside": {
+                "pixels": 10189,
+                "projection": 0.3844080979355016,
+                "rgb8_mae": 3.0461936074851965
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 11059,
+                "projection": 0.4268366186729311,
+                "rgb8_mae": 5.236308285860686
+              },
+              "preserved_rgb8_mae": 0.6008038471630704
+            }
+          }
+        },
+        "living-0-from-copyroom-0": {
+          "both_sides_active": true,
+          "ordinary": {
+            "all_edited_projection": -0.022681861669931726,
+            "joint": false,
+            "preserved_rgb8_mae": 9.991672748732828
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.9081270704927529,
+              "covered": 4171,
+              "covered_fraction": 0.9992812649736463,
+              "inside": {
+                "pixels": 4171,
+                "projection": 0.9077623281449915,
+                "rgb8_mae": 2.218332933748901
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 3,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.4825999634188137
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.9407440431638756,
+              "covered": 4164,
+              "covered_fraction": 0.9976042165788213,
+              "inside": {
+                "pixels": 4164,
+                "projection": 0.9404868663481762,
+                "rgb8_mae": 2.3872878642331092
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 10,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.4928444713574639
+            }
+          }
+        },
+        "living-0-from-copyroom-4": {
+          "both_sides_active": true,
+          "ordinary": {
+            "all_edited_projection": 0.039538682824916856,
+            "joint": false,
+            "preserved_rgb8_mae": 10.214163903840019
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.9081270704927529,
+              "covered": 4171,
+              "covered_fraction": 0.9992812649736463,
+              "inside": {
+                "pixels": 4171,
+                "projection": 0.9077623281449915,
+                "rgb8_mae": 2.218332933748901
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 3,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.4825999634188137
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.8679440535773559,
+              "covered": 4171,
+              "covered_fraction": 0.9992812649736463,
+              "inside": {
+                "pixels": 4171,
+                "projection": 0.8675817074322103,
+                "rgb8_mae": 2.169184048589467
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 3,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.439157732984569
+            }
+          }
+        },
+        "living-4-from-copyroom-0": {
+          "both_sides_active": true,
+          "ordinary": {
+            "all_edited_projection": 0.010043770834403498,
+            "joint": false,
+            "preserved_rgb8_mae": 9.701272757999243
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.9057237327681065,
+              "covered": 5411,
+              "covered_fraction": 0.9992613111726685,
+              "inside": {
+                "pixels": 5411,
+                "projection": 0.9053493822015598,
+                "rgb8_mae": 2.045401342943387
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 4,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.4736127827939012
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.936701263379303,
+              "covered": 5392,
+              "covered_fraction": 0.9957525392428439,
+              "inside": {
+                "pixels": 5392,
+                "projection": 0.9296952153461508,
+                "rgb8_mae": 2.1760633036597428
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 23,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.49519135876527254
+            }
+          }
+        },
+        "living-4-from-copyroom-4": {
+          "both_sides_active": true,
+          "ordinary": {
+            "all_edited_projection": 0.0660266410007543,
+            "joint": false,
+            "preserved_rgb8_mae": 9.753013221667073
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.9057237327681065,
+              "covered": 5411,
+              "covered_fraction": 0.9992613111726685,
+              "inside": {
+                "pixels": 5411,
+                "projection": 0.9053493822015598,
+                "rgb8_mae": 2.045401342943387
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 4,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.4736127827939012
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.8580516436367372,
+              "covered": 5411,
+              "covered_fraction": 0.9992613111726685,
+              "inside": {
+                "pixels": 5411,
+                "projection": 0.857703402627064,
+                "rgb8_mae": 2.045955769112302
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 4,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.43890864807196384
+            }
+          }
+        }
+      },
+      "counts": {
+        "copyroom-0": {
+          "edited": 231188,
+          "preserved": 152022,
+          "source_train_active": 115977
+        },
+        "copyroom-4": {
+          "edited": 21248,
+          "preserved": 396344,
+          "source_train_active": 10609
+        },
+        "living-0": {
+          "edited": 4174,
+          "preserved": 563131,
+          "source_train_active": 2081
+        },
+        "living-4": {
+          "edited": 5415,
+          "preserved": 516778,
+          "source_train_active": 2695
+        }
+      },
+      "native": "3fc985f5c1e75c4ab823d61017e2a396a20a89e4eb1efcc7b02bbb082c45e792",
+      "native_pngs": {
+        "copyroom-0-off": "1198d8bca74a590fcd9c5c0184b546f15e47f68a25a9567b29cb2a7202a37885",
+        "copyroom-0-on": "28bfbadfadda73a3320505c788b8f7ae5350e877675d4dc9419ca99cba6e05d4",
+        "copyroom-4-off": "00c5a236b8f246e151cd4042e8e8a5ac777851049307d6724eef2b09ab521857",
+        "copyroom-4-on": "2cc1e67b204371cc12ea66acf4976ba0611cb5cc2d774aad9ca27b9ccc45ca2f",
+        "living-0-off": "b3d38ed4dd4818f658f068a8ae686ba781fcc650faf5f8c2d08078f51d526f75",
+        "living-0-on": "66f05ebb899395e6bef49d70fc1cbadba539641217e3e76012898c0448a67ac8",
+        "living-4-off": "60fb4b0be7759552a42a49942b8a07320379311b3bf617407182573ae22ba95f",
+        "living-4-on": "42b95d38b8134befa00954e8284656ae7aa248c3a29d7b5b0a6f08e24116ea34"
+      },
+      "results": "017e56e55a4ab82089b3b54374d7d7bb36aa38bbdf8e5b8ab777badde9906c61"
+    },
+    "snow": {
+      "cases": {
+        "copyroom-0-from-living-0": {
+          "both_sides_active": false,
+          "ordinary": {
+            "all_edited_projection": -0.003248869813715499,
+            "joint": false,
+            "preserved_rgb8_mae": 33.48179876147166
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.002104714187263685,
+              "covered": 7,
+              "covered_fraction": 0.0059271803556308214,
+              "inside": {
+                "pixels": 7,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 1174,
+                "projection": 0.0019716981383439336,
+                "rgb8_mae": 7.968483816013628
+              },
+              "preserved_rgb8_mae": 0.18646108075690723
+            },
+            "single-lamp": {
+              "all_edited_projection": -0.0007796223222101894,
+              "covered": 0,
+              "covered_fraction": 0.0,
+              "inside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 1181,
+                "projection": -0.0007796223222101894,
+                "rgb8_mae": 8.182331357606548
+              },
+              "preserved_rgb8_mae": 0.18751263424712852
+            }
+          }
+        },
+        "copyroom-0-from-living-4": {
+          "both_sides_active": false,
+          "ordinary": {
+            "all_edited_projection": -0.0037996610106353257,
+            "joint": false,
+            "preserved_rgb8_mae": 32.58494943660261
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.002104714187263685,
+              "covered": 7,
+              "covered_fraction": 0.0059271803556308214,
+              "inside": {
+                "pixels": 7,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 1174,
+                "projection": 0.0019716981383439336,
+                "rgb8_mae": 7.968483816013628
+              },
+              "preserved_rgb8_mae": 0.18646108075690723
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.0013064660757856757,
+              "covered": 7,
+              "covered_fraction": 0.0059271803556308214,
+              "inside": {
+                "pixels": 7,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 1174,
+                "projection": 0.0011990056246686082,
+                "rgb8_mae": 7.969051675184554
+              },
+              "preserved_rgb8_mae": 0.18550075793478735
+            }
+          }
+        },
+        "copyroom-4-from-living-0": {
+          "both_sides_active": false,
+          "ordinary": {
+            "all_edited_projection": -0.003596183661019579,
+            "joint": false,
+            "preserved_rgb8_mae": 28.69477679117967
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.007348109873137407,
+              "covered": 38,
+              "covered_fraction": 0.02334152334152334,
+              "inside": {
+                "pixels": 38,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 1590,
+                "projection": 0.007347154214834748,
+                "rgb8_mae": 13.284696016771488
+              },
+              "preserved_rgb8_mae": 0.19748333465359844
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.0070765888972604595,
+              "covered": 0,
+              "covered_fraction": 0.0,
+              "inside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 1628,
+                "projection": 0.0070765888972604595,
+                "rgb8_mae": 13.266380016380017
+              },
+              "preserved_rgb8_mae": 0.20571698797118462
+            }
+          }
+        },
+        "copyroom-4-from-living-4": {
+          "both_sides_active": false,
+          "ordinary": {
+            "all_edited_projection": -0.0020364073190771107,
+            "joint": false,
+            "preserved_rgb8_mae": 28.90788102250932
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": 0.007348109873137407,
+              "covered": 38,
+              "covered_fraction": 0.02334152334152334,
+              "inside": {
+                "pixels": 38,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 1590,
+                "projection": 0.007347154214834748,
+                "rgb8_mae": 13.284696016771488
+              },
+              "preserved_rgb8_mae": 0.19748333465359844
+            },
+            "single-lamp": {
+              "all_edited_projection": 0.002632930675170406,
+              "covered": 38,
+              "covered_fraction": 0.02334152334152334,
+              "inside": {
+                "pixels": 38,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": false,
+              "outside": {
+                "pixels": 1590,
+                "projection": 0.002625582611892116,
+                "rgb8_mae": 13.351572327044025
+              },
+              "preserved_rgb8_mae": 0.18894049925224984
+            }
+          }
+        },
+        "living-0-from-copyroom-0": {
+          "both_sides_active": false,
+          "ordinary": {
+            "all_edited_projection": null,
+            "joint": false,
+            "preserved_rgb8_mae": 10.96137120417901
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": null,
+              "covered": 0,
+              "covered_fraction": null,
+              "inside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.09640630698313941
+            },
+            "single-lamp": {
+              "all_edited_projection": null,
+              "covered": 0,
+              "covered_fraction": null,
+              "inside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.09660388820806684
+            }
+          }
+        },
+        "living-0-from-copyroom-4": {
+          "both_sides_active": false,
+          "ordinary": {
+            "all_edited_projection": null,
+            "joint": false,
+            "preserved_rgb8_mae": 10.86453164679904
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": null,
+              "covered": 0,
+              "covered_fraction": null,
+              "inside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.09640630698313941
+            },
+            "single-lamp": {
+              "all_edited_projection": null,
+              "covered": 0,
+              "covered_fraction": null,
+              "inside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 0,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.10101161587162838
+            }
+          }
+        },
+        "living-4-from-copyroom-0": {
+          "both_sides_active": false,
+          "ordinary": {
+            "all_edited_projection": null,
+            "joint": false,
+            "preserved_rgb8_mae": 11.659290154095933
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": null,
+              "covered": 4,
+              "covered_fraction": 0.8,
+              "inside": {
+                "pixels": 4,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 1,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.09369308889380878
+            },
+            "single-lamp": {
+              "all_edited_projection": null,
+              "covered": 2,
+              "covered_fraction": 0.4,
+              "inside": {
+                "pixels": 2,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 3,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.09382164103955835
+            }
+          }
+        },
+        "living-4-from-copyroom-4": {
+          "both_sides_active": false,
+          "ordinary": {
+            "all_edited_projection": null,
+            "joint": false,
+            "preserved_rgb8_mae": 11.415677648352746
+          },
+          "paired": {
+            "both-lamps": {
+              "all_edited_projection": null,
+              "covered": 4,
+              "covered_fraction": 0.8,
+              "inside": {
+                "pixels": 4,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 1,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.09369308889380878
+            },
+            "single-lamp": {
+              "all_edited_projection": null,
+              "covered": 4,
+              "covered_fraction": 0.8,
+              "inside": {
+                "pixels": 4,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "joint": true,
+              "outside": {
+                "pixels": 1,
+                "projection": null,
+                "rgb8_mae": null
+              },
+              "preserved_rgb8_mae": 0.10482380023948788
+            }
+          }
+        }
+      },
+      "counts": {
+        "copyroom-0": {
+          "edited": 1181,
+          "preserved": 694211,
+          "source_train_active": 593
+        },
+        "copyroom-4": {
+          "edited": 1628,
+          "preserved": 694305,
+          "source_train_active": 839
+        },
+        "living-0": {
+          "edited": 0,
+          "preserved": 700134,
+          "source_train_active": 0
+        },
+        "living-4": {
+          "edited": 5,
+          "preserved": 700105,
+          "source_train_active": 3
+        }
+      },
+      "native": "3a28817d180fdf71a4f9aa49d369f21fd4ab085970dabfe5135a0ab07f2d3768",
+      "native_pngs": {
+        "copyroom-0-off": "1198d8bca74a590fcd9c5c0184b546f15e47f68a25a9567b29cb2a7202a37885",
+        "copyroom-0-on": "3cb6e168e8f6d7bde97c3a0db55dc9624f833bc5519b9e18d862da966fd168ee",
+        "copyroom-4-off": "00c5a236b8f246e151cd4042e8e8a5ac777851049307d6724eef2b09ab521857",
+        "copyroom-4-on": "477fb94894fbd527cc2b46bdc76c4cd560cff0307f2132bcc2b3fed7b41131eb",
+        "living-0-off": "b3d38ed4dd4818f658f068a8ae686ba781fcc650faf5f8c2d08078f51d526f75",
+        "living-0-on": "50dda810198cabbb2e140a5c3a7973577a1b29d962e20c9cc21ccd19d5f2bb1b",
+        "living-4-off": "60fb4b0be7759552a42a49942b8a07320379311b3bf617407182573ae22ba95f",
+        "living-4-on": "cb16970e2a0c19fb62ee39840c13e52fa0ce41fd669d8fda44e9b637f200a1a6"
+      },
+      "results": "a107b8d5f49c960b13f805536e6bb4ac4fbc885d976f6c53a2e5a3b3a0afa6d4"
+    }
+  },
+  "source_board_sha256": "9a4795c26e7b3535d26490aeb8a1598bbb99a67abac446483893490ce7148799",
+  "workbench_board_sha256": "dd2eed8bf6ae69d69292ee3cc07b251a5f6c597d7985eda485dd5cf11599e099",
+  "workbench_independent_checks": {
+    "normal_compared_png": 16,
+    "offline_png": 32,
+    "projections": 160,
+    "regional_metric": 432,
+    "repeat_native_files": 8,
+    "same_image": 4
+  }
+}
