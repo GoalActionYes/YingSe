@@ -1,0 +1,314 @@
+{
+  "scope": "Fixed same-frame route, 3-second development clip, 640x360, 30 fps, 90 frames",
+  "baseline_research": "c476c30951b6d7f5190261c4d6542043334e2b79",
+  "baseline_course": "789e45113260f7b75fc564b6f7c576fd466fec0e",
+  "setup": {
+    "reference_timestamp_seconds": 1,
+    "strength": 0.5,
+    "brightness": 10,
+    "fixture_sha256": "3687fd072b64bce70f3855c750efb0b219aaa9be5f59745a4927ad3f9a0847d9"
+  },
+  "decoded_frame_sequence_sha256": "a5efe6edb0f12815f1d26404795d402a376fa494a095f68f8fa58bccfc12aa3b",
+  "candidate_lut_sha256": "22ac5fa6e87f31dd1c56f4f5ced5dbf5d8ec60cdfdb38b69ac2373e462c8ad69",
+  "timing": {
+    "baseline": {
+      "import_seconds": 0.14959929999895394,
+      "prepare_and_analyze_seconds": 0.8719236000033561,
+      "submit_to_cleanup_seconds": 39.804839099990204,
+      "stages": {
+        "media_probe": {
+          "calls": 2,
+          "seconds": 0.10213690000819042
+        },
+        "initial_decode": {
+          "calls": 2,
+          "seconds": 0.19440979999490082
+        },
+        "decoder_spawn": {
+          "calls": 1,
+          "seconds": 0.006754000001819804
+        },
+        "encoder_spawn": {
+          "calls": 1,
+          "seconds": 0.017849600000772625
+        },
+        "decoder_read": {
+          "calls": 91,
+          "seconds": 0.1426037002238445
+        },
+        "lut": {
+          "calls": 90,
+          "seconds": 28.53135099998326
+        },
+        "adjustments_inclusive": {
+          "calls": 180,
+          "seconds": 8.598382399679394
+        },
+        "aligned_image": {
+          "calls": 90,
+          "seconds": 29.11996090001776
+        },
+        "grade": {
+          "calls": 90,
+          "seconds": 38.60432809992926
+        },
+        "encoder_write": {
+          "calls": 90,
+          "seconds": 0.07601060011074878
+        },
+        "encoder_close": {
+          "calls": 1,
+          "seconds": 0.00012079998850822449
+        },
+        "decoder_wait": {
+          "calls": 1,
+          "seconds": 2.4800014216452837E-05
+        },
+        "encoder_wait": {
+          "calls": 1,
+          "seconds": 0.12564330000896007
+        },
+        "worker": {
+          "calls": 1,
+          "seconds": 39.539237899996806
+        }
+      }
+    },
+    "course-baseline": {
+      "import_seconds": 0.14855319997877814,
+      "prepare_and_analyze_seconds": 1.1381612000113819,
+      "submit_to_cleanup_seconds": 27.263092400011374,
+      "stages": {
+        "media_probe": {
+          "calls": 2,
+          "seconds": 0.104957600007765
+        },
+        "initial_decode": {
+          "calls": 2,
+          "seconds": 0.16998209999292158
+        },
+        "decoder_spawn": {
+          "calls": 1,
+          "seconds": 0.012878900015493855
+        },
+        "encoder_spawn": {
+          "calls": 1,
+          "seconds": 0.008089799986919388
+        },
+        "decoder_read": {
+          "calls": 91,
+          "seconds": 0.14192430008552037
+        },
+        "lut": {
+          "calls": 90,
+          "seconds": 15.074188600090565
+        },
+        "adjustments_inclusive": {
+          "calls": 180,
+          "seconds": 9.392090299952542
+        },
+        "aligned_image": {
+          "calls": 90,
+          "seconds": 15.792830399936065
+        },
+        "grade": {
+          "calls": 90,
+          "seconds": 26.045599099859828
+        },
+        "encoder_write": {
+          "calls": 90,
+          "seconds": 0.038311000098474324
+        },
+        "encoder_close": {
+          "calls": 1,
+          "seconds": 4.129999433644116E-05
+        },
+        "decoder_wait": {
+          "calls": 1,
+          "seconds": 2.2100022761151195E-05
+        },
+        "encoder_wait": {
+          "calls": 1,
+          "seconds": 0.10498669999651611
+        },
+        "worker": {
+          "calls": 1,
+          "seconds": 26.887036300002364
+        }
+      }
+    },
+    "candidate-a": {
+      "import_seconds": 0.15307159998337738,
+      "prepare_and_analyze_seconds": 0.9039550999877974,
+      "submit_to_cleanup_seconds": 22.358670500019798,
+      "stages": {
+        "media_probe": {
+          "calls": 2,
+          "seconds": 0.11963610001839697
+        },
+        "initial_decode": {
+          "calls": 2,
+          "seconds": 0.1851850000093691
+        },
+        "decoder_spawn": {
+          "calls": 1,
+          "seconds": 0.012058099993737414
+        },
+        "encoder_spawn": {
+          "calls": 1,
+          "seconds": 0.017031799972755834
+        },
+        "decoder_read": {
+          "calls": 91,
+          "seconds": 0.14550950011471286
+        },
+        "lut": {
+          "calls": 90,
+          "seconds": 11.261419500020565
+        },
+        "adjustments_inclusive": {
+          "calls": 180,
+          "seconds": 8.4734149001888
+        },
+        "aligned_image": {
+          "calls": 90,
+          "seconds": 11.866718299890636
+        },
+        "grade": {
+          "calls": 90,
+          "seconds": 21.20684300013818
+        },
+        "encoder_write": {
+          "calls": 90,
+          "seconds": 0.08966780002810992
+        },
+        "encoder_close": {
+          "calls": 1,
+          "seconds": 4.5599997974932194E-05
+        },
+        "decoder_wait": {
+          "calls": 1,
+          "seconds": 1.4500023098662496E-05
+        },
+        "encoder_wait": {
+          "calls": 1,
+          "seconds": 0.12923260001116432
+        },
+        "worker": {
+          "calls": 1,
+          "seconds": 22.10441859997809
+        }
+      },
+      "fraction_saved_relative_to_course": 0.17989235513098023
+    },
+    "candidate-b": {
+      "import_seconds": 0.15523959998972714,
+      "prepare_and_analyze_seconds": 0.8837614000076428,
+      "submit_to_cleanup_seconds": 22.79822160000913,
+      "stages": {
+        "media_probe": {
+          "calls": 2,
+          "seconds": 0.10438699997030199
+        },
+        "initial_decode": {
+          "calls": 2,
+          "seconds": 0.18716760000097565
+        },
+        "decoder_spawn": {
+          "calls": 1,
+          "seconds": 0.018059599999105558
+        },
+        "encoder_spawn": {
+          "calls": 1,
+          "seconds": 0.008240399998612702
+        },
+        "decoder_read": {
+          "calls": 91,
+          "seconds": 0.14400900003965944
+        },
+        "lut": {
+          "calls": 90,
+          "seconds": 11.476327600044897
+        },
+        "adjustments_inclusive": {
+          "calls": 180,
+          "seconds": 8.60039120001602
+        },
+        "aligned_image": {
+          "calls": 90,
+          "seconds": 12.07600710002589
+        },
+        "grade": {
+          "calls": 90,
+          "seconds": 21.566271400050027
+        },
+        "encoder_write": {
+          "calls": 90,
+          "seconds": 0.12958810001146048
+        },
+        "encoder_close": {
+          "calls": 1,
+          "seconds": 1.2100004823878407E-05
+        },
+        "decoder_wait": {
+          "calls": 1,
+          "seconds": 1.1099997209385037E-05
+        },
+        "encoder_wait": {
+          "calls": 1,
+          "seconds": 0.10813000000780448
+        },
+        "worker": {
+          "calls": 1,
+          "seconds": 22.53043339998112
+        }
+      },
+      "fraction_saved_relative_to_course": 0.16376978570488143
+    }
+  },
+  "regression": {
+    "reference_color_tests_passed": 92,
+    "spatial_video_related_tests_passed": 15,
+    "matched_uint8_strengths": 7,
+    "exact_cube_exports": 4
+  },
+  "browser": {
+    "edge": "158.0.4370.61",
+    "aligned_png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "exact_renderer_match": true,
+      "sha256": "1bb91eb8147012ef31796c38cdead1bfc229a35e7c98c1ae84cea43328f29c93"
+    },
+    "aligned_mp4": {
+      "dimensions": [
+        640,
+        360
+      ],
+      "frames": 90,
+      "has_audio": true,
+      "duration_seconds": 3.02,
+      "sha256": "27ea12c155f497c00f2e661edac99036b4d21042974658a3be0849442b83be5b"
+    },
+    "monochrome_mp4": {
+      "dimensions": [
+        640,
+        360
+      ],
+      "frames": 90,
+      "has_audio": true,
+      "duration_seconds": 3.02,
+      "sha256": "3362c0ea270493690dd679201f9843838df78909047464a8b87fa1a797c138cc"
+    },
+    "continuous_strength_playback": true,
+    "manual_cut_retained": true
+  },
+  "documented_reproduction": {
+    "complete_export_seconds": 23.855131799995434,
+    "lut_seconds": 11.456164599978365,
+    "same_decoded_frames": true,
+    "script_sha256": "b918b15ffd32a91ba94e08638b3bfa1068166867c1a600ac4ab21ef227c526f7"
+  }
+}
