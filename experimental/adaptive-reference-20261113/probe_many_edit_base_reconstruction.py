@@ -287,10 +287,10 @@ def report_counts(run):
     return dict(counts)
 
 
-def run(base, bank, out, reverse):
+def run(base, bank, out, reverse, *, trainer=train, protocol=PROTOCOL):
     started = monotonic()
     out.mkdir()
-    models, receipt = train(bank, out, reverse)
+    models, receipt = trainer(bank, out, reverse)
     families = {}
     for name in (FAMILIES[::-1] if reverse else FAMILIES):
         pictures, cases, bounds, prior, baseline = inputs(base, name, reverse)
@@ -306,7 +306,7 @@ def run(base, bank, out, reverse):
         print(name, summary, flush=True)
         if monotonic() - started > 480:
             raise TimeoutError("Fixed trial exceeded eight minutes")
-    write_json(out / "results.json", {"protocol": digest(PROTOCOL), "training": receipt, "families": families})
+    write_json(out / "results.json", {"protocol": digest(protocol), "training": receipt, "families": families})
     print(f"Trial {monotonic() - started:.2f}s", flush=True)
 
 
