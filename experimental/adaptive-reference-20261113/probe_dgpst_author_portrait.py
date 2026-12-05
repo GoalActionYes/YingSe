@@ -1,5 +1,6 @@
 """Single-pass offline adapter for the fixed author DGPST pipeline."""
 from argparse import ArgumentParser
+from functools import wraps
 import hashlib
 import json
 import os
@@ -72,6 +73,7 @@ def park(component, operations):
     component.to("cpu")
 
     def bridge(method):
+        @wraps(method)
         def on_cuda(*args, **kwargs):
             component.to("cuda:0")
             try:
@@ -116,7 +118,7 @@ def options():
 
 
 @torch.no_grad()
-def open_model(base, assets, out, opt, park_inactive):
+def open_model(base, assets, out, opt, park_inactive, park_controlnet):
     device = torch.device("cuda:0")
     native = author.DGPSTModel(opt)
     unet = author.MyUNet2DConditionModel.from_pretrained(base, subfolder="unet", local_files_only=True,
@@ -149,6 +151,9 @@ def open_model(base, assets, out, opt, park_inactive):
     if park_inactive:
         park(pipe.vae, ("encode", "decode"))
         park(pipe.text_encoder, ("forward",))
+    if park_controlnet:
+        park(pipe.controlnet, ("forward",))
+    if park_inactive or park_controlnet:
         torch.cuda.empty_cache()
     native.wav, native.wavunpool = author.WavePool(3).to(device), author.WaveUnpool(3).to(device)
     native.wav4, native.wavunpool4 = author.WavePool(4).to(device), author.WaveUnpool(4).to(device)
@@ -158,7 +163,9 @@ def open_model(base, assets, out, opt, park_inactive):
 
 
 @torch.no_grad()
-def run(assets, base, target, reference, out, park_inactive):
+def run(assets, base, target, reference, out, park_inactive, park_controlnet):
+    if park_controlnet and not park_inactive:
+        raise ValueError("ControlNet parking needs the parked pipeline device")
     torch.set_num_threads(8)
     torch.manual_seed(0)
     torch.cuda.manual_seed_all(0)
@@ -168,7 +175,7 @@ def run(assets, base, target, reference, out, park_inactive):
     start = monotonic()
     frozen = bundles(assets, out)
     opt = options()
-    model, loaded, available = open_model(base, assets, out, opt, park_inactive)
+    model, loaded, available = open_model(base, assets, out, opt, park_inactive, park_controlnet)
     load_seconds = monotonic() - start
     conversion = get_transform(opt)
     with Image.open(target) as image:
@@ -188,7 +195,7 @@ def run(assets, base, target, reference, out, park_inactive):
     result = {"source_revision": SOURCE_REVISION, "asset_sha256": frozen, "target_sha256": digest(target),
               "reference_sha256": digest(reference), "native_sha256": digest(raw), "load_seconds": load_seconds,
               "generation_seconds": elapsed, "peak_cuda_bytes": torch.cuda.max_memory_allocated(),
-              "park_inactive": park_inactive, "loaded_keys": loaded, "available_keys": available, "native_shape": list(output.shape)}
+              "park_inactive": park_inactive, "park_controlnet": park_controlnet, "loaded_keys": loaded, "available_keys": available, "native_shape": list(output.shape)}
     (out / "smoke.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(result, flush=True)
 
@@ -198,4 +205,5 @@ if __name__ == "__main__":
     for field in ("assets", "base", "target", "reference", "out"):
         parser.add_argument(field, type=Path)
     parser.add_argument("--park-inactive", action="store_true")
+    parser.add_argument("--park-controlnet", action="store_true")
     run(**vars(parser.parse_args()))

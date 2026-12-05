@@ -17,9 +17,9 @@ CASES = {
     "gallery/298": "smoke-298-parked",
     "gallery/401": "portrait-401",
     "repid/0804/original": "repid-0804-original",
-    "repid/0804/plus25": "repid-0804-plus25",
+    "repid/0804/plus25": "repid-0804-plus25-parked-control",
     "repid/1831/original": "repid-1831-original",
-    "repid/1831/plus25": "repid-1831-plus25",
+    "repid/1831/plus25": "repid-1831-plus25-parked-control",
 }
 NEGATIVE = ("repid/0804/original", "repid/1831/original")
 SAME = "same-298"
