@@ -1,0 +1,260 @@
+{
+  "scope": "Incomplete global author baseline on consumed development pairs",
+  "ordered_requested_cases": [
+    "gallery/298",
+    "gallery/401",
+    "repid/0804/original",
+    "repid/0804/plus25",
+    "repid/1831/original",
+    "repid/1831/plus25"
+  ],
+  "completed_two_image_cases": [
+    "gallery/298",
+    "gallery/401"
+  ],
+  "completed_cases_joint_passed": 0,
+  "stop_reason": "180-second limit reached before third case",
+  "reverse_run_started": false,
+  "zip_bytes": 152614893,
+  "zip_sha256": "f2053aa496ae95fc5c97b4b4ec75253baaafc554f11e375752f560fa1b663619",
+  "weights": {
+    "latest_net_C_A.pth": {
+      "bytes": 6505726,
+      "crc32": "4c20811b",
+      "sha256": "44385f71ba357640a115a7d51e9ac662a22405e60cacc65578c1736878781294"
+    },
+    "latest_net_G_A.pth": {
+      "bytes": 157650993,
+      "crc32": "bdcc91b6",
+      "sha256": "4fbcbfcba2de26530fc281dd34900dd19ea026d77560ebaad7ecec16f86ae547"
+    }
+  },
+  "source_revision": "680165a7c7d7c231896b963917c7ed32b8f10dea",
+  "source_files_verified": 34,
+  "source_verified_bytes": 167566,
+  "source_receipt_sha256": "bdf0970aaae3240daeb1b532773de14e7a93255f1e640200d3782291b841324b",
+  "driver_sha256": "34c58e4336f809e9fa833b8dbe5dd164b1eee22704dd74f329b5141aae79ee36",
+  "protocol_sha256": "3da0e97ea45d635070e12cf5f584a4799c85a63185b65fa53d831bba8704cdb0",
+  "cases": {
+    "gallery/298": {
+      "geometry": {
+        "shape": [
+          1440,
+          1080,
+          3
+        ],
+        "gradient_cosine": 0.9885099498353068,
+        "shift": [
+          -0.03077649665976878,
+          0.02391280943027141
+        ],
+        "phase_response": 0.9910997409879425,
+        "same_coordinates": true
+      },
+      "geometry_passed": true,
+      "arm_scores": {
+        "13": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "available": true,
+              "mae": 16.082408264746228,
+              "projection": 0.32544387494838967
+            },
+            "face": {
+              "available": true,
+              "mae": 61.27262298984915,
+              "projection": -0.06609576057681334
+            },
+            "pale": {
+              "available": true,
+              "mae": 15.338009809368485,
+              "projection": 0.3949196764821796
+            }
+          }
+        },
+        "stable": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "available": true,
+              "mae": 10.767980752743485,
+              "projection": 0.6330285526694536
+            },
+            "face": {
+              "available": true,
+              "mae": 85.76676839166288,
+              "projection": -0.48447017079244953
+            },
+            "pale": {
+              "available": true,
+              "mae": 6.811020903154889,
+              "projection": 0.9692231838347385
+            }
+          }
+        },
+        "lee": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "available": true,
+              "mae": 12.39934456447188,
+              "projection": 0.5895537987742857
+            },
+            "face": {
+              "available": true,
+              "mae": 55.87883903642621,
+              "projection": 0.018211365886971632
+            },
+            "pale": {
+              "available": true,
+              "mae": 13.185125843085949,
+              "projection": 0.49983410601712047
+            }
+          }
+        }
+      },
+      "lost": [],
+      "regressed": {}
+    },
+    "gallery/401": {
+      "geometry": {
+        "shape": [
+          1800,
+          1350,
+          3
+        ],
+        "gradient_cosine": 0.9318936574011933,
+        "shift": [
+          0.02671970365793186,
+          0.03830563762107886
+        ],
+        "phase_response": 0.5528737944928707,
+        "same_coordinates": true
+      },
+      "geometry_passed": true,
+      "arm_scores": {
+        "13": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "available": true,
+              "mae": 11.508759533607682,
+              "projection": 0.617922647203894
+            },
+            "face": {
+              "available": true,
+              "mae": 5.260616897630755,
+              "projection": 1.0418075251459085
+            },
+            "pale": {
+              "available": true,
+              "mae": 18.598238406386418,
+              "projection": 0.7009759164227463
+            }
+          }
+        },
+        "stable": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "available": true,
+              "mae": 11.321463237311386,
+              "projection": 0.5067234013371421
+            },
+            "face": {
+              "available": true,
+              "mae": 8.087878110564745,
+              "projection": 1.0352218220952853
+            },
+            "pale": {
+              "available": true,
+              "mae": 10.94941669704703,
+              "projection": 0.7827546622958648
+            }
+          }
+        },
+        "lee": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "available": true,
+              "mae": 22.404402880658438,
+              "projection": 1.3932081374431922
+            },
+            "face": {
+              "available": true,
+              "mae": 23.864029205781552,
+              "projection": 2.114518150585703
+            },
+            "pale": {
+              "available": true,
+              "mae": 27.955347878515944,
+              "projection": 0.9331853024146229
+            }
+          }
+        }
+      },
+      "lost": [],
+      "regressed": {
+        "face": 18.603412308150798,
+        "pale": 9.357109472129526
+      }
+    }
+  },
+  "independent_check": {
+    "cases": {
+      "gallery/298": {
+        "regional_comparisons": 9,
+        "same_mae": 10.198233453360768,
+        "author_crop_shape": [
+          670,
+          495,
+          3
+        ],
+        "full_crop_shape": [
+          700,
+          525,
+          3
+        ],
+        "hashes": {
+          "13.png": "68bd1d6316a8e5f09a3d229ba07e1c5b90d249a310f641efe1a07ddc7b78d18c",
+          "fixed.png": "b60f412149b8399f59848910a6f72e367923409be4ffec1654de8719bcc76fea",
+          "lee.png": "dd365fbd8fd4312507628692d9a5ca47e05cb0d1445a8f91bd6e78e4d30c12de",
+          "native.png": "64274ed1604320b697b233dfda3137da1281dd102cd43f6d38a3a89332762847",
+          "original.png": "f840855736832aac6779ca844ad49c732028477cd6419296e80d54430e01c8cd",
+          "stable.png": "03587215672886c47c1d7ced50b65031a5c08056c975082dbe626d587d9d72ed"
+        },
+        "same_sha256": "ea46563602e386d00d4f6a547d3a25652b29b5798ea9b5e41e80a4799cc4f2c7"
+      },
+      "gallery/401": {
+        "regional_comparisons": 9,
+        "same_mae": 10.616880932784637,
+        "author_crop_shape": [
+          670,
+          495,
+          3
+        ],
+        "full_crop_shape": [
+          700,
+          525,
+          3
+        ],
+        "hashes": {
+          "13.png": "0433c5e7e67ab5036a1cc9c22ab1c29d476759f790299987d666c2239258470a",
+          "fixed.png": "9ad1d408f75f235cd4083896d0c598750c1d152b5b0ca1ca2eda92074f2c1197",
+          "lee.png": "9039237c25076646f199be2cd29610d7e6e5c631b007e4e0bc69aae92e6acb29",
+          "native.png": "cd956bc27db7ef5fc543b7f3a08e51026054af1a43707f5e19a9d94c94d5fe33",
+          "original.png": "42b4e89bb802b72854af95ce420fc2d3fe332ec32d7dd675c8dfae9f2aea597e",
+          "stable.png": "92a31b71bc90d003e62361c56276d1fc1ec69a273bca8aac322c929e789ae071"
+        },
+        "same_sha256": "11ce28425ab4d37f4946e61d352eef076e831fd86c01654eca78c73edafacd31"
+      }
+    },
+    "partial_score_sha256": "5ebd063ca9b80bfc6a42a30a01ce82d7a05848b124ef9853db8fc0b20547b7ce",
+    "board_sha256": "5f2c49440970dfcfed1f252843ca377bba74003ffc4af1768729dce594f4860d"
+  },
+  "existing_workbench_tests_passed": 4,
+  "observed_low_free_vram_mib": 60,
+  "formal_independent_evaluations": 0
+}
