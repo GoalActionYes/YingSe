@@ -39,13 +39,13 @@ GRID = 33
 MIN_TOTAL = 1e-5
 
 
-def native(cli, source, settings, where, stage=None):
+def native(cli, source, settings, where, stage=None, *, limit=1024):
     workspace(where)
     xmp = where / "settings.xmp"
     xmp.write_bytes(settings)
     output = where / "native.png"
     library = where / "library.db"
-    args = [cli.as_posix(), source.as_posix(), xmp.as_posix(), output.as_posix(), "--width", "1024", "--height", "1024",
+    args = [cli.as_posix(), source.as_posix(), xmp.as_posix(), output.as_posix(), "--width", str(limit), "--height", str(limit),
             "--hq", "true", "--apply-custom-presets", "false", "--icc-type", "srgb",
             "--core", "--configdir", (where / "config").as_posix(), "--cachedir", (where / "cache").as_posix(),
             "--tmpdir", (where / "temp").as_posix(), "--library", library.as_posix(), "--disable-opencl", "-t", "2",
@@ -146,11 +146,11 @@ def capture(base, cli, archive, receipt, out, reverse):
     return shots, results
 
 
-def display(cli, frame, profile, settings, where):
+def display(cli, frame, profile, settings, where, *, limit=1024):
     where.parent.mkdir(parents=True, exist_ok=True)
     inputs = where.parent / (where.name + "-linear.tif")
     tifffile.imwrite(inputs, np.ascontiguousarray(frame), photometric="rgb", iccprofile=profile, metadata=None)
-    picture, counts = native(cli, inputs, settings, where)
+    picture, counts = native(cli, inputs, settings, where, limit=limit)
     if counts["agx"] + counts["sigmoid"] != 1 or counts["colorbalancergb"]:
         raise ValueError(f"Unexpected downstream modules: {counts}")
     return picture.copy(), dict(counts)

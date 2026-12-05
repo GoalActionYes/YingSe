@@ -1,0 +1,156 @@
+{
+  "atlas_rgb8_sha256": "792752a2ca618116a6f764b11127db4dd31815f87d3ff7a40e7428663d482486",
+  "collisions": {
+    "codes": 156043,
+    "collided_codes": 53163,
+    "inputs": [
+      {
+        "exact_ambiguous_pixels": 1610,
+        "exact_ambiguous_sum_span_max": 1.515223503112793,
+        "exact_pixels": 119500,
+        "nearest_distance_mean": 3.4528501255966355,
+        "pixels": 15133761,
+        "unique_input_codes": 61049
+      },
+      {
+        "exact_ambiguous_pixels": 1325408,
+        "exact_ambiguous_sum_span_max": 0.22550393640995026,
+        "exact_pixels": 1731820,
+        "nearest_distance_mean": 3.143567693520741,
+        "pixels": 15133761,
+        "unique_input_codes": 142169
+      }
+    ],
+    "max_codes_per_bucket": 46999
+  },
+  "controls_verified": 2,
+  "diagnostic_pass": false,
+  "fit": {
+    "max_feature": [
+      1.1263906955718994,
+      0.5374217629432678,
+      0.40038564801216125
+    ],
+    "min_feature": [
+      -0.9946756958961487,
+      0.28210461139678955,
+      0.11224177479743958
+    ],
+    "training_samples": 108593,
+    "validation_component_mae": [
+      0.04069746285676956,
+      0.7374781370162964,
+      1.2195360660552979
+    ],
+    "validation_samples": 108672
+  },
+  "forward_reverse_sha256": {
+    "compare.png": "7da0c765eec49777e2fd79bc8be68da340c3e486b61f8c9fa3b3dd254e53c694",
+    "portrait-candidate.png": "b733830d108d2a603fa0acf1f1e1e98859e900b87a81bf93836ac0d7ccf43cd7",
+    "results.json": "424a8312318350b20d63ba1f07123314e9ba81ae65684704eeb66d6c4bcb467a",
+    "sony-candidate.png": "242aa160bb424eff8b7960f01ed49f2476c38dc24be1a365c423b59f325ad754"
+  },
+  "intermediate_decoded_matches": 7,
+  "previous_results": "1d9b9cc30eceb8e68c390ac2e519ee90c5f789b43f7c885df2f470f48f79f013",
+  "reference_controls": {
+    "olympus-own-off": {
+      "decoded_rgb8_sha256": "3b269c8ad5a95d98de83cdc431297c0061d4565363f3e89863215c98cc70d630",
+      "mae": 0.0006514722497795414,
+      "maximum": 1,
+      "p99": 0.0,
+      "passed": true
+    },
+    "olympus-own-on": {
+      "decoded_rgb8_sha256": "b6bc921d867ff16c260ab39f9258450a642eff83e5fbd53ace863d9d828e1e69",
+      "mae": 0.0005735367063492064,
+      "maximum": 1,
+      "p99": 0.0,
+      "passed": true
+    }
+  },
+  "reference_error": {
+    "all_samples": 236588,
+    "edit_mae": [
+      0.02765154279768467,
+      0.24058425426483154,
+      0.3846314549446106
+    ],
+    "off_mae": [
+      0.0034716264344751835,
+      0.002020810265094042,
+      0.002523985458537936
+    ],
+    "on_mae": [
+      0.027548162266612053,
+      0.24023717641830444,
+      0.38419559597969055
+    ],
+    "samples": 217265
+  },
+  "region_results_recalculated": 5,
+  "results": {
+    "portrait": {
+      "joint_pass": false,
+      "regions": {
+        "face": {
+          "mae": 5.66907514450867,
+          "new_endpoints": 0.001123956326268465,
+          "pixels": 6228,
+          "prior_native_reference_mae": 3.003639477627917,
+          "projection": 0.7891050930213932
+        },
+        "pale": {
+          "mae": 0.26685626259035433,
+          "new_endpoints": 0.0,
+          "pixels": 2813,
+          "prior_native_reference_mae": 0.20985898803175732,
+          "projection": 0.977353255666054
+        },
+        "whole": {
+          "mae": 1.64991830999878,
+          "new_endpoints": 0.028906535962664716,
+          "pixels": 699392,
+          "prior_native_reference_mae": 1.0249740727183991,
+          "projection": 0.9470205340177863
+        }
+      }
+    },
+    "sony": {
+      "joint_pass": false,
+      "regions": {
+        "face": {
+          "available": false
+        },
+        "pale": {
+          "mae": 0.39484428178308273,
+          "new_endpoints": 0.0,
+          "pixels": 48089,
+          "prior_native_reference_mae": 0.22281602861361227,
+          "projection": 0.9575652343445696
+        },
+        "whole": {
+          "mae": 5.701052071878054,
+          "new_endpoints": 5.3935270039100684e-05,
+          "pixels": 698368,
+          "prior_native_reference_mae": 0.9641736162023461,
+          "projection": 0.2500843114448376
+        }
+      }
+    }
+  },
+  "scope": "development, paired RGB8 reference with known tone curve and true target working state",
+  "source_sha256_checkout": {
+    "display-reference-inverse-protocol.md": "07c4a871b285ef5c7b4b329c2849f18a36dbc90c3aac26fbc3ae8109410e2382",
+    "probe_display_reference_inverse.py": "c5b5b04dbb59d169fd77b2977b46abe35772637900256740cd36fd87a9db3c19",
+    "probe_native_balance_transfer.py": "9ef8952fce0b77d3cf590ed9f587c04f5e4b257bedd27b3802bc08d640caec8d"
+  },
+  "source_sha256_lf": {
+    "display-reference-inverse-protocol.md": "07c4a871b285ef5c7b4b329c2849f18a36dbc90c3aac26fbc3ae8109410e2382",
+    "probe_display_reference_inverse.py": "c5b5b04dbb59d169fd77b2977b46abe35772637900256740cd36fd87a9db3c19",
+    "probe_native_balance_transfer.py": "ee39e1ca1cea81f159ad07351d1a1d515ec305bb7cf6da754ab97106cae55257"
+  },
+  "wall_seconds": {
+    "forward": 62.925,
+    "reverse": 58.673
+  }
+}
