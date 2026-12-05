@@ -107,12 +107,16 @@ def _sample(cube,rgb):
     x=np.clip(np.asarray(rgb,np.float32),0,1)*F(63)
     lo=np.floor(x).astype(np.int32);hi=np.minimum(lo+1,63);f=x-lo.astype(np.float32)
     out=np.zeros_like(x)
-    for r in (0,1):
-        for g in (0,1):
-            for b in (0,1):
-                ids=[hi[...,i] if bit else lo[...,i] for i,bit in enumerate((r,g,b))]
-                weight=np.prod(np.stack([f[...,i] if bit else 1-f[...,i] for i,bit in enumerate((r,g,b))],axis=-1),axis=-1)
-                out+=cube[tuple(ids)]*weight[...,None]
+    indices = (np.moveaxis(lo, -1, 0), np.moveaxis(hi, -1, 0))
+    fractions = np.moveaxis(f, -1, 0)
+    weights = (1 - fractions, fractions)
+    for red in (0, 1):
+        for green in (0, 1):
+            red_green_weight = weights[red][0] * weights[green][1]
+            for blue in (0, 1):
+                corners = (indices[red][0], indices[green][1], indices[blue][2])
+                weight = red_green_weight * weights[blue][2]
+                out += cube[corners] * weight[..., None]
     return out
 
 

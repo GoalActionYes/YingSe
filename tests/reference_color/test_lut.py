@@ -46,6 +46,31 @@ class LUTTests(unittest.TestCase):
         expected=np.rint(np.clip(_compose(m.layers,rgb.astype(np.float32)/np.float32(255),.9),0,1)*np.float32(255)).astype(np.uint8)
         np.testing.assert_array_equal(apply_mapping(rgb,m,.9),expected)
 
+    def test_weight_hoisting_preserves_float32_corner_order(self):
+        rng = np.random.default_rng(42)
+        cube = rng.random((64, 64, 64, 3), dtype=np.float32)
+        raw = rng.integers(0, 256, (19, 23, 3), dtype=np.uint8)
+        points = raw.astype(np.float32) / 255
+        axis = np.linspace(0, 1, 64, dtype=np.float32)
+        edge = np.stack((axis, np.nextafter(axis, 0), np.nextafter(axis, 1)), axis=-1)
+        for pixels in (points, edge, points[:, ::-2]):
+            with self.subTest(shape=pixels.shape):
+                x = np.clip(pixels, 0, 1) * np.float32(63)
+                lower = np.floor(x).astype(np.int32)
+                upper = np.minimum(lower + 1, 63)
+                fraction = x - lower.astype(np.float32)
+                old = np.zeros_like(x)
+                for r in (0, 1):
+                    for g in (0, 1):
+                        for b in (0, 1):
+                            bits = (r, g, b)
+                            indices = tuple(upper[..., i] if bit else lower[..., i]
+                                            for i, bit in enumerate(bits))
+                            weights = np.stack([fraction[..., i] if bit else 1 - fraction[..., i]
+                                                for i, bit in enumerate(bits)], axis=-1)
+                            old += cube[indices] * np.prod(weights, axis=-1)[..., None]
+                np.testing.assert_array_equal(_sample(cube, pixels), old)
+
     def test_unsorted_threshold_glsl_first_branch_wins(self):
         from reference_color_app.lut import _luma_weights
         bounds=np.array([80,130,129,179],np.float32)/np.float32(255)

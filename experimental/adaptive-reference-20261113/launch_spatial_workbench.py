@@ -16,6 +16,7 @@ from spatial_build import build_tag
 ROOT=Path(__file__).resolve().parents[2]
 DATA=ROOT/'dev-data/spatial-reference'
 ENHANCED_DATA=ROOT/'dev-data/spatial-multiref'
+MONOCHROME_DATA=ROOT/'dev-data/spatial-monochrome-reference'
 
 
 def stop_owned(record):
@@ -40,15 +41,28 @@ def probe(data=None,enhanced=False):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--stop',action='store_true');parser.add_argument('--multiref',action='store_true');args=parser.parse_args()
-    data=ENHANCED_DATA if args.multiref else DATA
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--stop", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--multiref", action="store_true")
+    modes.add_argument("--monochrome-reference", action="store_true")
+    args = parser.parse_args()
+
+    enhanced = args.multiref or args.monochrome_reference
+    if args.monochrome_reference:
+        data, mode_flags = MONOCHROME_DATA, ["--monochrome-reference"]
+    elif args.multiref:
+        data, mode_flags = ENHANCED_DATA, ["--multiref"]
+    else:
+        data, mode_flags = DATA, []
     with startup_lock(data):
-        record=probe(data,args.multiref);pending=data/'starting.json'
+        record=probe(data,enhanced);pending=data/'starting.json'
         if args.stop:
             if record:
                 stop_owned(record)
             print('局部研究服务已停止' if record else '没有可验证的局部研究服务');return
-        if record and record['build']!=build_tag(args.multiref):
+        if record and record['build']!=build_tag(enhanced, monochrome_reference=args.monochrome_reference):
             stop_owned(record)
             deadline=time.monotonic()+10
             while pid_alive(record['pid']) and time.monotonic()<deadline:time.sleep(.1)
@@ -62,18 +76,18 @@ def main():
             if previous and type(previous.get('pid')) is int and pid_alive(previous['pid']):
                 deadline=time.monotonic()+30
                 while time.monotonic()<deadline and pid_alive(previous['pid']):
-                    record=probe(data,args.multiref)
+                    record=probe(data,enhanced)
                     if record:break
                     time.sleep(.2)
                 if record is None and pid_alive(previous['pid']):raise RuntimeError('已记录的研究进程仍在运行；服务未通过验证，不会重复启动')
         if record is None:
             with (data/'workbench.log').open('ab') as log:
-                command=[sys.executable,str(Path(__file__).with_name('spatial_workbench.py')),'--data-dir',str(data)]+(['--multiref'] if args.multiref else [])
+                command=[sys.executable,str(Path(__file__).with_name('spatial_workbench.py')),'--data-dir',str(data)]+mode_flags
                 child=subprocess.Popen(command,cwd=ROOT,
                     stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,env=dict(os.environ,PYTHONUTF8='1'),creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             temporary=pending.with_suffix('.tmp');temporary.write_text(json.dumps(dict(pid=child.pid)),encoding='utf-8');os.replace(temporary,pending);deadline=time.monotonic()+30
             while time.monotonic()<deadline:
-                record=probe(data,args.multiref)
+                record=probe(data,enhanced)
                 if record:break
                 if child.poll() is not None:raise RuntimeError(f'研究版启动失败，详见{data}/workbench.log')
                 time.sleep(.2)
