@@ -134,6 +134,10 @@ def propose(target, reference, detector):
     aligned, detail = geometric_align(target, reference, detector)
     if aligned is None:
         return None, detail
+    return fit_registered(target, aligned, detail)
+
+
+def fit_registered(target, aligned, detail):
     a, b, overlap = aligned
     train, test, blocks = overlap_blocks(a, b, overlap)
     ntrain, ntest = int(train.sum()), int(test.sum())
@@ -224,7 +228,8 @@ def proposal_exports(out, cases, old, detector):
     return proposals
 
 
-def quality(archive, out, cases, sources, exports, proposals):
+def quality(archive, out, cases, sources, exports, proposals, baseline_root=None):
+    baseline_root = out if baseline_root is None else baseline_root
     face_path = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
     storage = cv2.FileStorage(face_path.read_text(encoding="utf-8"), cv2.FILE_STORAGE_READ | cv2.FILE_STORAGE_MEMORY)
     faces = cv2.CascadeClassifier()
@@ -259,7 +264,7 @@ def quality(archive, out, cases, sources, exports, proposals):
                     mask[y1:y2, x1:x2] = True
                 masks[label] = mask
             expected = original
-        frames = {arm: read_export(out / arm / "cases" / name / "ref.png", rows["outputs"][name]["ref"]["output"],
+        frames = {arm: read_export(baseline_root / arm / "cases" / name / "ref.png", rows["outputs"][name]["ref"]["output"],
                                    original.shape) for arm, rows in exports.items()}
         frames["new"] = read_export(out / "new" / name / "ref.png", proposals[name]["output"], original.shape)
         frames["13-half"] = finish_spatial(original, frames["13"], .5)
