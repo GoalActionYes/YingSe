@@ -1,0 +1,821 @@
+{
+  "checkpoint": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+  "protocol": "0981c17c6f9f6a9bd5c3c73b0122e78794f6af657fe5de2e2eebb25fd9ba9140",
+  "driver": "5e266ff54626e1d9660ddf913695ef7a11baf400aad6ae80d19697b54795aa7e",
+  "predictions": "9805c42c47f18223b6bd6874a6a2004aef676ce7de0292b94347fd1c1090fd92",
+  "compare": "c03a036fc62c3395d4f3b8ea40002dedf860e7e15e47902c88c0ab617b53fc58",
+  "passed": {
+    "13": [],
+    "symmetric": [],
+    "equal_rms": []
+  },
+  "new_cases": [],
+  "issues": [
+    "gallery/298"
+  ],
+  "advance": false,
+  "scope": "Ordinary two-image consumed development cases at 80%; no independent evaluation",
+  "identity": {
+    "gallery/298": "f840855736832aac6779ca844ad49c732028477cd6419296e80d54430e01c8cd",
+    "gallery/401": "42b4e89bb802b72854af95ce420fc2d3fe332ec32d7dd675c8dfae9f2aea597e",
+    "repid/0804": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+    "repid/1831": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56"
+  },
+  "cases": {
+    "gallery/298": {
+      "scores": {
+        "13": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 16.082408264746228,
+              "available": true,
+              "projection": 0.32544387494838967
+            },
+            "face": {
+              "mae": 61.27262298984915,
+              "available": true,
+              "projection": -0.06609576057681334
+            },
+            "pale": {
+              "mae": 15.338009809368485,
+              "available": true,
+              "projection": 0.3949196764821796
+            }
+          }
+        },
+        "symmetric": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 15.674641203703704,
+              "available": true,
+              "projection": 0.33159304701384007
+            },
+            "face": {
+              "mae": 62.348635369997616,
+              "available": true,
+              "projection": -0.08538037200996869
+            },
+            "pale": {
+              "mae": 14.959211666099133,
+              "available": true,
+              "projection": 0.4254382650705481
+            }
+          }
+        },
+        "equal_rms": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 16.025229123799726,
+              "available": true,
+              "projection": 0.3140312961145869
+            },
+            "face": {
+              "mae": 61.28476505854598,
+              "available": true,
+              "projection": -0.06621089826842083
+            },
+            "pale": {
+              "mae": 15.488888888888889,
+              "available": true,
+              "projection": 0.38196832609903664
+            }
+          }
+        }
+      },
+      "lost": [],
+      "regressed": {
+        "face": 1.0760123801484696
+      },
+      "structure_passed": true,
+      "geometry": {
+        "shape": [
+          1440,
+          1080,
+          3
+        ],
+        "gradient_cosine": 0.9920800534824951,
+        "shift": [
+          -0.03849487868023971,
+          -0.006871112333442397
+        ],
+        "phase_response": 0.8093555944937246,
+        "same_coordinates": true
+      },
+      "prediction": {
+        "outputs": {
+          "13": "68bd1d6316a8e5f09a3d229ba07e1c5b90d249a310f641efe1a07ddc7b78d18c",
+          "symmetric": "671803e8d42562c82b76fa27011719e68ce75de400726449de1ee25eb3ba96d7",
+          "equal_rms": "62a9327fb948a747bd468306947807c601264ff34c38564b287baf051218a508",
+          "original": "f840855736832aac6779ca844ad49c732028477cd6419296e80d54430e01c8cd"
+        },
+        "branches": {
+          "brighter": {
+            "native_sha256": "bc877740c309705366ccdf07f83eaab5ef2b832db8a7502523c8f98b9962f0ac",
+            "original_roundtrip_max_rgb8": 0.6711804409861202
+          },
+          "darker": {
+            "native_sha256": "05b0ab33bacefeb1e7e9580f0bb659a430b2c9254bfdae3553f48c1557c1776d",
+            "original_roundtrip_max_rgb8": 0.6061158937949642
+          }
+        },
+        "source": {
+          "original": "ee0bda7a547a15dbcbb52d01f2e46c8b3b176a261504300a419b8dc56bead93a",
+          "reference": "a308fe5a33c2cb7342d560bc1a9177f454d6ae80a69d9d659df111d2b76b982c",
+          "versions": {
+            "stable": {
+              "identity": "f840855736832aac6779ca844ad49c732028477cd6419296e80d54430e01c8cd",
+              "export": "03587215672886c47c1d7ced50b65031a5c08056c975082dbe626d587d9d72ed"
+            },
+            "13": {
+              "identity": "f840855736832aac6779ca844ad49c732028477cd6419296e80d54430e01c8cd",
+              "export": "68bd1d6316a8e5f09a3d229ba07e1c5b90d249a310f641efe1a07ddc7b78d18c"
+            }
+          }
+        },
+        "scale": 0.9686021382387103,
+        "rms_rgb8": {
+          "13": 15.856161837816343,
+          "symmetric": 15.35831226036795,
+          "equal_rms": 15.362294139641163,
+          "original": 0.0
+        }
+      }
+    },
+    "gallery/401": {
+      "scores": {
+        "13": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 11.508759533607682,
+              "available": true,
+              "projection": 0.617922647203894
+            },
+            "face": {
+              "mae": 5.260616897630755,
+              "available": true,
+              "projection": 1.0418075251459085
+            },
+            "pale": {
+              "mae": 18.598238406386418,
+              "available": true,
+              "projection": 0.7009759164227463
+            }
+          }
+        },
+        "symmetric": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 11.741896433470508,
+              "available": true,
+              "projection": 0.6176081104940547
+            },
+            "face": {
+              "mae": 5.504544777231411,
+              "available": true,
+              "projection": 1.052189080673869
+            },
+            "pale": {
+              "mae": 19.343531787206597,
+              "available": true,
+              "projection": 0.7085848735630488
+            }
+          }
+        },
+        "equal_rms": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 11.50881426611797,
+              "available": true,
+              "projection": 0.6179261924846965
+            },
+            "face": {
+              "mae": 5.260616897630755,
+              "available": true,
+              "projection": 1.0418075251459085
+            },
+            "pale": {
+              "mae": 18.598238406386418,
+              "available": true,
+              "projection": 0.7009759164227463
+            }
+          }
+        }
+      },
+      "lost": [],
+      "regressed": {},
+      "structure_passed": true,
+      "geometry": {
+        "shape": [
+          1800,
+          1350,
+          3
+        ],
+        "gradient_cosine": 0.9951049395808944,
+        "shift": [
+          -0.0012432362700565136,
+          0.00553993651806195
+        ],
+        "phase_response": 0.7214834670078607,
+        "same_coordinates": true
+      },
+      "prediction": {
+        "outputs": {
+          "13": "0433c5e7e67ab5036a1cc9c22ab1c29d476759f790299987d666c2239258470a",
+          "symmetric": "5922d5a815a36bdb85d910f9d9893a6ceee125175a053f30a6ab31eb8d66c786",
+          "equal_rms": "0a1407bec52d258cba735132c43ec4130ca8049342279417b369615f152bd4f9",
+          "original": "42b4e89bb802b72854af95ce420fc2d3fe332ec32d7dd675c8dfae9f2aea597e"
+        },
+        "branches": {
+          "brighter": {
+            "native_sha256": "9ea4ce058425f5b7f5dbd9ffd44297277c8f7d5fd960286c2cf8f9781eaa5638",
+            "original_roundtrip_max_rgb8": 0.6711804409861202
+          },
+          "darker": {
+            "native_sha256": "2c8c469ea30920be08b1b41289dd14125dc01367d28b9b9591493e13d92e6136",
+            "original_roundtrip_max_rgb8": 0.6540108475924518
+          }
+        },
+        "source": {
+          "original": "6cd63e6374a589b00711ea01c7bca2cd4d62ad74298af81dc1b08f60dcae5fc8",
+          "reference": "8a959be93339f7b8f1fb36c205f4989d46e9bf10b3a88287495e07008ecc2189",
+          "versions": {
+            "stable": {
+              "identity": "42b4e89bb802b72854af95ce420fc2d3fe332ec32d7dd675c8dfae9f2aea597e",
+              "export": "92a31b71bc90d003e62361c56276d1fc1ec69a273bca8aac322c929e789ae071"
+            },
+            "13": {
+              "identity": "42b4e89bb802b72854af95ce420fc2d3fe332ec32d7dd675c8dfae9f2aea597e",
+              "export": "0433c5e7e67ab5036a1cc9c22ab1c29d476759f790299987d666c2239258470a"
+            }
+          }
+        },
+        "scale": 1.0129759456675884,
+        "rms_rgb8": {
+          "13": 17.341395173310804,
+          "symmetric": 17.566416174879866,
+          "equal_rms": 17.341520094974072,
+          "original": 0.0
+        }
+      }
+    },
+    "repid/0804/original": {
+      "scores": {
+        "13": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 12.937889099121094,
+              "available": true,
+              "projection": null
+            },
+            "face": {
+              "mae": 10.222443559096945,
+              "available": true,
+              "projection": null
+            },
+            "pale": {
+              "mae": 9.165554432086282,
+              "available": true,
+              "projection": null
+            },
+            "outside": {
+              "mae": 12.969368075022059,
+              "available": true,
+              "projection": null
+            }
+          }
+        },
+        "symmetric": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 11.853519863552517,
+              "available": true,
+              "projection": null
+            },
+            "face": {
+              "mae": 9.239412719492401,
+              "available": true,
+              "projection": null
+            },
+            "pale": {
+              "mae": 9.02540164026514,
+              "available": true,
+              "projection": null
+            },
+            "outside": {
+              "mae": 11.887599653311886,
+              "available": true,
+              "projection": null
+            }
+          }
+        },
+        "equal_rms": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 11.766762627495659,
+              "available": true,
+              "projection": null
+            },
+            "face": {
+              "mae": 9.292090895676553,
+              "available": true,
+              "projection": null
+            },
+            "pale": {
+              "mae": 8.350162903044602,
+              "available": true,
+              "projection": null
+            },
+            "outside": {
+              "mae": 11.795450542719593,
+              "available": true,
+              "projection": null
+            }
+          }
+        }
+      },
+      "lost": [],
+      "regressed": {},
+      "structure_passed": true,
+      "geometry": {
+        "shape": [
+          512,
+          768,
+          3
+        ],
+        "gradient_cosine": 0.9927196931589373,
+        "shift": [
+          0.5001077370696407,
+          -0.006282815571040601
+        ],
+        "phase_response": 0.7957795211226852,
+        "same_coordinates": true
+      },
+      "prediction": {
+        "outputs": {
+          "13": "753b0cdb02bf5909bb2af1e3c0d33d0a0b8d3861f95f167b91b947445cc68870",
+          "symmetric": "a1dbccce58a3bd1e4d73cbe9feb6551476c30d6d08ad94e5dbb45fb6bbb71fc7",
+          "equal_rms": "5c332c90a45ee0138af0a84be5acacd5b732c644c33942b0ec03c8c1d676e7a3",
+          "original": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40"
+        },
+        "branches": {
+          "brighter": {
+            "native_sha256": "4d401520a87a295cc65d3257d2f1780c76d03752efd6eec1e323586071f65f67",
+            "original_roundtrip_max_rgb8": 0.6443120295754738
+          },
+          "darker": {
+            "native_sha256": "8f0c3708ed9de1593960459b57aa40bb07f1d9e53191db8b72aeabcec6a768b5",
+            "original_roundtrip_max_rgb8": 0.6911691535272748
+          }
+        },
+        "source": {
+          "original": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+          "reference": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+          "versions": {
+            "stable": {
+              "identity": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+              "export": "6327a370716dba94e08e48ad47ef77388e7cc1fbc11cfc2817dbb86893ee7a92"
+            },
+            "13": {
+              "identity": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+              "export": "753b0cdb02bf5909bb2af1e3c0d33d0a0b8d3861f95f167b91b947445cc68870"
+            }
+          }
+        },
+        "scale": 0.9116512975758345,
+        "rms_rgb8": {
+          "13": 15.238945433763256,
+          "symmetric": 13.89260437837761,
+          "equal_rms": 13.854569768180156,
+          "original": 0.0
+        }
+      }
+    },
+    "repid/0804/plus25": {
+      "scores": {
+        "13": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 15.200611538357204,
+              "available": true,
+              "projection": 0.5785813440828663
+            },
+            "face": {
+              "mae": 8.901136195956914,
+              "available": true,
+              "projection": 0.8090688626449811
+            },
+            "pale": {
+              "mae": 7.357656443096281,
+              "available": true,
+              "projection": 0.8680829340215853
+            },
+            "outside": {
+              "mae": 15.29942713172847,
+              "available": true,
+              "projection": 0.5743800124578231
+            }
+          }
+        },
+        "symmetric": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 15.623786926269531,
+              "available": true,
+              "projection": 0.5767538767197965
+            },
+            "face": {
+              "mae": 9.344178840194777,
+              "available": true,
+              "projection": 0.8209702437673808
+            },
+            "pale": {
+              "mae": 7.725087068868667,
+              "available": true,
+              "projection": 0.8654216209151582
+            },
+            "outside": {
+              "mae": 15.721952836188132,
+              "available": true,
+              "projection": 0.5724226641633449
+            }
+          }
+        },
+        "equal_rms": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 15.236790127224392,
+              "available": true,
+              "projection": 0.5885999648010921
+            },
+            "face": {
+              "mae": 8.93418916924893,
+              "available": true,
+              "projection": 0.823029307014803
+            },
+            "pale": {
+              "mae": 7.419525895966745,
+              "available": true,
+              "projection": 0.885190427188105
+            },
+            "outside": {
+              "mae": 15.335651528125897,
+              "available": true,
+              "projection": 0.5843563303062392
+            }
+          }
+        }
+      },
+      "lost": [],
+      "regressed": {},
+      "structure_passed": true,
+      "geometry": {
+        "shape": [
+          512,
+          768,
+          3
+        ],
+        "gradient_cosine": 0.9880853599986115,
+        "shift": [
+          0.49810929522823244,
+          -0.012129571882837809
+        ],
+        "phase_response": 0.7813184262876157,
+        "same_coordinates": true
+      },
+      "prediction": {
+        "outputs": {
+          "13": "abbabaa01c6396e697cb06cd49981405e0c90380507b3e46b833ad9870787ee0",
+          "symmetric": "3fc9569c541c6257cb1e9d21b962e6d9125e5c0139a4b493b975a3a44888b2fe",
+          "equal_rms": "3c1095adf2225ef9d7a31f5bf3595b7dc4d9aa1e13dc48c4ba16bb0da165a0fd",
+          "original": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40"
+        },
+        "branches": {
+          "brighter": {
+            "native_sha256": "864bed8f2804aa8fd004281e447516f2a4c53015c8d4641b46949e6d8775603c",
+            "original_roundtrip_max_rgb8": 0.6443120295754738
+          },
+          "darker": {
+            "native_sha256": "dba8c179cef900382b3b092cca03885a22cdf6ca5448373e0bc1ed204d3348dd",
+            "original_roundtrip_max_rgb8": 0.6911691535272748
+          }
+        },
+        "source": {
+          "original": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+          "reference": "a34a522cb464bbe9261bfefc80d9b8200683112c000b2f77dd6dbef9ed209dab",
+          "versions": {
+            "stable": {
+              "identity": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+              "export": "633f23f00ca25b02c19dffcf8a1a65af357c909d79c371585a498aaf0f6a6df7"
+            },
+            "13": {
+              "identity": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+              "export": "abbabaa01c6396e697cb06cd49981405e0c90380507b3e46b833ad9870787ee0"
+            }
+          }
+        },
+        "scale": 1.0173325588521138,
+        "rms_rgb8": {
+          "13": 18.96288574112516,
+          "symmetric": 19.291561074239123,
+          "equal_rms": 19.25303117411064,
+          "original": 0.0
+        }
+      }
+    },
+    "repid/1831/original": {
+      "scores": {
+        "13": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 11.113449096679688,
+              "available": true,
+              "projection": null
+            },
+            "face": {
+              "mae": 11.742895954181657,
+              "available": true,
+              "projection": null
+            },
+            "pale": {
+              "mae": 12.900768512818477,
+              "available": true,
+              "projection": null
+            },
+            "outside": {
+              "mae": 11.11847369134798,
+              "available": true,
+              "projection": null
+            }
+          }
+        },
+        "symmetric": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 10.89579349093967,
+              "available": true,
+              "projection": null
+            },
+            "face": {
+              "mae": 11.824889247864503,
+              "available": true,
+              "projection": null
+            },
+            "pale": {
+              "mae": 12.645504431691059,
+              "available": true,
+              "projection": null
+            },
+            "outside": {
+              "mae": 10.867417715662343,
+              "available": true,
+              "projection": null
+            }
+          }
+        },
+        "equal_rms": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 11.102278815375435,
+              "available": true,
+              "projection": null
+            },
+            "face": {
+              "mae": 11.742895954181657,
+              "available": true,
+              "projection": null
+            },
+            "pale": {
+              "mae": 12.900768512818477,
+              "available": true,
+              "projection": null
+            },
+            "outside": {
+              "mae": 11.10596750905407,
+              "available": true,
+              "projection": null
+            }
+          }
+        }
+      },
+      "lost": [],
+      "regressed": {},
+      "structure_passed": true,
+      "geometry": {
+        "shape": [
+          512,
+          768,
+          3
+        ],
+        "gradient_cosine": 0.9977640143831012,
+        "shift": [
+          0.5025287906220797,
+          0.003451970546478833
+        ],
+        "phase_response": 0.8508867404513889,
+        "same_coordinates": true
+      },
+      "prediction": {
+        "outputs": {
+          "13": "bc8949a32c57cb71b1378ff0ddff34017b8426f6ee9258bd2d8d3f348b34b5b9",
+          "symmetric": "cd80e8a86ed982baa92188989568c131cbeffbad5c2ece3c4d60493066e1f2cd",
+          "equal_rms": "d75bdbafd14bd98e8910591aeb15bf7219fdfcee19f1c7f3415b5cbff434cd31",
+          "original": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56"
+        },
+        "branches": {
+          "brighter": {
+            "native_sha256": "7e8c025dbd3b3a8e73e3f10b508304742fb4bb5c3e3aba24d975a040536da67b",
+            "original_roundtrip_max_rgb8": 0.6461429915053429
+          },
+          "darker": {
+            "native_sha256": "5f5902d3418b82ef4a40a7259de9cd48b53e86729ebdb8eaaf8e73bf61ce8399",
+            "original_roundtrip_max_rgb8": 0.6911691535272748
+          }
+        },
+        "source": {
+          "original": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+          "reference": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+          "versions": {
+            "stable": {
+              "identity": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+              "export": "02d852fa581bd9753be77e9b990735877206ce434a33c5587af41cf3a159202a"
+            },
+            "13": {
+              "identity": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+              "export": "bc8949a32c57cb71b1378ff0ddff34017b8426f6ee9258bd2d8d3f348b34b5b9"
+            }
+          }
+        },
+        "scale": 0.9831305057612757,
+        "rms_rgb8": {
+          "13": 12.94820172340579,
+          "symmetric": 12.729772109030955,
+          "equal_rms": 12.920292597640659,
+          "original": 0.0
+        }
+      }
+    },
+    "repid/1831/plus25": {
+      "scores": {
+        "13": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 9.362300448947483,
+              "available": true,
+              "projection": 0.7157338872960881
+            },
+            "face": {
+              "mae": 8.543566585897153,
+              "available": true,
+              "projection": 0.7005525295506189
+            },
+            "pale": {
+              "mae": 7.39737606820634,
+              "available": true,
+              "projection": 0.730151599772188
+            },
+            "outside": {
+              "mae": 9.479747004578886,
+              "available": true,
+              "projection": 0.7131376291338076
+            }
+          }
+        },
+        "symmetric": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 9.99328358968099,
+              "available": true,
+              "projection": 0.7028096443516424
+            },
+            "face": {
+              "mae": 9.163643928824927,
+              "available": true,
+              "projection": 0.6977953096813826
+            },
+            "pale": {
+              "mae": 7.190135763978526,
+              "available": true,
+              "projection": 0.7242416744905045
+            },
+            "outside": {
+              "mae": 10.087017781075001,
+              "available": true,
+              "projection": 0.6978994846083544
+            }
+          }
+        },
+        "equal_rms": {
+          "joint": false,
+          "regions": {
+            "whole": {
+              "mae": 9.36159939236111,
+              "available": true,
+              "projection": 0.7158220554528937
+            },
+            "face": {
+              "mae": 8.542612037105025,
+              "available": true,
+              "projection": 0.7006270686187852
+            },
+            "pale": {
+              "mae": 7.39737606820634,
+              "available": true,
+              "projection": 0.730151599772188
+            },
+            "outside": {
+              "mae": 9.479009117886374,
+              "available": true,
+              "projection": 0.7132333432854305
+            }
+          }
+        }
+      },
+      "lost": [],
+      "regressed": {},
+      "structure_passed": true,
+      "geometry": {
+        "shape": [
+          512,
+          768,
+          3
+        ],
+        "gradient_cosine": 0.998187868700636,
+        "shift": [
+          0.501728885247303,
+          0.0026355518893126373
+        ],
+        "phase_response": 0.8532994321469908,
+        "same_coordinates": true
+      },
+      "prediction": {
+        "outputs": {
+          "13": "7be9356f8209126950eb281f1a673929351462b2ed784ea175d682e887a9d53c",
+          "symmetric": "a977ffa62d43e2eccc6d72fb78377f8f67dea4c4cc3055b2937c7c368d2ac0de",
+          "equal_rms": "04bc6c4adc7e770e2b7be72b3dcfa2c9a87fef933cad068d6aa074f0322e32eb",
+          "original": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56"
+        },
+        "branches": {
+          "brighter": {
+            "native_sha256": "cc5e15552844042724e74070519a4a4ef4070da0c4ef3b87ef19112165c85cd8",
+            "original_roundtrip_max_rgb8": 0.6461429915053429
+          },
+          "darker": {
+            "native_sha256": "a35d54a579e736ff3dd146fef711ee0f3ac02b700be055256e25a072b8ee8406",
+            "original_roundtrip_max_rgb8": 0.6911691535272748
+          }
+        },
+        "source": {
+          "original": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+          "reference": "be349f11c3589d49627f568b5178a5505d21b5574bf95be0719ab49b2cabe4f4",
+          "versions": {
+            "stable": {
+              "identity": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+              "export": "4e6b94492634585877de3e05f76984280682836d18e9622e1c55475a1f6fd765"
+            },
+            "13": {
+              "identity": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+              "export": "7be9356f8209126950eb281f1a673929351462b2ed784ea175d682e887a9d53c"
+            }
+          }
+        },
+        "scale": 1.0218861720047465,
+        "rms_rgb8": {
+          "13": 15.29552722119923,
+          "symmetric": 15.630287760865679,
+          "equal_rms": 15.296765273482864,
+          "original": 0.0
+        }
+      }
+    }
+  },
+  "verification": {
+    "order_independent_output_files": 43,
+    "scored_regions_recalculated": 66,
+    "matching_identity_images": 4,
+    "workbench_tests_passed": 4,
+    "run_seconds": [
+      84.41,
+      94.56
+    ],
+    "result_identity": "8db672506ffd5551a6170f2c2af1df1d46af3996c94448459bf5f5792f45fb1b",
+    "tracked_driver_sha256": "10c501032d772ced8dbcf70ea7f7f0c264aab9fffae0496afb98b462279c912d",
+    "driver_formatting": "One blank line at EOF removed after the runs; parsed source is identical."
+  }
+}
