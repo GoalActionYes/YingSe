@@ -1,0 +1,460 @@
+{
+  "arms": {
+    "clip": {
+      "calibration": {
+        "gros": {
+          "scores": {
+            "base-off": -0.5314617352444084,
+            "base-on": 0.572974928038084,
+            "captured-off": 0.5314617352444084,
+            "captured-on": 1.4270250719619155
+          },
+          "valid": false
+        },
+        "mit": {
+          "scores": {
+            "base-off": 0.0235269486145027,
+            "base-on": 0.807118836115227,
+            "captured-off": -0.0235269486145027,
+            "captured-on": 1.1928811638847732
+          },
+          "valid": true
+        }
+      },
+      "decisions": {
+        "beyond_rgb/jpeg": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "beyond_rgb/png": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "gros/jpeg": {
+          "base-off": "fallback",
+          "base-on": "on",
+          "captured-off": "on",
+          "captured-on": "on"
+        },
+        "gros/kingston_dining10-08-00-golden-hour": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "gros/png": {
+          "base-off": "on",
+          "base-on": "on",
+          "captured-off": "on",
+          "captured-on": "on"
+        },
+        "mit/jpeg": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "mit/kingston_dining10-08-00-golden-hour": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "mit/png": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        }
+      },
+      "examples": {
+        "gros_png_local_cheek": {
+          "candidate": {
+            "base": {
+              "off_matches_original_mae": 6.978888888888889,
+              "on_matches_authored_mae": 0.0,
+              "original_matches_authored_mae": 6.978888888888889,
+              "passed": false,
+              "projection": 0.0,
+              "projection_required": true,
+              "response_mae": 6.978888888888889
+            },
+            "captured": {
+              "off_matches_original_mae": 6.978888888888889,
+              "on_matches_authored_mae": 0.0,
+              "original_matches_authored_mae": 6.978888888888889,
+              "passed": false,
+              "projection": 0.0,
+              "projection_required": true,
+              "response_mae": 6.978888888888889
+            }
+          },
+          "previous": {
+            "base": {
+              "off_matches_original_mae": 6.599206349206349,
+              "on_matches_authored_mae": 10.876825396825398,
+              "original_matches_authored_mae": 6.978888888888889,
+              "passed": false,
+              "projection": 0.5383933321510906,
+              "projection_required": true,
+              "response_mae": 4.405555555555556
+            },
+            "captured": {
+              "off_matches_original_mae": 4.437142857142857,
+              "on_matches_authored_mae": 2.3768253968253967,
+              "original_matches_authored_mae": 6.978888888888889,
+              "passed": false,
+              "projection": 0.5753200718314366,
+              "projection_required": true,
+              "response_mae": 3.331746031746032
+            }
+          }
+        }
+      },
+      "groups": {
+        "beyond_rgb/jpeg": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "beyond_rgb/png": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "gros/jpeg": {
+          "changed": [
+            "base-on",
+            "captured-off",
+            "captured-on"
+          ],
+          "exact_gate": false,
+          "pressure_all_preserved": false
+        },
+        "gros/kingston_dining10-08-00-golden-hour": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "gros/png": {
+          "changed": [
+            "base-off",
+            "base-on",
+            "captured-off",
+            "captured-on"
+          ],
+          "exact_gate": false,
+          "pressure_all_preserved": false
+        },
+        "mit/jpeg": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "mit/kingston_dining10-08-00-golden-hour": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "mit/png": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        }
+      },
+      "summary": {
+        "correct": 4,
+        "exact": 0,
+        "pressure": true
+      }
+    },
+    "referencenet": {
+      "calibration": {
+        "gros": {
+          "scores": {
+            "base-off": -0.33969472499375003,
+            "base-on": 0.6267752257834431,
+            "captured-off": 0.33969472499375003,
+            "captured-on": 1.3732247742165586
+          },
+          "valid": false
+        },
+        "mit": {
+          "scores": {
+            "base-off": -0.39527380812539753,
+            "base-on": 0.7637679771815564,
+            "captured-off": 0.39527380812539753,
+            "captured-on": 1.2362320228184442
+          },
+          "valid": false
+        }
+      },
+      "decisions": {
+        "beyond_rgb/jpeg": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "beyond_rgb/png": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "gros/jpeg": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "gros/kingston_dining10-08-00-golden-hour": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "gros/png": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "mit/jpeg": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "mit/kingston_dining10-08-00-golden-hour": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        },
+        "mit/png": {
+          "base-off": "fallback",
+          "base-on": "fallback",
+          "captured-off": "fallback",
+          "captured-on": "fallback"
+        }
+      },
+      "examples": {
+        "gros_png_local_cheek": {
+          "candidate": {
+            "base": {
+              "off_matches_original_mae": 6.599206349206349,
+              "on_matches_authored_mae": 10.876825396825398,
+              "original_matches_authored_mae": 6.978888888888889,
+              "passed": false,
+              "projection": 0.5383933321510906,
+              "projection_required": true,
+              "response_mae": 4.405555555555556
+            },
+            "captured": {
+              "off_matches_original_mae": 4.437142857142857,
+              "on_matches_authored_mae": 2.3768253968253967,
+              "original_matches_authored_mae": 6.978888888888889,
+              "passed": false,
+              "projection": 0.5753200718314366,
+              "projection_required": true,
+              "response_mae": 3.331746031746032
+            }
+          },
+          "previous": {
+            "base": {
+              "off_matches_original_mae": 6.599206349206349,
+              "on_matches_authored_mae": 10.876825396825398,
+              "original_matches_authored_mae": 6.978888888888889,
+              "passed": false,
+              "projection": 0.5383933321510906,
+              "projection_required": true,
+              "response_mae": 4.405555555555556
+            },
+            "captured": {
+              "off_matches_original_mae": 4.437142857142857,
+              "on_matches_authored_mae": 2.3768253968253967,
+              "original_matches_authored_mae": 6.978888888888889,
+              "passed": false,
+              "projection": 0.5753200718314366,
+              "projection_required": true,
+              "response_mae": 3.331746031746032
+            }
+          }
+        }
+      },
+      "groups": {
+        "beyond_rgb/jpeg": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "beyond_rgb/png": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "gros/jpeg": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "gros/kingston_dining10-08-00-golden-hour": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "gros/png": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "mit/jpeg": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "mit/kingston_dining10-08-00-golden-hour": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        },
+        "mit/png": {
+          "changed": [],
+          "exact_gate": false,
+          "pressure_all_preserved": true
+        }
+      },
+      "summary": {
+        "correct": 0,
+        "exact": 0,
+        "pressure": true
+      }
+    }
+  },
+  "attention_blocks": 16,
+  "feature_sha256": {
+    "beyond_rgb/jpeg/base-off": {
+      "clip": "0a30aeb66ac0b1a8d7b347f976508e2a8302330658ece0909f1c44fa7571d208",
+      "referencenet": "9342abb3f7c3c84ced9cd2498b77b5a2a6c9f47d70e06d8f6ea6f1bf996e6f75"
+    },
+    "beyond_rgb/jpeg/base-on": {
+      "clip": "f892ff6449f01634f996a8dbdcbb41a5f6896f958bc9787e7c9c686146580067",
+      "referencenet": "a25a5260137d7ce8a77e43a08c2e47198145e8a14485d6e67489a6d9694d7a0c"
+    },
+    "beyond_rgb/jpeg/captured-off": {
+      "clip": "aa2fdb596ed94045c37c55e5f4a2d3b5b25793dc3fb501e216f47083211195b4",
+      "referencenet": "07879849342b376711f3e489b723ec1c6f6f763854ad840211d5e9e0cd66f357"
+    },
+    "beyond_rgb/jpeg/captured-on": {
+      "clip": "bd1730182557a497ae935c39ea2965dd95d44cc5ac3148b9b9d1654b350a0829",
+      "referencenet": "ab7b2e44047957c047a734c4d321521c5e7f2cccc383980f0c4942c40212fbfc"
+    },
+    "beyond_rgb/png/base-off": {
+      "clip": "1d21188c2a7af41ba52cef591559be946f395f27af775d40509ee0c054416a7e",
+      "referencenet": "370b11f474e1c1f096aa1c486e3a28c59d9ff183930d8f3a960cbc59d819ba03"
+    },
+    "beyond_rgb/png/base-on": {
+      "clip": "e077c45f3f21ebba45f8a79688a81739660383f6a20b0889b81914e66fab64b2",
+      "referencenet": "cd2b4643fbdb47c54d2f30eef9a6212434d22de92f3ca78cafdfb2796e7daa00"
+    },
+    "beyond_rgb/png/captured-off": {
+      "clip": "cb562ffddce3d6bfa753f15b53d60c17e98b3ce1661e845f85a529f69ea83dd6",
+      "referencenet": "79492d49a041580b15b416b1bb9ddc53c49eb35cba04c5d58450475283ee6830"
+    },
+    "beyond_rgb/png/captured-on": {
+      "clip": "c5151f2fca81bd3e6fd1d82d4a2efcaab8b9c7ea0b257add695c2b5c3feb2fc2",
+      "referencenet": "76cefac719552be896f8ff3de28eae2304e048c0700d51175e8a5454b7462da2"
+    },
+    "gros/jpeg/base-off": {
+      "clip": "20d24b699caae94f31c86df669fcb4b522ed2e6eb5ccace6f22afc01e12c6d38",
+      "referencenet": "2d6fd718a11c036258dddf5f6e91704ecebd8b6eff18963273786070762b6657"
+    },
+    "gros/jpeg/base-on": {
+      "clip": "82bbe9519a0b9e6599ea53f112e103776a00dc17b7dbb3fd63d4c76346a86f7f",
+      "referencenet": "b8037c313e0198745db960ffe2097256e87503cbce16e3a0e8bd60bd7b1b4f05"
+    },
+    "gros/jpeg/captured-off": {
+      "clip": "2ca3e42acced24d2ead3834c1429cccdad7e56c5b8cf0d6a73cedb9467a250b5",
+      "referencenet": "063c9a9faac0ae161ee2f532c09ad7b4ce0d4a994bb0c7aacd58e4845b365900"
+    },
+    "gros/jpeg/captured-on": {
+      "clip": "3a3416c4250b43d4789210faea0fe53a91da059430195a2536fb0f685a2059d0",
+      "referencenet": "9d2cdfeb7fdc9032ef78752b7bda5f10af1d032d931673357fdf3393ea4833ad"
+    },
+    "gros/png/base-off": {
+      "clip": "251c603d223cc2f39253223cf97ff0ada95a40014892a22b83049659e3094e81",
+      "referencenet": "895afe9b6dd47cd9c22ca2e4635b7e139dd9bce7e58a7fb7e2647dae62a2debf"
+    },
+    "gros/png/base-on": {
+      "clip": "1b8ce33fcab94bf1df84808be98c001db917dd09fac1bbd63e9dbb48a7bf5eae",
+      "referencenet": "419d08af7482e8d26869ba83f5d0fd6b68832ff6e7771a0f5be0e3d0cccb99c7"
+    },
+    "gros/png/captured-off": {
+      "clip": "46cebe9174ce5c06376b541ac6a2d5773a05ea57d004845a95840625aa8283a5",
+      "referencenet": "cf584cb19c0ffb9e1485a0ef8552a2d5721baee6c40c3b3358bbda5aeb533dac"
+    },
+    "gros/png/captured-on": {
+      "clip": "226bd8fc131b065eec904717a8b19acd77d20d46dc62949d12fd048165cd289c",
+      "referencenet": "56e94d362efa5d1e6703d1b552c251ce234d75778f9dbef027b111b4608fe4b6"
+    },
+    "kingston/base-off": {
+      "clip": "1f578a24e50248869325532106a4d02b62722f15c2d092a007bdb5eebe2b0dc8",
+      "referencenet": "be06327d81981ee90ae1d57bd2f1654bfa663f4e316720577990560be1da85c7"
+    },
+    "kingston/base-on": {
+      "clip": "e769a9d311328f9bf3fb00e414e398b53700a95e09354bb304aa5405cf73ad96",
+      "referencenet": "00dafe48557339f91cace57af0362e6cd17357693516cbcb47085af3e9901940"
+    },
+    "kingston/captured-off": {
+      "clip": "e8fd3ebe53f5296f49065d26e18ac782c9a7b8d7813b67bc3840232da086bad1",
+      "referencenet": "3048152305b61c8fefa2d9e0fdd6c55f8407997cb4e9c1f8d2a5fd663ee5535e"
+    },
+    "kingston/captured-on": {
+      "clip": "61cd65c0a3f6cac0d61fd72a3aa64576d85803365c484b5aaf1cfc1881446127",
+      "referencenet": "eacd9dc5e479e238c2d8e8c7ddb1d8a34c2193f8b4fe4889a823e323cce60ff9"
+    },
+    "mit/jpeg/base-off": {
+      "clip": "5bdab47bcb6300d9ddeb402dbfbdb94a55bb05584bdbb0d23f92ae0cdcf04f42",
+      "referencenet": "1c8cc238e9fd0c8b60c77f7e50e9912880d73591e364f9106f89e834f8844480"
+    },
+    "mit/jpeg/base-on": {
+      "clip": "b1835d04b5c8458fc0374acf4b4b203c1205bc808a185a8609bbd846588be3e0",
+      "referencenet": "3200e67a0cd363322f273046ee67ffb543c41f33e0359d9ad3347ab37a4cec22"
+    },
+    "mit/jpeg/captured-off": {
+      "clip": "a2f0cf4b5a1634914229451160c82466c6ec61eb6fb137ab3a27f4b59f1bc6f7",
+      "referencenet": "7b4c9c9a1f070c834eda378175178d31f5bae9c2d92524937b903833be94e0cb"
+    },
+    "mit/jpeg/captured-on": {
+      "clip": "617ca8bf8d8231eefe4a7cd1a822da2564330f6521ab827619b80dd8de719b74",
+      "referencenet": "d4a26e2b3c1d066a343cf080172e2e0e78f27fd4800782154f8d0a63c7219aec"
+    },
+    "mit/png/base-off": {
+      "clip": "df9858bb0621ca7782c3ac6981f911f2831ded2211c351ea7d9449b32bee3e6b",
+      "referencenet": "62c75ba5a41da92e69871b9852a3f3ae33f0b5514ee245af33e21660124b52cc"
+    },
+    "mit/png/base-on": {
+      "clip": "357f5213b2053e76e0fada7b4791b0efdac872ab7e9087d0b2072fae1a0a1649",
+      "referencenet": "bf49fd46aab4557fdc39b9e7b8d1f1c5f0256a1bf434586ed3e2140fc89bd311"
+    },
+    "mit/png/captured-off": {
+      "clip": "07a2f4ef82da1ae3c9b4504588c2cb40caf79dc28213d1814519d1fb12be983a",
+      "referencenet": "da2195fb6771e5c637bb60604d33e1a03ede67242fc255f5b60a9c49ec4122ac"
+    },
+    "mit/png/captured-on": {
+      "clip": "3dba70349600af4c578adb6299dfed9f7a746b55d5f104247ed5062c65c13573",
+      "referencenet": "5b2dc78c86b02ef0eb048602ce33c601f341cb55a2e1e921cd27a25329dee0bd"
+    }
+  },
+  "files_identical": 82,
+  "output_frames_recomputed": 64,
+  "protocol_sha256": "673c4b62badd94c1677fe95191cb0c273bf2f429fa9e46d583009a9fac742cac",
+  "region_values_recomputed": 608,
+  "result_sha256": "83db434ff9ef7dc323fb0173d40dc4a2fab2364834ade0a7e770435c23b31989",
+  "source_checkpoint_sha256": "788ee27da6d2459f867238488055d32ebb79f50c1988c3362efc91c25240221d"
+}
