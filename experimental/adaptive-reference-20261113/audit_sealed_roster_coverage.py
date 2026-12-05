@@ -147,4 +147,4 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--reverse", action="store_true")
     options = parser.parse_args()
-    run(options.base, options.output, options.reverse)\n
+    run(options.base, options.output, options.reverse)
