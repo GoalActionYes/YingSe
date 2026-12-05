@@ -39,7 +39,7 @@ GRID = 33
 MIN_TOTAL = 1e-5
 
 
-def native(cli, source, settings, where, stage=None, *, limit=1024):
+def native(cli, source, settings, where, stage=None, *, limit=1024, bit_depth=8):
     workspace(where)
     xmp = where / "settings.xmp"
     xmp.write_bytes(settings)
@@ -49,24 +49,31 @@ def native(cli, source, settings, where, stage=None, *, limit=1024):
             "--hq", "true", "--apply-custom-presets", "false", "--icc-type", "srgb",
             "--core", "--configdir", (where / "config").as_posix(), "--cachedir", (where / "cache").as_posix(),
             "--tmpdir", (where / "temp").as_posix(), "--library", library.as_posix(), "--disable-opencl", "-t", "2",
-            "-d", "pipe", "--conf", "write_sidecar_files=never", "--conf", "plugins/imageio/format/png/bpp=8"]
+            "-d", "pipe", "--conf", "write_sidecar_files=never", "--conf", f"plugins/imageio/format/png/bpp={bit_depth}"]
     if stage:
         args.extend(("--dump-pipe", stage, "--dumpdir", (where / "dump").as_posix()))
     log = where / "cli.log"
     with log.open("wb") as stream:
         subprocess.run(args, cwd=cli.parent, check=True, timeout=110, stdout=stream,
                        stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
-    return read_native(where)
+    return read_native(where, bit_depth=bit_depth)
 
 
-def read_native(where):
+def read_native(where, *, bit_depth=8):
     output = where / "native.png"
     log = where / "cli.log"
     counts = Counter(re.findall(r"process\s+CPU \[export\]\s+(\w+)(?:\.\d+)?\s+", log.read_text(
         encoding="utf-8", errors="replace")))
     if not counts or not output.exists():
         raise ValueError(f"Native output unavailable: {log}")
-    return pixels(output), counts
+    if bit_depth == 8:
+        return pixels(output), counts
+    import cv2
+
+    decoded = cv2.imdecode(np.fromfile(output, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
+    if decoded is None or decoded.dtype != np.uint16 or decoded.ndim != 3 or decoded.shape[2] not in (3, 4):
+        raise ValueError(f"Expected a 16-bit color PNG: {output}")
+    return decoded[..., 2::-1], counts
 
 
 def tail_settings(library, operations, original):
@@ -146,11 +153,11 @@ def capture(base, cli, archive, receipt, out, reverse):
     return shots, results
 
 
-def display(cli, frame, profile, settings, where, *, limit=1024):
+def display(cli, frame, profile, settings, where, *, limit=1024, bit_depth=8):
     where.parent.mkdir(parents=True, exist_ok=True)
     inputs = where.parent / (where.name + "-linear.tif")
     tifffile.imwrite(inputs, np.ascontiguousarray(frame), photometric="rgb", iccprofile=profile, metadata=None)
-    picture, counts = native(cli, inputs, settings, where, limit=limit)
+    picture, counts = native(cli, inputs, settings, where, limit=limit, bit_depth=bit_depth)
     if counts["agx"] + counts["sigmoid"] != 1 or counts["colorbalancergb"]:
         raise ValueError(f"Unexpected downstream modules: {counts}")
     return picture.copy(), dict(counts)
