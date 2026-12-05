@@ -1,0 +1,4756 @@
+{
+  "upstream_commit": "f78507c1011648337af6ec97c66e90bb4e9331f1",
+  "source": {
+    "LICENSE": {
+      "bytes": 1064,
+      "git_blob": "c54b79fa66c52b4529a989da4da2ffe3bf9bfbe0",
+      "sha256": "6f5e3fb79601802b98b60bf567cefd270bce2c14e01c031ff2bba58e8b24356a"
+    },
+    "colormix.py": {
+      "bytes": 17485,
+      "git_blob": "bff0c30cd1e127b46b894b5ea16284a065aae4b6",
+      "sha256": "2087f3b3c4b01e864bb3ae30841b1e0e49fc5f1262d070ea725f043230286678"
+    },
+    "colour.py": {
+      "bytes": 9861,
+      "git_blob": "0875f852cf8bc636752b7791c74c134cb303e960",
+      "sha256": "6de73f4d006ead2386f3a09787b4cd75ce832efa0ac688a8c96cc5096472efc5"
+    },
+    "fastops.py": {
+      "bytes": 4158,
+      "git_blob": "10cf97069ae5efda34daf31549181552ce799ff9",
+      "sha256": "bb0984d7396164c0dc314fd0a8dd93f82baf3e7a4076410aabf32ca34d46b898"
+    },
+    "matchlook.py": {
+      "bytes": 12411,
+      "git_blob": "8a316b91f97bbcb22bdf4a5874ee0f87de3fcf42",
+      "sha256": "c21264e5bab1b5a21d76aaed46a66a404217ef3151982add08abff5d63915e59"
+    },
+    "render_kernels.py": {
+      "bytes": 24059,
+      "git_blob": "6b09ad6c60e9c2201ac4bc225eeaa2b2a1462aac",
+      "sha256": "f32bf8bfc3f677c7ef93da36ff73c95701daec586b9d11580f795e42c6d262a9"
+    },
+    "tonecurve.py": {
+      "bytes": 13730,
+      "git_blob": "904f0477464b04880584ef540401a102aaa6d7b0",
+      "sha256": "536107d02bc52e78fc8e54269612428d9cb6c88232c9f68bd41d294bdf928f54"
+    }
+  },
+  "strength": 0.8,
+  "manifests": {
+    "gold_exports": [
+      "pixls-creator-gold200-run-a/exports.json",
+      "a5b285d17bb015a236a57b502fc858842662a7b8d1ad7154bc94ed3b5aabeb1b"
+    ],
+    "gold_report": [
+      "pixls-creator-gold200-run-a/results.json",
+      "2cc0b4b5aa60d877ac43b0e15eb708e7a978cc479beccad1a8adf8ccd1a885ca"
+    ],
+    "gold_inputs": [
+      "pixls-creator-gold200-prepared-a/sources.json",
+      "956b5447ca88b8c26c79b67de32593dee1c1062405b67b3424995ecebb9b1ede"
+    ],
+    "repid_report": [
+      "repid-replay-c/results.json",
+      "18199cb8d7d272d453320b32856e2df897f9a9c7149fbc5b1890c28cdb38990f"
+    ],
+    "repid_exports": [
+      "repid-replay-c/render-receipt.json",
+      "cb00031a1ca4a3f533e4c738ef93f963b4bd59419676ba11dd9b26bd75a69c37"
+    ]
+  },
+  "predictions": {
+    "gold-home": {
+      "target": "ca496027eef654c33915f0a09bb947d05e234c1e520dac307f238144f5bd485e",
+      "states": {
+        "authored": {
+          "reference": "dab98a37d59a071408890ab83348c1d90baa43e8c00af90a372ae448acdf3c30",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0101,
+                "saturation": 0.0066,
+                "tone": 0.0149
+              },
+              "distance_before": {
+                "colour_cast": 0.1012,
+                "saturation": 0.0658,
+                "tone": 0.1103
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 53/255",
+                "Red/green/blue curves: removed the colour cast difference",
+                "Saturation -7 (mean saturation 0.48 -> reference 0.43)",
+                "Colour mixer saturation: red -5, orange -5",
+                "Grading wheels: shadow hue 252 sat 3, mid hue 15 sat 14, highlight hue 18 sat 35"
+              ]
+            },
+            "values": {
+              "grade_highlight_hue": 18,
+              "grade_highlight_sat": 35,
+              "grade_mid_hue": 15,
+              "grade_mid_sat": 14,
+              "grade_shadow_hue": 252,
+              "grade_shadow_sat": 3,
+              "sat_orange": -5,
+              "sat_red": -5,
+              "saturation": -7,
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      67.11111111111111
+                    ],
+                    [
+                      128.0,
+                      134.33888888888887
+                    ],
+                    [
+                      192.0,
+                      205.85632716049383
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      67.88888888888889
+                    ],
+                    [
+                      128.0,
+                      125.39444444444445
+                    ],
+                    [
+                      192.0,
+                      193.09104938271605
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      57.0
+                    ],
+                    [
+                      128.0,
+                      124.26666666666667
+                    ],
+                    [
+                      192.0,
+                      177.05262345679014
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      2.6666666666666665
+                    ],
+                    [
+                      16.0,
+                      16.0
+                    ],
+                    [
+                      48.0,
+                      25.333333333333332
+                    ],
+                    [
+                      96.0,
+                      50.55555555555555
+                    ],
+                    [
+                      144.0,
+                      90.99999999999999
+                    ],
+                    [
+                      192.0,
+                      170.77777777777774
+                    ],
+                    [
+                      232.0,
+                      251.88888888888889
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "6892889af13a19c8dd4f80f16d0c3c5ef996361392e3ade3b7055e969c79f21b",
+            "photo-room": "bf96bea6af1977736ff1dfabdb28e2d855ca05f769515ed1be7ee7da0f07a235"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "14a353f43a6b1a9401684caaf1037f2af178094f0330a8fa31e61e7db93b44e5",
+              "change_from_target": 20.03812930850415
+            },
+            "photo-room": {
+              "png": "1879d5dcd4853e54d45a2a322291408f32521ce254bc6c11c71b31b0639fa994",
+              "change_from_target": 19.370374553898245
+            }
+          }
+        },
+        "identity": {
+          "reference": "ca496027eef654c33915f0a09bb947d05e234c1e520dac307f238144f5bd485e",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0033,
+                "saturation": 0.0046,
+                "tone": 0.0035
+              },
+              "distance_before": {
+                "colour_cast": 0.0009,
+                "saturation": 0.0013,
+                "tone": 0.0009
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 2/255",
+                "Red/green/blue curves: no cast difference worth correcting",
+                "Saturation: already close",
+                "Colour mixer saturation: no band differs enough",
+                "Grading wheels: no tint left to add"
+              ]
+            },
+            "values": {
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      2.111111111111111
+                    ],
+                    [
+                      16.0,
+                      17.0
+                    ],
+                    [
+                      48.0,
+                      48.99999999999999
+                    ],
+                    [
+                      96.0,
+                      97.0
+                    ],
+                    [
+                      144.0,
+                      145.0
+                    ],
+                    [
+                      192.0,
+                      193.0
+                    ],
+                    [
+                      232.0,
+                      231.0
+                    ],
+                    [
+                      255.0,
+                      252.88888888888889
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "93cc9146c4d1d67569286236c9d140e75ed1277e7e48a221cadefb3015cec31a",
+            "photo-room": "93cc9146c4d1d67569286236c9d140e75ed1277e7e48a221cadefb3015cec31a"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "93cc9146c4d1d67569286236c9d140e75ed1277e7e48a221cadefb3015cec31a",
+              "change_from_target": 1.0975900019826745
+            },
+            "photo-room": {
+              "png": "93cc9146c4d1d67569286236c9d140e75ed1277e7e48a221cadefb3015cec31a",
+              "change_from_target": 1.0975900019826745
+            }
+          }
+        },
+        "unchanged": {
+          "reference": "9ea52d560fc2be618d642db3d1594861a1ca44e2a09f76f69450e0b66439c1ec",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0028,
+                "saturation": 0.0871,
+                "tone": 0.0108
+              },
+              "distance_before": {
+                "colour_cast": 0.0219,
+                "saturation": 0.0914,
+                "tone": 0.0354
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 17/255",
+                "Red/green/blue curves: removed the colour cast difference",
+                "Saturation +17 (mean saturation 0.47 -> reference 0.59)",
+                "Colour mixer saturation: red +9, orange -5, magenta +23",
+                "Grading wheels: shadow hue 189 sat 13, mid hue 225 sat 7, highlight hue 90 sat 9"
+              ]
+            },
+            "values": {
+              "grade_highlight_hue": 90,
+              "grade_highlight_sat": 9,
+              "grade_mid_hue": 225,
+              "grade_mid_sat": 7,
+              "grade_shadow_hue": 189,
+              "grade_shadow_sat": 13,
+              "sat_magenta": 23,
+              "sat_orange": -5,
+              "sat_red": 9,
+              "saturation": 17,
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      65.73703703703706
+                    ],
+                    [
+                      128.0,
+                      127.4425925925926
+                    ],
+                    [
+                      192.0,
+                      205.50740740740738
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      63.32592592592593
+                    ],
+                    [
+                      128.0,
+                      130.5925925925926
+                    ],
+                    [
+                      192.0,
+                      185.5574074074074
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      62.93703703703705
+                    ],
+                    [
+                      128.0,
+                      125.96481481481482
+                    ],
+                    [
+                      192.0,
+                      184.9351851851852
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      1.111111111111111
+                    ],
+                    [
+                      16.0,
+                      19.999999999999996
+                    ],
+                    [
+                      48.0,
+                      35.666666666666664
+                    ],
+                    [
+                      96.0,
+                      79.77777777777779
+                    ],
+                    [
+                      144.0,
+                      135.0
+                    ],
+                    [
+                      192.0,
+                      193.88888888888886
+                    ],
+                    [
+                      232.0,
+                      248.99999999999997
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "baee5cf754f908721ff01bd7aac083fce983382cd28042d11eab1870be455cad",
+            "photo-room": "44f2cfed4b9ccff894fae3e60d44f87a03f5814e41a68621b82f4d77cb0dea53"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "f4f6ba272851f47e83629a08fe898a54030c0a34a2333ab0c89ae303530b70da",
+              "change_from_target": 6.514242370516105
+            },
+            "photo-room": {
+              "png": "a48571e85377f37405a9f8e555501ba8d9819a31c3c470a3a24f7a91cc05a489",
+              "change_from_target": 6.435890506802099
+            }
+          }
+        }
+      }
+    },
+    "gold-statue": {
+      "target": "9ea52d560fc2be618d642db3d1594861a1ca44e2a09f76f69450e0b66439c1ec",
+      "states": {
+        "authored": {
+          "reference": "481538d0588dc7af872e7f924352d3ec0da0587670e0bf504a840fe1d2abd168",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0139,
+                "saturation": 0.0722,
+                "tone": 0.0168
+              },
+              "distance_before": {
+                "colour_cast": 0.0652,
+                "saturation": 0.1592,
+                "tone": 0.064
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 41/255",
+                "Red/green/blue curves: removed the colour cast difference",
+                "Saturation -20 (mean saturation 0.61 -> reference 0.43)",
+                "Colour mixer saturation: red -18, magenta -23",
+                "Grading wheels: shadow hue 12 sat 4, mid hue 66 sat 3, highlight hue 9 sat 9"
+              ]
+            },
+            "values": {
+              "grade_highlight_hue": 9,
+              "grade_highlight_sat": 9,
+              "grade_mid_hue": 66,
+              "grade_mid_sat": 3,
+              "grade_shadow_hue": 12,
+              "grade_shadow_sat": 4,
+              "sat_magenta": -23,
+              "sat_red": -18,
+              "saturation": -20,
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      63.688888888888904
+                    ],
+                    [
+                      128.0,
+                      127.36481481481484
+                    ],
+                    [
+                      192.0,
+                      177.11851851851853
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      63.76666666666667
+                    ],
+                    [
+                      128.0,
+                      133.89814814814815
+                    ],
+                    [
+                      192.0,
+                      191.74074074074073
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      64.54444444444445
+                    ],
+                    [
+                      128.0,
+                      122.73703703703703
+                    ],
+                    [
+                      192.0,
+                      207.14074074074074
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      4.444444444444444
+                    ],
+                    [
+                      16.0,
+                      10.11111111111111
+                    ],
+                    [
+                      48.0,
+                      42.33333333333332
+                    ],
+                    [
+                      96.0,
+                      70.0
+                    ],
+                    [
+                      144.0,
+                      108.99999999999999
+                    ],
+                    [
+                      192.0,
+                      168.44444444444443
+                    ],
+                    [
+                      232.0,
+                      192.0
+                    ],
+                    [
+                      255.0,
+                      213.8888888888889
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "f76e7c9ec482b06e09499cce323eba4f1d1160c9136f46f9c2f3235547a03b56",
+            "photo-room": "80d33db9abfd930dc717e385ce150ee5470bd165ad8bd9d569c89461dd409b50"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "35b12331a40254a0f7f5de90323c96eb68049b53fdcfeb12ed29ad1963b05729",
+              "change_from_target": 11.812638691892387
+            },
+            "photo-room": {
+              "png": "e681086d4105f494906d39e97d58daea224f9360250e9f2e7972c2cdaf54907e",
+              "change_from_target": 11.467901644094681
+            }
+          }
+        },
+        "identity": {
+          "reference": "9ea52d560fc2be618d642db3d1594861a1ca44e2a09f76f69450e0b66439c1ec",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0032,
+                "saturation": 0.0108,
+                "tone": 0.0033
+              },
+              "distance_before": {
+                "colour_cast": 0.0009,
+                "saturation": 0.002,
+                "tone": 0.0009
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 2/255",
+                "Red/green/blue curves: no cast difference worth correcting",
+                "Saturation: already close",
+                "Colour mixer saturation: no band differs enough",
+                "Grading wheels: no tint left to add"
+              ]
+            },
+            "values": {
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      2.111111111111111
+                    ],
+                    [
+                      16.0,
+                      17.0
+                    ],
+                    [
+                      48.0,
+                      48.99999999999999
+                    ],
+                    [
+                      96.0,
+                      97.0
+                    ],
+                    [
+                      144.0,
+                      145.0
+                    ],
+                    [
+                      192.0,
+                      193.0
+                    ],
+                    [
+                      232.0,
+                      231.99999999999997
+                    ],
+                    [
+                      255.0,
+                      253.88888888888894
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "f56ceb2f00a7a6fafef7f9946b114966200971e209c5f0ca6520dd05b3bf5850",
+            "photo-room": "f56ceb2f00a7a6fafef7f9946b114966200971e209c5f0ca6520dd05b3bf5850"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "f56ceb2f00a7a6fafef7f9946b114966200971e209c5f0ca6520dd05b3bf5850",
+              "change_from_target": 1.0831217209614445
+            },
+            "photo-room": {
+              "png": "f56ceb2f00a7a6fafef7f9946b114966200971e209c5f0ca6520dd05b3bf5850",
+              "change_from_target": 1.0831217209614445
+            }
+          }
+        },
+        "unchanged": {
+          "reference": "ca496027eef654c33915f0a09bb947d05e234c1e520dac307f238144f5bd485e",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0047,
+                "saturation": 0.0639,
+                "tone": 0.0092
+              },
+              "distance_before": {
+                "colour_cast": 0.0237,
+                "saturation": 0.0947,
+                "tone": 0.0361
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 20/255",
+                "Red/green/blue curves: removed the colour cast difference",
+                "Saturation -12 (mean saturation 0.60 -> reference 0.49)",
+                "Colour mixer saturation: no band differs enough",
+                "Grading wheels: shadow hue 6 sat 10, mid hue 18 sat 9, highlight hue 33 sat 7"
+              ]
+            },
+            "values": {
+              "grade_highlight_hue": 33,
+              "grade_highlight_sat": 7,
+              "grade_mid_hue": 18,
+              "grade_mid_sat": 9,
+              "grade_shadow_hue": 6,
+              "grade_shadow_sat": 10,
+              "saturation": -12,
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      57.31111111111112
+                    ],
+                    [
+                      128.0,
+                      128.57037037037037
+                    ],
+                    [
+                      192.0,
+                      189.82222222222222
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      70.37777777777778
+                    ],
+                    [
+                      128.0,
+                      124.68148148148147
+                    ],
+                    [
+                      192.0,
+                      192.69999999999996
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      64.31111111111112
+                    ],
+                    [
+                      128.0,
+                      130.74814814814812
+                    ],
+                    [
+                      192.0,
+                      193.47777777777776
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      2.444444444444444
+                    ],
+                    [
+                      16.0,
+                      11.11111111111111
+                    ],
+                    [
+                      48.0,
+                      67.77777777777779
+                    ],
+                    [
+                      96.0,
+                      111.1111111111111
+                    ],
+                    [
+                      144.0,
+                      155.3333333333333
+                    ],
+                    [
+                      192.0,
+                      192.88888888888889
+                    ],
+                    [
+                      232.0,
+                      214.0
+                    ],
+                    [
+                      255.0,
+                      235.88888888888886
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "f256ba820312c6110b418225d85b0b76d34f00c16e1bf4e011da5e2517476ebf",
+            "photo-room": "de5e031b9edba972ff3472ad771bb795d38a9cb87cbf54bdfa9e73a88cd70ee8"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "1f6db1a41c21a8003151803b0e96465c85f429f097b0763710d3441aece38bb1",
+              "change_from_target": 6.923046970320888
+            },
+            "photo-room": {
+              "png": "e593d8c91827dfb178a0a0ca9fc92d101e223a343e2079f9b262d1ccb56f4de6",
+              "change_from_target": 7.260875636743534
+            }
+          }
+        }
+      }
+    },
+    "repid-0804": {
+      "target": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+      "states": {
+        "authored": {
+          "reference": "a34a522cb464bbe9261bfefc80d9b8200683112c000b2f77dd6dbef9ed209dab",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0087,
+                "saturation": 0.0128,
+                "tone": 0.0268
+              },
+              "distance_before": {
+                "colour_cast": 0.0827,
+                "saturation": 0.2843,
+                "tone": 0.0687
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 39/255",
+                "Red/green/blue curves: removed the colour cast difference",
+                "Saturation +11 (mean saturation 0.48 -> reference 0.56)",
+                "Colour mixer saturation: yellow -8",
+                "Grading wheels: shadow hue 27 sat 31, mid hue 9 sat 14, highlight hue 339 sat 15"
+              ]
+            },
+            "values": {
+              "grade_highlight_hue": 339,
+              "grade_highlight_sat": 15,
+              "grade_mid_hue": 9,
+              "grade_mid_sat": 14,
+              "grade_shadow_hue": 27,
+              "grade_shadow_sat": 31,
+              "sat_yellow": -8,
+              "saturation": 11,
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      37.80185185185185
+                    ],
+                    [
+                      128.0,
+                      107.95925925925927
+                    ],
+                    [
+                      192.0,
+                      170.81851851851852
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      60.7462962962963
+                    ],
+                    [
+                      128.0,
+                      123.04814814814814
+                    ],
+                    [
+                      192.0,
+                      195.70740740740737
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      93.45185185185184
+                    ],
+                    [
+                      128.0,
+                      152.9925925925926
+                    ],
+                    [
+                      192.0,
+                      209.47407407407405
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      2.5277777777777777
+                    ],
+                    [
+                      16.0,
+                      5.555555555555557
+                    ],
+                    [
+                      48.0,
+                      19.555555555555554
+                    ],
+                    [
+                      96.0,
+                      102.44444444444444
+                    ],
+                    [
+                      144.0,
+                      183.22222222222223
+                    ],
+                    [
+                      192.0,
+                      210.2222222222222
+                    ],
+                    [
+                      232.0,
+                      216.11111111111106
+                    ],
+                    [
+                      255.0,
+                      247.11111111111117
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "0c271b2175a818f55905fcd8b7954cdf20382bf0be6dc2503d7104c1dc53a732",
+            "photo-room": "409ed5370102ae3f556860926af810d397508b2b9ef43b963af7f855332bd553"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "4fd132efebafaa0803e3e34733472a19b1cad495457cd4c5c0494202b0dae950",
+              "change_from_target": 21.79878658718533
+            },
+            "photo-room": {
+              "png": "c0642c20393f11ce55c33ac118a5918ee077c0ad7b6a98139d8f177523396111",
+              "change_from_target": 23.546666463216145
+            }
+          }
+        },
+        "identity": {
+          "reference": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0001,
+                "saturation": 0.0003,
+                "tone": 0.0001
+              },
+              "distance_before": {
+                "colour_cast": 0.0,
+                "saturation": 0.0,
+                "tone": 0.0
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 1/255",
+                "Red/green/blue curves: no cast difference worth correcting",
+                "Saturation: already close",
+                "Colour mixer saturation: no band differs enough",
+                "Grading wheels: no tint left to add"
+              ]
+            },
+            "values": {
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      1.111111111111111
+                    ],
+                    [
+                      16.0,
+                      16.0
+                    ],
+                    [
+                      48.0,
+                      48.0
+                    ],
+                    [
+                      96.0,
+                      96.0
+                    ],
+                    [
+                      144.0,
+                      143.99999999999997
+                    ],
+                    [
+                      192.0,
+                      192.0
+                    ],
+                    [
+                      232.0,
+                      231.99999999999997
+                    ],
+                    [
+                      255.0,
+                      253.88888888888894
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "c2878c23b23717f65e220f9f02bba64524c28bc77e63eb45e6df532e237b583b",
+            "photo-room": "c2878c23b23717f65e220f9f02bba64524c28bc77e63eb45e6df532e237b583b"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "c2878c23b23717f65e220f9f02bba64524c28bc77e63eb45e6df532e237b583b",
+              "change_from_target": 0.022416856553819444
+            },
+            "photo-room": {
+              "png": "c2878c23b23717f65e220f9f02bba64524c28bc77e63eb45e6df532e237b583b",
+              "change_from_target": 0.022416856553819444
+            }
+          }
+        },
+        "unchanged": {
+          "reference": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0041,
+                "saturation": 0.0646,
+                "tone": 0.0227
+              },
+              "distance_before": {
+                "colour_cast": 0.0589,
+                "saturation": 0.1077,
+                "tone": 0.0649
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 34/255",
+                "Red/green/blue curves: removed the colour cast difference",
+                "Saturation -9 (mean saturation 0.44 -> reference 0.38)",
+                "Colour mixer saturation: red -10",
+                "Grading wheels: shadow hue 24 sat 29, mid hue 291 sat 11, highlight hue 36 sat 19"
+              ]
+            },
+            "values": {
+              "grade_highlight_hue": 36,
+              "grade_highlight_sat": 19,
+              "grade_mid_hue": 291,
+              "grade_mid_sat": 11,
+              "grade_shadow_hue": 24,
+              "grade_shadow_sat": 29,
+              "sat_red": -10,
+              "saturation": -9,
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      51.37407407407407
+                    ],
+                    [
+                      128.0,
+                      122.63333333333333
+                    ],
+                    [
+                      192.0,
+                      186.7111111111111
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      58.95740740740741
+                    ],
+                    [
+                      128.0,
+                      122.59444444444443
+                    ],
+                    [
+                      192.0,
+                      191.37777777777777
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      81.66851851851851
+                    ],
+                    [
+                      128.0,
+                      138.77222222222224
+                    ],
+                    [
+                      192.0,
+                      197.9111111111111
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      1.5277777777777775
+                    ],
+                    [
+                      16.0,
+                      3.7777777777777786
+                    ],
+                    [
+                      48.0,
+                      14.777777777777779
+                    ],
+                    [
+                      96.0,
+                      82.55555555555556
+                    ],
+                    [
+                      144.0,
+                      160.44444444444443
+                    ],
+                    [
+                      192.0,
+                      190.88888888888886
+                    ],
+                    [
+                      232.0,
+                      198.33333333333334
+                    ],
+                    [
+                      255.0,
+                      245.00000000000003
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "bd71068fc52590b8ed6cf42eb19e4fbf313e5cdf3ea2c98b0e03c45ec787b0ea",
+            "photo-room": "fd32e2d2e1172055256a1ae860b985b51479cfb6a65b2d283c3e4039134bb0f5"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "f4c085ab17f9ec4da4fc1aaf5566fe5f5498a2d9a8c0a5f5d1e3b8a678eafed6",
+              "change_from_target": 16.325984530978733
+            },
+            "photo-room": {
+              "png": "fdf4786c0d5eb988f7ef58affed70cd5d62a76efb4a25579aa9c7878610d1d13",
+              "change_from_target": 16.784015231662327
+            }
+          }
+        }
+      }
+    },
+    "repid-1831": {
+      "target": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+      "states": {
+        "authored": {
+          "reference": "be349f11c3589d49627f568b5178a5505d21b5574bf95be0719ab49b2cabe4f4",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0092,
+                "saturation": 0.0084,
+                "tone": 0.0202
+              },
+              "distance_before": {
+                "colour_cast": 0.106,
+                "saturation": 0.0324,
+                "tone": 0.1224
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 48/255",
+                "Red/green/blue curves: removed the colour cast difference",
+                "Saturation +3 (mean saturation 0.33 -> reference 0.35)",
+                "Colour mixer saturation: red +4, orange +10, yellow +5",
+                "Grading wheels: shadow hue 180 sat 9, mid hue 171 sat 11, highlight hue 183 sat 7"
+              ]
+            },
+            "values": {
+              "grade_highlight_hue": 183,
+              "grade_highlight_sat": 7,
+              "grade_mid_hue": 171,
+              "grade_mid_sat": 11,
+              "grade_shadow_hue": 180,
+              "grade_shadow_sat": 9,
+              "sat_orange": 10,
+              "sat_red": 4,
+              "sat_yellow": 5,
+              "saturation": 3,
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      62.12901234567901
+                    ],
+                    [
+                      128.0,
+                      115.81481481481482
+                    ],
+                    [
+                      192.0,
+                      181.3703703703704
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      65.66790123456789
+                    ],
+                    [
+                      128.0,
+                      136.58148148148146
+                    ],
+                    [
+                      192.0,
+                      190.62592592592594
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      64.20308641975308
+                    ],
+                    [
+                      128.0,
+                      131.60370370370373
+                    ],
+                    [
+                      192.0,
+                      204.0037037037037
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      6.0
+                    ],
+                    [
+                      16.0,
+                      64.44444444444444
+                    ],
+                    [
+                      48.0,
+                      84.55555555555554
+                    ],
+                    [
+                      96.0,
+                      128.1111111111111
+                    ],
+                    [
+                      144.0,
+                      162.77777777777774
+                    ],
+                    [
+                      192.0,
+                      219.11111111111111
+                    ],
+                    [
+                      232.0,
+                      255.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "163cebc459f9305c95cc63171dfd0d1457eda5fe05b969a2f62224e835d13ad2",
+            "photo-room": "baff0efe30868ce2d44fde3fa644b78fc9e3842c52f9d44c849f8c797411bd16"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "c67d56afa5215138eb889d1b73f2cb61c3db3da8a2c98493536cd07edf3e8063",
+              "change_from_target": 25.65630425347222
+            },
+            "photo-room": {
+              "png": "5f94e74d286f1f4ac876993256fa8f7444f0837b4b387dfb5c1bbb51205c3585",
+              "change_from_target": 23.454828050401474
+            }
+          }
+        },
+        "identity": {
+          "reference": "e0b03759555bc0d17a729a1b140e967949ff02505a795944c606baab09c61f56",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.0002,
+                "saturation": 0.0004,
+                "tone": 0.0002
+              },
+              "distance_before": {
+                "colour_cast": 0.0,
+                "saturation": 0.0,
+                "tone": 0.0
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 1/255",
+                "Red/green/blue curves: no cast difference worth correcting",
+                "Saturation: already close",
+                "Colour mixer saturation: no band differs enough",
+                "Grading wheels: no tint left to add"
+              ]
+            },
+            "values": {
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      1.111111111111111
+                    ],
+                    [
+                      16.0,
+                      16.0
+                    ],
+                    [
+                      48.0,
+                      48.0
+                    ],
+                    [
+                      96.0,
+                      96.0
+                    ],
+                    [
+                      144.0,
+                      143.99999999999997
+                    ],
+                    [
+                      192.0,
+                      192.0
+                    ],
+                    [
+                      232.0,
+                      231.99999999999997
+                    ],
+                    [
+                      255.0,
+                      253.88888888888894
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "a04a5ffc9746fd80df82f2973b74a987c921a3bfef75f2be6bc0d6bb9108d38e",
+            "photo-room": "a04a5ffc9746fd80df82f2973b74a987c921a3bfef75f2be6bc0d6bb9108d38e"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "a04a5ffc9746fd80df82f2973b74a987c921a3bfef75f2be6bc0d6bb9108d38e",
+              "change_from_target": 0.0547027587890625
+            },
+            "photo-room": {
+              "png": "a04a5ffc9746fd80df82f2973b74a987c921a3bfef75f2be6bc0d6bb9108d38e",
+              "change_from_target": 0.0547027587890625
+            }
+          }
+        },
+        "unchanged": {
+          "reference": "e71007264d895c8ed92803431e61799092c734288da7d59a6813a1350a6b5a40",
+          "author_result": {
+            "report": {
+              "distance_after": {
+                "colour_cast": 0.003,
+                "saturation": 0.0353,
+                "tone": 0.0169
+              },
+              "distance_before": {
+                "colour_cast": 0.0589,
+                "saturation": 0.1077,
+                "tone": 0.0649
+              },
+              "steps": [
+                "Tone curve: 8 points, largest move 34/255",
+                "Red/green/blue curves: removed the colour cast difference",
+                "Saturation +22 (mean saturation 0.21 -> reference 0.27)",
+                "Colour mixer saturation: yellow -9, aqua +55, blue +31, magenta -22",
+                "Grading wheels: shadow hue 207 sat 14, mid hue 159 sat 15, highlight hue 189 sat 20"
+              ]
+            },
+            "values": {
+              "grade_highlight_hue": 189,
+              "grade_highlight_sat": 20,
+              "grade_mid_hue": 159,
+              "grade_mid_sat": 15,
+              "grade_shadow_hue": 207,
+              "grade_shadow_sat": 14,
+              "sat_aqua": 55,
+              "sat_blue": 31,
+              "sat_magenta": -22,
+              "sat_yellow": -9,
+              "saturation": 22,
+              "tone_curve": {
+                "parametric": {
+                  "darks": 0.0,
+                  "highlights": 0.0,
+                  "lights": 0.0,
+                  "shadows": 0.0,
+                  "split1": 25.0,
+                  "split2": 50.0,
+                  "split3": 75.0
+                },
+                "points": {
+                  "blue": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      72.94444444444444
+                    ],
+                    [
+                      128.0,
+                      134.14444444444445
+                    ],
+                    [
+                      192.0,
+                      208.12592592592594
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "green": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      65.94444444444444
+                    ],
+                    [
+                      128.0,
+                      130.64444444444442
+                    ],
+                    [
+                      192.0,
+                      184.94814814814816
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "red": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      64.0,
+                      53.111111111111114
+                    ],
+                    [
+                      128.0,
+                      119.21111111111111
+                    ],
+                    [
+                      192.0,
+                      182.92592592592592
+                    ],
+                    [
+                      255.0,
+                      255.0
+                    ]
+                  ],
+                  "rgb": [
+                    [
+                      0.0,
+                      3.7777777777777777
+                    ],
+                    [
+                      16.0,
+                      50.22222222222222
+                    ],
+                    [
+                      48.0,
+                      66.44444444444443
+                    ],
+                    [
+                      96.0,
+                      104.66666666666664
+                    ],
+                    [
+                      144.0,
+                      138.2222222222222
+                    ],
+                    [
+                      192.0,
+                      201.88888888888889
+                    ],
+                    [
+                      232.0,
+                      253.0
+                    ],
+                    [
+                      255.0,
+                      254.6666666666667
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "native_pngs": {
+            "curves-and-sat": "445b1a3ff48f4217c691e5365646a3fe4053d447948b7f98631eec904099668e",
+            "photo-room": "7b98721b7dc785ea9c4c69fc2ee6a3a7cdbbfbf1f80b2ecc622a004227266055"
+          },
+          "finishes": {
+            "curves-and-sat": {
+              "png": "9bdae58eafdedaa26fcd2b926431f8f79f60ab0b38baec1e1254f9397d733d74",
+              "change_from_target": 11.943090650770399
+            },
+            "photo-room": {
+              "png": "cc53f316f4aec48be858fbfdf374683df7190f298115c78cc790f4cb3ebb6008",
+              "change_from_target": 13.583893669976128
+            }
+          }
+        }
+      }
+    }
+  },
+  "cases": {
+    "gold-home": {
+      "13": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 4.934351551061494,
+              "expected_change": 0.0,
+              "luma": 0.37139999999999984,
+              "luma_error": 4.844580724400622,
+              "red_minus_blue": -3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 5.4552009614100685,
+              "expected_change": 0.0,
+              "luma": 5.2848,
+              "luma_error": 5.023295660301776,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 5.4993181818181816,
+              "expected_change": 0.0,
+              "luma": 5.2848,
+              "luma_error": 5.082055327272727,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 2.5767195767195767,
+              "expected_change": 0.0,
+              "luma": 1.6522000000000001,
+              "luma_error": 1.6518,
+              "red_minus_blue": -5.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 1.9583333333333333,
+              "expected_change": 0.0,
+              "luma": -1.0051999999999999,
+              "luma_error": 2.163398611111111,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 6.082239583333333,
+              "expected_change": 0.0,
+              "luma": 6.0,
+              "luma_error": 5.97442565625,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 11.80833352397511,
+              "expected_change": 18.666389759486336,
+              "luma": -7.286,
+              "luma_error": 11.318437905495058,
+              "red_minus_blue": -5.0,
+              "projection": 0.3668441810561473,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 14.195635079598226,
+              "expected_change": 19.263200842717467,
+              "luma": -5.2218,
+              "luma_error": 13.23968542306494,
+              "red_minus_blue": 4.0,
+              "projection": 0.2591554372768876,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 14.116787878787878,
+              "expected_change": 19.113939393939393,
+              "luma": -5.2218,
+              "luma_error": 13.134969181818184,
+              "red_minus_blue": 4.0,
+              "projection": 0.25704827275872344,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 6.060846560846561,
+              "expected_change": 10.911375661375661,
+              "luma": 2.2740999999999993,
+              "luma_error": 3.3974825396825397,
+              "red_minus_blue": -10.0,
+              "projection": 0.40974170962317724,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 15.804398148148149,
+              "expected_change": 25.011574074074073,
+              "luma": -10.4172,
+              "luma_error": 15.980015972222223,
+              "red_minus_blue": -18.0,
+              "projection": 0.38028175351966903,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 18.07921875,
+              "expected_change": 23.64734375,
+              "luma": -5.574800000000001,
+              "luma_error": 17.083965250000002,
+              "red_minus_blue": 3.0,
+              "projection": 0.22899556157235146,
+              "new_endpoints": 0.0
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 12.83899920693021,
+              "expected_change": 18.666389759486336,
+              "luma": -4.059,
+              "luma_error": 12.603378173041728,
+              "red_minus_blue": -4.0,
+              "projection": 0.3463295848142534,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 9.060370024183618,
+              "expected_change": 19.263200842717467,
+              "luma": -10.4344,
+              "luma_error": 8.30548012640762,
+              "red_minus_blue": 5.0,
+              "projection": 0.49330889004477235,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 8.805136363636363,
+              "expected_change": 19.113939393939393,
+              "luma": -10.4344,
+              "luma_error": 8.053430581818182,
+              "red_minus_blue": 5.0,
+              "projection": 0.5032930920370563,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 7.751322751322752,
+              "expected_change": 10.911375661375661,
+              "luma": 0.6481999999999999,
+              "luma_error": 1.8121952380952384,
+              "red_minus_blue": -4.0,
+              "projection": 0.276985417757808,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 15.53587962962963,
+              "expected_change": 25.011574074074073,
+              "luma": -10.2275,
+              "luma_error": 16.94700069444444,
+              "red_minus_blue": -20.0,
+              "projection": 0.40697663953729063,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 12.01625,
+              "expected_change": 23.64734375,
+              "luma": -11.646999999999998,
+              "luma_error": 11.10953959375,
+              "red_minus_blue": 3.0,
+              "projection": 0.4618628604244828,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      },
+      "full-pair": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 1.0869355096998536,
+              "expected_change": 18.666389759486336,
+              "luma": -19.8138,
+              "luma_error": 0.9433970185532576,
+              "red_minus_blue": -9.0,
+              "projection": 0.9924668858628727,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 1.44009732793282,
+              "expected_change": 19.263200842717467,
+              "luma": -18.529,
+              "luma_error": 0.8124411536920818,
+              "red_minus_blue": 21.0,
+              "projection": 0.9814440483833691,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 1.4350606060606061,
+              "expected_change": 19.113939393939393,
+              "luma": -18.529,
+              "luma_error": 0.7942106363636363,
+              "red_minus_blue": 21.0,
+              "projection": 0.982568123411096,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 1.2037037037037037,
+              "expected_change": 10.911375661375661,
+              "luma": -0.17340000000000033,
+              "luma_error": 0.9176190476190477,
+              "red_minus_blue": -22.0,
+              "projection": 0.9181961022135238,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 1.4953703703703705,
+              "expected_change": 25.011574074074073,
+              "luma": -28.1479,
+              "luma_error": 1.2696902777777777,
+              "red_minus_blue": -28.0,
+              "projection": 0.9721861397187864,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 1.60828125,
+              "expected_change": 23.64734375,
+              "luma": -21.7416,
+              "luma_error": 1.0110923125,
+              "red_minus_blue": 20.0,
+              "projection": 0.9628444008823022,
+              "new_endpoints": 0.0
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 1.0869355096998536,
+              "expected_change": 18.666389759486336,
+              "luma": -19.8138,
+              "luma_error": 0.9433970185532576,
+              "red_minus_blue": -9.0,
+              "projection": 0.9924668858628727,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 1.44009732793282,
+              "expected_change": 19.263200842717467,
+              "luma": -18.529,
+              "luma_error": 0.8124411536920818,
+              "red_minus_blue": 21.0,
+              "projection": 0.9814440483833691,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 1.4350606060606061,
+              "expected_change": 19.113939393939393,
+              "luma": -18.529,
+              "luma_error": 0.7942106363636363,
+              "red_minus_blue": 21.0,
+              "projection": 0.982568123411096,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 1.2037037037037037,
+              "expected_change": 10.911375661375661,
+              "luma": -0.17340000000000033,
+              "luma_error": 0.9176190476190477,
+              "red_minus_blue": -22.0,
+              "projection": 0.9181961022135238,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 1.4953703703703705,
+              "expected_change": 25.011574074074073,
+              "luma": -28.1479,
+              "luma_error": 1.2696902777777777,
+              "red_minus_blue": -28.0,
+              "projection": 0.9721861397187864,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 1.60828125,
+              "expected_change": 23.64734375,
+              "luma": -21.7416,
+              "luma_error": 1.0110923125,
+              "red_minus_blue": 20.0,
+              "projection": 0.9628444008823022,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": true,
+          "on": true,
+          "difference": true,
+          "joint": true
+        }
+      },
+      "photo-room": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 6.435890506802099,
+              "expected_change": 0.0,
+              "luma": -4.7598,
+              "luma_error": 5.883303442990482,
+              "red_minus_blue": -6.0,
+              "projection": null,
+              "new_endpoints": 5.38563018545632e-05
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 4.413688224210324,
+              "expected_change": 0.0,
+              "luma": -2.215,
+              "luma_error": 2.5455513419682196,
+              "red_minus_blue": -6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 4.221803030303031,
+              "expected_change": 0.0,
+              "luma": -2.215,
+              "luma_error": 2.3082812727272723,
+              "red_minus_blue": -6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 6.351851851851852,
+              "expected_change": 0.0,
+              "luma": -4.045800000000001,
+              "luma_error": 3.9454293650793653,
+              "red_minus_blue": -17.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 8.0,
+              "expected_change": 0.0,
+              "luma": -7.665399999999999,
+              "luma_error": 8.530681944444446,
+              "red_minus_blue": 14.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 3.160625,
+              "expected_change": 0.0,
+              "luma": -3.3593999999999995,
+              "luma_error": 3.4595399062499994,
+              "red_minus_blue": -3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 3.142753515434358,
+              "expected_change": 18.666389759486336,
+              "luma": -22.157600000000002,
+              "luma_error": 2.2061181866535504,
+              "red_minus_blue": -7.0,
+              "projection": 1.0144023054334892,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 4.141897004495482,
+              "expected_change": 19.263200842717467,
+              "luma": -16.8688,
+              "luma_error": 1.4975082387501668,
+              "red_minus_blue": 8.0,
+              "projection": 0.8170187947402826,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 4.158045454545454,
+              "expected_change": 19.113939393939393,
+              "luma": -16.8688,
+              "luma_error": 1.4837268727272725,
+              "red_minus_blue": 8.0,
+              "projection": 0.8081716546367168,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 2.1600529100529102,
+              "expected_change": 10.911375661375661,
+              "luma": -4.097200000000001,
+              "luma_error": 2.9042079365079365,
+              "red_minus_blue": -26.0,
+              "projection": 0.9920996774815999,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 4.662037037037037,
+              "expected_change": 25.011574074074073,
+              "luma": -31.990399999999998,
+              "luma_error": 3.84065625,
+              "red_minus_blue": -16.0,
+              "projection": 1.0380706243756395,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 3.17328125,
+              "expected_change": 23.64734375,
+              "luma": -20.8006,
+              "luma_error": 2.0029696562500003,
+              "red_minus_blue": 11.0,
+              "projection": 0.8687695807090363,
+              "new_endpoints": 0.0
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 5.144697584949975,
+              "expected_change": 18.666389759486336,
+              "luma": -13.5248,
+              "luma_error": 4.696354704657759,
+              "red_minus_blue": -3.0,
+              "projection": 0.7884090392823561,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 3.8441121051616447,
+              "expected_change": 19.263200842717467,
+              "luma": -14.513399999999999,
+              "luma_error": 3.912189255352294,
+              "red_minus_blue": 14.0,
+              "projection": 0.8909759322769986,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 3.686,
+              "expected_change": 19.113939393939393,
+              "luma": -14.513399999999999,
+              "luma_error": 3.739399836363636,
+              "red_minus_blue": 14.0,
+              "projection": 0.9019779160072037,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 5.787037037037037,
+              "expected_change": 10.911375661375661,
+              "luma": 0.16119999999999968,
+              "luma_error": 1.6604039682539684,
+              "red_minus_blue": -7.0,
+              "projection": 0.5589712490007442,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 5.141203703703703,
+              "expected_change": 25.011574074074073,
+              "luma": -24.325,
+              "luma_error": 5.030175694444444,
+              "red_minus_blue": -31.0,
+              "projection": 0.8897165365196601,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 4.101822916666666,
+              "expected_change": 23.64734375,
+              "luma": -17.4412,
+              "luma_error": 5.446812874999999,
+              "red_minus_blue": 14.0,
+              "projection": 0.8469063523914612,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      },
+      "curves-and-sat": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 6.514242370516105,
+              "expected_change": 0.0,
+              "luma": -5.2940000000000005,
+              "luma_error": 6.014171906455894,
+              "red_minus_blue": -1.0,
+              "projection": null,
+              "new_endpoints": 0.00023734901171303075
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 5.771027136095904,
+              "expected_change": 0.0,
+              "luma": -1.7136,
+              "luma_error": 2.0329076512217914,
+              "red_minus_blue": -8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 5.617954545454546,
+              "expected_change": 0.0,
+              "luma": -1.7136,
+              "luma_error": 1.7878016363636362,
+              "red_minus_blue": -8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 4.2592592592592595,
+              "expected_change": 0.0,
+              "luma": -0.9816000000000001,
+              "luma_error": 0.9613222222222223,
+              "red_minus_blue": -13.0,
+              "projection": null,
+              "new_endpoints": 0.0013227513227513227
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 9.684027777777779,
+              "expected_change": 0.0,
+              "luma": -8.9514,
+              "luma_error": 8.67657361111111,
+              "red_minus_blue": 22.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 4.311979166666666,
+              "expected_change": 0.0,
+              "luma": -2.7175999999999996,
+              "luma_error": 3.0050079687499993,
+              "red_minus_blue": -4.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 3.693117736548316,
+              "expected_change": 18.666389759486336,
+              "luma": -22.4486,
+              "luma_error": 2.460486001555637,
+              "red_minus_blue": -7.0,
+              "projection": 1.0388350454081279,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 8.91991216747526,
+              "expected_change": 19.263200842717467,
+              "luma": -17.208599999999997,
+              "luma_error": 1.4418897405083009,
+              "red_minus_blue": -5.0,
+              "projection": 0.7308624057511599,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 9.035833333333333,
+              "expected_change": 19.113939393939393,
+              "luma": -17.208599999999997,
+              "luma_error": 1.4251530636363634,
+              "red_minus_blue": -5.0,
+              "projection": 0.7183655745023875,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 2.234126984126984,
+              "expected_change": 10.911375661375661,
+              "luma": -4.1694,
+              "luma_error": 3.1076476190476185,
+              "red_minus_blue": -25.0,
+              "projection": 0.9962290156297379,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 6.210648148148148,
+              "expected_change": 25.011574074074073,
+              "luma": -34.3113,
+              "luma_error": 6.034084722222222,
+              "red_minus_blue": -15.0,
+              "projection": 1.0949718156482402,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 6.871145833333333,
+              "expected_change": 23.64734375,
+              "luma": -20.641799999999996,
+              "luma_error": 1.8835346249999998,
+              "red_minus_blue": 0.0,
+              "projection": 0.8366437383203436,
+              "new_endpoints": 0.0
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 5.090298430636896,
+              "expected_change": 18.666389759486336,
+              "luma": -14.713799999999999,
+              "luma_error": 4.386114037907211,
+              "red_minus_blue": -8.0,
+              "projection": 0.8200742563794553,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 22467,
+              "available": true,
+              "mae": 7.685939377754039,
+              "expected_change": 19.263200842717467,
+              "luma": -15.495,
+              "luma_error": 3.3360470823875015,
+              "red_minus_blue": 3.0,
+              "projection": 0.8817293302864091,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 22000,
+              "available": true,
+              "mae": 7.6291515151515155,
+              "expected_change": 19.113939393939393,
+              "luma": -15.495,
+              "luma_error": 3.1556425727272726,
+              "red_minus_blue": 3.0,
+              "projection": 0.8912977920382843,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 252,
+              "available": true,
+              "mae": 5.538359788359788,
+              "expected_change": 10.911375661375661,
+              "luma": -2.9700000000000006,
+              "luma_error": 2.1875571428571425,
+              "red_minus_blue": -12.0,
+              "projection": 0.7008683187694683,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 288,
+              "available": true,
+              "mae": 6.008101851851852,
+              "expected_change": 25.011574074074073,
+              "luma": -24.2436,
+              "luma_error": 3.3518847222222217,
+              "red_minus_blue": -37.0,
+              "projection": 0.9258627051577814,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 6400,
+              "available": true,
+              "mae": 7.245833333333334,
+              "expected_change": 23.64734375,
+              "luma": -17.852,
+              "luma_error": 4.85057828125,
+              "red_minus_blue": 4.0,
+              "projection": 0.8722953634754219,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      }
+    },
+    "gold-statue": {
+      "13": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 5.661760023944607,
+              "expected_change": 0.0,
+              "luma": -3.7754,
+              "luma_error": 4.4649299706030385,
+              "red_minus_blue": 2.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 5.9564432023448415,
+              "expected_change": 0.0,
+              "luma": -0.9449999999999998,
+              "luma_error": 3.4075544119150676,
+              "red_minus_blue": 13.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 5.482235852331906,
+              "expected_change": 0.0,
+              "luma": -0.8727999999999998,
+              "luma_error": 2.6277617096786634,
+              "red_minus_blue": 13.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 1.1997282608695652,
+              "expected_change": 0.0,
+              "luma": 1.2178,
+              "luma_error": 0.9750972826086957,
+              "red_minus_blue": 1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 1.6314655172413792,
+              "expected_change": 0.0,
+              "luma": -0.4292,
+              "luma_error": 0.5058717672413793,
+              "red_minus_blue": 3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 4.825383141762452,
+              "expected_change": 0.0,
+              "luma": -0.6601999999999998,
+              "luma_error": 0.5758345977011493,
+              "red_minus_blue": 13.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 12.60597681033431,
+              "expected_change": 18.021449582875793,
+              "luma": -7.271599999999999,
+              "luma_error": 11.233149861308108,
+              "red_minus_blue": -4.0,
+              "projection": 0.3222211725000376,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 12.437590175295094,
+              "expected_change": 20.044386126353338,
+              "luma": -7.013199999999999,
+              "luma_error": 12.457364159367438,
+              "red_minus_blue": 10.0,
+              "projection": 0.383022446952721,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 11.816263549743471,
+              "expected_change": 19.08513675114763,
+              "luma": -6.941,
+              "luma_error": 11.837480546233076,
+              "red_minus_blue": 10.0,
+              "projection": 0.38509022019835276,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 25.2169384057971,
+              "expected_change": 31.60144927536232,
+              "luma": -6.6338,
+              "luma_error": 25.618688043478254,
+              "red_minus_blue": -6.0,
+              "projection": 0.20019435121784432,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 25.100933908045977,
+              "expected_change": 32.26975574712644,
+              "luma": -6.7782,
+              "luma_error": 25.61854525862069,
+              "red_minus_blue": -3.0,
+              "projection": 0.21674903245615423,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 10.749521072796934,
+              "expected_change": 17.636494252873565,
+              "luma": -6.941,
+              "luma_error": 10.909600632183908,
+              "red_minus_blue": 9.0,
+              "projection": 0.3971982074799769,
+              "new_endpoints": 0.0
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 15.383211417917277,
+              "expected_change": 18.021449582875793,
+              "luma": -2.2716,
+              "luma_error": 13.912922092045664,
+              "red_minus_blue": -5.0,
+              "projection": 0.16084077773900202,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 16.39037524283426,
+              "expected_change": 20.044386126353338,
+              "luma": -5.5656,
+              "luma_error": 15.536130963498175,
+              "red_minus_blue": -3.0,
+              "projection": 0.14568997386373014,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 15.061386927953297,
+              "expected_change": 19.08513675114763,
+              "luma": -6.0682,
+              "luma_error": 14.093103336805155,
+              "red_minus_blue": -3.0,
+              "projection": 0.16979332648274348,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 25.26268115942029,
+              "expected_change": 31.60144927536232,
+              "luma": -7.7794,
+              "luma_error": 24.65642010869565,
+              "red_minus_blue": -7.0,
+              "projection": 0.19848882930384473,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 26.468031609195403,
+              "expected_change": 32.26975574712644,
+              "luma": -6.349,
+              "luma_error": 25.898017456896554,
+              "red_minus_blue": -6.0,
+              "projection": 0.16996348897507255,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 12.90632183908046,
+              "expected_change": 17.636494252873565,
+              "luma": -6.2808,
+              "luma_error": 11.417977988505747,
+              "red_minus_blue": -4.0,
+              "projection": 0.2437657614080606,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      },
+      "full-pair": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 1.605606012079063,
+              "expected_change": 18.021449582875793,
+              "luma": -15.0772,
+              "luma_error": 1.2844224778092972,
+              "red_minus_blue": -5.0,
+              "projection": 1.0024799143786944,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 1.8562080365359055,
+              "expected_change": 20.044386126353338,
+              "luma": -19.239,
+              "luma_error": 1.241154582325074,
+              "red_minus_blue": 19.0,
+              "projection": 1.0103340583469573,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 1.8671192891769215,
+              "expected_change": 19.08513675114763,
+              "luma": -19.239,
+              "luma_error": 1.2854877136133933,
+              "red_minus_blue": 19.0,
+              "projection": 1.0065996826953985,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 1.991394927536232,
+              "expected_change": 31.60144927536232,
+              "luma": -33.2258,
+              "luma_error": 1.0053913043478262,
+              "red_minus_blue": 7.0,
+              "projection": 1.0522422371984632,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 2.09375,
+              "expected_change": 32.26975574712644,
+              "luma": -33.017199999999995,
+              "luma_error": 0.9006717672413793,
+              "red_minus_blue": 13.5,
+              "projection": 1.0409538231421187,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 1.9626436781609196,
+              "expected_change": 17.636494252873565,
+              "luma": -18.3112,
+              "luma_error": 1.0887631034482759,
+              "red_minus_blue": 20.0,
+              "projection": 1.0616539318064322,
+              "new_endpoints": 0.0
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 1.605606012079063,
+              "expected_change": 18.021449582875793,
+              "luma": -15.0772,
+              "luma_error": 1.2844224778092972,
+              "red_minus_blue": -5.0,
+              "projection": 1.0024799143786944,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 1.8562080365359055,
+              "expected_change": 20.044386126353338,
+              "luma": -19.239,
+              "luma_error": 1.241154582325074,
+              "red_minus_blue": 19.0,
+              "projection": 1.0103340583469573,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 1.8671192891769215,
+              "expected_change": 19.08513675114763,
+              "luma": -19.239,
+              "luma_error": 1.2854877136133933,
+              "red_minus_blue": 19.0,
+              "projection": 1.0065996826953985,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 1.991394927536232,
+              "expected_change": 31.60144927536232,
+              "luma": -33.2258,
+              "luma_error": 1.0053913043478262,
+              "red_minus_blue": 7.0,
+              "projection": 1.0522422371984632,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 2.09375,
+              "expected_change": 32.26975574712644,
+              "luma": -33.017199999999995,
+              "luma_error": 0.9006717672413793,
+              "red_minus_blue": 13.5,
+              "projection": 1.0409538231421187,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 1.9626436781609196,
+              "expected_change": 17.636494252873565,
+              "luma": -18.3112,
+              "luma_error": 1.0887631034482759,
+              "red_minus_blue": 20.0,
+              "projection": 1.0616539318064322,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": true,
+          "on": true,
+          "difference": true,
+          "joint": true
+        }
+      },
+      "photo-room": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 7.260875636743534,
+              "expected_change": 0.0,
+              "luma": 5.438400000000001,
+              "luma_error": 6.771791068814055,
+              "red_minus_blue": 5.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 2.7397498381104937,
+              "expected_change": 0.0,
+              "luma": 1.29,
+              "luma_error": 2.672651388841553,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 1.2176445627435095,
+              "expected_change": 0.0,
+              "luma": 1.2178,
+              "luma_error": 1.1488412529414034,
+              "red_minus_blue": -1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 7.449728260869565,
+              "expected_change": 0.0,
+              "luma": 7.013199999999999,
+              "luma_error": 7.196652989130434,
+              "red_minus_blue": -10.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 6.764727011494253,
+              "expected_change": 0.0,
+              "luma": 6.941,
+              "luma_error": 6.763496767241379,
+              "red_minus_blue": -8.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 1.1342911877394637,
+              "expected_change": 0.0,
+              "luma": 1.2178,
+              "luma_error": 0.9368244252873564,
+              "red_minus_blue": -1.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 7.6332104647083945,
+              "expected_change": 18.021449582875793,
+              "luma": -7.412,
+              "luma_error": 6.843438489716783,
+              "red_minus_blue": -2.0,
+              "projection": 0.6200685571902272,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 5.72882087636186,
+              "expected_change": 20.044386126353338,
+              "luma": -16.4424,
+              "luma_error": 4.197185706008657,
+              "red_minus_blue": 11.0,
+              "projection": 0.7838463886761682,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 4.8505702786457325,
+              "expected_change": 19.08513675114763,
+              "luma": -16.4424,
+              "luma_error": 3.097106013964433,
+              "red_minus_blue": 11.0,
+              "projection": 0.8363243901892039,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 13.564764492753623,
+              "expected_change": 31.60144927536232,
+              "luma": -18.5616,
+              "luma_error": 13.745952173913043,
+              "red_minus_blue": -8.0,
+              "projection": 0.5681970325448312,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 13.719109195402298,
+              "expected_change": 32.26975574712644,
+              "luma": -18.2716,
+              "luma_error": 14.205367672413793,
+              "red_minus_blue": -4.0,
+              "projection": 0.5634126702996816,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 4.184674329501916,
+              "expected_change": 17.636494252873565,
+              "luma": -16.5828,
+              "luma_error": 1.3663916091954023,
+              "red_minus_blue": 11.0,
+              "projection": 0.9030244892434746,
+              "new_endpoints": 0.0
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 4.8747073648731085,
+              "expected_change": 18.021449582875793,
+              "luma": -18.101,
+              "luma_error": 4.395583591748261,
+              "red_minus_blue": -5.0,
+              "projection": 0.8938655790568104,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 4.131885984345001,
+              "expected_change": 20.044386126353338,
+              "luma": -17.6602,
+              "luma_error": 2.4966918032786882,
+              "red_minus_blue": 12.0,
+              "projection": 0.8933312173476966,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 3.985714102020085,
+              "expected_change": 19.08513675114763,
+              "luma": -17.6602,
+              "luma_error": 2.2440352351193917,
+              "red_minus_blue": 12.0,
+              "projection": 0.8649368927265482,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 6.115036231884058,
+              "expected_change": 31.60144927536232,
+              "luma": -25.574799999999996,
+              "luma_error": 6.549299184782609,
+              "red_minus_blue": 2.0,
+              "projection": 0.8046864736951025,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 6.958692528735632,
+              "expected_change": 32.26975574712644,
+              "luma": -25.205399999999997,
+              "luma_error": 7.441870905172414,
+              "red_minus_blue": 4.0,
+              "projection": 0.7785233745718388,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 3.335057471264368,
+              "expected_change": 17.636494252873565,
+              "luma": -17.6602,
+              "luma_error": 0.9042287931034483,
+              "red_minus_blue": 12.0,
+              "projection": 0.9255155516668478,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      },
+      "curves-and-sat": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 6.923046970320888,
+              "expected_change": 0.0,
+              "luma": 5.4464,
+              "luma_error": 6.800156998364294,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 3.485861649796076,
+              "expected_change": 0.0,
+              "luma": 1.1496,
+              "luma_error": 2.714322320302648,
+              "red_minus_blue": -4.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 2.071596651622112,
+              "expected_change": 0.0,
+              "luma": 1.1496,
+              "luma_error": 1.1927757126875747,
+              "red_minus_blue": -4.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 7.690670289855072,
+              "expected_change": 0.0,
+              "luma": 7.4475999999999996,
+              "luma_error": 7.357783152173912,
+              "red_minus_blue": -14.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 7.11242816091954,
+              "expected_change": 0.0,
+              "luma": 6.8728,
+              "luma_error": 6.816328017241378,
+              "red_minus_blue": -12.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 2.0519157088122606,
+              "expected_change": 0.0,
+              "luma": 1.1496,
+              "luma_error": 1.1086679885057469,
+              "red_minus_blue": -4.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 7.734492244692533,
+              "expected_change": 18.021449582875793,
+              "luma": -8.9002,
+              "luma_error": 6.324735980966324,
+              "red_minus_blue": -2.0,
+              "projection": 0.6337351965842654,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 6.647080876589073,
+              "expected_change": 20.044386126353338,
+              "luma": -16.7232,
+              "luma_error": 4.197466459902525,
+              "red_minus_blue": 8.0,
+              "projection": 0.7631065516109095,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 5.891486324885237,
+              "expected_change": 19.08513675114763,
+              "luma": -16.7232,
+              "luma_error": 3.0989743471048876,
+              "red_minus_blue": 8.0,
+              "projection": 0.811082515872418,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 10.63586956521739,
+              "expected_change": 31.60144927536232,
+              "luma": -21.7834,
+              "luma_error": 10.356733152173913,
+              "red_minus_blue": -3.0,
+              "projection": 0.6616228326690001,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 10.960129310344827,
+              "expected_change": 32.26975574712644,
+              "luma": -21.787399999999998,
+              "luma_error": 10.910410775862069,
+              "red_minus_blue": 0.0,
+              "projection": 0.6515345718928134,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 5.392528735632184,
+              "expected_change": 17.636494252873565,
+              "luma": -16.7232,
+              "luma_error": 1.3525872413793103,
+              "red_minus_blue": 8.0,
+              "projection": 0.8693130423656295,
+              "new_endpoints": 0.0
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 699392,
+              "available": true,
+              "mae": 4.972938876433626,
+              "expected_change": 18.021449582875793,
+              "luma": -18.7324,
+              "luma_error": 4.808064294987647,
+              "red_minus_blue": -2.0,
+              "projection": 0.892444167842129,
+              "new_endpoints": 0.0
+            },
+            "neutral": {
+              "pixels": 29341,
+              "available": true,
+              "mae": 4.05784851686491,
+              "expected_change": 20.044386126353338,
+              "luma": -17.8728,
+              "luma_error": 2.6119622166933643,
+              "red_minus_blue": 12.0,
+              "projection": 0.9048757041182659,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 25923,
+              "available": true,
+              "mae": 3.9644717046638123,
+              "expected_change": 19.08513675114763,
+              "luma": -17.8728,
+              "luma_error": 2.3766975272923654,
+              "red_minus_blue": 12.0,
+              "projection": 0.8792542134290345,
+              "new_endpoints": 0.0
+            },
+            "cheek_left": {
+              "pixels": 736,
+              "available": true,
+              "mae": 3.692481884057971,
+              "expected_change": 31.60144927536232,
+              "luma": -29.230999999999998,
+              "luma_error": 3.0507298913043486,
+              "red_minus_blue": 11.0,
+              "projection": 0.9062912209035532,
+              "new_endpoints": 0.0
+            },
+            "cheek_right": {
+              "pixels": 928,
+              "available": true,
+              "mae": 4.238505747126437,
+              "expected_change": 32.26975574712644,
+              "luma": -28.6602,
+              "luma_error": 4.145973706896552,
+              "red_minus_blue": 13.0,
+              "projection": 0.8790950200013549,
+              "new_endpoints": 0.0
+            },
+            "light_material": {
+              "pixels": 3480,
+              "available": true,
+              "mae": 3.389655172413793,
+              "expected_change": 17.636494252873565,
+              "luma": -17.8728,
+              "luma_error": 1.0586725862068964,
+              "red_minus_blue": 12.0,
+              "projection": 0.9418814064137544,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      }
+    },
+    "repid-0804": {
+      "13": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 12.937889099121094,
+              "expected_change": 0.0,
+              "luma": -8.895199999999999,
+              "luma_error": 9.518464222208658,
+              "red_minus_blue": 24.0,
+              "projection": null,
+              "new_endpoints": 1.1867947048611111e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 10.222443559096945,
+              "expected_change": 0.0,
+              "luma": 1.9879999999999998,
+              "luma_error": 5.8120224878264715,
+              "red_minus_blue": 25.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 9.165554432086282,
+              "expected_change": 0.0,
+              "luma": 3.3948000000000005,
+              "luma_error": 4.7773025278058645,
+              "red_minus_blue": 24.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 12.969368075022059,
+              "expected_change": 0.0,
+              "luma": -9.040799999999999,
+              "luma_error": 9.559550558943485,
+              "red_minus_blue": 24.0,
+              "projection": null,
+              "new_endpoints": 1.2146230200560288e-05
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 15.200611538357204,
+              "expected_change": 14.68080563015408,
+              "luma": 0.11120000000000005,
+              "luma_error": 16.152200827026366,
+              "red_minus_blue": 42.0,
+              "projection": 0.5785813440828663,
+              "new_endpoints": 4.492865668402778e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 8.901136195956914,
+              "expected_change": 14.84041611332448,
+              "luma": 8.754199999999999,
+              "luma_error": 9.322383001328022,
+              "red_minus_blue": 42.0,
+              "projection": 0.8090688626449811,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 7.357656443096281,
+              "expected_change": 15.381125716211661,
+              "luma": 11.3054,
+              "luma_error": 7.7020792180653865,
+              "red_minus_blue": 42.0,
+              "projection": 0.8680829340215853,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 15.29942713172847,
+              "expected_change": 14.677167950262923,
+              "luma": -0.13299999999999956,
+              "luma_error": 16.25626382080493,
+              "red_minus_blue": 42.0,
+              "projection": 0.5743800124578231,
+              "new_endpoints": 4.5982157187835374e-05
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 7.314219156901042,
+              "expected_change": 14.68080563015408,
+              "luma": 7.9788,
+              "luma_error": 8.052952828979492,
+              "red_minus_blue": 17.0,
+              "projection": 0.5003536954612541,
+              "new_endpoints": 3.390842013888889e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 8.924966799468791,
+              "expected_change": 14.84041611332448,
+              "luma": 8.128400000000001,
+              "luma_error": 9.49269579459938,
+              "red_minus_blue": 16.0,
+              "projection": 0.4577609605255404,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 8.697753061453769,
+              "expected_change": 15.381125716211661,
+              "luma": 6.9106,
+              "luma_error": 9.966934897202561,
+              "red_minus_blue": 16.0,
+              "projection": 0.43690399671571634,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 7.303077941491609,
+              "expected_change": 14.677167950262923,
+              "luma": 7.974799999999999,
+              "luma_error": 8.0465288248262,
+              "red_minus_blue": 17.0,
+              "projection": 0.5002479085889524,
+              "new_endpoints": 3.470351485874368e-05
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      },
+      "full-pair": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.7692769368489584,
+              "expected_change": 14.68080563015408,
+              "luma": 16.1112,
+              "luma_error": 0.49164588775634765,
+              "red_minus_blue": 31.0,
+              "projection": 0.9765714178789104,
+              "new_endpoints": 3.2212999131944445e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 0.6609119079238601,
+              "expected_change": 14.84041611332448,
+              "luma": 17.392,
+              "luma_error": 0.5842414342629482,
+              "red_minus_blue": 33.0,
+              "projection": 0.9798463541637711,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 0.7618245140995393,
+              "expected_change": 15.381125716211661,
+              "luma": 19.247600000000002,
+              "luma_error": 0.45399650825749915,
+              "red_minus_blue": 34.0,
+              "projection": 0.9926270336759365,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 0.7732619829067837,
+              "expected_change": 14.677167950262923,
+              "luma": 16.1112,
+              "luma_error": 0.49150624845460916,
+              "red_minus_blue": 31.0,
+              "projection": 0.9763473951980978,
+              "new_endpoints": 3.2100751244337904e-05
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.7692769368489584,
+              "expected_change": 14.68080563015408,
+              "luma": 16.1112,
+              "luma_error": 0.49164588775634765,
+              "red_minus_blue": 31.0,
+              "projection": 0.9765714178789104,
+              "new_endpoints": 3.2212999131944445e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 0.6609119079238601,
+              "expected_change": 14.84041611332448,
+              "luma": 17.392,
+              "luma_error": 0.5842414342629482,
+              "red_minus_blue": 33.0,
+              "projection": 0.9798463541637711,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 0.7618245140995393,
+              "expected_change": 15.381125716211661,
+              "luma": 19.247600000000002,
+              "luma_error": 0.45399650825749915,
+              "red_minus_blue": 34.0,
+              "projection": 0.9926270336759365,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 0.7732619829067837,
+              "expected_change": 14.677167950262923,
+              "luma": 16.1112,
+              "luma_error": 0.49150624845460916,
+              "red_minus_blue": 31.0,
+              "projection": 0.9763473951980978,
+              "new_endpoints": 3.2100751244337904e-05
+            }
+          }
+        },
+        "passed": {
+          "off": true,
+          "on": true,
+          "difference": true,
+          "joint": true
+        }
+      },
+      "photo-room": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 16.784015231662327,
+              "expected_change": 0.0,
+              "luma": -12.7454,
+              "luma_error": 14.543215861002603,
+              "red_minus_blue": 23.0,
+              "projection": null,
+              "new_endpoints": 4.662407769097222e-05
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 12.265604249667994,
+              "expected_change": 0.0,
+              "luma": -0.6849999999999997,
+              "luma_error": 8.906094643647632,
+              "red_minus_blue": 6.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 13.20817885630828,
+              "expected_change": 0.0,
+              "luma": 9.9094,
+              "luma_error": 12.241572133468148,
+              "red_minus_blue": 14.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 16.852464947281025,
+              "expected_change": 0.0,
+              "luma": -12.960599999999998,
+              "luma_error": 14.637375999396157,
+              "red_minus_blue": 23.0,
+              "projection": null,
+              "new_endpoints": 4.771733293077256e-05
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 19.622530619303387,
+              "expected_change": 14.68080563015408,
+              "luma": 0.8973000000000007,
+              "luma_error": 17.580189419047038,
+              "red_minus_blue": 41.0,
+              "projection": 0.9603116260885586,
+              "new_endpoints": 0.0009528266059027778
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 13.538143721410654,
+              "expected_change": 14.84041611332448,
+              "luma": 16.2669,
+              "luma_error": 9.5169607791058,
+              "red_minus_blue": 32.0,
+              "projection": 1.2328582817863303,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 12.629457364341086,
+              "expected_change": 15.381125716211661,
+              "luma": 30.7438,
+              "luma_error": 12.274180775193798,
+              "red_minus_blue": 38.0,
+              "projection": 1.4210273308669628,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 19.70454121519563,
+              "expected_change": 14.677167950262923,
+              "luma": 0.5025999999999999,
+              "luma_error": 17.705296931601975,
+              "red_minus_blue": 41.0,
+              "projection": 0.954035786665401,
+              "new_endpoints": 0.0009708308281733544
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 5.497932434082031,
+              "expected_change": 14.68080563015408,
+              "luma": 14.9972,
+              "luma_error": 3.6458641342163083,
+              "red_minus_blue": 24.0,
+              "projection": 0.8967674446531224,
+              "new_endpoints": 0.0010138617621527778
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 5.182086468939058,
+              "expected_change": 14.84041611332448,
+              "luma": 17.842399999999998,
+              "luma_error": 3.6182811863656483,
+              "red_minus_blue": 31.0,
+              "projection": 1.0709401661883535,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 5.590607796876755,
+              "expected_change": 15.381125716211661,
+              "luma": 20.7582,
+              "luma_error": 3.022220519042804,
+              "red_minus_blue": 21.0,
+              "projection": 0.9770424544274164,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 5.505218974840819,
+              "expected_change": 14.677167950262923,
+              "luma": 14.8934,
+              "luma_error": 3.646026850109446,
+              "red_minus_blue": 24.0,
+              "projection": 0.8929409151426239,
+              "new_endpoints": 0.0010315619791761558
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      },
+      "curves-and-sat": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 16.325984530978733,
+              "expected_change": 0.0,
+              "luma": -13.963399999999998,
+              "luma_error": 14.994404708862305,
+              "red_minus_blue": 12.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 11.735133539914417,
+              "expected_change": 0.0,
+              "luma": -2.3361,
+              "luma_error": 9.239837937140328,
+              "red_minus_blue": 3.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 12.261970565105045,
+              "expected_change": 0.0,
+              "luma": 9.9186,
+              "luma_error": 12.060923174924167,
+              "red_minus_blue": 9.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 16.397929588303526,
+              "expected_change": 0.0,
+              "luma": -14.134,
+              "luma_error": 15.079876322399121,
+              "red_minus_blue": 12.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 18.72970920138889,
+              "expected_change": 14.68080563015408,
+              "luma": 0.8643000000000006,
+              "luma_error": 17.48961380208333,
+              "red_minus_blue": 33.0,
+              "projection": 0.809249390066601,
+              "new_endpoints": 0.00012291802300347222
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 12.9680537110816,
+              "expected_change": 14.84041611332448,
+              "luma": 16.4418,
+              "luma_error": 9.530203275785743,
+              "red_minus_blue": 26.0,
+              "projection": 1.101820110503135,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 11.639355128637233,
+              "expected_change": 15.381125716211661,
+              "luma": 30.615,
+              "luma_error": 12.208477290192112,
+              "red_minus_blue": 33.0,
+              "projection": 1.3012114317453791,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 18.82392998218842,
+              "expected_change": 14.677167950262923,
+              "luma": 0.49340000000000006,
+              "luma_error": 17.61177189327628,
+              "red_minus_blue": 33.0,
+              "projection": 0.8027335341379109,
+              "new_endpoints": 0.00012580024136294585
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 5.248052808973524,
+              "expected_change": 14.68080563015408,
+              "luma": 16.1586,
+              "luma_error": 3.060962677001953,
+              "red_minus_blue": 23.0,
+              "projection": 0.8823461125964589,
+              "new_endpoints": 0.00018734402126736112
+            },
+            "face": {
+              "pixels": 4518,
+              "available": true,
+              "mae": 4.521395897889922,
+              "expected_change": 14.84041611332448,
+              "luma": 18.7674,
+              "luma_error": 2.9215184152279767,
+              "red_minus_blue": 26.0,
+              "projection": 1.0616747151525394,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 29670,
+              "available": true,
+              "mae": 5.198775418492304,
+              "expected_change": 15.381125716211661,
+              "luma": 20.5508,
+              "luma_error": 3.1389743107516,
+              "red_minus_blue": 22.0,
+              "projection": 0.9444147950074351,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 384207,
+              "available": true,
+              "mae": 5.2654975052510755,
+              "expected_change": 14.677167950262923,
+              "luma": 16.0562,
+              "luma_error": 3.071082220782026,
+              "red_minus_blue": 23.0,
+              "projection": 0.8782572256458873,
+              "new_endpoints": 0.00019173691959455884
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      }
+    },
+    "repid-1831": {
+      "13": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 11.113449096679688,
+              "expected_change": 0.0,
+              "luma": 10.941,
+              "luma_error": 10.610744561767577,
+              "red_minus_blue": -15.0,
+              "projection": null,
+              "new_endpoints": 5.1710340711805555e-05
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 11.742895954181657,
+              "expected_change": 0.0,
+              "luma": 12.4436,
+              "luma_error": 12.041726059182025,
+              "red_minus_blue": -11.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 12.900768512818477,
+              "expected_change": 0.0,
+              "luma": 13.221799999999998,
+              "luma_error": 13.15180080227178,
+              "red_minus_blue": -7.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 11.11847369134798,
+              "expected_change": 0.0,
+              "luma": 10.8688,
+              "luma_error": 10.524765388527257,
+              "red_minus_blue": -16.0,
+              "projection": null,
+              "new_endpoints": 6.082579492333956e-05
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 9.362300448947483,
+              "expected_change": 12.873816596137154,
+              "luma": 16.847599999999996,
+              "luma_error": 4.857922004191081,
+              "red_minus_blue": 9.0,
+              "projection": 0.7157338872960881,
+              "new_endpoints": 0.00011867947048611111
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 8.543566585897153,
+              "expected_change": 17.235577746775338,
+              "luma": 17.9158,
+              "luma_error": 1.337328239958881,
+              "red_minus_blue": 11.0,
+              "projection": 0.7005525295506189,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 7.39737606820634,
+              "expected_change": 15.73858649244395,
+              "luma": 16.847599999999996,
+              "luma_error": 1.120913171952261,
+              "red_minus_blue": 11.0,
+              "projection": 0.730151599772188,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 9.479747004578886,
+              "expected_change": 12.540244739067312,
+              "luma": 16.7846,
+              "luma_error": 5.176459628224763,
+              "red_minus_blue": 9.0,
+              "projection": 0.7131376291338076,
+              "new_endpoints": 0.00013960018506995963
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 7.414399041069879,
+              "expected_change": 12.873816596137154,
+              "luma": 6.039,
+              "luma_error": 7.946708819580078,
+              "red_minus_blue": 22.0,
+              "projection": 0.5224917811243851,
+              "new_endpoints": 0.0008341471354166666
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 10.562865604425191,
+              "expected_change": 17.235577746775338,
+              "luma": 5.757,
+              "luma_error": 12.282366245686173,
+              "red_minus_blue": 22.0,
+              "projection": 0.4469926504710997,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 12.093657948911439,
+              "expected_change": 15.73858649244395,
+              "luma": 3.6940000000000004,
+              "luma_error": 13.627316710685704,
+              "red_minus_blue": 17.0,
+              "projection": 0.3265218882841616,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 7.290575790934763,
+              "expected_change": 12.540244739067312,
+              "luma": 5.9644,
+              "luma_error": 7.717504089886565,
+              "red_minus_blue": 22.0,
+              "projection": 0.5260461466762695,
+              "new_endpoints": 0.000981189872206002
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      },
+      "full-pair": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 0.0,
+              "expected_change": 0.0,
+              "luma": 0.0,
+              "luma_error": 0.0,
+              "red_minus_blue": 0.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.5750401814778646,
+              "expected_change": 12.873816596137154,
+              "luma": 14.536399999999999,
+              "luma_error": 0.4203665491739909,
+              "red_minus_blue": 30.0,
+              "projection": 1.0059197293590612,
+              "new_endpoints": 0.0009977552625868055
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 0.47038451183395746,
+              "expected_change": 17.235577746775338,
+              "luma": 18.6728,
+              "luma_error": 0.3700839929510243,
+              "red_minus_blue": 36.0,
+              "projection": 0.9977580517577461,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 0.40471698737679634,
+              "expected_change": 15.73858649244395,
+              "luma": 17.6768,
+              "luma_error": 0.3316787576702346,
+              "red_minus_blue": 32.0,
+              "projection": 1.0153222126679535,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 0.5860535426538394,
+              "expected_change": 12.540244739067312,
+              "luma": 14.1598,
+              "luma_error": 0.4252797701383238,
+              "red_minus_blue": 29.0,
+              "projection": 1.0069999152139482,
+              "new_endpoints": 0.0011606758244388073
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 0.5750401814778646,
+              "expected_change": 12.873816596137154,
+              "luma": 14.536399999999999,
+              "luma_error": 0.4203665491739909,
+              "red_minus_blue": 30.0,
+              "projection": 1.0059197293590612,
+              "new_endpoints": 0.0009977552625868055
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 0.47038451183395746,
+              "expected_change": 17.235577746775338,
+              "luma": 18.6728,
+              "luma_error": 0.3700839929510243,
+              "red_minus_blue": 36.0,
+              "projection": 0.9977580517577461,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 0.40471698737679634,
+              "expected_change": 15.73858649244395,
+              "luma": 17.6768,
+              "luma_error": 0.3316787576702346,
+              "red_minus_blue": 32.0,
+              "projection": 1.0153222126679535,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 0.5860535426538394,
+              "expected_change": 12.540244739067312,
+              "luma": 14.1598,
+              "luma_error": 0.4252797701383238,
+              "red_minus_blue": 29.0,
+              "projection": 1.0069999152139482,
+              "new_endpoints": 0.0011606758244388073
+            }
+          }
+        },
+        "passed": {
+          "off": true,
+          "on": true,
+          "difference": true,
+          "joint": true
+        }
+      },
+      "photo-room": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 13.583893669976128,
+              "expected_change": 0.0,
+              "luma": 10.036799999999998,
+              "luma_error": 9.99414485982259,
+              "red_minus_blue": -26.0,
+              "projection": null,
+              "new_endpoints": 0.0005247328016493055
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 9.772083119171745,
+              "expected_change": 0.0,
+              "luma": 3.245399999999999,
+              "luma_error": 4.359963675747118,
+              "red_minus_blue": -24.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 11.435920858404327,
+              "expected_change": 0.0,
+              "luma": -1.968,
+              "luma_error": 3.8509465377206746,
+              "red_minus_blue": -30.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 13.771087605098996,
+              "expected_change": 0.0,
+              "luma": 10.393799999999999,
+              "luma_error": 10.276491841765184,
+              "red_minus_blue": -26.0,
+              "projection": null,
+              "new_endpoints": 0.0005942979307263996
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 15.697334289550781,
+              "expected_change": 12.873816596137154,
+              "luma": 28.5194,
+              "luma_error": 13.635923794047036,
+              "red_minus_blue": 7.0,
+              "projection": 1.000441926288778,
+              "new_endpoints": 0.0003543429904513889
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 11.69302689869545,
+              "expected_change": 17.235577746775338,
+              "luma": 24.859199999999998,
+              "luma_error": 6.876133695572362,
+              "red_minus_blue": 9.0,
+              "projection": 0.8429581711595806,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 7.307398507986311,
+              "expected_change": 15.73858649244395,
+              "luma": 20.055,
+              "luma_error": 3.5147018924876385,
+              "red_minus_blue": 13.0,
+              "projection": 0.9094603156121894,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 15.816586296845834,
+              "expected_change": 12.540244739067312,
+              "luma": 28.473399999999998,
+              "luma_error": 13.9073465945532,
+              "red_minus_blue": 7.0,
+              "projection": 1.0120064581107244,
+              "new_endpoints": 0.0003998548158075272
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 5.08624267578125,
+              "expected_change": 12.873816596137154,
+              "luma": 18.961599999999997,
+              "luma_error": 4.594726871236165,
+              "red_minus_blue": 31.0,
+              "projection": 1.1583929200976377,
+              "new_endpoints": 0.0
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 3.319113003891622,
+              "expected_change": 17.235577746775338,
+              "luma": 21.5324,
+              "luma_error": 2.9883130112343053,
+              "red_minus_blue": 33.0,
+              "projection": 1.0732855172564328,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 6.063307981015549,
+              "expected_change": 15.73858649244395,
+              "luma": 21.020599999999998,
+              "luma_error": 4.541411394642254,
+              "red_minus_blue": 43.0,
+              "projection": 1.2905508412506894,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 5.233025614639672,
+              "expected_change": 12.540244739067312,
+              "luma": 18.7542,
+              "luma_error": 4.670781240128273,
+              "red_minus_blue": 30.0,
+              "projection": 1.1664624613467036,
+              "new_endpoints": 0.0
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      },
+      "curves-and-sat": {
+        "scores": {
+          "off": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 11.943090650770399,
+              "expected_change": 0.0,
+              "luma": 9.7456,
+              "luma_error": 9.88275828297933,
+              "red_minus_blue": -19.0,
+              "projection": null,
+              "new_endpoints": 0.0014216105143229167
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 7.74731380179651,
+              "expected_change": 0.0,
+              "luma": 2.9593999999999996,
+              "luma_error": 4.358996923415816,
+              "red_minus_blue": -19.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 8.248068788847627,
+              "expected_change": 0.0,
+              "luma": 0.3035999999999999,
+              "luma_error": 2.9551554461147407,
+              "red_minus_blue": -19.0,
+              "projection": null,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 12.137441367922271,
+              "expected_change": 0.0,
+              "luma": 10.4556,
+              "luma_error": 10.134965845618149,
+              "red_minus_blue": -19.0,
+              "projection": null,
+              "new_endpoints": 0.0016412993187510968
+            }
+          },
+          "on": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 16.612776014539932,
+              "expected_change": 12.873816596137154,
+              "luma": 30.292399999999997,
+              "luma_error": 14.745541493225097,
+              "red_minus_blue": 8.0,
+              "projection": 1.1071835413214972,
+              "new_endpoints": 0.0010893079969618055
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 12.241831265144283,
+              "expected_change": 17.235577746775338,
+              "luma": 27.3566,
+              "luma_error": 8.586420163007562,
+              "red_minus_blue": 9.0,
+              "projection": 0.9472995726310653,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 6.724659266172859,
+              "expected_change": 15.73858649244395,
+              "luma": 20.692800000000002,
+              "luma_error": 3.6368874952836743,
+              "red_minus_blue": 16.0,
+              "projection": 0.9845245891595943,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 16.733912075814867,
+              "expected_change": 12.540244739067312,
+              "luma": 30.292399999999997,
+              "luma_error": 14.966712181711578,
+              "red_minus_blue": 8.0,
+              "projection": 1.1180436750563059,
+              "new_endpoints": 0.0012514159447342811
+            }
+          },
+          "difference": {
+            "whole": {
+              "pixels": 393216,
+              "available": true,
+              "mae": 6.310973273383246,
+              "expected_change": 12.873816596137154,
+              "luma": 19.115199999999998,
+              "luma_error": 5.435290318806966,
+              "red_minus_blue": 25.0,
+              "projection": 1.0996922276248964,
+              "new_endpoints": 2.3735894097222223e-05
+            },
+            "face": {
+              "pixels": 27238,
+              "available": true,
+              "mae": 5.191313605991629,
+              "expected_change": 17.235577746775338,
+              "luma": 23.6138,
+              "luma_error": 5.082932557456494,
+              "red_minus_blue": 28.0,
+              "projection": 1.063988916435319,
+              "new_endpoints": 0.0
+            },
+            "pale": {
+              "pixels": 50357,
+              "available": true,
+              "mae": 3.450410734025723,
+              "expected_change": 15.73858649244395,
+              "luma": 20.2396,
+              "luma_error": 2.6351034334849177,
+              "red_minus_blue": 36.0,
+              "projection": 1.0932276390553788,
+              "new_endpoints": 0.0
+            },
+            "outside": {
+              "pixels": 334288,
+              "available": true,
+              "mae": 6.386262743502608,
+              "expected_change": 12.540244739067312,
+              "luma": 19.043,
+              "luma_error": 5.407902753314508,
+              "red_minus_blue": 24.0,
+              "projection": 1.0992962873087189,
+              "new_endpoints": 2.4928604476778506e-05
+            }
+          }
+        },
+        "passed": {
+          "off": false,
+          "on": false,
+          "difference": false,
+          "joint": false
+        }
+      }
+    }
+  },
+  "board_sha256": "bf6481124d5876359637a34720ff95de8287c7c2831c08e0fe183603be57ad0d"
+}
