@@ -40,19 +40,19 @@ OPERATIONS = Counter(toneequal=1, grain=1, filmicrgb=1, colorbalancergb=4, chann
 ZONES = ("whole", "skin", "light_material")
 
 
-def insert_style(database, source):
+def insert_style(database, source, *, name=NAME, operations=OPERATIONS):
     """Stage unchanged module payloads using the 5.6.2 style schema in a private CLI database."""
     style = ElementTree.parse(source).getroot()
-    if style.findtext("info/name") != NAME:
+    if style.findtext("info/name") != name:
         raise ValueError("Unexpected style name")
     plugins = style.findall("style/plugin")
-    if Counter(row.findtext("operation") for row in plugins) != OPERATIONS:
+    if Counter(row.findtext("operation") for row in plugins) != operations:
         raise ValueError("Style modules differ from the registered source")
     with closing(sqlite3.connect(database.as_uri() + "?mode=rw", uri=True)) as db, db:
-        if db.execute("SELECT 1 FROM styles WHERE name=?", (NAME,)).fetchone():
+        if db.execute("SELECT 1 FROM styles WHERE name=?", (name,)).fetchone():
             raise ValueError("The style is already loaded in this private database")
         style_id = db.execute("INSERT INTO styles (name, description, iop_list) VALUES (?, ?, ?)",
-                              (NAME, style.findtext("info/description"), style.findtext("info/iop_list"))).lastrowid
+                              (name, style.findtext("info/description"), style.findtext("info/iop_list", ""))).lastrowid
         db.executemany(
             "INSERT INTO style_items (styleid, num, module, operation, op_params, enabled, blendop_params, "
             "blendop_version, multi_priority, multi_name, multi_name_hand_edited) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
@@ -63,13 +63,13 @@ def insert_style(database, source):
         )
 
 
-def render(cli, raw, folder, label, styled=False):
+def render(cli, raw, folder, label, styled=False, *, name=NAME, required_operations=OPERATIONS):
     destination = folder / f"{label}.png"
     log = folder / f"{label}.log"
     args = [cli.as_posix(), raw.as_posix(), destination.as_posix(), "--width", "1024", "--height", "1024",
             "--icc-type", "srgb"]
     if styled:
-        args += ["--style", NAME]
+        args += ["--style", name]
     args += ["--core", "--configdir", (folder / "config").as_posix(),
              "--cachedir", (folder / "cache").as_posix(), "--tmpdir", (folder / "temp").as_posix(),
              "--disable-opencl", "-t", "2", "-d", "pipe", "--conf", "write_sidecar_files=never",
@@ -83,7 +83,7 @@ def render(cli, raw, folder, label, styled=False):
         size = list(image.size)
     processing = log.read_text(encoding="utf-8", errors="replace")
     operations = Counter(re.findall(r"process\s+CPU \[export\]\s+(\w+)(?:\.\d+)?\s+", processing))
-    if not operations or (styled and OPERATIONS - operations):
+    if not operations or (styled and required_operations - operations):
         raise ValueError(f"Could not confirm every authored module rendered: {log}")
     return {"sha256": digest(destination), "size": size, "operations": dict(operations)}
 
