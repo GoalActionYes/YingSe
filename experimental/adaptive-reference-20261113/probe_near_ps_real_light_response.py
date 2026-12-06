@@ -26,9 +26,9 @@ TAGS = {"same-lamp": "jpg_0007", "changed-lamp": "jpg_0008", "mask": "mask_raw"}
 PROTOCOL = Path(__file__).with_name("near-ps-real-light-response-protocol.md")
 
 
-def read_capture(root, entries, person):
+def read_capture(root, entries, person, tags=TAGS):
     subjects, hashes = {}, {}
-    for tag, code in TAGS.items():
+    for tag, code in tags.items():
         path = root / f"{person}-{code}.png"
         entry = entries[f"Datasets/{person}/photometric_sample_{code}.png"]
         raw = path.read_bytes()
