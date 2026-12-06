@@ -5,6 +5,8 @@ import numpy as np
 from PIL import Image
 from reference_color_app.jobs import JobManager
 from reference_color_app import media
+from reference_color_app.adjustments import is_neutral, normalize
+from aligned_spatial import PreparedAligned, aligned_cube_text
 from temporal_grid import TemporalGrid, normalize_video_cut_frames
 from spatial_render import finish_spatial, monochrome_basis
 
@@ -38,7 +40,12 @@ class SpatialJobs(JobManager):
         return TemporalGrid(relative_cut=True) if self.temporal_enabled else None
 
     def start_export(self,mapping_id,media_id,strength,kind,adjustments=None,*,video_cut_frames=(),strength_preview=False):
-        if kind=='cube':raise ValueError('局部调色无法完整导出为普通CUBE，请选择PNG或MP4')
+        if kind == 'cube':
+            record = self.store.get_mapping_record(mapping_id)
+            if not self.store.supports_fixed_cube(record):
+                raise ValueError('当前参考需要随画面位置调色或启用了纯黑白处理，请选择图片或视频。')
+            if strength == 0 and is_neutral(normalize(adjustments)):
+                raise ValueError('当前画面使用原色，可直接用原片；应用调色或微调后再导出 CUBE。')
         cuts = normalize_video_cut_frames(video_cut_frames)
         if (cuts or strength_preview) and (kind != 'mp4' or not self.temporal_enabled):
             raise ValueError('切镜标记和播放预览仅用于支持视频平滑的 MP4 任务')
@@ -61,7 +68,7 @@ class SpatialJobs(JobManager):
             if process is not None and process.poll() is None:process.terminate()
         return result
 
-    def _run(self,identifier,placeholder,source):
+    def _run(self,identifier,mapping,source):
         directory=self.store.root/'jobs'/identifier;decoder=encoder=None;log=None
         try:
             with self.lock:
@@ -74,8 +81,12 @@ class SpatialJobs(JobManager):
                 output=self.store.render(job['mapping_id'],rgb,job['strength'],job['adjustments'])
                 Image.fromarray(output).save(partial,format='PNG')
                 settings=dict(width=rgb.shape[1],height=rgb.shape[0],format='RGB8 PNG',color='prepared sRGB',lossless=True)
+            elif kind == 'cube':
+                partial.write_text(aligned_cube_text(mapping, job['strength'], job['adjustments']),
+                                   encoding='ascii', newline='\n')
+                settings = dict(size=64, color_space='sRGB SDR', mapping_scope='certified_same_frame_fixed',
+                                combined_final_strength=True, includes_manual_adjustments=True)
             else:
-                from aligned_spatial import PreparedAligned
                 selected=self.store.get_prepared(job['mapping_id'])
                 fixed=selected if isinstance(selected,PreparedAligned) else None
                 monochrome = self.store.monochrome_reference and selected.diagnostics['reference_monochrome']
@@ -157,4 +168,4 @@ class SpatialJobs(JobManager):
                             except OSError:pass
             if log is not None:log.close()
             with self.lock:self.processes.pop(identifier,None);self.encoders.pop(identifier,None)
-            for name in ['partial.png','partial.mp4']:(directory/name).unlink(missing_ok=True)
+            for name in ['partial.png','partial.mp4','partial.cube']:(directory/name).unlink(missing_ok=True)

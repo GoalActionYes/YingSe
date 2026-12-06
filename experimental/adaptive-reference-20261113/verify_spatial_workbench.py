@@ -51,7 +51,9 @@ def main():
     try:
         health=api('/api/health');assert health['variant']==('multiref-temporal-v1' if args.multiref else 'app8')
         report['variant']=health['variant'];report['checkpoint_sha256']=server.store.engine.checkpoint_sha
-        html=api('/').decode();assert 'option value="cube"' not in html and '课程研究' in html
+        html=api('/').decode();assert '课程研究' in html
+        assert ('data-fixed-cube hidden disabled' in html) == args.multiref
+        if not args.multiref:assert 'option value="cube"' not in html
         if args.multiref:
             for asset in ['/spatial-strength-preview.js','/spatial-manual-preview.js','/spatial-manual-worker.js']:
                 with urlopen(url+asset,timeout=30) as response:

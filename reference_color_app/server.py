@@ -135,6 +135,9 @@ class Handler(BaseHTTPRequestHandler):
         self.server.store._record('media', value)
         return value
 
+    def analysis_extra_fields(self, record):
+        return {}
+
     def export_extra_fields(self):
         return ()
 
@@ -224,7 +227,8 @@ class Handler(BaseHTTPRequestHandler):
             if store.get_media(reference)['kind'] != 'image': raise RequestError(400, '参考素材必须是图片')
             record = store.analyze(target, reference, self.number(data.get('time_seconds', 0)))
             metadata = record['diagnostics']['inputs']['target']['metadata']
-            return self.json(dict(mapping_id=record['id'], analysis_time=record['analysis_time'], metadata=public_metadata(metadata)))
+            return self.json(dict(mapping_id=record['id'], analysis_time=record['analysis_time'],
+                                  metadata=public_metadata(metadata), **self.analysis_extra_fields(record)))
         if path == '/api/curve-sample':
             data = self.body(('mapping_id','strength','x','y'),('adjustments',))
             mapping = store.get_mapping(self.identifier(data['mapping_id']))

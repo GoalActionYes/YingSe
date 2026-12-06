@@ -2,7 +2,7 @@
 const controls=window.manualControls;
 let manualVersion=0,manualTimer=null,pickVersion=0;
 const $ = id => document.getElementById(id);
-const state = {target:null, reference:null, mapping:null, generation:0, analyzing:false, uploading:0, job:null, exportStale:false, uploadVersion:{target:0,reference:0}, previewRunning:false, previewNext:null, saveTimer:null, saveVersion:0, saveNext:null, saveRunning:false};
+const state = {target:null, reference:null, mapping:null, fixedCube:false, generation:0, analyzing:false, uploading:0, job:null, exportStale:false, uploadVersion:{target:0,reference:0}, previewRunning:false, previewNext:null, saveTimer:null, saveVersion:0, saveNext:null, saveRunning:false};
 const status = (message, type='') => { $('status').textContent=message; $('status').className='status '+type; };
 async function api(path, body, options={}) {
   let response;
@@ -37,11 +37,17 @@ function setButtons() {
   $('video-demo').disabled=waiting;
   $('format').querySelector('[value="png"]').disabled=state.target?.kind==='video';
   $('format').querySelector('[value="mp4"]').disabled=state.target?.kind!=='video';
-  const note=$('format').value==='mp4'?'原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。':$('format').value==='cube'?'.cube 包含克隆强度与基础 / HSL / 曲线微调，供支持 3D LUT 的软件使用。':'PNG 保留原分辨率；预览显示会缩放。';
+  const cube = $('format').querySelector('[data-fixed-cube]');
+  if (cube) {
+    cube.hidden = !ready || !state.fixedCube;
+    cube.disabled = cube.hidden || (effectiveStrength() === 0 && controls.count() === 0);
+    if (cube.disabled && $('format').value === 'cube') $('format').value = state.target?.kind === 'video' ? 'mp4' : 'png';
+  }
+  const note=$('format').value==='mp4'?'原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。':$('format').value==='cube'?(cube?'同画面固定映射 · sRGB SDR · 包含当前强度与微调。':'.cube 包含克隆强度与基础 / HSL / 曲线微调，供支持 3D LUT 的软件使用。'):'PNG 保留原分辨率；预览显示会缩放。';
   $('export-note').textContent=note+(state.target?.kind!=='video'?' 导入视频后可导出 MP4。':'')+(state.target?.metadata?.precision_conversion?' 输入为10位 SDR，先转为8位调色，MP4输出为8位。':'');
 }
 function invalidate(message='素材已更改，等待分析。') {
-  ++state.generation; ++pickVersion; controls.clearSample();controls.resetHistory(); state.mapping=null; state.analyzing=false; state.previewNext=null;
+  ++state.generation; ++pickVersion; controls.clearSample();controls.resetHistory(); state.mapping=null; state.fixedCube=false; state.analyzing=false; state.previewNext=null;
   clearTimeout(state.saveTimer); state.saveTimer=null; state.saveNext=null; ++state.saveVersion;
   clearImage('after'); $('after-placeholder').hidden=false;
   if(!$('before').hidden){image('after',$('before').src);$('after-placeholder').hidden=true;}
@@ -110,7 +116,7 @@ async function analyze(){
   try {
     const result=await api('/api/analyze',{target_id:target.id,reference_id:reference.id,time_seconds:Number($('frame-time').value)});
     if(gen!==state.generation)return;
-    state.mapping=result.mapping_id;actualTime(result.metadata);$('diagnostics').href='/api/diagnostics/'+state.mapping;$('diagnostics').hidden=false;
+    state.mapping=result.mapping_id;state.fixedCube=result.fixed_cube_supported===true;actualTime(result.metadata);$('diagnostics').href='/api/diagnostics/'+state.mapping;$('diagnostics').hidden=false;
     status('映射已生成，正在渲染同帧预览…','busy');requestPreview();scheduleSave();
   }catch(error){if(gen===state.generation){state.mapping=null;status(error.message,'error');$('preview-state').textContent='分析失败';}}
   finally{if(gen===state.generation){state.analyzing=false;setButtons();}}
@@ -140,7 +146,7 @@ async function renderPreview() {
   }
   state.previewRunning=false;
 }
-function strengthChanged(){ controls.clearSample();syncStrength();invalidateExport();schedulePreview();scheduleSave(); }
+function strengthChanged(){ controls.clearSample();syncStrength();invalidateExport();setButtons();schedulePreview();scheduleSave(); }
 $('strength').addEventListener('input',strengthChanged);
 $('strength-number').addEventListener('input',()=>{const value=$('strength-number').value;if(value.trim()==='' || !Number.isFinite(Number(value)))return;$('strength').value=String(Math.max(0,Math.min(100,Math.round(Number(value)))));strengthChanged();});
 $('strength-number').addEventListener('change',syncStrength);
@@ -207,6 +213,7 @@ async function restore(){
     const project=await api('/api/projects/latest');if(gen!==state.generation || state.target || state.reference)return;
     showMedia('target',project.target);showMedia('reference',project.reference);$('frame-time').value=project.analysis_time;
     state.mapping=project.mapping_id;$('strength').value=Math.round(project.strength*100);$('format').value=project.output_settings.kind;
+    state.fixedCube=project.fixed_cube_supported===true;
     $('clone-enabled').checked=project.output_settings.clone_enabled!==false;
     if(manualVersion===restoreManualVersion)controls.restore(project.output_settings.adjustments);
     else scheduleSave();
@@ -215,7 +222,7 @@ async function restore(){
     await Promise.all([showFrame('target'),showFrame('reference')]);if(gen===state.generation)$('save-state').textContent='已恢复上次项目 · 映射缓存有效';
   }catch(error){if(gen===state.generation && !state.target){$('save-state').textContent='尚无可恢复的有效项目';if(!error.message.includes('不存在'))status('上次项目无法恢复，请重新导入与分析。','error');}}
 }
-window.addEventListener('manual-change',()=>{++manualVersion;invalidateExport();scheduleSave();schedulePreview();});
+window.addEventListener('manual-change',()=>{++manualVersion;invalidateExport();setButtons();scheduleSave();schedulePreview();});
 setButtons();restore();
 
 window.addEventListener('curve-pick',async event=>{

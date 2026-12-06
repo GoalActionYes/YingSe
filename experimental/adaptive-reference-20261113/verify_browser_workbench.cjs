@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const [url, fixtures, out, executablePath, modulePath, mode, paddedReference] = process.argv.slice(2);
+const requireCube = mode==='aligned-cube';
 const cuts = mode==='cuts' || mode==='live';
 const playback = mode==='playback' || cuts;
 const {chromium} = require(modulePath);
@@ -58,6 +59,32 @@ async function main() {
     await settled(); await decoded();
     report.photo_import={width:await page.locator('#after').evaluate(im=>im.naturalWidth),height:await page.locator('#after').evaluate(im=>im.naturalHeight)};
     await page.screenshot({path:path.join(out,'photo.png'),fullPage:true});
+
+    if(requireCube){
+      const cube = page.locator('#format option[value=cube]');
+      assert(await cube.evaluate(o => !o.hidden && !o.disabled));
+      await page.locator('#strength-number').fill('50');
+      await page.locator('#strength-number').blur();
+      await page.locator('#adjust-brightness-number').fill('10');
+      await page.locator('#adjust-brightness-number').blur();
+      await settled();
+      report.cube_photo = await exportFile('cube','browser-photo.cube');
+      await page.waitForFunction(() => document.getElementById('save-state').textContent.includes('已保存'));
+      await page.reload({waitUntil:'networkidle'});
+      await settled();
+      assert.equal(await page.inputValue('#format'),'cube');
+      assert.equal(await page.inputValue('#strength'),'50');
+      assert.equal(await page.inputValue('#adjust-brightness-number'),'10');
+      await page.click('#manual-reset');
+      await page.locator('#strength-number').fill('0');
+      await page.locator('#strength-number').blur();
+      assert(await cube.evaluate(o => o.disabled));
+      assert.equal(await page.inputValue('#format'),'png');
+      await page.locator('#strength-number').fill('100');
+      await page.locator('#strength-number').blur();
+      await settled();
+      report.cube_restore_and_zero_bypass=true;
+    }
 
     // Deliberately hold preview HTTP responses: a successful local paint must precede them.
     await page.route('**/api/preview',async route=>{await new Promise(resolve=>setTimeout(resolve,1200));await route.continue();});
@@ -165,9 +192,17 @@ async function main() {
     await page.locator('#frame-time').fill('1');
     await page.click('#frame-load');
     await settled(); await decoded();
-    if(mode==='aligned'){
+    if(requireCube){
+      assert(await page.locator('#format option[value=cube]').evaluate(o => o.hidden && o.disabled));
+      report.cube_hidden_for_different_content=true;
+    }
+    if(mode==='aligned' || requireCube){
       await page.setInputFiles('#reference-file',path.join(fixtures,'video-reference.png'));
       await settled(); await decoded();
+    }
+    if(requireCube){
+      assert(await page.locator('#format option[value=cube]').evaluate(o => !o.hidden && !o.disabled));
+      report.cube_from_video_frame = await exportFile('cube','browser-video.cube');
     }
     report.video_import_and_frame_select=true;
     await page.screenshot({path:path.join(out,'video.png'),fullPage:true});

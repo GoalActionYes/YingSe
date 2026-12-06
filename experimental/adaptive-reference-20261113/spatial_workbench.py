@@ -251,13 +251,16 @@ def live_strength_assets(html, js):
 def assets(enhanced=False):
     html=(WEB/'index.html').read_text(encoding='utf-8')
     html=html.replace('<title>映色 · 参考图调色</title>','<title>映色 · 局部参考调色研究版</title>')
-    html=html.replace('<option value="cube">.cube · 颜色映射</option>','')
-    if '<option value="cube">' in html:raise ValueError('界面导出选项发生变化，需重新适配')
+    cube_option = '<option value="cube">.cube · 颜色映射</option>'
+    if html.count(cube_option) != 1:
+        raise ValueError('界面导出选项发生变化，需重新适配')
+    html = html.replace(cube_option, '<option value="cube" data-fixed-cube hidden disabled>.cube · 同画面调色</option>'
+                        if enhanced else '')
     html=html.replace('映色 · 1.3 可撤销调色','映色 · 局部参考调色（课程研究）')
     html=html.replace('本地独立实现 · 算法一致性仍在验证','本地课程研究 · 空间自适应调色')
     html=html.replace('图片保留原分辨率；.cube 包含当前强度。','图片保留原尺寸；视频导出为30fps。局部效果请导出图片或视频。')
     html=html.replace('分析帧','预览帧')
-    js=(WEB/'app.js').read_text(encoding='utf-8').replace('图片、视频和 CUBE 导出','图片和视频导出').replace('导出使用相同映射与当前强度','图片导出包含当前局部效果；视频逐帧自适应处理')
+    js=(WEB/'app.js').read_text(encoding='utf-8').replace('图片、视频和 CUBE 导出','当前已选的导出格式').replace('导出使用相同映射与当前强度','图片导出包含当前局部效果；视频逐帧自适应处理')
     js=js.replace('原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。','局部调色视频 · 统一30fps（可补帧／丢帧）；原尺寸，奇数边补齐偶数；H.264 / AAC 有损编码，保留首条可用音轨。')
     restore_line="$('diagnostics').href='/api/diagnostics/'+state.mapping;$('diagnostics').hidden=false;setButtons();requestPreview();"
     if js.count(restore_line)!=1:raise ValueError('工程恢复脚本发生变化，需重新适配')
@@ -303,6 +306,9 @@ def assets(enhanced=False):
 
 
 class SpatialHandler(Handler):
+    def analysis_extra_fields(self, record):
+        return {'fixed_cube_supported': self.server.store.supports_fixed_cube(record)}
+
     def export_extra_fields(self):
         return ('video_cut_frames',) if self.server.variant=='multiref-temporal-v1' else ()
 
@@ -351,7 +357,8 @@ class SpatialHandler(Handler):
             except (ValueError,OSError,KeyError,EOFError,zipfile.BadZipFile,zlib.error):needs_analysis=True
             return self.json(dict(id=project['id'],mapping_id=None if needs_analysis else record['id'],needs_analysis=needs_analysis,
                 strength=project['strength'],output_settings=project['output_settings'],analysis_time=record['analysis_time'],
-                target=public_media(target),reference=public_media(reference)))
+                target=public_media(target),reference=public_media(reference),
+                fixed_cube_supported=not needs_analysis and store.supports_fixed_cube(record)))
         if method=='POST' and self.path=='/api/reference-black-padding' and self.server.variant=='multiref-temporal-v1':
             data=self.body(('reference_id',))
             store=self.server.store

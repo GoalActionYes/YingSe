@@ -86,6 +86,7 @@ def main():
     parser.add_argument('--playwright-module', required=True, type=Path)
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--require-aligned', action='store_true')
+    mode.add_argument('--require-fixed-cube', action='store_true')
     mode.add_argument('--require-video-playback', action='store_true')
     mode.add_argument('--require-video-cuts', action='store_true')
     mode.add_argument('--require-live-strength', action='store_true')
@@ -118,7 +119,7 @@ def main():
             node, str(Path(__file__).with_suffix('.cjs')),
             f'http://127.0.0.1:{server.server_port}', str(fixtures), str(out),
             str(args.browser_executable.resolve()), str(args.playwright_module.resolve()),
-            'aligned' if args.require_aligned else 'live' if args.require_live_strength else 'cuts' if args.require_video_cuts else
+            'aligned-cube' if args.require_fixed_cube else 'aligned' if args.require_aligned else 'live' if args.require_live_strength else 'cuts' if args.require_video_cuts else
             'playback' if args.require_video_playback else 'ordinary',
         ]
         if args.reference_padding is not None:
@@ -136,11 +137,50 @@ def main():
             raise RuntimeError(f'Browser verification failed; inspect {out}/browser.stderr.log')
         report['browser'] = json.loads((out / 'browser-results.json').read_text(encoding='utf-8'))
         png_settings = report['browser']['png_export']['settings']
-        if args.require_aligned:
+        if args.require_aligned or args.require_fixed_cube:
             for kind in ('png_export','mp4_export'):
                 mapping=server.store.get_mapping_record(report['browser'][kind]['settings']['mapping_id'])
                 assert mapping['diagnostics']['certified_aligned']['accepted'], kind
             report['certified_aligned_photo_and_video']=True
+        if args.require_fixed_cube:
+            report['cube_readback'] = {}
+            for key, name in (('cube_photo', 'photo'), ('cube_from_video_frame', 'video')):
+                params = report['browser'][key]['settings']
+                record = server.store.get_mapping_record(params['mapping_id'])
+                media = server.store.get_media(params['media_id'])
+                original, _ = server.store.decode(media, record['analysis_time'])
+                direct = server.store.render(params['mapping_id'], original, params['strength'], params['adjustments'])
+                Image.fromarray(original).save(out / f'cube-input-{name}.png')
+                filename = f'browser-{name}.cube'
+                height, width = original.shape[:2]
+                planar = np.ascontiguousarray(original.transpose(2, 0, 1)[[1, 2, 0]] / np.float32(255), dtype='<f4')
+                for interpolation in ('trilinear', 'tetrahedral'):
+                    filtergraph = f'lut3d=file={filename}:interp={interpolation}'
+                    launcher = [str(ffmpeg_path()), '-v', 'error', '-filter_threads', '1']
+                    readback = [
+                        ('rgb24', ['-i', f'cube-input-{name}.png'], None),
+                        ('gbrpf32le', ['-f', 'rawvideo', '-pixel_format', 'gbrpf32le',
+                                       '-video_size', f'{width}x{height}', '-i', 'pipe:0'], planar.tobytes()),
+                    ]
+                    for pixel_format, source_args, payload in readback:
+                        decoded = subprocess.check_output(
+                            [*launcher, *source_args, '-vf', filtergraph,
+                             '-f', 'rawvideo', '-pix_fmt', pixel_format, 'pipe:1'],
+                            cwd=out, input=payload, timeout=30,
+                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                        if pixel_format == 'gbrpf32le':
+                            rgb = np.frombuffer(decoded, dtype='<f4').reshape(3, height, width)[[2, 0, 1]]
+                            applied = np.rint(np.clip(rgb.transpose(1, 2, 0), 0, 1) * 255).astype(np.uint8)
+                        else:
+                            applied = np.frombuffer(decoded, dtype=np.uint8).reshape(original.shape)
+                        error = np.abs(applied.astype(np.int16) - direct)
+                        mae, p99, maximum = float(error.mean()), float(np.quantile(error, .99)), int(error.max())
+                        scores = dict(mae=mae, p99=p99, max=maximum, passes_gate=mae <= .5 and p99 <= 2 and maximum <= 4)
+                        report['cube_readback'][f'{name}_{interpolation}_{pixel_format}'] = scores
+                        # Keep the original 8-bit gate result separately from the float path.
+                        if pixel_format == 'gbrpf32le':
+                            assert scores['passes_gate'], scores
+                report['cube_readback'][name + '_cube_sha256'] = digest(out / filename)
         source, _ = server.store.decode(server.store.get_media(png_settings['media_id']))
         expected = server.store.render(png_settings['mapping_id'], source,
                                        png_settings['strength'], png_settings['adjustments'])

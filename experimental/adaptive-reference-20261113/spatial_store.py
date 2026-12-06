@@ -216,7 +216,16 @@ class SpatialStore(Store):
                     while len(self.preview_cache)>2:self.preview_cache.popitem(last=False)
         return finish_spatial(rgb,graded,strength,settings)
 
+    def supports_fixed_cube(self, record):
+        diagnostics = record['diagnostics']
+        return (
+            diagnostics.get('certified_aligned', {}).get('accepted') is True
+            and not self._reference_is_monochrome(diagnostics)
+        )
+
     def save_project(self,mapping_id,strength,output_settings=None):
-        if output_settings and output_settings.get('kind')=='cube':raise ValueError('局部调色无法完整保存为普通CUBE，请导出图片或视频')
+        if output_settings and output_settings.get('kind') == 'cube':
+            if not self.supports_fixed_cube(self.get_mapping_record(mapping_id)):
+                raise ValueError('当前参考需要随画面位置调色或启用了纯黑白处理，请选择图片或视频。')
         self.get_prepared(mapping_id)
         return super().save_project(mapping_id,strength,output_settings)
