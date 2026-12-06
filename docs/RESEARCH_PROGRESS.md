@@ -6,6 +6,8 @@
 
 ## 先看当前状态
 
+新增混光真人、D65 实拍和作者局部调色的论文图版测试。参考加上作者局部调色时，目标两颊的蓝通道均增 12，左右浅背景也增 7 RGB8。修正图版归一化的边缘填充后仍有背景串色。同源图版配准未过，保留区域读数与实际出片供开发。 [出片、来源与复算](research/2026-12-07-cic33-mixed-light-portrait.md)
+
 独立课程候选修复不规则透明 PNG 参考误染。两个真实人物案例中，仅改隐藏黑色／品红就产生的 42.30／42.33 RGB8 成片差均降为 0。两份有声短片 90 帧及有效 CUBE 一致，七份旧课程导出保持原哈希。已验证独立启动。 [本机候选](<C:/Users/HP/.codex/worktrees/course-irregular-alpha/创新联合大作业/00-从这里开始/15-打开映色课程版.cmd>) · [修复版本、复验与回退](https://github.com/GoalActionYes/YingSe/blob/c50a7a88d266cc84f4afcad01506c173f6de5f56/docs/COURSE_IRREGULAR_ALPHA.md)
 
 固定同一 RAW 的 Lightroom、darktable 两套原生出片。扣掉各自基底后，HSL 有信号区 0／4 一致，分离色调 1／5。普通映色跨显影器未新增调色的成片误差为 4.85／8.93 RGB8。同原片工作台也回退，12 个组合成片像素与课程版相同。保留各自原生标签及两条回退原因。 [实图、来源和复算](research/2026-12-07-lightroom-native-render.md)
