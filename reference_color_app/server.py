@@ -178,7 +178,7 @@ class Handler(BaseHTTPRequestHandler):
                     job = manager.get_job(identifier)
                     source = store.get_media(job['media_id'])
                     name = Path(source['name']).stem + '-映色.' + ('json' if parts[3] == 'report' else job['kind'])
-                    return self.send_file(file, {'png':'image/png','mp4':'video/mp4','cube':'application/octet-stream'}.get(file.suffix[1:], 'application/json'), filename=name)
+                    return self.send_file(file, {'png':'image/png','mp4':'video/mp4','mov':'video/quicktime','cube':'application/octet-stream'}.get(file.suffix[1:], 'application/json'), filename=name)
             if len(parts) == 3 and parts[:2] == ['api', 'projects']:
                 project_id = json.loads((store.root / 'latest-project.json').read_text(encoding='utf-8'))['project_id'] if parts[2] == 'latest' else self.identifier(parts[2])
                 project = json.loads(store._record('projects', self.identifier(project_id)).read_text(encoding='utf-8'))
@@ -280,7 +280,7 @@ class Handler(BaseHTTPRequestHandler):
             settings = data['output_settings']
             if (not isinstance(settings, dict) or 'kind' not in settings
                     or set(settings) - {'kind', 'clone_enabled', 'adjustments', *self.project_extra_fields()}
-                    or settings['kind'] not in ('png', 'mp4', 'cube')
+                    or settings['kind'] not in manager.export_kinds
                     or ('clone_enabled' in settings and not isinstance(settings['clone_enabled'], bool))):
                 raise RequestError(400, '输出设置无效')
             if 'adjustments' in settings: settings['adjustments'] = normalize(settings['adjustments'])

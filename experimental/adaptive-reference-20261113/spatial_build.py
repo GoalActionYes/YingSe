@@ -9,7 +9,7 @@ def build_tag(enhanced=False, *, monochrome_reference=False):
     files.extend([base/'aligned_spatial.py',base/'frame_transfer.py'])
     files += [root/'reference_color_app'/name for name in ['aligned_reference.py','lut.py','adjustments.py','jobs.py','server.py','web/index.html','web/app.js','web/styles.css','web/adjustments.js','web/history.js']]
     if enhanced:
-        files.extend([base/'spatial_video_playback.py',base/'reference_black_padding.py',base/'reference_black_padding.js',base/'spatial_live_strength.js'])
+        files.extend([base/'spatial_video_playback.py',base/'editing_movie.py',base/'reference_black_padding.py',base/'reference_black_padding.js',base/'spatial_live_strength.js'])
         files.extend([base/'temporal_grid.py',base/'spatial_strength_preview.js',base/'spatial_manual_worker.js',base/'spatial_manual_preview.js']);digest.update(b'multiref-temporal-v1')
     if monochrome_reference:
         digest.update(b'monochrome-reference-v1')

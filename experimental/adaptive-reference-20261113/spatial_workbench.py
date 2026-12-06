@@ -129,7 +129,7 @@ def video_cut_assets(html, js):
     js += '''
 function videoCutSettings(kind) {
   const frames=state.videoCutFrames ?? [];
-  return kind==='mp4' && frames.length ? {video_cut_frames:[...frames]} : {};
+  return ['mp4','mov'].includes(kind) && frames.length ? {video_cut_frames:[...frames]} : {};
 }
 function setVideoCuts(frames) {
   state.videoCutFrames=frames;
@@ -273,6 +273,10 @@ def assets(enhanced=False):
     }
     """+restore_line)
     if enhanced:
+        mp4_option = '<option value="mp4">'
+        if html.count(mp4_option) != 1:
+            raise ValueError('视频导出选项发生变化，需重新适配')
+        html = html.replace(mp4_option, '<option value="mov" hidden disabled>MOV · ProRes 422 HQ</option>' + mp4_option)
         html=html.replace('局部参考调色研究版','自适应参考调色研究版').replace('局部参考调色（课程研究）','自适应参考调色（课程研究）')
         html=html.replace('图片保留原尺寸；视频导出为30fps。局部效果请导出图片或视频。','图片保留原尺寸；视频以30fps导出并平滑色彩过渡，静帧预览可能略有差异。')
         if html.count('<script src="/app.js" defer></script>')!=1:raise ValueError('预览脚本入口发生变化')
@@ -318,8 +322,8 @@ class SpatialHandler(Handler):
     def normalize_project_extras(self, settings):
         if 'video_cut_frames' in settings:
             cuts = normalize_video_cut_frames(settings['video_cut_frames'])
-            if settings['kind'] != 'mp4':
-                raise ValueError('切镜标记仅用于 MP4 项目')
+            if settings['kind'] not in ('mp4', 'mov'):
+                raise ValueError('切镜标记仅用于视频导出。')
             settings['video_cut_frames'] = cuts
 
     def handle_route(self,method):

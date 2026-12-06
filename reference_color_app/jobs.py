@@ -8,12 +8,14 @@ from .adjustments import normalize, compose
 from .pipeline import layer_sha256
 
 class JobManager:
+    export_kinds = ('png', 'mp4', 'cube')
+
     def __init__(self,store):
         self.store=store; self.lock=threading.RLock(); self.jobs={}; self.processes={}
         for report in (store.root/'jobs').glob('*/report.json'):
             try:
                 job=json.loads(report.read_text(encoding='utf-8'))
-                if job['kind'] not in ('png','mp4','cube'): continue
+                if job['kind'] not in self.export_kinds: continue
                 if report.parent.name!=job['id'] or len(job['id'])!=32 or any(c not in '0123456789abcdef' for c in job['id']): continue
                 if job['status'] in ('queued','running'): job.update(status='error',error='Export interrupted by application shutdown')
                 if job['status']=='done' and not (report.parent/('result.'+job['kind'])).is_file(): job.update(status='error',error='Completed output missing')
@@ -29,11 +31,11 @@ class JobManager:
         return self._start_export(mapping_id,media_id,strength,kind,adjustments)
 
     def _start_export(self,mapping_id,media_id,strength,kind,adjustments,extra_job_fields=None):
-        if kind not in ('png','mp4','cube'): raise ValueError('Unknown export kind')
+        if kind not in self.export_kinds: raise ValueError('Unknown export kind')
         strength=float(_strength(strength)); record=self.store.get_mapping_record(mapping_id)
         if record['target_id']!=media_id: raise ValueError('Mapping belongs to a different source ID')
         mapping=self.store.get_mapping(mapping_id); source=self.store.get_media(media_id)
-        if kind=='png' and source['kind']!='image' or kind=='mp4' and source['kind']!='video': raise ValueError('Export kind does not match media')
+        if kind=='png' and source['kind']!='image' or kind in ('mp4', 'mov') and source['kind']!='video': raise ValueError('Export kind does not match media')
         adjustments=normalize(adjustments)
         identifier=uuid.uuid4().hex
         with self.lock:

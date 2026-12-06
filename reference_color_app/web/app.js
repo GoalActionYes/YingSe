@@ -37,14 +37,20 @@ function setButtons() {
   $('video-demo').disabled=waiting;
   $('format').querySelector('[value="png"]').disabled=state.target?.kind==='video';
   $('format').querySelector('[value="mp4"]').disabled=state.target?.kind!=='video';
+  const editing = $('format').querySelector('[value="mov"]');
+  if (editing) {
+    editing.hidden = state.target?.kind !== 'video';
+    editing.disabled = editing.hidden;
+    if (editing.disabled && $('format').value === 'mov') $('format').value = 'png';
+  }
   const cube = $('format').querySelector('[data-fixed-cube]');
   if (cube) {
     cube.hidden = !ready || !state.fixedCube;
     cube.disabled = cube.hidden || (effectiveStrength() === 0 && controls.count() === 0);
     if (cube.disabled && $('format').value === 'cube') $('format').value = state.target?.kind === 'video' ? 'mp4' : 'png';
   }
-  const note=$('format').value==='mp4'?'原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。':$('format').value==='cube'?(cube?'同画面固定映射 · sRGB SDR · 包含当前强度与微调。':'.cube 包含克隆强度与基础 / HSL / 曲线微调，供支持 3D LUT 的软件使用。'):'PNG 保留原分辨率；预览显示会缩放。';
-  $('export-note').textContent=note+(state.target?.kind!=='video'?' 导入视频后可导出 MP4。':'')+(state.target?.metadata?.precision_conversion?' 输入为10位 SDR，先转为8位调色，MP4输出为8位。':'');
+  const note=$('format').value==='mov'?'剪辑用 ProRes 422 HQ · 保持已确认的源帧率 · 保留首条音轨。':$('format').value==='mp4'?'原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。':$('format').value==='cube'?(cube?'同画面固定映射 · sRGB SDR · 包含当前强度与微调。':'.cube 包含克隆强度与基础 / HSL / 曲线微调，供支持 3D LUT 的软件使用。'):'PNG 保留原分辨率；预览显示会缩放。';
+  $('export-note').textContent=note+(state.target?.kind!=='video'?' 导入视频后可导出 MP4。':'')+(state.target?.metadata?.precision_conversion?' 输入为10位 SDR，调色在8位工作空间完成。':'');
 }
 function invalidate(message='素材已更改，等待分析。') {
   ++state.generation; ++pickVersion; controls.clearSample();controls.resetHistory(); state.mapping=null; state.fixedCube=false; state.analyzing=false; state.previewNext=null;

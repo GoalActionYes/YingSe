@@ -1,0 +1,78 @@
+{
+  "previous_candidate": "02490f7",
+  "fixtures": {
+    "target.png": "0a9dac8e75ddc7cc53bc7bba7a6b2764686b70e2281e77661d756583f9c582e7",
+    "reference.png": "1a49e23f5995365a8f0ff08da903cdca2f0c5cf783a4f7f8ef36c4c433f29b49",
+    "input-audio.mp4": "2517228729b5b2296799034aa1a016f17fd823ccbb88e9a7a182ceaf4c5b1514"
+  },
+  "model_sha256": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+  "mov_validation": {
+    "frames": 75,
+    "fps": "25",
+    "sha256": "bcaa65fd69e19af0db9528a18f395f9cab2454bbc2ba414105f5164742459225",
+    "peak_frame_mean_rgb8": 0.9350868055555556,
+    "peak_dark_mean_rgb8": 0.7662770527386499,
+    "comparable_transitions": 74,
+    "peak_adjacent_residual_rgb8": 0.46940923252550715,
+    "native_audio_samples": 133120,
+    "peak_audio_pcm16_error": 1
+  },
+  "artifact_hashes": {
+    "browser-photo.cube": {
+      "sha256": "dc963cc534b44ccfcadfa5ace62810be9a986798206b4b14651f54dd4ce48de7",
+      "matches_previous_candidate": true
+    },
+    "browser-video.cube": {
+      "sha256": "f560f7e621e61d91a138b1b3261eaa7ccee884227ba9dbd3b1dda51e8a0c93c3",
+      "matches_previous_candidate": true
+    },
+    "browser-export.png": {
+      "sha256": "1bb91eb8147012ef31796c38cdead1bfc229a35e7c98c1ae84cea43328f29c93",
+      "matches_previous_candidate": true
+    },
+    "browser-export.mp4": {
+      "sha256": "27ea12c155f497c00f2e661edac99036b4d21042974658a3be0849442b83be5b",
+      "matches_previous_candidate": true
+    },
+    "browser-editing.mov": {
+      "sha256": "bcaa65fd69e19af0db9528a18f395f9cab2454bbc2ba414105f5164742459225",
+      "matches_previous_candidate": false
+    }
+  },
+  "export_ready_ms_after_analysis": [
+    3910,
+    3414
+  ],
+  "bytes": 13382921,
+  "cuts": {
+    "video_cut_frames": [
+      36
+    ],
+    "video_cut_frames_native": [
+      30
+    ],
+    "video_cut_frames_applied": [
+      30
+    ]
+  },
+  "cfr_negatives_checked": [
+    "nonuniform_pts",
+    "nonzero_video_start",
+    "non_square_sar",
+    "actual_vfr_refused"
+  ],
+  "other_positive": {
+    "fps": "24000/1001",
+    "frames": 12,
+    "audio": false
+  },
+  "launcher_check_start_reuse_and_stop": true,
+  "test_counts": {
+    "reference_color": 92,
+    "spatial_and_export": 23
+  },
+  "verifiers": {
+    "verify_browser_workbench.py": "91a5435819dc4f3c85a672f2306eea11f2f84c4b4f3d3e38e36dcf1a61671186",
+    "verify_browser_workbench.cjs": "bbcd7fe1e4b0636ad85dfaacdfb49887852233a3c472477e84bce80411dd2b84"
+  }
+}

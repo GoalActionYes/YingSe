@@ -78,6 +78,59 @@ def run_owned_browser(command, timeout=240):
             process.communicate(timeout=10)
 
 
+def verify_editing_mov(server, fixtures, out, receipt):
+    from editing_movie import parse_timing, timing_command
+    from spatial_jobs import grade_video_frame
+
+    ffmpeg = str(ffmpeg_path())
+    source, result = fixtures / 'input-audio.mp4', out / 'browser-editing.mov'
+    read = lambda args: subprocess.check_output(
+        [ffmpeg, '-nostdin', '-v', 'error', '-xerror', '-filter_threads', '1', *map(str,args)],
+        timeout=45, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    source_timing, result_timing = (parse_timing(subprocess.check_output(
+        timing_command(ffmpeg, path), text=True, timeout=20)) for path in (source, result))
+    assert source_timing == result_timing and result_timing.frames == 75
+    data = receipt['settings']
+    record = server.store.get_mapping_record(data['mapping_id'])
+    assert not record['diagnostics']['certified_aligned']['accepted']
+    ref, ref_original, _ = server.store.decode_reference(server.store.get_media(record['reference_id']))
+    state = server.manager.temporal_state()
+    decoded = read(['-i', source, '-map', '0:v:0', '-fps_mode', 'passthrough',
+                    '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'])
+    frames = np.frombuffer(decoded, dtype=np.uint8).reshape(75,360,640,3)
+    expected = []
+    for index, frame in enumerate(frames):
+        if index == 30:
+            state.reset()
+        expected.append(grade_video_frame(server.store.engine, frame, ref, data['strength'],
+                                          data['adjustments'], state, original_reference=ref_original))
+    expected = np.stack(expected)
+    transfer = ('zscale=matrixin=709:primariesin=709:transferin=709:rangein=limited:'
+                'matrix=gbr:primaries=709:transfer=iec61966-2-1:range=full,format=gbrp,format=rgb24')
+    round_trip = read(['-i', result, '-map', '0:v:0', '-vf', transfer, '-fps_mode', 'passthrough',
+                       '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'])
+    output = np.frombuffer(round_trip, dtype=np.uint8).reshape(expected.shape)
+    residual = output.astype(np.int16)-expected
+    errors = np.abs(residual)
+    dark = expected.max(axis=-1)<=64
+    per_frame_dark = [float(error[mask].mean()) for error,mask in zip(errors,dark,strict=True) if mask.any()]
+    stable = (np.abs(frames[1:].astype(np.int16) - frames[:-1]) <= 2).all(axis=-1)
+    transitions = np.abs(residual[1:] - residual[:-1])
+    adjacent = [float(error[mask].mean()) for error,mask in zip(transitions,stable,strict=True) if mask.sum() >= 1000]
+    peak_whole = float(errors.mean(axis=(1,2,3)).max())
+    peak_dark, peak_adjacent = max(per_frame_dark), max(adjacent)
+    assert peak_whole <= 3 and peak_dark <= 3 and peak_adjacent <= 1.5
+    audio = [np.frombuffer(read(['-i', path, '-map', '0:a:0', '-acodec', 'pcm_s16le',
+                         '-f', 's16le', 'pipe:1']), dtype='<i2').astype(np.int32) for path in (source,result)]
+    assert audio[0].shape == audio[1].shape
+    peak_audio = int(np.abs(audio[0]-audio[1]).max())
+    assert peak_audio <= 1
+    return dict(frames=result_timing.frames, fps=str(result_timing.rate), sha256=digest(result),
+                peak_frame_mean_rgb8=peak_whole, peak_dark_mean_rgb8=peak_dark,
+                comparable_transitions=len(adjacent), peak_adjacent_residual_rgb8=peak_adjacent,
+                native_audio_samples=len(audio[0]), peak_audio_pcm16_error=peak_audio)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--run', required=True)
@@ -90,6 +143,7 @@ def main():
     mode.add_argument('--require-video-playback', action='store_true')
     mode.add_argument('--require-video-cuts', action='store_true')
     mode.add_argument('--require-live-strength', action='store_true')
+    parser.add_argument('--require-editing-mov', action='store_true')
     parser.add_argument('--reference-padding', type=Path, help='Padded copy of the chosen reference fixture')
     parser.add_argument('--monochrome-reference', action='store_true',
                         help='Run the same browser workflow with the black-and-white candidate enabled')
@@ -119,7 +173,7 @@ def main():
             node, str(Path(__file__).with_suffix('.cjs')),
             f'http://127.0.0.1:{server.server_port}', str(fixtures), str(out),
             str(args.browser_executable.resolve()), str(args.playwright_module.resolve()),
-            'aligned-cube' if args.require_fixed_cube else 'aligned' if args.require_aligned else 'live' if args.require_live_strength else 'cuts' if args.require_video_cuts else
+            'aligned-cube-mov' if args.require_editing_mov else 'aligned-cube' if args.require_fixed_cube else 'aligned' if args.require_aligned else 'live' if args.require_live_strength else 'cuts' if args.require_video_cuts else
             'playback' if args.require_video_playback else 'ordinary',
         ]
         if args.reference_padding is not None:
@@ -137,12 +191,12 @@ def main():
             raise RuntimeError(f'Browser verification failed; inspect {out}/browser.stderr.log')
         report['browser'] = json.loads((out / 'browser-results.json').read_text(encoding='utf-8'))
         png_settings = report['browser']['png_export']['settings']
-        if args.require_aligned or args.require_fixed_cube:
+        if args.require_aligned or args.require_fixed_cube or args.require_editing_mov:
             for kind in ('png_export','mp4_export'):
                 mapping=server.store.get_mapping_record(report['browser'][kind]['settings']['mapping_id'])
                 assert mapping['diagnostics']['certified_aligned']['accepted'], kind
             report['certified_aligned_photo_and_video']=True
-        if args.require_fixed_cube:
+        if args.require_fixed_cube or args.require_editing_mov:
             report['cube_readback'] = {}
             for key, name in (('cube_photo', 'photo'), ('cube_from_video_frame', 'video')):
                 params = report['browser'][key]['settings']
@@ -201,6 +255,8 @@ def main():
         report['browser_mp4_verified'] = dict(dimensions=[640, 360], frames=90, has_audio=True,
                                              duration_seconds=metadata['duration_seconds'],
                                              sha256=digest(video_path))
+        if args.require_editing_mov:
+            report['editing_mov_verified'] = verify_editing_mov(server, fixtures, out, report['browser']['editing_mov'])
         if args.require_live_strength:
             packed = probe_media(out / 'browser-live-source.mp4')
             assert packed['has_audio'] and (packed['width'], packed['height']) == (960, 270)

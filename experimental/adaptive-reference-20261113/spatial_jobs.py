@@ -7,6 +7,7 @@ from reference_color_app.jobs import JobManager
 from reference_color_app import media
 from reference_color_app.adjustments import is_neutral, normalize
 from aligned_spatial import PreparedAligned, aligned_cube_text
+from editing_movie import encoding_options, parse_timing, timing_command, to_native_cuts
 from temporal_grid import TemporalGrid, normalize_video_cut_frames
 from spatial_render import finish_spatial, monochrome_basis
 
@@ -34,7 +35,12 @@ def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fi
 
 
 class SpatialJobs(JobManager):
-    def __init__(self,store,temporal=False):super().__init__(store);self.encoders={};self.temporal_enabled=temporal
+    def __init__(self, store, temporal=False):
+        self.temporal_enabled = temporal
+        self.encoders = {}
+        if temporal:
+            self.export_kinds = (*super().export_kinds, 'mov')
+        super().__init__(store)
 
     def temporal_state(self):
         return TemporalGrid(relative_cut=True) if self.temporal_enabled else None
@@ -47,8 +53,10 @@ class SpatialJobs(JobManager):
             if strength == 0 and is_neutral(normalize(adjustments)):
                 raise ValueError('当前画面使用原色，可直接用原片；应用调色或微调后再导出 CUBE。')
         cuts = normalize_video_cut_frames(video_cut_frames)
-        if (cuts or strength_preview) and (kind != 'mp4' or not self.temporal_enabled):
-            raise ValueError('切镜标记和播放预览仅用于支持视频平滑的 MP4 任务')
+        if cuts and (kind not in ('mp4', 'mov') or not self.temporal_enabled):
+            raise ValueError('切镜标记仅用于支持视频平滑的导出。')
+        if strength_preview and (kind != 'mp4' or not self.temporal_enabled):
+            raise ValueError('播放预览仅用于支持视频平滑的 MP4 任务。')
         self.store.get_prepared(mapping_id)
         options = {'video_cut_frames': cuts} if cuts else {}
         if strength_preview:
@@ -67,6 +75,30 @@ class SpatialJobs(JobManager):
             process=self.encoders.get(job_id)
             if process is not None and process.poll() is None:process.terminate()
         return result
+
+    def _editing_timing(self, identifier, source, log, flags):
+        with self.lock:
+            if self.jobs[identifier]['status'] == 'cancelled':
+                return None
+            process = subprocess.Popen(timing_command(media.ffmpeg_path(), source),
+                                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log,
+                                       creationflags=flags)
+            self.processes[identifier] = process
+        try:
+            raw, _ = process.communicate(timeout=60)
+        except subprocess.TimeoutExpired as exc:
+            process.kill()
+            process.communicate()
+            raise ValueError('源时间戳读取超时，请使用 MP4 导出。') from exc
+        finally:
+            with self.lock:
+                self.processes.pop(identifier, None)
+        with self.lock:
+            if self.jobs[identifier]['status'] == 'cancelled':
+                return None
+        if process.returncode:
+            raise ValueError('无法读取视频时间戳，请使用 MP4 导出。')
+        return parse_timing(raw.decode('ascii'))
 
     def _run(self,identifier,mapping,source):
         directory=self.store.root/'jobs'/identifier;decoder=encoder=None;log=None
@@ -101,8 +133,30 @@ class SpatialJobs(JobManager):
                 ref,original_ref,_=self.store.decode_reference(reference)
                 duration=source['metadata'].get('duration_seconds',0)
                 log=(directory/'ffmpeg.log').open('wb');flags=getattr(subprocess,'CREATE_NO_WINDOW',0)
-                decoder_args=[str(media.ffmpeg_path()),'-v','error','-nostdin','-i',source['path'],'-an','-vf',f'fps=30,scale={width}:{height}','-pix_fmt','rgb24','-f','rawvideo','pipe:1']
-                encoder_args=[str(media.ffmpeg_path()),'-v','error','-nostdin','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{encoded_width}x{height}','-r','30','-i','pipe:0','-i',source['path'],'-map','0:v:0','-map','1:a:0?','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2,scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-crf','18','-c:a','aac','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-movflags','+faststart',str(partial)]
+                timing = None
+                if kind == 'mov':
+                    if width % 2 or height % 2:
+                        raise ValueError('剪辑用 MOV 目前要求偶数画面尺寸，请使用 MP4 导出。')
+                    timing = self._editing_timing(identifier, source['path'], log, flags)
+                    if timing is None:
+                        return
+                rate = timing.rate if timing else 30
+                decoder = None
+                decoder_args = [str(media.ffmpeg_path()), '-v', 'error', '-nostdin', '-i', source['path'], '-an']
+                if timing:
+                    decoder_args += ['-map', '0:v:0', '-fps_mode', 'passthrough', '-vf', f'scale={width}:{height}']
+                else:
+                    decoder_args += ['-vf', f'fps=30,scale={width}:{height}']
+                decoder_args += ['-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1']
+                codec_options = encoding_options() if timing else [
+                    '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2,scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
+                    '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac',
+                ]
+                encoder_args = [str(media.ffmpeg_path()), '-v', 'error', '-nostdin', '-y', '-f', 'rawvideo',
+                                '-pix_fmt', 'rgb24', '-s', f'{encoded_width}x{height}', '-r', str(rate),
+                                '-i', 'pipe:0', '-i', source['path'], '-map', '0:v:0', '-map', '1:a:0?',
+                                *codec_options, '-colorspace', 'bt709', '-color_primaries', 'bt709',
+                                '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', str(partial)]
                 with self.lock:
                     if job['status']=='cancelled':return
                     decoder=subprocess.Popen(decoder_args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=log,creationflags=flags)
@@ -110,7 +164,8 @@ class SpatialJobs(JobManager):
                     encoder=subprocess.Popen(encoder_args,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=log,creationflags=flags)
                     self.encoders[identifier]=encoder
                 count=0;frame_size=width*height*3;temporal=self.temporal_state() if fixed is None else None
-                cuts = set(job.get('video_cut_frames', ()))
+                requested_cuts = job.get('video_cut_frames', ())
+                cuts = set(to_native_cuts(requested_cuts, rate) if timing else requested_cuts)
                 applied_cuts = []
                 while True:
                     with self.lock:
@@ -134,19 +189,35 @@ class SpatialJobs(JobManager):
                         output = np.concatenate((rgb, output), axis=1)
                     encoder.stdin.write(output.tobytes());count+=1
                     with self.lock:
-                        job['progress']=min(.99,count/max(1,duration*30))
+                        job['progress']=min(.99,count/max(1,timing.frames if timing else duration*30))
                         if count%15==0:self._persist(job)
                 encoder.stdin.close();encoder.stdin=None
                 if decoder.wait(timeout=30) or encoder.wait(timeout=120):raise ValueError('视频编解码失败，请查看导出记录')
                 if count==0:raise ValueError('视频未解码出任何帧')
                 if cuts and max(cuts) >= count:
                     raise ValueError(f'切镜标记超出实际视频范围，最后一帧为 {count - 1}。请删除超出范围的标记后重试。')
-                settings=dict(width=encoded_width,height=height,frames=count,fps=30,frame_rate_policy='Resampled to constant 30fps',
-                    algorithm='Certified same-frame fixed affine LUT' if fixed is not None else 'Recompute spatial grid per frame from constant reference',audio='First optional source audio track, AAC',
+                metadata = media.probe_media(partial)
+                if timing:
+                    output_timing = self._editing_timing(identifier, partial, log, flags)
+                    if output_timing is None:
+                        return
+                    if count != timing.frames or output_timing != timing or (
+                        metadata['width'], metadata['height'], metadata['pixel_format'], metadata['has_audio']
+                    ) != (width, height, 'yuv422p10le', source['metadata']['has_audio']):
+                        raise ValueError('导出成片的帧序、尺寸、位深或音轨与预期不符。')
+                settings=dict(width=encoded_width,height=height,frames=count,fps=float(rate) if timing else rate,
+                    frame_rate_policy='Preserved constant source frame rate' if timing else 'Resampled to constant 30fps',
+                    algorithm='Certified same-frame fixed affine LUT' if fixed is not None else 'Recompute spatial grid per frame from constant reference',
+                    audio='First optional source audio track, PCM 24-bit' if timing else 'First optional source audio track, AAC',
                     temporal=temporal.settings() if temporal is not None else None,
-                    encoding='Lossy H264 CRF18/YUV420p, SDR BT709 limited',output_metadata=media.probe_media(partial))
-                if cuts:
-                    settings.update(video_cut_frames=sorted(cuts),video_cut_frames_applied=applied_cuts)
+                    encoding='ProRes 422 HQ, 10-bit SDR BT.709 limited' if timing else 'Lossy H264 CRF18/YUV420p, SDR BT709 limited',
+                    output_metadata=metadata)
+                if timing:
+                    settings.update(fps_rational=str(rate), working_precision_bits=8)
+                if requested_cuts:
+                    settings.update(video_cut_frames=sorted(requested_cuts),video_cut_frames_applied=applied_cuts)
+                    if timing:
+                        settings['video_cut_frames_native'] = sorted(cuts)
                 if strength_preview:
                     settings['preview_panel_width'] = width
             with self.lock:
@@ -168,4 +239,4 @@ class SpatialJobs(JobManager):
                             except OSError:pass
             if log is not None:log.close()
             with self.lock:self.processes.pop(identifier,None);self.encoders.pop(identifier,None)
-            for name in ['partial.png','partial.mp4','partial.cube']:(directory/name).unlink(missing_ok=True)
+            for name in ['partial.png','partial.mp4','partial.cube','partial.mov']:(directory/name).unlink(missing_ok=True)

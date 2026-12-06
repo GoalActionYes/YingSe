@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const [url, fixtures, out, executablePath, modulePath, mode, paddedReference] = process.argv.slice(2);
-const requireCube = mode==='aligned-cube';
+const requireMOV = mode==='aligned-cube-mov';
+const requireCube = mode==='aligned-cube' || requireMOV;
 const cuts = mode==='cuts' || mode==='live';
 const playback = mode==='playback' || cuts;
 const {chromium} = require(modulePath);
@@ -28,15 +29,17 @@ async function main() {
   async function exportFile(kind, name = "browser-export."+kind) {
     await page.selectOption('#format',kind);
     const settings=await page.evaluate(()=>({mapping_id:state.mapping,media_id:state.target.id,strength:effectiveStrength(),adjustments:controls.snapshot()}));
+    const started = Date.now();
     await page.click('#export');
     await page.locator('#result-links').waitFor({state:'visible',timeout:60000});
+    const throughReadyMs = Date.now() - started;
     const href = await page.locator('#result-link').getAttribute('href');
     const response = await context.request.get(url+href);
     assert.equal(response.status(),200);
     const bytes = await response.body();
     assert(bytes.length>100);
     fs.writeFileSync(path.join(out,name),bytes);
-    return {bytes:bytes.length,download_link_visible:true,settings};
+    return {bytes:bytes.length,download_link_visible:true,settings,through_ready_ms:throughReadyMs};
   }
   try {
     context = await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1});
@@ -335,6 +338,37 @@ async function main() {
         if(mode==='live')assert.equal(await page.locator('#live-video-source').getAttribute('src'),null);
         report.video_cut_roundtrip.cleared_on_target_replacement=true;
       }
+    }
+    if(requireMOV){
+      const previousPlayback = await page.locator('#export-video-playback').getAttribute('src');
+      if(previousPlayback)replacedVideoSources.add(previousPlayback);
+      await page.setInputFiles('#reference-file',path.join(fixtures,'reference.png'));
+      await settled();
+      assert(await page.locator('#format option[value=cube]').evaluate(o => o.hidden && o.disabled));
+      await page.click('#tab-basic');
+      await page.click('#manual-reset');
+      await page.locator('#strength-number').fill('80');
+      await page.locator('#strength-number').blur();
+      await page.locator('#video-cut-tools summary').click();
+      await page.locator('#cut-time').fill('1.2');
+      await page.click('#cut-add');
+      await settled();
+      report.editing_mov = await exportFile('mov','browser-editing.mov');
+      const receipt = await context.request.get(url+await page.locator('#report-link').getAttribute('href'));
+      const job = await receipt.json();
+      assert.equal(job.kind,'mov');
+      assert.equal(job.settings.fps_rational,'25');
+      assert.equal(job.settings.frames,75);
+      assert.deepEqual(job.settings.video_cut_frames,[36]);
+      assert.deepEqual(job.settings.video_cut_frames_applied,[30]);
+      await page.locator('#export-video-review').waitFor({state:'hidden'});
+      await page.waitForFunction(() => document.getElementById('save-state').textContent.includes('已保存'));
+      await page.reload({waitUntil:'networkidle'});
+      await settled();
+      assert.equal(await page.inputValue('#format'),'mov');
+      assert.match(await page.locator('#cut-list').textContent(),/帧 36/);
+      report.editing_mov.restore_and_cut_mapping=true;
+      report.editing_mov.output=job.settings;
     }
     assert.deepEqual(report.page_errors,[]);
     assert.deepEqual(report.failed_requests,[]);
