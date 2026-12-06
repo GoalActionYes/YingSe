@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>映色 · 屏幕补光采集</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.6 system-ui, sans-serif; color: #eee; background: #171919; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+  main { width: min(34rem, calc(100% - 2.5rem)); padding: 2rem 0; }
+  h1 { font-size: 1.6rem; margin: 0 0 .8rem; }
+  p { color: #c6cbc9; margin: 0 0 .9rem; }
+  button { font: inherit; padding: .5rem 1rem; border: 1px solid #ccdcd8; border-radius: .3rem;
+           background: #d5e6e0; color: #16201e; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  pre { overflow: auto; color: #d5d5d5; font-size: .82rem; }
+  #status { margin: 1rem 0 0; }
+  #light { position: fixed; inset: 0; cursor: none; width: 100%; height: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<main id="setup">
+  <h1>屏幕补光采集</h1>
+  <p>固定手机和屏幕。将脸颊与浅色物放在同一画面中，锁定曝光和白平衡。</p>
+  <p>先用手机连续录制，再点击开始。屏幕全屏稳定 3 秒，接着依次显示中性光、暖光及中性光复拍，各 4 秒。</p>
+  <button id="start" type="button">开始 15 秒补光</button>
+  <p id="status" role="status"></p>
+  <details id="details" hidden>
+    <summary>运行记录</summary>
+    <pre id="receipt"></pre>
+  </details>
+</main>
+<div id="light" hidden></div>
+<script>
+"use strict";
+
+const setup = document.getElementById("setup");
+const light = document.getElementById("light");
+const start = document.getElementById("start");
+const status = document.getElementById("status");
+const receipt = document.getElementById("receipt");
+const details = document.getElementById("details");
+
+const neutral = [224, 224, 224];
+const warm = [244, 221, 185];
+const schedule = [
+    { name: "settling", elapsedMs: 0, rgb: neutral },
+    { name: "A", elapsedMs: 3000, rgb: neutral },
+    { name: "B", elapsedMs: 7000, rgb: warm },
+    { name: "A2", elapsedMs: 11000, rgb: neutral },
+];
+const duration = 15000;
+let active = null;
+
+function finish(outcome, message) {
+    const capture = active;
+    active = null;
+    clearTimeout(capture.timer);
+    if (document.fullscreenElement === light) document.exitFullscreen().catch(() => {});
+    light.hidden = true;
+    delete light.dataset.phase;
+    setup.hidden = false;
+    start.disabled = false;
+    status.textContent = message;
+    receipt.textContent = JSON.stringify({
+        timeOrigin: capture.startedAt,
+        outcome,
+        elapsedMs: Math.round(performance.now() - capture.clock),
+        phases: capture.phases,
+    }, null, 2);
+    details.hidden = false;
+    start.focus();
+}
+
+function runPhase(capture, index) {
+    if (active !== capture) return;
+    const phase = schedule[index];
+    const elapsedMs = Math.round(performance.now() - capture.clock);
+    if (elapsedMs - (phase?.elapsedMs ?? duration) > 400) {
+        finish("interrupted", "计时延迟。请回到采集页重新录制。");
+    } else if (phase) {
+        light.style.backgroundColor = "rgb(" + phase.rgb.join(", ") + ")";
+        light.dataset.phase = phase.name;
+        capture.phases.push({ name: phase.name, elapsedMs, rgb: phase.rgb });
+        const next = schedule[index + 1]?.elapsedMs ?? duration;
+        capture.timer = setTimeout(() => runPhase(capture, index + 1), Math.max(0, capture.clock + next - performance.now()));
+    } else {
+        finish("complete", "补光完成。可在录制中按两次换色位置选择帧。");
+    }
+}
+
+start.addEventListener("click", async () => {
+    start.disabled = true;
+    receipt.textContent = "";
+    details.hidden = true;
+    status.textContent = "";
+    light.style.backgroundColor = "rgb(" + neutral.join(", ") + ")";
+    light.hidden = false;
+    try {
+        await light.requestFullscreen({ navigationUI: "hide" });
+    } catch {
+        light.hidden = true;
+        status.textContent = "未能进入全屏。请在支持全屏的桌面浏览器打开本页。";
+        start.disabled = false;
+        return;
+    }
+    setup.hidden = true;
+    active = { clock: performance.now(), startedAt: new Date().toISOString(), phases: [], timer: null };
+    runPhase(active, 0);
+});
+
+document.addEventListener("fullscreenchange", () => {
+    if (active && document.fullscreenElement !== light) finish("interrupted", "已退出全屏。请重新录制。");
+});
+document.addEventListener("visibilitychange", () => {
+    if (active && document.hidden) finish("interrupted", "采集页失去可见状态。请重新录制。");
+});
+</script>
+</html>
