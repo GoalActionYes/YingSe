@@ -16,6 +16,14 @@
 
 课程可展示同画面颜色还原。下一版的跨场景测试要同时回答两个问题。参考里的暖调能否传过来？肤色和浅色背景能否少受参考现场灯色影响？总强度滑杆无法在本例中兼顾两点。
 
+## 当前课程版复跑
+
+在课程候选 `fc8e9a195b1cd2b074721b7b290720b8cf6b6483` 中，保持原素材、分析位置、调色设置和测区，走实际应用接口重出 3 份色表 MP4 和 22 份真人 MP4。45 份 PNG 均与上一课程候选的对应文件逐字节一致，真人组的 22 份 MP4 也全部一致。表中胜负和肤色测量保持相同。这次验证确认了 PNG 色彩声明修复对这两组既有对照无影响。
+
+[当前版色表对照](../../outputs/adaptive-reference-20261113/jianying-course-cicp-20261207/chart/paired-comparison.png) · [当前版色表回执](../../outputs/adaptive-reference-20261113/jianying-course-cicp-20261207/chart/evidence.json) · [当前版真人青光成片](../../outputs/adaptive-reference-20261113/jianying-course-cicp-20261207/portrait/cyan-100.mp4) · [当前版真人暖调成片](../../outputs/adaptive-reference-20261113/jianying-course-cicp-20261207/portrait/warm-100.mp4) · [当前版真人回执](../../outputs/adaptive-reference-20261113/jianying-course-cicp-20261207/portrait/results.json)
+
+沿用下方命令时，将课程工作树换成 `course-png-cicp` 下的项目，将课程提交身份换成上面的完整提交号。两份本机回执的 SHA-256 依次为 `45a8226091ad074f70aee300b06853f7dea14c49bfcc9f868449e064e8b91088` 和 `a51a55d152a83255777754dcdbb65514be2ca944b8fef437a005c412faab84a2`。
+
 ## 版本和复跑记录
 
 映色使用课程候选 `c50a7a88d266cc84f4afcad01506c173f6de5f56`。核对原生输入哈希后，经实际应用上传、分析及导出接口复跑。色块重新导出 3 份 MP4。真人两张参考各导出 11 档，共 22 份 MP4。两组的 45 份 PNG 与课程基线 `1f21f34` 对应文件逐字节一致，因此真人可继续使用既有并排图。复跑用时 169 秒，包括本地应用流程、导出、抽帧和数值核对。 [本机色块数值](../../outputs/adaptive-reference-20261113/jianying-current-course-paired-20261207/evidence.json) · [本机真人数值和成片哈希](../../outputs/adaptive-reference-20261113/jianying-current-course-portrait-20261207/results.json)
