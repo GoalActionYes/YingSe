@@ -1,0 +1,295 @@
+{
+  "scope": "ordinary target and reference development-only images",
+  "base_commit": "0b2edd13a70bdf05a035fd5477390535d838c074",
+  "arm_order": [
+    "13",
+    "old-chroma",
+    "global-chroma",
+    "rank-chroma"
+  ],
+  "control_mean_rgb8_difference": {
+    "global-chroma": 0.0,
+    "rank-chroma": 12.371527777777779
+  },
+  "runs": {
+    "forward_seconds": 24.89,
+    "reverse_seconds": 24.69,
+    "matching_pngs": 25,
+    "matching_parsed_reports": 2
+  },
+  "independent_srgb_luma_check": {
+    "compared_candidate_pngs": 24,
+    "maximum_frame_mean_absolute_yprime_rgb8": 0.187169908,
+    "maximum_pixel_absolute_yprime_rgb8": 0.579204157
+  },
+  "sha256": {
+    "predictions.json": "33634927df0fc251e2e98a70cd3ab0d5ea8b51ff7da26883df4f4c62ddeb3146",
+    "evidence.json": "fe0eeb9711efa19d1dbd49dc13af8a06cf6e17b44c43467a7cf15c064313331d",
+    "compare.png": "313334c61ee1dc5a81d77b57b319106a4cbc53c5fd3e5a5039ccc21be3bc7e88"
+  },
+  "tone_manifest_sha256": "62cdac28bf40b078e696049ba22c1d99becd1c712a54a08807867f6039d67322",
+  "cases": {
+    "copyroom-4-from-living-0-capture": {
+      "kind": "capture",
+      "all_gates": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "whole_rgb8_mae": {
+        "off": [
+          28.660135,
+          15.824675,
+          15.860011,
+          15.653345
+        ],
+        "on": [
+          28.868516,
+          15.901473,
+          16.09964,
+          16.025249
+        ],
+        "response": [
+          0.618117,
+          0.612317,
+          1.175832,
+          1.781898
+        ]
+      },
+      "gates_lost_vs_13": []
+    },
+    "gold-home": {
+      "kind": "author",
+      "all_gates": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "whole_rgb8_mae": {
+        "off": [
+          4.934352,
+          5.821878,
+          5.635624,
+          5.802268
+        ],
+        "on": [
+          11.808334,
+          7.808544,
+          8.101908,
+          7.31989
+        ],
+        "response": [
+          12.838999,
+          10.94011,
+          10.914979,
+          10.576381
+        ]
+      },
+      "gates_lost_vs_13": [
+        {
+          "phase": "off",
+          "area": "cheek_left",
+          "mae": [
+            2.57672,
+            7.648148,
+            7.685185,
+            7.616402
+          ]
+        },
+        {
+          "phase": "off",
+          "area": "cheek_right",
+          "mae": [
+            1.958333,
+            5.510417,
+            6.41088,
+            7.25
+          ]
+        }
+      ]
+    },
+    "gold-statue": {
+      "kind": "author",
+      "all_gates": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "whole_rgb8_mae": {
+        "off": [
+          5.66176,
+          7.12499,
+          7.013794,
+          7.018264
+        ],
+        "on": [
+          12.605977,
+          8.662199,
+          9.172488,
+          8.993657
+        ],
+        "response": [
+          15.383211,
+          7.542512,
+          8.43744,
+          7.799232
+        ]
+      },
+      "gates_lost_vs_13": [
+        {
+          "phase": "off",
+          "area": "cheek_left",
+          "mae": [
+            1.199728,
+            3.341938,
+            3.261775,
+            4.583333
+          ]
+        },
+        {
+          "phase": "off",
+          "area": "cheek_right",
+          "mae": [
+            1.631466,
+            3.100575,
+            2.552083,
+            3.885417
+          ]
+        }
+      ]
+    },
+    "living-4-from-copyroom-0-capture": {
+      "kind": "capture",
+      "all_gates": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "whole_rgb8_mae": {
+        "off": [
+          11.600579,
+          7.234229,
+          7.174147,
+          7.166794
+        ],
+        "on": [
+          11.47844,
+          7.303483,
+          7.22173,
+          7.138772
+        ],
+        "response": [
+          1.640477,
+          1.11995,
+          1.83575,
+          1.883988
+        ]
+      },
+      "gates_lost_vs_13": []
+    },
+    "repid-0804": {
+      "kind": "author",
+      "all_gates": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "whole_rgb8_mae": {
+        "off": [
+          12.937889,
+          14.128929,
+          11.474937,
+          12.242096
+        ],
+        "on": [
+          15.200612,
+          12.20578,
+          11.120368,
+          11.12181
+        ],
+        "response": [
+          7.314219,
+          4.34565,
+          9.689006,
+          8.060682
+        ]
+      },
+      "gates_lost_vs_13": [],
+      "face_rgb8_mae": {
+        "off": [
+          10.222444,
+          23.929467,
+          21.871403,
+          22.739634
+        ],
+        "on": [
+          8.901136,
+          20.99786,
+          20.906301,
+          20.90844
+        ],
+        "response": [
+          8.924967,
+          8.050243,
+          11.567729,
+          9.288328
+        ]
+      }
+    },
+    "repid-1831": {
+      "kind": "author",
+      "all_gates": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "whole_rgb8_mae": {
+        "off": [
+          11.113449,
+          11.841715,
+          10.249024,
+          10.928883
+        ],
+        "on": [
+          9.3623,
+          11.242416,
+          11.87632,
+          12.967783
+        ],
+        "response": [
+          7.414399,
+          3.937108,
+          3.979231,
+          5.388412
+        ]
+      },
+      "gates_lost_vs_13": [],
+      "face_rgb8_mae": {
+        "off": [
+          11.742896,
+          9.557995,
+          9.952884,
+          9.890986
+        ],
+        "on": [
+          8.543567,
+          11.738539,
+          13.116639,
+          13.379788
+        ],
+        "response": [
+          10.562866,
+          4.315356,
+          3.701385,
+          4.667841
+        ]
+      }
+    }
+  }
+}
