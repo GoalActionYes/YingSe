@@ -1,0 +1,182 @@
+{
+  "author": {
+    "ordinary_joint": 0,
+    "original_pair_joint": 4,
+    "paired_publications": {
+      "gold": [
+        "gold-home",
+        "gold-statue"
+      ],
+      "repid": [
+        "repid-0804",
+        "repid-1831"
+      ]
+    }
+  },
+  "continuous": {
+    "captures": 14,
+    "folds": {
+      "ambient": {
+        "held_groups": [
+          "ambient-0",
+          "ambient-29",
+          "ambient-49"
+        ],
+        "rows_per_arm": 216,
+        "train_groups": [
+          "gros",
+          "mit",
+          "uw-zoom_video1",
+          "uw-zoom_video2"
+        ]
+      },
+      "gros": {
+        "held_groups": [
+          "gros"
+        ],
+        "rows_per_arm": 324,
+        "train_groups": [
+          "ambient-0",
+          "ambient-29",
+          "ambient-49",
+          "mit",
+          "uw-zoom_video1",
+          "uw-zoom_video2"
+        ]
+      },
+      "mit": {
+        "held_groups": [
+          "mit"
+        ],
+        "rows_per_arm": 324,
+        "train_groups": [
+          "ambient-0",
+          "ambient-29",
+          "ambient-49",
+          "gros",
+          "uw-zoom_video1",
+          "uw-zoom_video2"
+        ]
+      },
+      "uw": {
+        "held_groups": [
+          "uw-zoom_video1",
+          "uw-zoom_video2"
+        ],
+        "rows_per_arm": 270,
+        "train_groups": [
+          "ambient-0",
+          "ambient-29",
+          "ambient-49",
+          "gros",
+          "mit"
+        ]
+      }
+    },
+    "owners": {
+      "ambient-0": "ambient",
+      "ambient-29": "ambient",
+      "ambient-49": "ambient",
+      "gros": "gros",
+      "mit": "mit",
+      "uw-zoom_video1": "uw",
+      "uw-zoom_video2": "uw"
+    }
+  },
+  "controls": {
+    "admitted_rows": 0,
+    "checked_rows": 52,
+    "exact_training_reuse": {
+      "gros": {
+        "folds_used_for_training": [
+          "ambient",
+          "mit",
+          "uw"
+        ],
+        "identical_off_versions": [
+          "base",
+          "captured"
+        ]
+      }
+    },
+    "kingston": {
+      "kingston_dining10": [
+        "mit",
+        "kingston_dining10",
+        8,
+        "golden-hour",
+        "kingston_dining10-08-00-golden-hour"
+      ]
+    },
+    "prior_matches": {
+      "gros": {
+        "cosine": 0.9899674198971664,
+        "ratio": 1.03209369308428,
+        "zone": "screen_left"
+      },
+      "mit": {
+        "cosine": 0.9845803868525784,
+        "ratio": 0.8006898865843927,
+        "zone": "wall_left"
+      }
+    }
+  },
+  "receipt_identity": {
+    "admission": [
+      "opposed-capture-edit-admission-a/results.json",
+      "67d26f71ebc4021d7b415004296e6f96ea2a96bc10e6a4bd62d987b8ea08d0ab"
+    ],
+    "authored": [
+      "authored-reference-original-axes-20261206-a/evidence.json",
+      "006f9b7467ab2e7043c8424e5eaea0d4eef41f94d4415540f6100a2d9a533276"
+    ],
+    "continuous": [
+      "real-cap-grade-b/results.json",
+      "ca83bd894485daf577791befe84b4820e9f7282c870ae6004f1f639d76998cf6"
+    ],
+    "continuous_inputs": [
+      "warm-codec-training-input/inputs.json",
+      "d77f64acc54aaca27852ea61fdf1d61a1c388dba049dcbc364ea39042eebc6e5"
+    ],
+    "controls": [
+      "global-warm-light-look-overlap-a/admission.json",
+      "1cdf1856636e8285434e657623f785997eff220f217b5bbb15341ce37720439e"
+    ],
+    "grass": [
+      "equalizer-grass-crossed-native-20261205-a/native-results.json",
+      "3fc985f5c1e75c4ab823d61017e2a396a20a89e4eb1efcc7b02bbb082c45e792"
+    ],
+    "kingston": [
+      "mit-complete-lamp-20261205-a/screen.json",
+      "33a4a68c4eae80281117626a927e9efaddfe372ce2e486f6179124945dabaefe"
+    ],
+    "snow": [
+      "equalizer-crossed-capture-native-20261205-a/native-results.json",
+      "3a28817d180fdf71a4f9aa49d369f21fd4ab085970dabfe5135a0ab07f2d3768"
+    ],
+    "synclight": [
+      "equalizer-matched-light-native-20261205-a/manifest.json",
+      "547bdb2ca0cc6c70a82ed5032dfc207574a349db0115dc875a0f3226095520e0"
+    ]
+  },
+  "selective": {
+    "mit_capture_count": 4,
+    "mit_distinct_outputs": 12,
+    "synclight_capture_count": 10,
+    "synclight_output_count": {
+      "holdout": 12,
+      "train": 18
+    },
+    "synclight_scene_groups": {
+      "holdout": [
+        "scene25",
+        "scene35"
+      ],
+      "train": [
+        "scene1",
+        "scene22",
+        "scene37"
+      ]
+    }
+  }
+}
