@@ -14,7 +14,7 @@
 
 补拍入口新增离线屏幕 A、B、A2 的 15 秒连续采集。两遍全屏截图的 RGB 值及哈希一致，中途退出停止定时器。已有复拍预检回归通过，仍待取得受控人像和浅色物。 [本机页面及独立验证](research/2026-12-06-screen-light-capture.md)
 
-同画面 CUBE 和空间调色 ProRes MOV 都已接入独立课程候选。固定色表和剪辑中间文件均完成本机真实导出，Premiere 和达芬奇导入尚待核验。 [课程候选及回退](https://github.com/GoalActionYes/YingSe/tree/aed562884437333a5dc8d55edd45cf460f9cb7ae)
+同画面 CUBE 和空间调色 ProRes MOV 都已接入独立课程候选。固定色表可选 sRGB 或 Rec.709 Gamma 2.4。照片和视频样帧的 Gamma 2.4 色表经 FFmpeg 与 OpenColorIO 回读最大差为 1 RGB8，原有五份导出与上个候选逐字节相同。Premiere 和达芬奇导入及跨场景画质对照尚待核验。 [课程候选、编码范围和回退](https://github.com/GoalActionYes/YingSe/blob/1f21f3480ccc16ced4034b46f9dae7e1f23ff76d/docs/OLD13_COURSE_CUBE_HANDOFF.md)
 
 13 号同画面固定映射的 CUBE 在 FFmpeg 实际查表后，满强度和半强度带微调的最差帧平均误差最高 0.482 RGB8。零强度排除非逐像素一致的四面体读法。空间成片直接导出 ProRes 422 HQ 保留原 25 fps 及 75 帧，最差整图误差从 MP4 对照的 1.647 降到 0.935 RGB8。两项均为本机交接试验，Premiere 和达芬奇导入待实测。 [成片、CUBE 和复验](research/2026-12-06-nle-grade-handoff.md)
 
