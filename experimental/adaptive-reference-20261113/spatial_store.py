@@ -25,14 +25,36 @@ from aligned_spatial import PreparedAligned
 from reference_color_app.aligned_reference import fit_aligned,make_mapping
 
 
-def opaque_content_bounds(image):
-    if 'A' not in image.getbands() and 'transparency' not in image.info:
-        return None
-    alpha = image.getchannel('A') if 'A' in image.getbands() else image.convert('RGBA').getchannel('A')
+def png_alpha(image):
+    if 'A' in image.getbands():
+        return image.getchannel('A')
+    return image.convert('RGBA').getchannel('A') if 'transparency' in image.info else None
+
+
+def opaque_content_bounds(alpha):
     bounds = alpha.getbbox()
-    if bounds is None or bounds == (0, 0, *image.size):
+    if bounds is None or bounds == (0, 0, *alpha.size):
         return None
     return bounds if alpha.crop(bounds).getextrema() == (255, 255) else None
+
+
+def visible_reference_samples(rgb, alpha):
+    # Model conditioning uses only a histogram of the 256x256 reference.
+    # Sample colors in proportion to coverage rather than inventing a matte.
+    # Premultiplied resizing prevents hidden RGB from bleeding at edges.
+    image = Image.fromarray(rgb)
+    image.putalpha(alpha)
+    if max(image.size) > 256:
+        image.thumbnail((256, 256), Image.Resampling.BOX)
+    pixels = np.asarray(image).reshape(-1, 4)
+    cumulative = np.cumsum(pixels[:, 3], dtype=np.int64)
+    if cumulative[-1] == 0:
+        index = np.argmax(np.asarray(alpha))
+        return np.broadcast_to(rgb.reshape(-1, 3)[index], (256, 256, 3)).copy()
+    size = 256 * 256
+    ranks = ((2 * np.arange(size, dtype=np.int64) + 1) * cumulative[-1]) // (2 * size)
+    indices = np.searchsorted(cumulative, ranks, side='right')
+    return pixels[indices, :3].reshape(256, 256, 3)
 
 
 class SpatialStore(Store):
@@ -78,10 +100,15 @@ class SpatialStore(Store):
 
     def decode(self,record,time_seconds=0.,*,reference=False):
         if record['kind']=='video':return media.decode_frame(record['path'],time_seconds)
+        rgb, metadata, _ = self._decode_still(record, reference=reference)
+        return rgb, metadata
+
+    def _decode_still(self, record, *, reference):
         media.decode_image(record['path'])  # Preserve the app's precision checks.
         with Image.open(record['path']) as image:
             oriented=ImageOps.exif_transpose(image);profile_bytes=oriented.info.get('icc_profile')
-            bounds = opaque_content_bounds(oriented) if reference and image.format == 'PNG' else None
+            alpha = png_alpha(oriented) if reference and image.format == 'PNG' else None
+            bounds = opaque_content_bounds(alpha) if alpha is not None else None
             # Native gray and CMYK profiles must be applied to the original channels.
             cmyk_profile = None
             if profile_bytes and oriented.mode in ('L', 'LA', 'CMYK'):
@@ -108,15 +135,24 @@ class SpatialStore(Store):
         metadata = dict(record['metadata'], spatial_color_preparation=info)
         if bounds is not None:
             metadata['reference_content_bounds'] = list(bounds)
-        return np.array(prepared), metadata
+        return np.array(prepared), metadata, alpha
+
+    def _reference_inputs(self, record):
+        rgb, metadata, alpha = self._decode_still(record, reference=True)
+        bounds = metadata.get('reference_content_bounds')
+        if bounds is not None:
+            left, top, right, bottom = bounds
+            return rgb[top:bottom, left:right], rgb, metadata, None
+        if alpha is not None:
+            low, high = alpha.getextrema()
+            if low == 0 and high > 0:
+                metadata['reference_alpha_weighted'] = True
+                return visible_reference_samples(rgb, alpha), rgb, metadata, np.asarray(alpha)
+        return rgb, None, metadata, None
 
     def decode_reference(self, record):
-        rgb, metadata = self.decode(record, reference=True)
-        bounds = metadata.get('reference_content_bounds')
-        if bounds is None:
-            return rgb, None, metadata
-        left, top, right, bottom = bounds
-        return rgb[top:bottom, left:right], rgb, metadata
+        reference, original, metadata, _ = self._reference_inputs(record)
+        return reference, original, metadata
 
     def analyze(self,target_id,reference_id,time_seconds=0.):
         if isinstance(time_seconds,(bool,str)) or not math.isfinite(float(time_seconds)) or float(time_seconds)<0:raise ValueError('无效分析时间')
@@ -130,8 +166,8 @@ class SpatialStore(Store):
                 self._reference_is_monochrome(cached.diagnostics)
                 self._grid(key);cache_hit=True
             except (ValueError,OSError,KeyError,EOFError,zipfile.BadZipFile,zlib.error):
-                rgb,meta=self.decode(target,time_seconds);ref,original_ref,rmeta=self.decode_reference(reference)
-                exact_identity = np.array_equal(rgb, ref) or (
+                rgb,meta=self.decode(target,time_seconds);ref,original_ref,rmeta,reference_alpha=self._reference_inputs(reference)
+                exact_identity = (reference_alpha is None and np.array_equal(rgb, ref)) or (
                     original_ref is not None and np.array_equal(rgb, original_ref)
                 )
                 with self.render_lock:prepared=self.engine.prepare(rgb,ref)
@@ -139,7 +175,10 @@ class SpatialStore(Store):
                 cube=identity_cube();layers=np.stack([cube,cube])
                 aligned=dict(accepted=False,reason='Not enabled for this profile')
                 if getattr(self.engine,'profile',None)=='multiref-v1' and not exact_identity:
-                    aligned=fit_aligned(rgb,ref)
+                    if reference_alpha is None:
+                        aligned=fit_aligned(rgb,ref)
+                    else:
+                        aligned=fit_aligned(rgb,original_ref,reference_alpha=reference_alpha)
                     if aligned['accepted']:layers=make_mapping(aligned).layers
                 diagnostics=dict(engine='spatial',exact_identity=exact_identity,model_identity=self.engine_tag,
                     certified_aligned=aligned,

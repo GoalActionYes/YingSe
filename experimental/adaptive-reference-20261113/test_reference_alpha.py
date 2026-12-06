@@ -48,6 +48,27 @@ class ReferenceAlphaTests(unittest.TestCase):
                 np.testing.assert_array_equal(self.engine.last_reference, expected)
                 self.assertEqual(record["diagnostics"]["grid_sha256"], base["diagnostics"]["grid_sha256"])
 
+    def test_irregular_alpha_reference_hides_rgb_at_zero_coverage(self):
+        target = self.add("target", Image.new("RGB", (64, 48), (90, 110, 125)))
+        samples = []
+        for color in ((0, 0, 0), (255, 0, 180)):
+            image = self.padded(color)
+            image.putpixel((7, 7), (*color, 0))
+            image.putpixel((7, 8), (65, 105, 145, 128))
+            self.store.analyze(target, self.add(f"irregular-{color[0]}", image))
+            samples.append(self.engine.last_reference.copy())
+        np.testing.assert_array_equal(samples[0], samples[1])
+
+    def test_irregular_alpha_can_keep_valid_same_frame_cube(self):
+        self.engine.profile = "multiref-v1"
+        source = np.random.default_rng(25).integers(65, 190, size=(96, 96, 3), dtype=np.uint8)
+        target = self.add("frame", Image.fromarray(source))
+        reference = Image.fromarray(source + np.array([12, 5, 3], np.uint8)).convert("RGBA")
+        reference.paste((255, 0, 180, 0), (43, 39, 58, 53))
+        record = self.store.analyze(target, self.add("same-frame-mask", reference))
+        self.assertTrue(record["diagnostics"]["certified_aligned"]["accepted"])
+        self.assertTrue(self.store.supports_fixed_cube(record))
+
     def test_alpha_role_and_exact_identity(self):
         image = self.padded((255, 0, 180))
         target = self.add("same", image)
@@ -62,15 +83,12 @@ class ReferenceAlphaTests(unittest.TestCase):
         record = self.store.analyze(ref, target)
         self.assertTrue(record["diagnostics"]["exact_identity"])
 
-    def test_opaque_black_and_nonrectangular_alpha_keep_their_canvas(self):
+    def test_opaque_black_full_canvas_alpha_and_empty_keep_their_canvas(self):
         target = self.add("target", Image.new("RGB", (40, 40), (40, 80, 160)))
         opaque = self.padded((0, 0, 0)).convert("RGB")
-        hole = self.padded((0, 0, 0))
-        hole.putpixel((6, 5), (0, 0, 0, 0))
-        partial = self.padded((0, 0, 0))
-        partial.putpixel((6, 5), (20, 40, 70, 128))
+        partial = Image.new("RGBA", (34, 25), (70, 60, 50, 128))
         transparent = Image.new("RGBA", (34, 25), (70, 60, 50, 0))
-        for name, image in (("black", opaque), ("hole", hole), ("partial", partial), ("clear", transparent)):
+        for name, image in (("black", opaque), ("partial", partial), ("clear", transparent)):
             with self.subTest(name=name):
                 ref = self.add(name, image)
                 self.store.analyze(target, ref)
