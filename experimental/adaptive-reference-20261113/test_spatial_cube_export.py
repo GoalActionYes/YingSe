@@ -102,6 +102,42 @@ class SpatialCubeExportTests(unittest.TestCase):
                 self.assertLessEqual(error.mean(), .5)
                 self.assertLessEqual(np.quantile(error, .99), 2)
                 self.assertLessEqual(error.max(), 4)
+                encoding = 'rec709-gamma24'
+                rejected('export', dict(form, cube_encoding='log'))
+                rejected('export', dict(form, kind='png', cube_encoding=encoding))
+                rejected('export', dict(form, mapping_id=unrelated['mapping_id'], cube_encoding=encoding))
+                rejected('export', dict(form, strength=0, adjustments={}, cube_encoding=encoding))
+                rejected('projects', dict(project, output_settings=dict(kind='png', cube_encoding=encoding)))
+                api('projects', dict(project, output_settings=dict(project['output_settings'], cube_encoding=encoding)))
+                restored = api('projects/latest')
+                self.assertEqual(restored['output_settings']['cube_encoding'], encoding)
+                gamma_id = api('export', dict(form, cube_encoding=encoding))['id']
+                deadline = time.monotonic() + 15
+                while (gamma := api('jobs/' + gamma_id))['status'] in ('queued', 'running') and time.monotonic() < deadline:
+                    time.sleep(.04)
+                self.assertEqual(gamma['status'], 'done', gamma.get('error'))
+                self.assertEqual(gamma['settings']['color_space'], 'Rec.709 Gamma 2.4 SDR')
+                with urlopen(address + gamma['result_url'].removeprefix('/api/'), timeout=15) as response:
+                    self.assertIn('rec709-gamma24.cube', response.headers['Content-Disposition'])
+                    display_cube = response.read()
+                self.assertNotEqual(display_cube, cube)
+                self.assertIn(b'Rec.709 Gamma 2.4', display_cube)
+                (root / 'gamma.cube').write_bytes(display_cube)
+                rgb = source_pixels / 255.
+                linear = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055)**2.4)
+                planar = np.ascontiguousarray((linear**(1/2.4)).transpose(2, 0, 1)[[1, 2, 0]], dtype='<f4')
+                output = subprocess.check_output([
+                    str(ffmpeg_path()), '-v', 'error', '-filter_threads', '1', '-f', 'rawvideo',
+                    '-pixel_format', 'gbrpf32le', '-video_size', '64x64', '-i', 'pipe:0',
+                    '-vf', 'lut3d=file=gamma.cube:interp=tetrahedral', '-pix_fmt', 'gbrpf32le',
+                    '-f', 'rawvideo', 'pipe:1',
+                ], cwd=root, input=planar.tobytes(), timeout=20)
+                linear = np.frombuffer(output, dtype='<f4').reshape(3, 64, 64)[[2, 0, 1]].transpose(1, 2, 0)**2.4
+                srgb = np.where(linear <= .0031308, linear * 12.92, 1.055 * linear**(1/2.4) - .055)
+                error = np.abs(np.rint(srgb * 255).astype(np.int16) - direct)
+                self.assertLessEqual(error.mean(), .5)
+                self.assertLessEqual(np.quantile(error, .99), 2)
+                self.assertLessEqual(error.max(), 4)
             finally:
                 server.shutdown()
                 server.server_close()

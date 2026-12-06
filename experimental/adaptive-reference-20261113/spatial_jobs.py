@@ -6,7 +6,7 @@ from PIL import Image
 from reference_color_app.jobs import JobManager
 from reference_color_app import media
 from reference_color_app.adjustments import is_neutral, normalize
-from aligned_spatial import PreparedAligned, aligned_cube_text
+from aligned_spatial import CUBE_COLOR_SPACES, PreparedAligned, aligned_cube_text, cube_encoding_for
 from editing_movie import encoding_options, parse_timing, timing_command, to_native_cuts
 from temporal_grid import TemporalGrid, normalize_video_cut_frames
 from spatial_render import finish_spatial, monochrome_basis
@@ -45,7 +45,9 @@ class SpatialJobs(JobManager):
     def temporal_state(self):
         return TemporalGrid(relative_cut=True) if self.temporal_enabled else None
 
-    def start_export(self,mapping_id,media_id,strength,kind,adjustments=None,*,video_cut_frames=(),strength_preview=False):
+    def start_export(self,mapping_id,media_id,strength,kind,adjustments=None,*,video_cut_frames=(),strength_preview=False,
+                     cube_encoding=None):
+        encoding = cube_encoding_for(kind, cube_encoding)
         if kind == 'cube':
             record = self.store.get_mapping_record(mapping_id)
             if not self.store.supports_fixed_cube(record):
@@ -61,6 +63,8 @@ class SpatialJobs(JobManager):
         options = {'video_cut_frames': cuts} if cuts else {}
         if strength_preview:
             options['strength_preview'] = True
+        if kind == 'cube' and encoding != 'srgb':
+            options['cube_encoding'] = encoding
         return self._start_export(mapping_id,media_id,strength,kind,adjustments,options)
 
     def get_job(self,job_id):
@@ -114,9 +118,10 @@ class SpatialJobs(JobManager):
                 Image.fromarray(output).save(partial,format='PNG')
                 settings=dict(width=rgb.shape[1],height=rgb.shape[0],format='RGB8 PNG',color='prepared sRGB',lossless=True)
             elif kind == 'cube':
-                partial.write_text(aligned_cube_text(mapping, job['strength'], job['adjustments']),
+                encoding = job.get('cube_encoding', 'srgb')
+                partial.write_text(aligned_cube_text(mapping, job['strength'], job['adjustments'], encoding=encoding),
                                    encoding='ascii', newline='\n')
-                settings = dict(size=64, color_space='sRGB SDR', mapping_scope='certified_same_frame_fixed',
+                settings = dict(size=64, color_space=CUBE_COLOR_SPACES[encoding], mapping_scope='certified_same_frame_fixed',
                                 combined_final_strength=True, includes_manual_adjustments=True)
             else:
                 selected=self.store.get_prepared(job['mapping_id'])

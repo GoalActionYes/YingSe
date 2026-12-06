@@ -49,7 +49,13 @@ function setButtons() {
     cube.disabled = cube.hidden || (effectiveStrength() === 0 && controls.count() === 0);
     if (cube.disabled && $('format').value === 'cube') $('format').value = state.target?.kind === 'video' ? 'mp4' : 'png';
   }
-  const note=$('format').value==='mov'?'剪辑用 ProRes 422 HQ · 保持已确认的源帧率 · 保留首条音轨。':$('format').value==='mp4'?'原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。':$('format').value==='cube'?(cube?'同画面固定映射 · sRGB SDR · 包含当前强度与微调。':'.cube 包含克隆强度与基础 / HSL / 曲线微调，供支持 3D LUT 的软件使用。'):'PNG 保留原分辨率；预览显示会缩放。';
+  const cubeEncoding = $('cube-encoding');
+  if (cubeEncoding) {
+    $('cube-encoding-row').hidden = $('format').value !== 'cube';
+    cubeEncoding.disabled = waiting || !ready;
+  }
+  const gamma24 = cubeEncoding?.value === 'rec709-gamma24';
+  const note=$('format').value==='mov'?'剪辑用 ProRes 422 HQ · 保持已确认的源帧率 · 保留首条音轨。':$('format').value==='mp4'?'原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。':$('format').value==='cube'?(cube?(gamma24?'同画面固定映射 · LUT 处理位置的输入和输出均须是 Rec.709 Gamma 2.4。':'同画面固定映射 · sRGB SDR · 包含当前强度与微调。'):'.cube 包含克隆强度与基础 / HSL / 曲线微调，供支持 3D LUT 的软件使用。'):'PNG 保留原分辨率；预览显示会缩放。';
   $('export-note').textContent=note+(state.target?.kind!=='video'?' 导入视频后可导出 MP4。':'')+(state.target?.metadata?.precision_conversion?' 输入为10位 SDR，调色在8位工作空间完成。':'');
 }
 function invalidate(message='素材已更改，等待分析。') {
@@ -158,9 +164,13 @@ $('strength-number').addEventListener('input',()=>{const value=$('strength-numbe
 $('strength-number').addEventListener('change',syncStrength);
 $('clone-enabled').addEventListener('change',()=>{controls.clearSample();invalidateExport();setButtons();requestPreview();scheduleSave();});
 $('reset').addEventListener('click',()=>{$('strength').value=0;strengthChanged();});
+function cubeEncodingSettings(kind) {
+  const encoding = $('cube-encoding')?.value;
+  return kind === 'cube' && encoding === 'rec709-gamma24' ? {cube_encoding: encoding} : {};
+}
 function scheduleSave(){
   clearTimeout(state.saveTimer); if(!state.mapping)return;
-  state.saveNext={generation:state.generation,version:++state.saveVersion,body:{mapping_id:state.mapping,strength:Number($('strength').value)/100,output_settings:{kind:$('format').value,clone_enabled:$('clone-enabled').checked,adjustments:controls.snapshot()}}};
+  state.saveNext={generation:state.generation,version:++state.saveVersion,body:{mapping_id:state.mapping,strength:Number($('strength').value)/100,output_settings:{kind:$('format').value,clone_enabled:$('clone-enabled').checked,adjustments:controls.snapshot(),...cubeEncodingSettings($('format').value)}}};
   $('save-state').textContent='等待保存最新项目…';
   state.saveTimer=setTimeout(()=>{state.saveTimer=null;drainSaves();},350);
 }
@@ -180,11 +190,12 @@ async function drainSaves(){
   }finally{state.saveRunning=false;}
 }
 $('format').addEventListener('change',()=>{invalidateExport();setButtons();scheduleSave();});
+$('cube-encoding')?.addEventListener('change',()=>{invalidateExport();setButtons();scheduleSave();});
 $('export').addEventListener('click',async()=>{
   const gen=state.generation, mapping=state.mapping, strength=effectiveStrength(), kind=$('format').value, manualCount=controls.count();
   state.job='starting';state.exportStale=false;setButtons();$('job-area').hidden=false;$('result-links').hidden=true;$('progress').style.width='0%';$('job-status').textContent='正在创建导出任务…';
   try {
-    const job=await api('/api/export',{mapping_id:mapping,media_id:state.target.id,strength,kind,adjustments:controls.snapshot()});
+    const job=await api('/api/export',{mapping_id:mapping,media_id:state.target.id,strength,kind,adjustments:controls.snapshot(),...cubeEncodingSettings(kind)});
     state.job=job.id;$('cancel').hidden=false;pollJob(job.id,gen,strength,mapping,kind,manualCount);
   }catch(error){state.job=null;$('job-status').textContent='导出失败：'+error.message;status(error.message,'error');setButtons();}
 });
@@ -220,6 +231,7 @@ async function restore(){
     showMedia('target',project.target);showMedia('reference',project.reference);$('frame-time').value=project.analysis_time;
     state.mapping=project.mapping_id;$('strength').value=Math.round(project.strength*100);$('format').value=project.output_settings.kind;
     state.fixedCube=project.fixed_cube_supported===true;
+    if ($('cube-encoding')) $('cube-encoding').value=project.output_settings.cube_encoding==='rec709-gamma24'?'rec709-gamma24':'srgb';
     $('clone-enabled').checked=project.output_settings.clone_enabled!==false;
     if(manualVersion===restoreManualVersion)controls.restore(project.output_settings.adjustments);
     else scheduleSave();

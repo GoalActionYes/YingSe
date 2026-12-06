@@ -147,6 +147,9 @@ class Handler(BaseHTTPRequestHandler):
     def normalize_project_extras(self, settings):
         pass
 
+    def download_filename(self, job, source, artifact):
+        return Path(source['name']).stem + '-映色.' + ('json' if artifact == 'report' else job['kind'])
+
     def handle_route(self, method):
         self.guard()
         parsed = urlsplit(self.path)
@@ -177,7 +180,7 @@ class Handler(BaseHTTPRequestHandler):
                     file = manager.result_file(identifier, parts[3])
                     job = manager.get_job(identifier)
                     source = store.get_media(job['media_id'])
-                    name = Path(source['name']).stem + '-映色.' + ('json' if parts[3] == 'report' else job['kind'])
+                    name = self.download_filename(job, source, parts[3])
                     return self.send_file(file, {'png':'image/png','mp4':'video/mp4','mov':'video/quicktime','cube':'application/octet-stream'}.get(file.suffix[1:], 'application/json'), filename=name)
             if len(parts) == 3 and parts[:2] == ['api', 'projects']:
                 project_id = json.loads((store.root / 'latest-project.json').read_text(encoding='utf-8'))['project_id'] if parts[2] == 'latest' else self.identifier(parts[2])

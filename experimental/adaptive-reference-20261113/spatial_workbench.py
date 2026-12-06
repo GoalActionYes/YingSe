@@ -14,6 +14,7 @@ import numpy as np
 from PIL import Image
 from canonical_model import ROOT
 sys.path.insert(0,str(ROOT))
+from aligned_spatial import cube_encoding_for
 from reference_color_app.server import Handler,WEB,RequestError,png,public_metadata,public_media
 from reference_color_app.preview import PreviewFrames
 from reference_color_app.storage import _json
@@ -115,10 +116,10 @@ def video_cut_assets(html, js):
             "function setButtons() {\n  $('video-cut-tools').hidden=state.target?.kind!=='video';",
         'function showMedia(which, record) {':
             "function showMedia(which, record) {\n  if(which==='target' && state.target?.id!==record.id)resetVideoCuts();",
-        "adjustments:controls.snapshot()}}};":
-            "adjustments:controls.snapshot(),...videoCutSettings($('format').value)}}};",
-        "kind,adjustments:controls.snapshot()});":
-            "kind,adjustments:controls.snapshot(),...videoCutSettings(kind)});",
+        "...cubeEncodingSettings($('format').value)}}};":
+            "...cubeEncodingSettings($('format').value),...videoCutSettings($('format').value)}}};",
+        "...cubeEncodingSettings(kind)});":
+            "...cubeEncodingSettings(kind),...videoCutSettings(kind)});",
         "state.mapping=project.mapping_id;$('strength').value":
             "setVideoCuts(project.output_settings.video_cut_frames ?? []);\n    state.mapping=project.mapping_id;$('strength').value",
     }
@@ -256,6 +257,13 @@ def assets(enhanced=False):
         raise ValueError('界面导出选项发生变化，需重新适配')
     html = html.replace(cube_option, '<option value="cube" data-fixed-cube hidden disabled>.cube · 同画面调色</option>'
                         if enhanced else '')
+    if enhanced:
+        html = html.replace('<p class="export-note" id="export-note">',
+                            '<div id="cube-encoding-row" class="export-row" hidden>'
+                            '<label for="cube-encoding">色表编码</label>'
+                            '<select id="cube-encoding"><option value="srgb">sRGB</option>'
+                            '<option value="rec709-gamma24">Rec.709 Gamma 2.4</option></select></div>'
+                            '<p class="export-note" id="export-note">')
     html=html.replace('映色 · 1.3 可撤销调色','映色 · 局部参考调色（课程研究）')
     html=html.replace('本地独立实现 · 算法一致性仍在验证','本地课程研究 · 空间自适应调色')
     html=html.replace('图片保留原分辨率；.cube 包含当前强度。','图片保留原尺寸；视频导出为30fps。局部效果请导出图片或视频。')
@@ -314,17 +322,25 @@ class SpatialHandler(Handler):
         return {'fixed_cube_supported': self.server.store.supports_fixed_cube(record)}
 
     def export_extra_fields(self):
-        return ('video_cut_frames',) if self.server.variant=='multiref-temporal-v1' else ()
+        return ('cube_encoding', 'video_cut_frames') if self.server.variant=='multiref-temporal-v1' else ('cube_encoding',)
 
     def project_extra_fields(self):
         return self.export_extra_fields()
 
     def normalize_project_extras(self, settings):
+        if 'cube_encoding' in settings:
+            settings['cube_encoding'] = cube_encoding_for(settings['kind'], settings['cube_encoding'])
         if 'video_cut_frames' in settings:
             cuts = normalize_video_cut_frames(settings['video_cut_frames'])
             if settings['kind'] not in ('mp4', 'mov'):
                 raise ValueError('切镜标记仅用于视频导出。')
             settings['video_cut_frames'] = cuts
+
+    def download_filename(self, job, source, artifact):
+        if job.get('cube_encoding') == 'rec709-gamma24':
+            extension = 'json' if artifact == 'report' else 'cube'
+            return f"{Path(source['name']).stem}-映色-rec709-gamma24.{extension}"
+        return super().download_filename(job, source, artifact)
 
     def handle_route(self,method):
         self.guard()

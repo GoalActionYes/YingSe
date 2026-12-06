@@ -198,7 +198,9 @@ def main():
             report['certified_aligned_photo_and_video']=True
         if args.require_fixed_cube or args.require_editing_mov:
             report['cube_readback'] = {}
-            for key, name in (('cube_photo', 'photo'), ('cube_from_video_frame', 'video')):
+            cube_exports = (('cube_photo', 'photo', False), ('cube_from_video_frame', 'video', False),
+                            ('cube_photo_gamma24', 'photo-gamma24', True), ('cube_video_gamma24', 'video-gamma24', True))
+            for key, name, gamma24 in cube_exports:
                 params = report['browser'][key]['settings']
                 record = server.store.get_mapping_record(params['mapping_id'])
                 media = server.store.get_media(params['media_id'])
@@ -207,15 +209,18 @@ def main():
                 Image.fromarray(original).save(out / f'cube-input-{name}.png')
                 filename = f'browser-{name}.cube'
                 height, width = original.shape[:2]
-                planar = np.ascontiguousarray(original.transpose(2, 0, 1)[[1, 2, 0]] / np.float32(255), dtype='<f4')
+                normalized = original / np.float32(255)
+                if gamma24:
+                    linear = np.where(normalized <= .04045, normalized / 12.92, ((normalized + .055) / 1.055)**2.4)
+                    normalized = linear**(1/2.4)
+                planar = np.ascontiguousarray(normalized.transpose(2, 0, 1)[[1, 2, 0]], dtype='<f4')
                 for interpolation in ('trilinear', 'tetrahedral'):
                     filtergraph = f'lut3d=file={filename}:interp={interpolation}'
                     launcher = [str(ffmpeg_path()), '-v', 'error', '-filter_threads', '1']
-                    readback = [
-                        ('rgb24', ['-i', f'cube-input-{name}.png'], None),
-                        ('gbrpf32le', ['-f', 'rawvideo', '-pixel_format', 'gbrpf32le',
-                                       '-video_size', f'{width}x{height}', '-i', 'pipe:0'], planar.tobytes()),
-                    ]
+                    readback = [('gbrpf32le', ['-f', 'rawvideo', '-pixel_format', 'gbrpf32le',
+                                              '-video_size', f'{width}x{height}', '-i', 'pipe:0'], planar.tobytes())]
+                    if not gamma24:
+                        readback.insert(0, ('rgb24', ['-i', f'cube-input-{name}.png'], None))
                     for pixel_format, source_args, payload in readback:
                         decoded = subprocess.check_output(
                             [*launcher, *source_args, '-vf', filtergraph,
@@ -224,7 +229,11 @@ def main():
                             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
                         if pixel_format == 'gbrpf32le':
                             rgb = np.frombuffer(decoded, dtype='<f4').reshape(3, height, width)[[2, 0, 1]]
-                            applied = np.rint(np.clip(rgb.transpose(1, 2, 0), 0, 1) * 255).astype(np.uint8)
+                            values = np.clip(rgb.transpose(1, 2, 0), 0, 1)
+                            if gamma24:
+                                linear = values**2.4
+                                values = np.where(linear <= .0031308, linear * 12.92, 1.055 * linear**(1/2.4) - .055)
+                            applied = np.rint(np.clip(values, 0, 1) * 255).astype(np.uint8)
                         else:
                             applied = np.frombuffer(decoded, dtype=np.uint8).reshape(original.shape)
                         error = np.abs(applied.astype(np.int16) - direct)

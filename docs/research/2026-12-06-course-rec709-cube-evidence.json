@@ -1,0 +1,123 @@
+{
+  "files": {
+    "browser-photo.cube": "dc963cc534b44ccfcadfa5ace62810be9a986798206b4b14651f54dd4ce48de7",
+    "browser-video.cube": "f560f7e621e61d91a138b1b3261eaa7ccee884227ba9dbd3b1dda51e8a0c93c3",
+    "browser-export.png": "1bb91eb8147012ef31796c38cdead1bfc229a35e7c98c1ae84cea43328f29c93",
+    "browser-export.mp4": "27ea12c155f497c00f2e661edac99036b4d21042974658a3be0849442b83be5b",
+    "browser-editing.mov": "bcaa65fd69e19af0db9528a18f395f9cab2454bbc2ba414105f5164742459225",
+    "browser-photo-gamma24.cube": "ebf4102a40c7978b30ae7f09b398add9b1291ba04698e06f2aa3f90433a6de2e",
+    "browser-video-gamma24.cube": "6de3e9923da49a5f9e04c85ef58ebd233243524984d32f8eb9062ea585776721"
+  },
+  "unchanged_from_previous_candidate": [
+    "browser-photo.cube",
+    "browser-video.cube",
+    "browser-export.png",
+    "browser-export.mp4",
+    "browser-editing.mov"
+  ],
+  "runs": [
+    {
+      "browser": "158.0.4370.61",
+      "cube_readback": {
+        "photo-gamma24_trilinear_gbrpf32le": {
+          "mae": 0.0031775655864197533,
+          "p99": 0.0,
+          "max": 1,
+          "passes_gate": true
+        },
+        "photo-gamma24_tetrahedral_gbrpf32le": {
+          "mae": 0.0031775655864197533,
+          "p99": 0.0,
+          "max": 1,
+          "passes_gate": true
+        },
+        "photo-gamma24_cube_sha256": "ebf4102a40c7978b30ae7f09b398add9b1291ba04698e06f2aa3f90433a6de2e",
+        "video-gamma24_trilinear_gbrpf32le": {
+          "mae": 0.002037037037037037,
+          "p99": 0.0,
+          "max": 1,
+          "passes_gate": true
+        },
+        "video-gamma24_tetrahedral_gbrpf32le": {
+          "mae": 0.002037037037037037,
+          "p99": 0.0,
+          "max": 1,
+          "passes_gate": true
+        },
+        "video-gamma24_cube_sha256": "6de3e9923da49a5f9e04c85ef58ebd233243524984d32f8eb9062ea585776721"
+      },
+      "photo_export_ms": 1343,
+      "video_frame_export_ms": 1848,
+      "editing_mov": {
+        "frames": 75,
+        "fps": "25",
+        "sha256": "bcaa65fd69e19af0db9528a18f395f9cab2454bbc2ba414105f5164742459225",
+        "peak_frame_mean_rgb8": 0.9350868055555556,
+        "peak_dark_mean_rgb8": 0.7662770527386499,
+        "comparable_transitions": 74,
+        "peak_adjacent_residual_rgb8": 0.46940923252550715,
+        "native_audio_samples": 133120,
+        "peak_audio_pcm16_error": 1
+      },
+      "report_sha256": "c0fc000f44b216a7fe71648b23cd7ae9ea43bdfaf5a778b12214b847a95162bd"
+    },
+    {
+      "browser": "158.0.4370.61",
+      "cube_readback": {
+        "photo-gamma24_trilinear_gbrpf32le": {
+          "mae": 0.0031775655864197533,
+          "p99": 0.0,
+          "max": 1,
+          "passes_gate": true
+        },
+        "photo-gamma24_tetrahedral_gbrpf32le": {
+          "mae": 0.0031775655864197533,
+          "p99": 0.0,
+          "max": 1,
+          "passes_gate": true
+        },
+        "photo-gamma24_cube_sha256": "ebf4102a40c7978b30ae7f09b398add9b1291ba04698e06f2aa3f90433a6de2e",
+        "video-gamma24_trilinear_gbrpf32le": {
+          "mae": 0.002037037037037037,
+          "p99": 0.0,
+          "max": 1,
+          "passes_gate": true
+        },
+        "video-gamma24_tetrahedral_gbrpf32le": {
+          "mae": 0.002037037037037037,
+          "p99": 0.0,
+          "max": 1,
+          "passes_gate": true
+        },
+        "video-gamma24_cube_sha256": "6de3e9923da49a5f9e04c85ef58ebd233243524984d32f8eb9062ea585776721"
+      },
+      "photo_export_ms": 1342,
+      "video_frame_export_ms": 1335,
+      "editing_mov": {
+        "frames": 75,
+        "fps": "25",
+        "sha256": "bcaa65fd69e19af0db9528a18f395f9cab2454bbc2ba414105f5164742459225",
+        "peak_frame_mean_rgb8": 0.9350868055555556,
+        "peak_dark_mean_rgb8": 0.7662770527386499,
+        "comparable_transitions": 74,
+        "peak_adjacent_residual_rgb8": 0.46940923252550715,
+        "native_audio_samples": 133120,
+        "peak_audio_pcm16_error": 1
+      },
+      "report_sha256": "61ee87ba8bd12f05cbdee28ff2e258abdf02fe1a4b79281642ed76b9bd0c4a17"
+    }
+  ],
+  "baseline_git": "aed562884437333a5dc8d55edd45cf460f9cb7ae",
+  "open_color_io": {
+    "version": "2.5.2",
+    "interpolation": "tetrahedral",
+    "photo_mean_delta_rgb8": 0.0027774562757201648,
+    "video_mean_delta_rgb8": 0.0008275462962962963,
+    "max_delta_rgb8": 1
+  },
+  "regression": {
+    "spatial_and_export": 20,
+    "reference_color": 92,
+    "warm_capture_preflight": 5
+  }
+}

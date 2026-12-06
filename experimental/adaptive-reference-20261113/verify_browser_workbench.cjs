@@ -26,8 +26,9 @@ async function main() {
     await decoded();
     return expected;
   }
-  async function exportFile(kind, name = "browser-export."+kind) {
+  async function exportFile(kind, name = "browser-export."+kind, encoding) {
     await page.selectOption('#format',kind);
+    if (encoding) await page.selectOption('#cube-encoding',encoding);
     const settings=await page.evaluate(()=>({mapping_id:state.mapping,media_id:state.target.id,strength:effectiveStrength(),adjustments:controls.snapshot()}));
     const started = Date.now();
     await page.click('#export');
@@ -36,6 +37,11 @@ async function main() {
     const href = await page.locator('#result-link').getAttribute('href');
     const response = await context.request.get(url+href);
     assert.equal(response.status(),200);
+    if (encoding === 'rec709-gamma24') {
+      assert.match(response.headers()['content-disposition'], /rec709-gamma24\.cube/);
+      const receipt = await context.request.get(url+await page.locator('#report-link').getAttribute('href'));
+      assert.equal((await receipt.json()).settings.color_space,'Rec.709 Gamma 2.4 SDR');
+    }
     const bytes = await response.body();
     assert(bytes.length>100);
     fs.writeFileSync(path.join(out,name),bytes);
@@ -76,13 +82,23 @@ async function main() {
       await page.reload({waitUntil:'networkidle'});
       await settled();
       assert.equal(await page.inputValue('#format'),'cube');
+      assert.equal(await page.inputValue('#cube-encoding'),'srgb');
       assert.equal(await page.inputValue('#strength'),'50');
       assert.equal(await page.inputValue('#adjust-brightness-number'),'10');
+      report.cube_photo_gamma24 = await exportFile('cube','browser-photo-gamma24.cube','rec709-gamma24');
+      await page.waitForFunction(() => document.getElementById('save-state').textContent.includes('已保存'));
+      await page.reload({waitUntil:'networkidle'});
+      await settled();
+      assert.equal(await page.inputValue('#format'),'cube');
+      assert.equal(await page.inputValue('#cube-encoding'),'rec709-gamma24');
+      assert.equal(await page.inputValue('#adjust-brightness-number'),'10');
+      report.cube_gamma24_restore=true;
       await page.click('#manual-reset');
       await page.locator('#strength-number').fill('0');
       await page.locator('#strength-number').blur();
       assert(await cube.evaluate(o => o.disabled));
       assert.equal(await page.inputValue('#format'),'png');
+      assert(!await page.locator('#cube-encoding').isVisible());
       await page.locator('#strength-number').fill('100');
       await page.locator('#strength-number').blur();
       await settled();
@@ -205,7 +221,8 @@ async function main() {
     }
     if(requireCube){
       assert(await page.locator('#format option[value=cube]').evaluate(o => !o.hidden && !o.disabled));
-      report.cube_from_video_frame = await exportFile('cube','browser-video.cube');
+      report.cube_from_video_frame = await exportFile('cube','browser-video.cube','srgb');
+      report.cube_video_gamma24 = await exportFile('cube','browser-video-gamma24.cube','rec709-gamma24');
     }
     report.video_import_and_frame_select=true;
     await page.screenshot({path:path.join(out,'video.png'),fullPage:true});
@@ -345,6 +362,7 @@ async function main() {
       await page.setInputFiles('#reference-file',path.join(fixtures,'reference.png'));
       await settled();
       assert(await page.locator('#format option[value=cube]').evaluate(o => o.hidden && o.disabled));
+      assert(!await page.locator('#cube-encoding').isVisible());
       await page.click('#tab-basic');
       await page.click('#manual-reset');
       await page.locator('#strength-number').fill('80');
