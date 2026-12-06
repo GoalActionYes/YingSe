@@ -1,0 +1,960 @@
+{
+  "source_manifest_sha256": "994d7da25687c2a9765ec21c669318d4339feb64a97479239ff116697d23bb23",
+  "protocol_sha256": "02022f95c09c6014802f95c8417033b97071ae77bf95addf420a9ceab327a91d",
+  "checkpoint_sha256": "d8d8e6727a44100e6fedb11b605a17e33afc675de7448d4ebcf6d24d492ad4c9",
+  "sources": {
+    "Human1": {
+      "same-lamp-color": {
+        "original_mode": "RGB",
+        "tiff_bits_per_sample": [],
+        "output_precision": "PIL RGB8; high-bit TIFF decoded/quantized before ICC processing",
+        "policy": "untagged assumed sRGB",
+        "source_profile": null
+      },
+      "same-lamp": "c531e64fd8b80600fd5d7612d367a0686cd14e59c367ffff741fc64d72175784",
+      "changed-lamp-color": {
+        "original_mode": "RGB",
+        "tiff_bits_per_sample": [],
+        "output_precision": "PIL RGB8; high-bit TIFF decoded/quantized before ICC processing",
+        "policy": "untagged assumed sRGB",
+        "source_profile": null
+      },
+      "changed-lamp": "def4f1128af3a84e9fd114f1099c007ca3ff48de72c039e51b46eddf08f071fa",
+      "mask": "aa40573c68ae7f8c2effdccd70080663594808330552ec0f52e703ba74fb92bd"
+    },
+    "Human2": {
+      "same-lamp-color": {
+        "original_mode": "RGB",
+        "tiff_bits_per_sample": [],
+        "output_precision": "PIL RGB8; high-bit TIFF decoded/quantized before ICC processing",
+        "policy": "untagged assumed sRGB",
+        "source_profile": null
+      },
+      "same-lamp": "d12bf4f6a31173197f7e5e20f259578c90c1c2d846703bf28f23a33d2fed8f9d",
+      "changed-lamp-color": {
+        "original_mode": "RGB",
+        "tiff_bits_per_sample": [],
+        "output_precision": "PIL RGB8; high-bit TIFF decoded/quantized before ICC processing",
+        "policy": "untagged assumed sRGB",
+        "source_profile": null
+      },
+      "changed-lamp": "93024203d7aeaa2433ae83ab5c1f922a68fc53591546cd4b35dfd7a880b3ae7a",
+      "mask": "706ede90480778ea4efc53ac7af76cfb24a41a1292be00589c47ca1078427a12"
+    }
+  },
+  "cases": {
+    "Human1": {
+      "gains_linear_srgb": [
+        0.620134964585149,
+        0.6795132824094298,
+        0.5436923571688987
+      ],
+      "reference_match_encoded_mae": 4.498203153648698,
+      "reference_matched_linear_means": [
+        [
+          0.006972619093108508,
+          0.004928377977968419,
+          0.003648407340221229
+        ],
+        [
+          0.006980885694107008,
+          0.004931477949497964,
+          0.00365687489745408
+        ]
+      ],
+      "source_geometry": {
+        "shape": [
+          427,
+          640,
+          3
+        ],
+        "gradient_cosine": 0.7549640226346568,
+        "shift": [
+          -0.378304783315059,
+          -0.2503071408806079
+        ],
+        "phase_response": 0.6951077760921585,
+        "same_coordinates": false
+      },
+      "scores": {
+        "13": {
+          "same_lamp": {
+            "metrics": {
+              "face": {
+                "coverage": 0.43525094696969696,
+                "pixels": 3677,
+                "available": true,
+                "mae": 2.3712265433777535,
+                "expected_change": 0.0,
+                "luma": -0.2819999999999999,
+                "luma_error": 0.38570231166711993,
+                "red_minus_blue": -6.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.07552083333333333,
+                "pixels": 319,
+                "available": true,
+                "mae": 2.2539184952978055,
+                "expected_change": 0.0,
+                "luma": 0.22179999999999991,
+                "luma_error": 0.2961028213166144,
+                "red_minus_blue": -6.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.7949810606060606,
+                "pixels": 3358,
+                "available": true,
+                "mae": 2.3823704586063132,
+                "expected_change": 0.0,
+                "luma": -0.2819999999999999,
+                "luma_error": 0.3942139964264443,
+                "red_minus_blue": -6.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "physical_absolute": {
+            "metrics": {
+              "face": {
+                "coverage": 0.43525094696969696,
+                "pixels": 3677,
+                "available": true,
+                "mae": 2.915057565043967,
+                "expected_change": 0.0,
+                "luma": -1.9920000000000002,
+                "luma_error": 1.836825237965733,
+                "red_minus_blue": -7.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.07552083333333333,
+                "pixels": 319,
+                "available": true,
+                "mae": 2.7001044932079417,
+                "expected_change": 0.0,
+                "luma": -1.4211999999999998,
+                "luma_error": 1.409710344827586,
+                "red_minus_blue": -7.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.7949810606060606,
+                "pixels": 3358,
+                "available": true,
+                "mae": 2.9354774667460792,
+                "expected_change": 0.0,
+                "luma": -1.9920000000000002,
+                "luma_error": 1.877399880881477,
+                "red_minus_blue": -7.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "physical_increment": {
+            "metrics": {
+              "face": {
+                "coverage": 0.43525094696969696,
+                "pixels": 3677,
+                "available": true,
+                "mae": 2.001178496963104,
+                "expected_change": 0.0,
+                "luma": -1.4974,
+                "luma_error": 1.5095137884144685,
+                "red_minus_blue": -1.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.3404255319148936
+              },
+              "left": {
+                "coverage": 0.07552083333333333,
+                "pixels": 319,
+                "available": true,
+                "mae": 1.683385579937304,
+                "expected_change": 0.0,
+                "luma": -1.4252,
+                "luma_error": 1.4675473354231976,
+                "red_minus_blue": -1.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.024390243902439025
+              },
+              "right": {
+                "coverage": 0.7949810606060606,
+                "pixels": 3358,
+                "available": true,
+                "mae": 2.0313678777049833,
+                "expected_change": 0.0,
+                "luma": -1.4974,
+                "luma_error": 1.5135004764740918,
+                "red_minus_blue": -1.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.75
+              }
+            },
+            "passed": false
+          },
+          "digital_absolute": {
+            "metrics": {
+              "face": {
+                "coverage": 0.24964488636363635,
+                "pixels": 2109,
+                "available": true,
+                "mae": 3.4204204204204203,
+                "expected_change": 4.450924608819346,
+                "luma": -2.2045999999999997,
+                "luma_error": 1.926644191559981,
+                "red_minus_blue": -9.0,
+                "projection": 0.4334233257956816,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.004971590909090909,
+                "pixels": 21,
+                "available": false
+              },
+              "right": {
+                "coverage": 0.4943181818181818,
+                "pixels": 2088,
+                "available": true,
+                "mae": 3.431832694763729,
+                "expected_change": 4.459770114942529,
+                "luma": -2.2045999999999997,
+                "luma_error": 1.9287630268199234,
+                "red_minus_blue": -9.0,
+                "projection": 0.43202390257431733,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "digital_increment": {
+            "metrics": {
+              "face": {
+                "coverage": 0.24964488636363635,
+                "pixels": 2109,
+                "available": true,
+                "mae": 1.9502133712660028,
+                "expected_change": 4.450924608819346,
+                "luma": -1.9226,
+                "luma_error": 2.243822569938359,
+                "red_minus_blue": -3.0,
+                "projection": 0.5874545078706864,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.004971590909090909,
+                "pixels": 21,
+                "available": false
+              },
+              "right": {
+                "coverage": 0.4943181818181818,
+                "pixels": 2088,
+                "available": true,
+                "mae": 1.9540229885057472,
+                "expected_change": 4.459770114942529,
+                "luma": -1.9226,
+                "luma_error": 2.249827969348659,
+                "red_minus_blue": -3.0,
+                "projection": 0.5877184135548776,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "passes": false
+        },
+        "half": {
+          "same_lamp": {
+            "metrics": {
+              "face": {
+                "coverage": 0.43525094696969696,
+                "pixels": 3677,
+                "available": true,
+                "mae": 0.9855860756051129,
+                "expected_change": 0.0,
+                "luma": 0.1444,
+                "luma_error": 0.17442632580908352,
+                "red_minus_blue": -3.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.07552083333333333,
+                "pixels": 319,
+                "available": true,
+                "mae": 1.1640543364681295,
+                "expected_change": 0.0,
+                "luma": -0.28080000000000005,
+                "luma_error": 0.2158382445141067,
+                "red_minus_blue": -4.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.7949810606060606,
+                "pixels": 3358,
+                "available": true,
+                "mae": 0.9686321222950168,
+                "expected_change": 0.0,
+                "luma": 0.1444,
+                "luma_error": 0.17049231685527103,
+                "red_minus_blue": -3.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "physical_absolute": {
+            "metrics": {
+              "face": {
+                "coverage": 0.43525094696969696,
+                "pixels": 3677,
+                "available": true,
+                "mae": 1.4622427703743994,
+                "expected_change": 0.0,
+                "luma": -0.9960000000000001,
+                "luma_error": 0.8263464781071527,
+                "red_minus_blue": -4.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.07552083333333333,
+                "pixels": 319,
+                "available": true,
+                "mae": 1.2288401253918495,
+                "expected_change": 0.0,
+                "luma": -0.35300000000000004,
+                "luma_error": 0.45268714733542337,
+                "red_minus_blue": -3.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.7949810606060606,
+                "pixels": 3358,
+                "available": true,
+                "mae": 1.4844153265832838,
+                "expected_change": 0.0,
+                "luma": -0.9960000000000001,
+                "luma_error": 0.861843001786778,
+                "red_minus_blue": -4.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "physical_increment": {
+            "metrics": {
+              "face": {
+                "coverage": 0.43525094696969696,
+                "pixels": 3677,
+                "available": true,
+                "mae": 1.0361707914060376,
+                "expected_change": 0.0,
+                "luma": -1.1404,
+                "luma_error": 0.9060769105248844,
+                "red_minus_blue": -1.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.11702127659574468
+              },
+              "left": {
+                "coverage": 0.07552083333333333,
+                "pixels": 319,
+                "available": true,
+                "mae": 0.4785788923719958,
+                "expected_change": 0.0,
+                "luma": -0.2126,
+                "luma_error": 0.23699937304075236,
+                "red_minus_blue": 0.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.024390243902439025
+              },
+              "right": {
+                "coverage": 0.7949810606060606,
+                "pixels": 3358,
+                "available": true,
+                "mae": 1.0891403613261863,
+                "expected_change": 0.0,
+                "luma": -1.1404,
+                "luma_error": 0.9696372840976774,
+                "red_minus_blue": -1.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.5
+              }
+            },
+            "passed": false
+          },
+          "digital_absolute": {
+            "metrics": {
+              "face": {
+                "coverage": 0.24964488636363635,
+                "pixels": 2109,
+                "available": true,
+                "mae": 4.099257151888731,
+                "expected_change": 4.450924608819346,
+                "luma": -0.9960000000000001,
+                "luma_error": 3.119541109530584,
+                "red_minus_blue": -4.0,
+                "projection": 0.17711393546851412,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.004971590909090909,
+                "pixels": 21,
+                "available": false
+              },
+              "right": {
+                "coverage": 0.4943181818181818,
+                "pixels": 2088,
+                "available": true,
+                "mae": 4.108556832694764,
+                "expected_change": 4.459770114942529,
+                "luma": -0.9960000000000001,
+                "luma_error": 3.12286561302682,
+                "red_minus_blue": -4.0,
+                "projection": 0.17645167797080255,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "digital_increment": {
+            "metrics": {
+              "face": {
+                "coverage": 0.24964488636363635,
+                "pixels": 2109,
+                "available": true,
+                "mae": 3.1975659870396713,
+                "expected_change": 4.450924608819346,
+                "luma": -1.2126000000000001,
+                "luma_error": 2.9436025604551923,
+                "red_minus_blue": -1.0,
+                "projection": 0.27906641694280365,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.004971590909090909,
+                "pixels": 21,
+                "available": false
+              },
+              "right": {
+                "coverage": 0.4943181818181818,
+                "pixels": 2088,
+                "available": true,
+                "mae": 3.1993933588761174,
+                "expected_change": 4.459770114942529,
+                "luma": -1.2126000000000001,
+                "luma_error": 2.9432843869731804,
+                "red_minus_blue": -1.0,
+                "projection": 0.27970802551625024,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "passes": false
+        }
+      },
+      "outputs": {
+        "13": {
+          "same-lamp": "0d900584878c86b4b48aa0d4648f88504cf6a167906b22044fc46a7880d703bf",
+          "changed-lamp": "2ac37019a58ce4c06e9b433157af1ca09d7589fe355ade419aa991443fca0786",
+          "digital": "d1ed80073b56612fffc471668dd7a662f09523ea14656498e759ee2e3cbf9282"
+        },
+        "half": {
+          "same-lamp": "6627f9c0d3d3806e62deddd86c482c4303b7a0f48da6cf299dc52adc467a19b5",
+          "changed-lamp": "c35da91366297cbf321fa88199efcd9857a367e744000dc76cbb065ab9666c58",
+          "digital": "ae85e7066616c3e601179455c7607dbc280a6f02c503d6d176accf22b8f1ca45"
+        }
+      }
+    },
+    "Human2": {
+      "gains_linear_srgb": [
+        0.6965939680780386,
+        0.7546282965269988,
+        0.5724784462360357
+      ],
+      "reference_match_encoded_mae": 2.115897955735766,
+      "reference_matched_linear_means": [
+        [
+          0.0047617644614531785,
+          0.0014323054074010598,
+          0.0004988513472976627
+        ],
+        [
+          0.004765832208655787,
+          0.0014617053641136934,
+          0.0005179750549844982
+        ]
+      ],
+      "source_geometry": {
+        "shape": [
+          427,
+          640,
+          3
+        ],
+        "gradient_cosine": 0.7372406263403779,
+        "shift": [
+          -0.3833195426133784,
+          -0.24797682152956213
+        ],
+        "phase_response": 0.5572842601272795,
+        "same_coordinates": false
+      },
+      "scores": {
+        "13": {
+          "same_lamp": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5332566168009206,
+                "pixels": 4634,
+                "available": true,
+                "mae": 11.893972090346713,
+                "expected_change": 0.0,
+                "luma": -15.5852,
+                "luma_error": 14.044329261976694,
+                "red_minus_blue": 7.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.08699654775604143,
+                "pixels": 378,
+                "available": true,
+                "mae": 4.530864197530864,
+                "expected_change": 0.0,
+                "luma": -4.999999999999999,
+                "luma_error": 4.80513492063492,
+                "red_minus_blue": 0.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.9795166858457998,
+                "pixels": 4256,
+                "available": true,
+                "mae": 12.547932330827068,
+                "expected_change": 0.0,
+                "luma": -15.5852,
+                "luma_error": 14.864915601503759,
+                "red_minus_blue": 7.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "physical_absolute": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5332566168009206,
+                "pixels": 4634,
+                "available": true,
+                "mae": 14.186088332614013,
+                "expected_change": 0.0,
+                "luma": -17.869999999999997,
+                "luma_error": 16.07055908502374,
+                "red_minus_blue": 5.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.08699654775604143,
+                "pixels": 378,
+                "available": true,
+                "mae": 5.246031746031746,
+                "expected_change": 0.0,
+                "luma": -5.8556,
+                "luma_error": 5.435860846560846,
+                "red_minus_blue": -1.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.9795166858457998,
+                "pixels": 4256,
+                "available": true,
+                "mae": 14.980106516290727,
+                "expected_change": 0.0,
+                "luma": -18.4408,
+                "luma_error": 17.015088204887217,
+                "red_minus_blue": 5.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "physical_increment": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5332566168009206,
+                "pixels": 4634,
+                "available": true,
+                "mae": 2.2922601064595023,
+                "expected_change": 0.0,
+                "luma": -2.353,
+                "luma_error": 2.0262298230470437,
+                "red_minus_blue": -2.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.1141552511415525
+              },
+              "left": {
+                "coverage": 0.08699654775604143,
+                "pixels": 378,
+                "available": true,
+                "mae": 0.7151675485008818,
+                "expected_change": 0.0,
+                "luma": -0.7100000000000001,
+                "luma_error": 0.6307259259259259,
+                "red_minus_blue": 0.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": null
+              },
+              "right": {
+                "coverage": 0.9795166858457998,
+                "pixels": 4256,
+                "available": true,
+                "mae": 2.4323308270676693,
+                "expected_change": 0.0,
+                "luma": -2.4252000000000002,
+                "luma_error": 2.1501726033834587,
+                "red_minus_blue": -2.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.4315068493150685
+              }
+            },
+            "passed": false
+          },
+          "digital_absolute": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5181818181818182,
+                "pixels": 4503,
+                "available": true,
+                "mae": 8.876674809386335,
+                "expected_change": 5.923384410393071,
+                "luma": -18.295199999999998,
+                "luma_error": 11.851647834776815,
+                "red_minus_blue": 3.0,
+                "projection": 2.2582396516931893,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.06513233601841197,
+                "pixels": 283,
+                "available": true,
+                "mae": 3.3934040047114253,
+                "expected_change": 2.5147232037691403,
+                "luma": -6.0,
+                "luma_error": 3.987817667844523,
+                "red_minus_blue": -1.0,
+                "projection": 2.232821205470201,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.9712313003452244,
+                "pixels": 4220,
+                "available": true,
+                "mae": 9.244391785150079,
+                "expected_change": 6.151974723538705,
+                "luma": -18.7256,
+                "luma_error": 12.37900895734597,
+                "red_minus_blue": 4.0,
+                "projection": 2.258524371286249,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "digital_increment": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5181818181818182,
+                "pixels": 4503,
+                "available": true,
+                "mae": 3.2931379080612926,
+                "expected_change": 5.923384410393071,
+                "luma": -2.6378,
+                "luma_error": 2.520063779702421,
+                "red_minus_blue": -3.0,
+                "projection": 0.437983097095386,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.06513233601841197,
+                "pixels": 283,
+                "available": true,
+                "mae": 1.8515901060070672,
+                "expected_change": 2.5147232037691403,
+                "luma": -0.4974,
+                "luma_error": 1.5554141342756183,
+                "red_minus_blue": 0.0,
+                "projection": 0.25443187573864595,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.9712313003452244,
+                "pixels": 4220,
+                "available": true,
+                "mae": 3.389810426540284,
+                "expected_change": 6.151974723538705,
+                "luma": -2.6378,
+                "luma_error": 2.584754739336493,
+                "red_minus_blue": -3.0,
+                "projection": 0.44003910904008864,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "passes": false
+        },
+        "half": {
+          "same_lamp": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5332566168009206,
+                "pixels": 4634,
+                "available": true,
+                "mae": 6.008272191051647,
+                "expected_change": 0.0,
+                "luma": -7.7926,
+                "luma_error": 7.057062624082866,
+                "red_minus_blue": 3.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.08699654775604143,
+                "pixels": 378,
+                "available": true,
+                "mae": 2.3077601410934743,
+                "expected_change": 0.0,
+                "luma": -2.0,
+                "luma_error": 2.468416931216931,
+                "red_minus_blue": 0.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.9795166858457998,
+                "pixels": 4256,
+                "available": true,
+                "mae": 6.336936090225564,
+                "expected_change": 0.0,
+                "luma": -7.7926,
+                "luma_error": 7.464606813909775,
+                "red_minus_blue": 3.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "physical_absolute": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5332566168009206,
+                "pixels": 4634,
+                "available": true,
+                "mae": 7.1117105452452885,
+                "expected_change": 0.0,
+                "luma": -9.0052,
+                "luma_error": 8.058259214501513,
+                "red_minus_blue": 2.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.08699654775604143,
+                "pixels": 378,
+                "available": true,
+                "mae": 2.7063492063492065,
+                "expected_change": 0.0,
+                "luma": -2.9278,
+                "luma_error": 2.7955253968253966,
+                "red_minus_blue": 0.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.9795166858457998,
+                "pixels": 4256,
+                "available": true,
+                "mae": 7.502976190476191,
+                "expected_change": 0.0,
+                "luma": -9.0052,
+                "luma_error": 8.52567307330827,
+                "red_minus_blue": 2.0,
+                "projection": null,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "physical_increment": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5332566168009206,
+                "pixels": 4634,
+                "available": true,
+                "mae": 1.1034383541936412,
+                "expected_change": 0.0,
+                "luma": -1.2126000000000001,
+                "luma_error": 1.0011965904186448,
+                "red_minus_blue": -1.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.0821917808219178
+              },
+              "left": {
+                "coverage": 0.08699654775604143,
+                "pixels": 378,
+                "available": true,
+                "mae": 0.3985890652557319,
+                "expected_change": 0.0,
+                "luma": -0.2126,
+                "luma_error": 0.32710846560846557,
+                "red_minus_blue": 0.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": null
+              },
+              "right": {
+                "coverage": 0.9795166858457998,
+                "pixels": 4256,
+                "available": true,
+                "mae": 1.1660401002506267,
+                "expected_change": 0.0,
+                "luma": -1.2126000000000001,
+                "luma_error": 1.0610662593984965,
+                "red_minus_blue": -1.0,
+                "projection": null,
+                "new_endpoints": 0.0,
+                "recorded_lamp_projection": 0.18493150684931506
+              }
+            },
+            "passed": false
+          },
+          "digital_absolute": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5181818181818182,
+                "pixels": 4503,
+                "available": true,
+                "mae": 2.221778073876675,
+                "expected_change": 5.923384410393071,
+                "luma": -9.0052,
+                "luma_error": 3.5337246724405946,
+                "red_minus_blue": 2.0,
+                "projection": 1.122930385392958,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.06513233601841197,
+                "pixels": 283,
+                "available": true,
+                "mae": 0.6949352179034158,
+                "expected_change": 2.5147232037691403,
+                "luma": -3.0,
+                "luma_error": 0.9641024734982332,
+                "red_minus_blue": 0.0,
+                "projection": 1.125780854296809,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.9712313003452244,
+                "pixels": 4220,
+                "available": true,
+                "mae": 2.324170616113744,
+                "expected_change": 6.151974723538705,
+                "luma": -9.0052,
+                "luma_error": 3.706047677725118,
+                "red_minus_blue": 2.0,
+                "projection": 1.1228984564410773,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "digital_increment": {
+            "metrics": {
+              "face": {
+                "coverage": 0.5181818181818182,
+                "pixels": 4503,
+                "available": true,
+                "mae": 4.695018136057443,
+                "expected_change": 5.923384410393071,
+                "luma": -1.2126000000000001,
+                "luma_error": 3.689021141461248,
+                "red_minus_blue": -2.0,
+                "projection": 0.2005139320854085,
+                "new_endpoints": 0.0
+              },
+              "left": {
+                "coverage": 0.06513233601841197,
+                "pixels": 283,
+                "available": true,
+                "mae": 2.1731448763250882,
+                "expected_change": 2.5147232037691403,
+                "luma": -0.2126,
+                "luma_error": 1.855053003533569,
+                "red_minus_blue": 0.0,
+                "projection": 0.13624852270808713,
+                "new_endpoints": 0.0
+              },
+              "right": {
+                "coverage": 0.9712313003452244,
+                "pixels": 4220,
+                "available": true,
+                "mae": 4.864139020537125,
+                "expected_change": 6.151974723538705,
+                "luma": -1.2126000000000001,
+                "luma_error": 3.81201,
+                "red_minus_blue": -2.0,
+                "projection": 0.20123378809254544,
+                "new_endpoints": 0.0
+              }
+            },
+            "passed": false
+          },
+          "passes": false
+        }
+      },
+      "outputs": {
+        "13": {
+          "same-lamp": "8e50d89820498098dda27e5420b559ce3cd54128cdc3953a4fb71adce0240587",
+          "changed-lamp": "96419a6a5926f0a7b8fe4b1c0b7fdf3778ce75c2d8b4e99e11f0625c51677bc4",
+          "digital": "2ec66e8f554d1fd9634981af6648c9dd85581f67e80c416dc2361bfbc9c1ea58"
+        },
+        "half": {
+          "same-lamp": "54a7b7075413e3827ded3bcdcf7f7433eb6bc81a923f0e4940025a72f5d63e14",
+          "changed-lamp": "7e22763ffde41ee1f06c8dac186cfa7fe929dc41a28c3ba23d3660306d99d66a",
+          "digital": "edb4d6a7c5bec910883e565faaa9e6da8fc63177cde28f56a29885466194a4ad"
+        }
+      }
+    }
+  },
+  "board": "f31c4e3ca59240c62263d14e6d6ece34bcf53761c3baf6ca7cb40356d47eedac"
+}
