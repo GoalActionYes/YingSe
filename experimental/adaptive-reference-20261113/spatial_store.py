@@ -25,6 +25,31 @@ from aligned_spatial import PreparedAligned
 from reference_color_app.aligned_reference import fit_aligned,make_mapping
 
 
+DISPLAY_P3_PROFILE = Path(__file__).with_name('DisplayP3-v4.icc')
+PNG_CICP_SPACES = {b'\x01\x0d\x00\x01': 'sRGB', b'\x0c\x0d\x00\x01': 'Display P3'}
+
+
+def png_cicp_space(path):
+    """Read the color tag before PNG palette and image data, skipping other chunks."""
+    tag = None
+    with open(path, 'rb') as source:
+        source.seek(8)  # Existing image validation has checked the signature.
+        while len(header := source.read(8)) == 8:
+            size = int.from_bytes(header[:4], 'big')
+            kind = header[4:]
+            if kind in (b'PLTE', b'IDAT', b'IEND'):
+                break
+            if kind != b'cICP':
+                source.seek(size + 4, os.SEEK_CUR)
+                continue
+            if tag is not None or size != 4:
+                return None
+            tag, crc = source.read(4), source.read(4)
+            if len(tag) != 4 or len(crc) != 4 or zlib.crc32(kind + tag) != int.from_bytes(crc, 'big'):
+                return None
+    return PNG_CICP_SPACES.get(tag)
+
+
 def png_alpha(image):
     if 'A' in image.getbands():
         return image.getchannel('A')
@@ -62,7 +87,7 @@ class SpatialStore(Store):
         super().__init__(root);self.engine=engine;self.render_lock=threading.RLock();self.preview_lock=threading.RLock();self.preview_cache=OrderedDict()
         self.identity_lock=threading.RLock();self.probe_cache=OrderedDict()
         self.monochrome_reference = monochrome_reference
-        names=['spatial_render.py','frame_transfer.py','spatial_store.py','triplet_color.py','training_checks.py','aligned_spatial.py']
+        names=['spatial_render.py','frame_transfer.py','spatial_store.py','triplet_color.py','training_checks.py','aligned_spatial.py',DISPLAY_P3_PROFILE.name]
         self.engine_tag=identity_tag or hashlib.sha256((getattr(engine,'checkpoint_sha',CHECKPOINT_SHA)+''.join(pipeline.file_sha256(Path(__file__).with_name(n)) for n in names)).encode()).hexdigest()
 
         if self.monochrome_reference:
@@ -106,7 +131,9 @@ class SpatialStore(Store):
     def _decode_still(self, record, *, reference):
         media.decode_image(record['path'])  # Preserve the app's precision checks.
         with Image.open(record['path']) as image:
-            oriented=ImageOps.exif_transpose(image);profile_bytes=oriented.info.get('icc_profile')
+            oriented=ImageOps.exif_transpose(image)
+            cicp = png_cicp_space(record['path']) if image.format == 'PNG' else None
+            profile_bytes = oriented.info.get('icc_profile') if cicp is None else None
             alpha = png_alpha(oriented) if reference and image.format == 'PNG' else None
             bounds = opaque_content_bounds(alpha) if alpha is not None else None
             # Native gray and CMYK profiles must be applied to the original channels.
@@ -129,7 +156,13 @@ class SpatialStore(Store):
                         raise ValueError('Cannot honor embedded ICC profile') from exc
                     cmyk_profile = ImageCms.getProfileDescription(profile).strip()
             normalized=oriented.convert('RGB')
+            if cicp == 'Display P3':
+                normalized.info['icc_profile'] = DISPLAY_P3_PROFILE.read_bytes()
+            elif cicp == 'sRGB':
+                normalized.info.pop('icc_profile', None)
             prepared,info=to_srgb(normalized)
+            if cicp is not None:
+                info.update(policy='PNG cICP to sRGB', source_profile=cicp)
             if cmyk_profile is not None:
                 info.update(original_mode='CMYK', source_profile=cmyk_profile)
         metadata = dict(record['metadata'], spatial_color_preparation=info)
