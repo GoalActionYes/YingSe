@@ -1,0 +1,758 @@
+{
+  "scope": "closed-set recognition on development scenes using ordinary RGB reference and ordinary target",
+  "algorithm_sha256": "bbc7407a8ff0b5e7492f12c4e40e440f33983bf6c9daf95d38076f6691913ef9",
+  "protocol_sha256": "f4c3478df3f7fcdedcd1b2b9e4edb73ceba990b49d1cabbbad5e2e43328bc131",
+  "input_group_manifests": {
+    "synclight": "547bdb2ca0cc6c70a82ed5032dfc207574a349db0115dc875a0f3226095520e0",
+    "known_replay": "51563ce47efcd70aa0da8139974f05dd9ab135eaf619fba585fc33eb398449e7"
+  },
+  "repeatability": {
+    "forward_seconds": 123.17,
+    "reverse_seconds": 123.31,
+    "matching_pngs": 97,
+    "matching_json": 2,
+    "independently_verified_region_rows": 336
+  },
+  "sha256": {
+    "predictions.json": "49ea79ae9240928778e7d8499808f6bcddde30eb84ea89545ec9666143ff6953",
+    "evidence.json": "5392f63c39807ec1fb9fa3e6e217e9368d19a0a644e4bf3cb67a95ad39708e3e",
+    "compare.png": "e05d47a10039f271350d7a0fc7cf1eafc3eb0ad4114d016f75b96b4964a70050"
+  },
+  "synthetic_control": {
+    "aligned": [
+      1.0,
+      1.0
+    ],
+    "aligned_lags": [
+      -0.0018537285143310133,
+      -0.001205822101240428,
+      -0.0018537285143310133,
+      -0.001205822101240428
+    ],
+    "shifted_aligned": [
+      0.03476963733806341,
+      1.0
+    ],
+    "shifted_lags": [
+      1.5334732019997177,
+      0.012329089256656378,
+      -0.044780073560837644,
+      -0.0019077653950643203
+    ]
+  },
+  "class_order": [
+    "off",
+    "grass",
+    "snow"
+  ],
+  "reference_predictions": {
+    "mit": {
+      "png": {
+        "copyroom-0": {
+          "same-position": [
+            "snow",
+            "snow",
+            "snow"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "off"
+          ]
+        },
+        "copyroom-4": {
+          "same-position": [
+            "snow",
+            "snow",
+            "snow"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "off"
+          ]
+        },
+        "living-0": {
+          "same-position": [
+            "off",
+            "off",
+            "off"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "off"
+          ]
+        },
+        "living-4": {
+          "same-position": [
+            "off",
+            "off",
+            "off"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "off"
+          ]
+        }
+      },
+      "jpeg95": {
+        "copyroom-0": {
+          "same-position": [
+            "snow",
+            "snow",
+            "snow"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "off"
+          ]
+        },
+        "copyroom-4": {
+          "same-position": [
+            "snow",
+            "snow",
+            "snow"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "off"
+          ]
+        },
+        "living-0": {
+          "same-position": [
+            "off",
+            "off",
+            "off"
+          ],
+          "signed-offset": [
+            "off",
+            "grass",
+            "off"
+          ]
+        },
+        "living-4": {
+          "same-position": [
+            "off",
+            "off",
+            "off"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "off"
+          ]
+        }
+      }
+    },
+    "synclight": {
+      "png": {
+        "scene25-ambient": {
+          "same-position": [
+            "snow",
+            "grass",
+            "snow"
+          ],
+          "signed-offset": [
+            "off",
+            "grass",
+            "off"
+          ]
+        },
+        "scene25-lamp": {
+          "same-position": [
+            "snow",
+            "grass",
+            "off"
+          ],
+          "signed-offset": [
+            "grass",
+            "grass",
+            "grass"
+          ]
+        },
+        "scene35-ambient": {
+          "same-position": [
+            "grass",
+            "grass",
+            "grass"
+          ],
+          "signed-offset": [
+            "off",
+            "grass",
+            "off"
+          ]
+        },
+        "scene35-lamp": {
+          "same-position": [
+            "grass",
+            "grass",
+            "grass"
+          ],
+          "signed-offset": [
+            "grass",
+            "grass",
+            "grass"
+          ]
+        }
+      },
+      "jpeg95": {
+        "scene25-ambient": {
+          "same-position": [
+            "snow",
+            "off",
+            "snow"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "off"
+          ]
+        },
+        "scene25-lamp": {
+          "same-position": [
+            "off",
+            "off",
+            "off"
+          ],
+          "signed-offset": [
+            "grass",
+            "grass",
+            "grass"
+          ]
+        },
+        "scene35-ambient": {
+          "same-position": [
+            "snow",
+            "off",
+            "grass"
+          ],
+          "signed-offset": [
+            "off",
+            "off",
+            "grass"
+          ]
+        },
+        "scene35-lamp": {
+          "same-position": [
+            "off",
+            "off",
+            "off"
+          ],
+          "signed-offset": [
+            "grass",
+            "grass",
+            "grass"
+          ]
+        }
+      }
+    }
+  },
+  "cases": {
+    "copyroom-0-from-living-0": {
+      "png": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0,
+            3.37673,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            7.95512,
+            0.0
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            3.37673,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            7.95512,
+            0.0
+          ]
+        }
+      },
+      "jpeg95": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0,
+            3.37673,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            7.95512,
+            0.0
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            1.66425,
+            0.53322
+          ],
+          "snow": [
+            false,
+            0.0,
+            7.95512,
+            0.0
+          ]
+        }
+      }
+    },
+    "copyroom-0-from-living-4": {
+      "png": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0,
+            3.37673,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            7.95512,
+            0.0
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            3.37673,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            7.95512,
+            0.0
+          ]
+        }
+      },
+      "jpeg95": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0,
+            3.37673,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            7.95512,
+            0.0
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            3.37673,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            7.95512,
+            0.0
+          ]
+        }
+      }
+    },
+    "copyroom-4-from-living-0": {
+      "png": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0,
+            6.49186,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            13.22932,
+            0.0
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            6.49186,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            13.22932,
+            0.0
+          ]
+        }
+      },
+      "jpeg95": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0,
+            6.49186,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            13.22932,
+            0.0
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.69026,
+            0.56006
+          ],
+          "snow": [
+            false,
+            0.0,
+            13.22932,
+            0.0
+          ]
+        }
+      }
+    },
+    "copyroom-4-from-living-4": {
+      "png": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0,
+            6.49186,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            13.22932,
+            0.0
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            6.49186,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            13.22932,
+            0.0
+          ]
+        }
+      },
+      "jpeg95": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0,
+            6.49186,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            13.22932,
+            0.0
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            6.49186,
+            0.0
+          ],
+          "snow": [
+            false,
+            0.0,
+            13.22932,
+            0.0
+          ]
+        }
+      }
+    },
+    "living-0-from-copyroom-0": {
+      "png": {
+        "same-position": {
+          "grass": [
+            false,
+            0.00075,
+            4.15014,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.00137,
+            null,
+            null
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.15014,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.0,
+            null,
+            null
+          ]
+        }
+      },
+      "jpeg95": {
+        "same-position": {
+          "grass": [
+            false,
+            0.00075,
+            4.15014,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.00137,
+            null,
+            null
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.15014,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.0,
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "living-0-from-copyroom-4": {
+      "png": {
+        "same-position": {
+          "grass": [
+            false,
+            0.00075,
+            4.15014,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.00137,
+            null,
+            null
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.15014,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.0,
+            null,
+            null
+          ]
+        }
+      },
+      "jpeg95": {
+        "same-position": {
+          "grass": [
+            false,
+            0.00075,
+            4.15014,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.00137,
+            null,
+            null
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.15014,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.0,
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "living-4-from-copyroom-0": {
+      "png": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0012,
+            4.03059,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.00159,
+            null,
+            null
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.03059,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.0,
+            null,
+            null
+          ]
+        }
+      },
+      "jpeg95": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0012,
+            4.03059,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.00159,
+            null,
+            null
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.03059,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.0,
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "living-4-from-copyroom-4": {
+      "png": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0012,
+            4.03059,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.00159,
+            null,
+            null
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.03059,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.0,
+            null,
+            null
+          ]
+        }
+      },
+      "jpeg95": {
+        "same-position": {
+          "grass": [
+            false,
+            0.0012,
+            4.03059,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.00159,
+            null,
+            null
+          ]
+        },
+        "signed-offset": {
+          "grass": [
+            false,
+            0.0,
+            4.03059,
+            0.0
+          ],
+          "snow": [
+            true,
+            0.0,
+            null,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "case_row_order": [
+    "joint",
+    "off_preserved_rgb8_mae",
+    "edited_response_rgb8_mae",
+    "edited_response_projection"
+  ]
+}
