@@ -1,0 +1,595 @@
+{
+  "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "full_clip": {
+    "clips": {
+      "video-aac-copy.mkv": {
+        "audio_pcm16_identical": false,
+        "decoded_rgb_sha256": "21ec940295325548f6762dae6021edd8cf93d1033acd267c27857b9ba7b7b1c7",
+        "frames": 75,
+        "max": 1,
+        "output_pcm16_bytes": 268288,
+        "output_pcm16_sha256": "4e37a8bafd80f73080a5b4594de60315c405bb3b1e5b2daf9386fe3abd04001e",
+        "passed_frames": 75,
+        "video_timing_identical": false,
+        "worst_frame_mae": 0.0012369791666666666,
+        "worst_frame_p99": 0.0
+      },
+      "video-lossless.mkv": {
+        "audio_pcm16_identical": true,
+        "decoded_rgb_sha256": "21ec940295325548f6762dae6021edd8cf93d1033acd267c27857b9ba7b7b1c7",
+        "frames": 75,
+        "max": 1,
+        "output_pcm16_bytes": 266240,
+        "output_pcm16_sha256": "509f91a7184c9daa6609c1b86dc4158f0d49a21d22c4217e6eeb5da1720746de",
+        "passed_frames": 75,
+        "video_timing_identical": true,
+        "worst_frame_mae": 0.0012369791666666666,
+        "worst_frame_p99": 0.0
+      }
+    },
+    "expected_rgb_sha256": "8d0d173b6a29784ae51d691bfdd7d16a78a7d51f64f819b6df610664b96353d0",
+    "source_fps": "25",
+    "source_pcm16_bytes": 266240,
+    "source_pcm16_sha256": "509f91a7184c9daa6609c1b86dc4158f0d49a21d22c4217e6eeb5da1720746de",
+    "source_sha256": "2517228729b5b2296799034aa1a016f17fd823ccbb88e9a7a182ceaf4c5b1514"
+  },
+  "outputs_sha256": {
+    "identity-direct8.png": "325b9c91421a3d5d6034a8af303f452113e2b597b07dddbcaaea9070b388685c",
+    "identity-ffmpeg_default_float_input.png": "f1c6b4d5d19239ad66e5e12e33838accbd2e9d816b611a0bb0edd22c2a5327e3",
+    "identity-ffmpeg_explicit_input_output.png": "325b9c91421a3d5d6034a8af303f452113e2b597b07dddbcaaea9070b388685c",
+    "identity-ffmpeg_zscale.png": "325b9c91421a3d5d6034a8af303f452113e2b597b07dddbcaaea9070b388685c",
+    "identity-float_floor.png": "325b9c91421a3d5d6034a8af303f452113e2b597b07dddbcaaea9070b388685c",
+    "identity-float_round.png": "325b9c91421a3d5d6034a8af303f452113e2b597b07dddbcaaea9070b388685c",
+    "identity-wide16_round.png": "325b9c91421a3d5d6034a8af303f452113e2b597b07dddbcaaea9070b388685c",
+    "photo-direct8.png": "e446d76f6c708c6d802af48cc2a75f51a73ebb736b416346b3c338d00c2ab952",
+    "photo-expected.png": "ba37d5e38bdaecbdaa739a9f5a5a1b1739a7ed2340bba03084d380db52cbead6",
+    "photo-ffmpeg_default_float_input.png": "8ce47a424d78eb7218f890ec4509298ec84ea7a6a1a264a75b38a55e3f1a72f3",
+    "photo-ffmpeg_explicit_input_output.png": "e21f02f617cb608599fc8e3cc1351f75c3dccebacfa041d9bc1b21dbd173558e",
+    "photo-ffmpeg_zscale.png": "e21f02f617cb608599fc8e3cc1351f75c3dccebacfa041d9bc1b21dbd173558e",
+    "photo-float_floor.png": "e446d76f6c708c6d802af48cc2a75f51a73ebb736b416346b3c338d00c2ab952",
+    "photo-float_round.png": "e21f02f617cb608599fc8e3cc1351f75c3dccebacfa041d9bc1b21dbd173558e",
+    "photo-wide16_round.png": "e21f02f617cb608599fc8e3cc1351f75c3dccebacfa041d9bc1b21dbd173558e",
+    "video-000-direct8.png": "2a82c3156e4c40c9e8fbca7f48d9c39878f7a6be370ae6fe9302c4b866788662",
+    "video-000-ffmpeg_default_float_input.png": "b190dd91659cd96088e1e28945b28213184a54bd149741cc1b4b542997276615",
+    "video-000-ffmpeg_explicit_input_output.png": "8499210f114a2dc25907eedcd3e3e83f6700f71731c30632c48e314692865c3a",
+    "video-000-ffmpeg_zscale.png": "8499210f114a2dc25907eedcd3e3e83f6700f71731c30632c48e314692865c3a",
+    "video-000-float_floor.png": "2a82c3156e4c40c9e8fbca7f48d9c39878f7a6be370ae6fe9302c4b866788662",
+    "video-000-float_round.png": "8499210f114a2dc25907eedcd3e3e83f6700f71731c30632c48e314692865c3a",
+    "video-000-wide16_round.png": "8499210f114a2dc25907eedcd3e3e83f6700f71731c30632c48e314692865c3a",
+    "video-025-direct8.png": "184f995c8d9c51bc7e9c254dde061f3440c7c9ad4f5f48ddb936b7d79e17f7c1",
+    "video-025-ffmpeg_default_float_input.png": "6ebb52b25adc76b31d69470600bd6fe54cf65ba0c27ce33d296a52638a85eac5",
+    "video-025-ffmpeg_explicit_input_output.png": "2d3c3a8130e88a48b14ad0acf12808151168c692fbb4601986eb6c0a0dce9804",
+    "video-025-ffmpeg_zscale.png": "2d3c3a8130e88a48b14ad0acf12808151168c692fbb4601986eb6c0a0dce9804",
+    "video-025-float_floor.png": "184f995c8d9c51bc7e9c254dde061f3440c7c9ad4f5f48ddb936b7d79e17f7c1",
+    "video-025-float_round.png": "2d3c3a8130e88a48b14ad0acf12808151168c692fbb4601986eb6c0a0dce9804",
+    "video-025-wide16_round.png": "2d3c3a8130e88a48b14ad0acf12808151168c692fbb4601986eb6c0a0dce9804",
+    "video-074-direct8.png": "ea2fb850c1a319aff02829c5211f1066a20d9ff083c688b632219afeee629268",
+    "video-074-ffmpeg_default_float_input.png": "9d6ade5c489f54bfe701275940f92aa96901dd4d7f70b20d64693269ad190c66",
+    "video-074-ffmpeg_explicit_input_output.png": "bb6afce0e7bb31e3c6f33afa8c03b81e84e9a7a9bd61235e4e9c79601193a2e4",
+    "video-074-ffmpeg_zscale.png": "bb6afce0e7bb31e3c6f33afa8c03b81e84e9a7a9bd61235e4e9c79601193a2e4",
+    "video-074-float_floor.png": "ea2fb850c1a319aff02829c5211f1066a20d9ff083c688b632219afeee629268",
+    "video-074-float_round.png": "bb6afce0e7bb31e3c6f33afa8c03b81e84e9a7a9bd61235e4e9c79601193a2e4",
+    "video-074-wide16_round.png": "bb6afce0e7bb31e3c6f33afa8c03b81e84e9a7a9bd61235e4e9c79601193a2e4"
+  },
+  "photo_product_export": {
+    "commit": "c50a7a88d266cc84f4afcad01506c173f6de5f56",
+    "matched_cube": true,
+    "png_sha256": "ba37d5e38bdaecbdaa739a9f5a5a1b1739a7ed2340bba03084d380db52cbead6",
+    "reference_sha256": "1a49e23f5995365a8f0ff08da903cdca2f0c5cf783a4f7f8ef36c4c433f29b49",
+    "settings": {
+      "adjustments": {
+        "basic": {
+          "blacks": 0,
+          "brightness": 10,
+          "brilliance": 0,
+          "contrast": 0,
+          "enabled": true,
+          "highlights": 0,
+          "saturation": 0,
+          "shadows": 0,
+          "temperature": 0,
+          "tint": 0,
+          "vibrance": 0,
+          "whites": 0
+        },
+        "curves": {
+          "b": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "enabled": true,
+          "g": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "r": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "rgb": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "hsl": {
+          "blue": [
+            0,
+            0,
+            0
+          ],
+          "cyan": [
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "green": [
+            0,
+            0,
+            0
+          ],
+          "magenta": [
+            0,
+            0,
+            0
+          ],
+          "orange": [
+            0,
+            0,
+            0
+          ],
+          "purple": [
+            0,
+            0,
+            0
+          ],
+          "red": [
+            0,
+            0,
+            0
+          ],
+          "yellow": [
+            0,
+            0,
+            0
+          ]
+        },
+        "version": 1
+      },
+      "strength": 0.5
+    },
+    "source_sha256": "0a9dac8e75ddc7cc53bc7bba7a6b2764686b70e2281e77661d756583f9c582e7"
+  },
+  "protocol_sha256": "21992474451167bfe4a6ec84f315a93f5b44a54d32a6bf9714bb223b5ba25bef",
+  "results": {
+    "identity": {
+      "against_expected": {
+        "direct8": {
+          "equal_fraction": 1.0,
+          "mae": 0.0,
+          "max": 0,
+          "mean_signed": 0.0,
+          "p99": 0.0,
+          "passed": true
+        },
+        "ffmpeg_default_float_input": {
+          "equal_fraction": 0.5,
+          "mae": 0.5,
+          "max": 1,
+          "mean_signed": -0.5,
+          "p99": 1.0,
+          "passed": true
+        },
+        "ffmpeg_explicit_input_output": {
+          "equal_fraction": 1.0,
+          "mae": 0.0,
+          "max": 0,
+          "mean_signed": 0.0,
+          "p99": 0.0,
+          "passed": true
+        },
+        "ffmpeg_zscale": {
+          "equal_fraction": 1.0,
+          "mae": 0.0,
+          "max": 0,
+          "mean_signed": 0.0,
+          "p99": 0.0,
+          "passed": true
+        },
+        "float_floor": {
+          "equal_fraction": 1.0,
+          "mae": 0.0,
+          "max": 0,
+          "mean_signed": 0.0,
+          "p99": 0.0,
+          "passed": true
+        },
+        "float_round": {
+          "equal_fraction": 1.0,
+          "mae": 0.0,
+          "max": 0,
+          "mean_signed": 0.0,
+          "p99": 0.0,
+          "passed": true
+        },
+        "wide16_round": {
+          "equal_fraction": 1.0,
+          "mae": 0.0,
+          "max": 0,
+          "mean_signed": 0.0,
+          "p99": 0.0,
+          "passed": true
+        }
+      },
+      "cube_sha256": "b56d3ab5e9cf41f6dba97c716a00d0efead7512fdd013fb22c76a2981be6d442",
+      "direct_against_float_floor": {
+        "equal_fraction": 1.0,
+        "mae": 0.0,
+        "max": 0,
+        "mean_signed": 0.0,
+        "p99": 0.0,
+        "passed": true
+      },
+      "direct_against_float_round": {
+        "equal_fraction": 1.0,
+        "mae": 0.0,
+        "max": 0,
+        "mean_signed": 0.0,
+        "p99": 0.0,
+        "passed": true
+      },
+      "image_size": [
+        256,
+        16
+      ]
+    },
+    "photo": {
+      "against_expected": {
+        "direct8": {
+          "equal_fraction": 0.007332497427983539,
+          "mae": 0.9926675025720164,
+          "max": 1,
+          "mean_signed": -0.9926675025720164,
+          "p99": 1.0,
+          "passed": false
+        },
+        "ffmpeg_default_float_input": {
+          "equal_fraction": 0.4527928883744856,
+          "mae": 0.5472071116255144,
+          "max": 1,
+          "mean_signed": -0.5472071116255144,
+          "p99": 1.0,
+          "passed": false
+        },
+        "ffmpeg_explicit_input_output": {
+          "equal_fraction": 0.9995998906893004,
+          "mae": 0.00040010931069958845,
+          "max": 1,
+          "mean_signed": -0.00040010931069958845,
+          "p99": 0.0,
+          "passed": true
+        },
+        "ffmpeg_zscale": {
+          "equal_fraction": 0.9995998906893004,
+          "mae": 0.00040010931069958845,
+          "max": 1,
+          "mean_signed": -0.00040010931069958845,
+          "p99": 0.0,
+          "passed": true
+        },
+        "float_floor": {
+          "equal_fraction": 0.007332497427983539,
+          "mae": 0.9926675025720164,
+          "max": 1,
+          "mean_signed": -0.9926675025720164,
+          "p99": 1.0,
+          "passed": false
+        },
+        "float_round": {
+          "equal_fraction": 0.9995998906893004,
+          "mae": 0.00040010931069958845,
+          "max": 1,
+          "mean_signed": -0.00040010931069958845,
+          "p99": 0.0,
+          "passed": true
+        },
+        "wide16_round": {
+          "equal_fraction": 0.9995998906893004,
+          "mae": 0.00040010931069958845,
+          "max": 1,
+          "mean_signed": -0.00040010931069958845,
+          "p99": 0.0,
+          "passed": true
+        }
+      },
+      "cube_sha256": "dc963cc534b44ccfcadfa5ace62810be9a986798206b4b14651f54dd4ce48de7",
+      "direct_against_float_floor": {
+        "equal_fraction": 1.0,
+        "mae": 0.0,
+        "max": 0,
+        "mean_signed": 0.0,
+        "p99": 0.0,
+        "passed": true
+      },
+      "direct_against_float_round": {
+        "equal_fraction": 0.007732606738683127,
+        "mae": 0.9922673932613169,
+        "max": 1,
+        "mean_signed": -0.9922673932613169,
+        "p99": 1.0,
+        "passed": false
+      },
+      "image_size": [
+        1920,
+        1080
+      ]
+    },
+    "video-000": {
+      "against_expected": {
+        "direct8": {
+          "equal_fraction": 0.7304904513888889,
+          "mae": 0.2695095486111111,
+          "max": 1,
+          "mean_signed": -0.2695095486111111,
+          "p99": 1.0,
+          "passed": true
+        },
+        "ffmpeg_default_float_input": {
+          "equal_fraction": 0.5712760416666667,
+          "mae": 0.4287239583333333,
+          "max": 1,
+          "mean_signed": -0.4287239583333333,
+          "p99": 1.0,
+          "passed": true
+        },
+        "ffmpeg_explicit_input_output": {
+          "equal_fraction": 0.9987659143518518,
+          "mae": 0.0012340856481481482,
+          "max": 1,
+          "mean_signed": -0.0012340856481481482,
+          "p99": 0.0,
+          "passed": true
+        },
+        "ffmpeg_zscale": {
+          "equal_fraction": 0.9987659143518518,
+          "mae": 0.0012340856481481482,
+          "max": 1,
+          "mean_signed": -0.0012340856481481482,
+          "p99": 0.0,
+          "passed": true
+        },
+        "float_floor": {
+          "equal_fraction": 0.7304904513888889,
+          "mae": 0.2695095486111111,
+          "max": 1,
+          "mean_signed": -0.2695095486111111,
+          "p99": 1.0,
+          "passed": true
+        },
+        "float_round": {
+          "equal_fraction": 0.9987659143518518,
+          "mae": 0.0012340856481481482,
+          "max": 1,
+          "mean_signed": -0.0012340856481481482,
+          "p99": 0.0,
+          "passed": true
+        },
+        "wide16_round": {
+          "equal_fraction": 0.9987659143518518,
+          "mae": 0.0012340856481481482,
+          "max": 1,
+          "mean_signed": -0.0012340856481481482,
+          "p99": 0.0,
+          "passed": true
+        }
+      },
+      "cube_sha256": "f560f7e621e61d91a138b1b3261eaa7ccee884227ba9dbd3b1dda51e8a0c93c3",
+      "direct_against_float_floor": {
+        "equal_fraction": 1.0,
+        "mae": 0.0,
+        "max": 0,
+        "mean_signed": 0.0,
+        "p99": 0.0,
+        "passed": true
+      },
+      "direct_against_float_round": {
+        "equal_fraction": 0.731724537037037,
+        "mae": 0.26827546296296295,
+        "max": 1,
+        "mean_signed": -0.26827546296296295,
+        "p99": 1.0,
+        "passed": true
+      },
+      "image_size": [
+        640,
+        360
+      ]
+    },
+    "video-025": {
+      "against_expected": {
+        "direct8": {
+          "equal_fraction": 0.7300766782407407,
+          "mae": 0.26992332175925926,
+          "max": 1,
+          "mean_signed": -0.26992332175925926,
+          "p99": 1.0,
+          "passed": true
+        },
+        "ffmpeg_default_float_input": {
+          "equal_fraction": 0.5680309606481482,
+          "mae": 0.4319690393518518,
+          "max": 1,
+          "mean_signed": -0.4319690393518518,
+          "p99": 1.0,
+          "passed": true
+        },
+        "ffmpeg_explicit_input_output": {
+          "equal_fraction": 0.9987905092592593,
+          "mae": 0.0012094907407407408,
+          "max": 1,
+          "mean_signed": -0.0012094907407407408,
+          "p99": 0.0,
+          "passed": true
+        },
+        "ffmpeg_zscale": {
+          "equal_fraction": 0.9987905092592593,
+          "mae": 0.0012094907407407408,
+          "max": 1,
+          "mean_signed": -0.0012094907407407408,
+          "p99": 0.0,
+          "passed": true
+        },
+        "float_floor": {
+          "equal_fraction": 0.7300766782407407,
+          "mae": 0.26992332175925926,
+          "max": 1,
+          "mean_signed": -0.26992332175925926,
+          "p99": 1.0,
+          "passed": true
+        },
+        "float_round": {
+          "equal_fraction": 0.9987905092592593,
+          "mae": 0.0012094907407407408,
+          "max": 1,
+          "mean_signed": -0.0012094907407407408,
+          "p99": 0.0,
+          "passed": true
+        },
+        "wide16_round": {
+          "equal_fraction": 0.9987905092592593,
+          "mae": 0.0012094907407407408,
+          "max": 1,
+          "mean_signed": -0.0012094907407407408,
+          "p99": 0.0,
+          "passed": true
+        }
+      },
+      "cube_sha256": "f560f7e621e61d91a138b1b3261eaa7ccee884227ba9dbd3b1dda51e8a0c93c3",
+      "direct_against_float_floor": {
+        "equal_fraction": 1.0,
+        "mae": 0.0,
+        "max": 0,
+        "mean_signed": 0.0,
+        "p99": 0.0,
+        "passed": true
+      },
+      "direct_against_float_round": {
+        "equal_fraction": 0.7312861689814815,
+        "mae": 0.26871383101851853,
+        "max": 1,
+        "mean_signed": -0.26871383101851853,
+        "p99": 1.0,
+        "passed": true
+      },
+      "image_size": [
+        640,
+        360
+      ]
+    },
+    "video-074": {
+      "against_expected": {
+        "direct8": {
+          "equal_fraction": 0.7312268518518519,
+          "mae": 0.2687731481481481,
+          "max": 1,
+          "mean_signed": -0.2687731481481481,
+          "p99": 1.0,
+          "passed": true
+        },
+        "ffmpeg_default_float_input": {
+          "equal_fraction": 0.5861038773148148,
+          "mae": 0.41389612268518516,
+          "max": 1,
+          "mean_signed": -0.41389612268518516,
+          "p99": 1.0,
+          "passed": true
+        },
+        "ffmpeg_explicit_input_output": {
+          "equal_fraction": 0.9988136574074075,
+          "mae": 0.0011863425925925926,
+          "max": 1,
+          "mean_signed": -0.0011863425925925926,
+          "p99": 0.0,
+          "passed": true
+        },
+        "ffmpeg_zscale": {
+          "equal_fraction": 0.9988136574074075,
+          "mae": 0.0011863425925925926,
+          "max": 1,
+          "mean_signed": -0.0011863425925925926,
+          "p99": 0.0,
+          "passed": true
+        },
+        "float_floor": {
+          "equal_fraction": 0.7312268518518519,
+          "mae": 0.2687731481481481,
+          "max": 1,
+          "mean_signed": -0.2687731481481481,
+          "p99": 1.0,
+          "passed": true
+        },
+        "float_round": {
+          "equal_fraction": 0.9988136574074075,
+          "mae": 0.0011863425925925926,
+          "max": 1,
+          "mean_signed": -0.0011863425925925926,
+          "p99": 0.0,
+          "passed": true
+        },
+        "wide16_round": {
+          "equal_fraction": 0.9988136574074075,
+          "mae": 0.0011863425925925926,
+          "max": 1,
+          "mean_signed": -0.0011863425925925926,
+          "p99": 0.0,
+          "passed": true
+        }
+      },
+      "cube_sha256": "f560f7e621e61d91a138b1b3261eaa7ccee884227ba9dbd3b1dda51e8a0c93c3",
+      "direct_against_float_floor": {
+        "equal_fraction": 1.0,
+        "mae": 0.0,
+        "max": 0,
+        "mean_signed": 0.0,
+        "p99": 0.0,
+        "passed": true
+      },
+      "direct_against_float_round": {
+        "equal_fraction": 0.7324131944444444,
+        "mae": 0.26758680555555553,
+        "max": 1,
+        "mean_signed": -0.26758680555555553,
+        "p99": 1.0,
+        "passed": true
+      },
+      "image_size": [
+        640,
+        360
+      ]
+    }
+  }
+}
