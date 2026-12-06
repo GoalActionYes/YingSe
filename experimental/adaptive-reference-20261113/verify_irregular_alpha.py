@@ -1,4 +1,4 @@
-"""Verify hidden RGB never changes a visible-equivalent PNG reference's grade."""
+"""Verify hidden RGB never changes a visible-equivalent reference's grade."""
 
 from argparse import ArgumentParser
 from base64 import b64decode
@@ -57,7 +57,15 @@ def upload(server, path):
     return request(server, "/api/media", path.read_bytes(), path.name)["id"]
 
 
-def rgba_fixtures(img, out, family):
+def save_reference(image, path):
+    options = {"lossless": True, "exact": True} if path.suffix == ".webp" else {}
+    image.save(path, **options)
+    if options:
+        with Image.open(path) as decoded:
+            np.testing.assert_array_equal(np.asarray(decoded), np.asarray(image))
+
+
+def rgba_fixtures(img, out, family, reference_format="png"):
     rgb = np.asarray(img.convert("RGB"))
     h, w = rgb.shape[:2]
     mask = Image.new("L", (w, h))
@@ -72,8 +80,8 @@ def rgba_fixtures(img, out, family):
         pixels = np.where(alpha[..., None] > 0, value, hidden).astype(np.uint8)
         result = Image.fromarray(pixels)
         result.putalpha(mask)
-        path = out / f"{family}-{key}.png"
-        result.save(path)
+        path = out / f"{family}-{key}.{reference_format}"
+        save_reference(result, path)
         source[key] = path
     with Image.open(source["clear-black"]) as black, Image.open(source["clear-magenta"]) as magenta:
         bed = Image.new("RGBA", (w, h), (121, 121, 121, 255))
@@ -111,13 +119,13 @@ def mae(a, b):
     return float(np.abs(a - b).mean())
 
 
-def video_results(server, base, out):
+def video_results(server, base, out, reference_format="png"):
     path = checked_file(base, "reference-alpha-video-with-tone.mp4",
                         "8205a0d43b39dccc22dc5d1d91c155b7a2cd255dc525a29cbd277bed3884c818")
     target = upload(server, path)
     cases = {}
     for name in ("clear-black", "clear-magenta"):
-        reference = upload(server, out / f"screen-{name}.png")
+        reference = upload(server, out / f"screen-{name}.{reference_format}")
         result = out / f"screen-{name}-graded.mp4"
         export(server, target, reference, result)
         cmd = [str(ffmpeg_path()), "-v", "error", "-nostdin", "-i", str(result)]
@@ -132,7 +140,7 @@ def video_results(server, base, out):
     return cases
 
 
-def masked_cube_results(server, out):
+def masked_cube_results(server, out, reference_format="png"):
     source = np.random.default_rng(25).integers(65, 190, size=(96, 96, 3), dtype=np.uint8)
     path = out / "cube-source.png"
     Image.fromarray(source).save(path)
@@ -141,8 +149,8 @@ def masked_cube_results(server, out):
     for name, hidden in (("clear-black", (0, 0, 0, 0)), ("clear-magenta", (255, 0, 180, 0))):
         ref = Image.fromarray(source + np.array([12, 5, 3], dtype=np.uint8)).convert("RGBA")
         ref.paste(hidden, (43, 39, 58, 53))
-        path = out / f"cube-reference-{name}.png"
-        ref.save(path)
+        path = out / f"cube-reference-{name}.{reference_format}"
+        save_reference(ref, path)
         result = out / f"masked-{name}.cube"
         _, diagnostics = export(server, target, upload(server, path), result)
         cases[name] = {"sha256": sha(result.read_bytes()),
@@ -150,7 +158,7 @@ def masked_cube_results(server, out):
     return cases
 
 
-def run(base, out, reverse, extra_exports):
+def run(base, out, reverse, extra_exports, reference_format="png"):
     out.mkdir(parents=True, exist_ok=False)
     server = make_spatial_workbench(out / "app-data", enhanced=True, monochrome_reference=True)
     thread = Thread(target=server.serve_forever, daemon=True)
@@ -161,7 +169,7 @@ def run(base, out, reverse, extra_exports):
             target = upload(server, checked_file(base, dst, dst_sha))
             visible = checked_file(base, src, src_sha)
             with Image.open(visible) as img:
-                paths = {"opaque": visible, **rgba_fixtures(img, out, family)}
+                paths = {"opaque": visible, **rgba_fixtures(img, out, family, reference_format)}
             pngs, previews, fingerprints = {}, {}, {}
             for tag, ref in sorted(paths.items(), reverse=reverse):
                 result = out / f"{family}-{tag}-graded.png"
@@ -178,8 +186,8 @@ def run(base, out, reverse, extra_exports):
             print(family, report[family]["hidden_png_delta"], report[family]["hidden_preview_delta"],
                   report[family]["visible_edit_delta"], flush=True)
         if extra_exports:
-            report["video"] = video_results(server, base, out)
-            report["fixed_cube"] = masked_cube_results(server, out)
+            report["video"] = video_results(server, base, out, reference_format)
+            report["fixed_cube"] = masked_cube_results(server, out, reference_format)
     finally:
         server.shutdown()
         server.server_close()
@@ -193,4 +201,5 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--extra-exports", action="store_true")
+    parser.add_argument("--reference-format", choices=("png", "webp"), default="png")
     run(**vars(parser.parse_args()))

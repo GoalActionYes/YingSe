@@ -50,7 +50,7 @@ def png_cicp_space(path):
     return PNG_CICP_SPACES.get(tag)
 
 
-def png_alpha(image):
+def reference_alpha(image):
     if 'A' in image.getbands():
         return image.getchannel('A')
     return image.convert('RGBA').getchannel('A') if 'transparency' in image.info else None
@@ -134,7 +134,7 @@ class SpatialStore(Store):
             oriented=ImageOps.exif_transpose(image)
             cicp = png_cicp_space(record['path']) if image.format == 'PNG' else None
             profile_bytes = oriented.info.get('icc_profile') if cicp is None else None
-            alpha = png_alpha(oriented) if reference and image.format == 'PNG' else None
+            alpha = reference_alpha(oriented) if reference and image.format in ('PNG', 'WEBP') else None
             bounds = opaque_content_bounds(alpha) if alpha is not None else None
             # Native gray and CMYK profiles must be applied to the original channels.
             cmyk_profile = None

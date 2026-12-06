@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, features
 
 from spatial_jobs import grade_video_frame
 from spatial_store import SpatialStore
@@ -26,8 +26,8 @@ class ReferenceAlphaTests(unittest.TestCase):
         self.engine = RecordingEngine()
         self.store = SpatialStore(self.root / "data", self.engine, identity_tag="alpha-test")
 
-    def add(self, name, image, **options):
-        path = self.root / f"{name}.png"
+    def add(self, name, image, *, extension="png", **options):
+        path = self.root / f"{name}.{extension}"
         image.save(path, **options)
         return self.store.add_media(path)["id"]
 
@@ -58,6 +58,37 @@ class ReferenceAlphaTests(unittest.TestCase):
             self.store.analyze(target, self.add(f"irregular-{color[0]}", image))
             samples.append(self.engine.last_reference.copy())
         np.testing.assert_array_equal(samples[0], samples[1])
+
+    @unittest.skipUnless(features.check("webp"), "Pillow was built without WebP support")
+    def test_webp_reference_matches_png_and_keeps_target_pixels(self):
+        target = self.add("target", Image.new("RGB", (64, 48), (90, 110, 125)))
+        for irregular in (False, True):
+            with self.subTest(irregular=irregular):
+                for color in ((0, 0, 0), (255, 0, 180)):
+                    image = self.padded(color)
+                    if irregular:
+                        image.putpixel((7, 7), (*color, 0))
+                        image.putpixel((7, 8), (65, 105, 145, 128))
+                    reference = self.add("baseline", image)
+                    reference_webp = self.add("reference", image, extension="webp", lossless=True, exact=True)
+                    self.store.analyze(target, reference)
+                    expected = self.engine.last_reference.copy()
+                    self.store.analyze(target, reference_webp)
+                    np.testing.assert_array_equal(self.engine.last_reference, expected)
+                    decoded, _ = self.store.decode(self.store.get_media(reference_webp))
+                    np.testing.assert_array_equal(decoded, np.asarray(image.convert("RGB")))
+
+    @unittest.skipUnless(features.check("webp"), "Pillow was built without WebP support")
+    def test_webp_alpha_allows_same_frame_cube(self):
+        self.engine.profile = "multiref-v1"
+        source = np.random.default_rng(25).integers(65, 190, size=(96, 96, 3), dtype=np.uint8)
+        target = self.add("frame", Image.fromarray(source))
+        reference = Image.fromarray(source + np.array([12, 5, 3], np.uint8)).convert("RGBA")
+        reference.paste((255, 0, 180, 0), (26, 20, 70, 78))
+        webp = self.add("masked", reference, extension="webp", lossless=True, exact=True)
+        record = self.store.analyze(target, webp)
+        self.assertTrue(record["diagnostics"]["certified_aligned"]["accepted"])
+        self.assertTrue(self.store.supports_fixed_cube(record))
 
     def test_irregular_alpha_can_keep_valid_same_frame_cube(self):
         self.engine.profile = "multiref-v1"
