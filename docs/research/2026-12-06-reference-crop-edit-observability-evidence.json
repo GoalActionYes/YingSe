@@ -1,0 +1,269 @@
+{
+  "scope": "development-only captured scenes with an archived author module toggled",
+  "source_sha256": {
+    "author": "355afb7c34ecfc26ff36a3118b09c5575b258341787220f8a8bc67404c38393d",
+    "snow": "3a28817d180fdf71a4f9aa49d369f21fd4ab085970dabfe5135a0ab07f2d3768",
+    "grass": "3fc985f5c1e75c4ab823d61017e2a396a20a89e4eb1efcc7b02bbb082c45e792",
+    "full_size_13_context": "a107b8d5f49c960b13f805536e6bb4ac4fbc885d976f6c53a2e5a3b3a0afa6d4"
+  },
+  "decoder": {
+    "pillow": "12.1.1",
+    "jpeg": "8.0"
+  },
+  "runs": {
+    "forward_seconds": 9.16,
+    "reverse_seconds": 9.19,
+    "matching_reports": 2,
+    "matching_pngs": 21,
+    "checked_reference_variants": 180,
+    "checked_saved_target_regions": 4
+  },
+  "sha256": {
+    "reference-receipt.json": "54580c133d7dc0a4609c90a4516a23a80db061037fece1fd8fa0bcd2c43d1007",
+    "evidence.json": "d95749210d1d68d3d8de74ec8b63ddb08d8384fa6484226b70b66e273d2c4274",
+    "compare.png": "18849261ad69b02f6ed0de7501669877162c63f29fa0e9d2887f866414d8ed65"
+  },
+  "reference_count": 10,
+  "comparison_count": 180,
+  "exact_reference_matches": 0,
+  "near_reference_variants": {
+    "snow-living-0": {
+      "full-lossless": {
+        "maximum": 3,
+        "mae": 0.13110303971734893,
+        "midpoint_max_errors": [
+          1,
+          2
+        ]
+      },
+      "top-right-lossless": {
+        "maximum": 4,
+        "mae": 0.09220044468810916,
+        "midpoint_max_errors": [
+          2,
+          2
+        ]
+      },
+      "bottom-right-lossless": {
+        "maximum": 4,
+        "mae": 0.10529361598440545,
+        "midpoint_max_errors": [
+          2,
+          2
+        ]
+      }
+    },
+    "snow-living-4": {
+      "center-lossless": {
+        "maximum": 2,
+        "mae": 0.08051976730019493,
+        "midpoint_max_errors": [
+          1,
+          1
+        ]
+      },
+      "top-left-lossless": {
+        "maximum": 3,
+        "mae": 0.08226730019493178,
+        "midpoint_max_errors": [
+          1,
+          2
+        ]
+      },
+      "top-right-lossless": {
+        "maximum": 2,
+        "mae": 0.07760150158382066,
+        "midpoint_max_errors": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "cases": {
+    "author-first-from-second": {
+      "reference": "author-second",
+      "whole_mae": 0.32870301426564025,
+      "edited_pixels": 633,
+      "edited_mae": 6.305950500263297,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "author-home-from-first": {
+      "reference": "author-first",
+      "whole_mae": 0.5910910238225965,
+      "edited_pixels": 775,
+      "edited_mae": 3.2301075268817208,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "author-home-from-second": {
+      "reference": "author-second",
+      "whole_mae": 0.20427504651659342,
+      "edited_pixels": 11169,
+      "edited_mae": 4.4930611514012,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "author-second-from-first": {
+      "reference": "author-first",
+      "whole_mae": 0.269907692951998,
+      "edited_pixels": 613,
+      "edited_mae": 3.9075584556824356,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "grass-copyroom-0-from-living-0": {
+      "reference": "grass-living-0",
+      "whole_mae": 2.2054683692738792,
+      "edited_pixels": 231188,
+      "edited_mae": 3.376728030866654,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "grass-copyroom-0-from-living-4": {
+      "reference": "grass-living-4",
+      "whole_mae": 2.2054683692738792,
+      "edited_pixels": 231188,
+      "edited_mae": 3.376728030866654,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "grass-copyroom-4-from-living-0": {
+      "reference": "grass-living-0",
+      "whole_mae": 1.1636636893884016,
+      "edited_pixels": 21248,
+      "edited_mae": 6.4918580572289155,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "grass-copyroom-4-from-living-4": {
+      "reference": "grass-living-4",
+      "whole_mae": 1.1636636893884016,
+      "edited_pixels": 21248,
+      "edited_mae": 6.4918580572289155,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "grass-living-0-from-copyroom-0": {
+      "reference": "grass-copyroom-0",
+      "whole_mae": 0.6818414580287525,
+      "edited_pixels": 4174,
+      "edited_mae": 4.1501357610605325,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "grass-living-0-from-copyroom-4": {
+      "reference": "grass-copyroom-4",
+      "whole_mae": 0.6818414580287525,
+      "edited_pixels": 4174,
+      "edited_mae": 4.1501357610605325,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "grass-living-4-from-copyroom-0": {
+      "reference": "grass-copyroom-0",
+      "whole_mae": 0.7775293539839181,
+      "edited_pixels": 5415,
+      "edited_mae": 4.030594028931979,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "grass-living-4-from-copyroom-4": {
+      "reference": "grass-copyroom-4",
+      "whole_mae": 0.7775293539839181,
+      "edited_pixels": 5415,
+      "edited_mae": 4.030594028931979,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "snow-copyroom-0-from-living-0": {
+      "reference": "snow-living-0",
+      "whole_mae": 0.20420816581384013,
+      "edited_pixels": 1181,
+      "edited_mae": 7.955122777307366,
+      "exact_conflicts": [],
+      "near_conflicts": [
+        "full-lossless",
+        "top-right-lossless",
+        "bottom-right-lossless"
+      ],
+      "frozen_full_size_13_edit_response_projection": -0.003248869813715499,
+      "frozen_full_size_13_edit_response_mae": 8.0
+    },
+    "snow-copyroom-0-from-living-4": {
+      "reference": "snow-living-4",
+      "whole_mae": 0.20420816581384013,
+      "edited_pixels": 1181,
+      "edited_mae": 7.955122777307366,
+      "exact_conflicts": [],
+      "near_conflicts": [
+        "center-lossless",
+        "top-left-lossless",
+        "top-right-lossless"
+      ],
+      "frozen_full_size_13_edit_response_projection": -0.0037996610106353257,
+      "frozen_full_size_13_edit_response_mae": 8.003104713519615
+    },
+    "snow-copyroom-4-from-living-0": {
+      "reference": "snow-living-0",
+      "whole_mae": 0.17660409432870366,
+      "edited_pixels": 1628,
+      "edited_mae": 13.229320229320232,
+      "exact_conflicts": [],
+      "near_conflicts": [
+        "full-lossless",
+        "top-right-lossless",
+        "bottom-right-lossless"
+      ],
+      "frozen_full_size_13_edit_response_projection": -0.003596183661019579,
+      "frozen_full_size_13_edit_response_mae": 13.271703521703522
+    },
+    "snow-copyroom-4-from-living-4": {
+      "reference": "snow-living-4",
+      "whole_mae": 0.17660409432870366,
+      "edited_pixels": 1628,
+      "edited_mae": 13.229320229320232,
+      "exact_conflicts": [],
+      "near_conflicts": [
+        "center-lossless",
+        "top-left-lossless",
+        "top-right-lossless"
+      ],
+      "frozen_full_size_13_edit_response_projection": -0.0020364073190771107,
+      "frozen_full_size_13_edit_response_mae": 13.256552006552006
+    },
+    "snow-living-0-from-copyroom-0": {
+      "reference": "snow-copyroom-0",
+      "whole_mae": 0.09660259046052631,
+      "edited_pixels": 0,
+      "edited_mae": null,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "snow-living-0-from-copyroom-4": {
+      "reference": "snow-copyroom-4",
+      "whole_mae": 0.09660259046052631,
+      "edited_pixels": 0,
+      "edited_mae": null,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "snow-living-4-from-copyroom-0": {
+      "reference": "snow-copyroom-0",
+      "whole_mae": 0.09368004157529237,
+      "edited_pixels": 5,
+      "edited_mae": null,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    },
+    "snow-living-4-from-copyroom-4": {
+      "reference": "snow-copyroom-4",
+      "whole_mae": 0.09368004157529237,
+      "edited_pixels": 5,
+      "edited_mae": null,
+      "exact_conflicts": [],
+      "near_conflicts": []
+    }
+  }
+}
