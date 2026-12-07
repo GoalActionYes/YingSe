@@ -12,12 +12,21 @@
 ## 观看对照
 
 - 真人测试的共同输入。先看原片肤色，再看两张参考如何改变冷暖。 [目标原片第 1 秒](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/target-sdr-t1.png) · [青光参考](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/reference-light-only.png) · [同一参考加暖](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/reference-light-and-warm-look.png)
-- [色块满强度、半强度和关闭调色的成片对照](../../outputs/adaptive-reference-20261113/jianying-current-course-paired-20261207/paired-comparison.png)
-- [真人同帧对照](../../outputs/adaptive-reference-20261113/jianying-portrait-strength-20261207-a/暖调与偏色对照.png) · [映色候选暖调成片](../../outputs/adaptive-reference-20261113/jianying-current-course-portrait-20261207/warm-100.mp4) · [映色候选青光成片](../../outputs/adaptive-reference-20261113/jianying-current-course-portrait-20261207/cyan-100.mp4)
+- [色块满强度、半强度和关闭调色的成片对照](../../outputs/adaptive-reference-20261113/jianying-course-aligned-fallback-20261207/chart/paired-comparison.png)
+- [真人同帧对照](../../outputs/adaptive-reference-20261113/jianying-portrait-strength-20261207-a/暖调与偏色对照.png) · [映色候选暖调成片](../../outputs/adaptive-reference-20261113/jianying-course-aligned-fallback-20261207/portrait/warm-100.mp4) · [映色候选青光成片](../../outputs/adaptive-reference-20261113/jianying-course-aligned-fallback-20261207/portrait/cyan-100.mp4)
 
 课程可展示同画面颜色还原。下一版的跨场景测试要同时回答两个问题。参考里的暖调能否传过来？肤色和浅色背景能否少受参考现场灯色影响？总强度滑杆无法在本例中兼顾两点。
 
-## 当前课程候选复跑
+## 最新课程候选复跑
+
+使用候选 `ac6469f0d8b686759817fdfadee4974fb98077ac`，通过实际上传、分析及导出接口重新导出色块 3 份 MP4、真人 22 份 MP4。沿用同一原片、参考、分析时刻、默认微调与测区。170.2 秒包括应用处理、文件导出、抽帧和验证。25 份 MP4、45 份 PNG 均与 `ef94536` 对应结果逐字节一致。另从保存的实际画面复算 4 项色块误差和 6 项脸颊测量，结果一致。
+
+- 同画面合成色块在 100% 时，映色与参考的 RGB8 平均绝对差为 1.62，剪映为 10.53。两边均使用实际 MP4 的第 1 秒。 [灰阶和高光并排图](../../outputs/adaptive-reference-20261113/jianying-course-aligned-fallback-20261207/chart/paired-comparison.png)
+- 跨场景真人在暖调响应接近时（映色 10.26、剪映 10.47），青光参考在映色的人脸上引起 35.21 RGB8 冷向变化，剪映原生预览为 13.40。映色 40% 时冷向为 14.46、暖向为 4.25。剪映真人组沿用固定的原生 80 档预览。对照只覆盖这个目标镜头和两张参考。 [同一帧并排图](../../outputs/adaptive-reference-20261113/jianying-portrait-strength-20261207-a/暖调与偏色对照.png) · [映色青光成片](../../outputs/adaptive-reference-20261113/jianying-course-aligned-fallback-20261207/portrait/cyan-100.mp4) · [映色暖调成片](../../outputs/adaptive-reference-20261113/jianying-course-aligned-fallback-20261207/portrait/warm-100.mp4)
+
+复跑时将下方命令的课程工作树换为 `course-linear-aligned-fallback`，并将两个脚本的课程版本变量设为本节完整提交号。两个回执的 SHA-256 分别为色块 `170507a4365531e5ef088328eaf5e5b83b9abe9995c89ac1667c82e482c612b1` 和真人 `706f5902f1713bee6366a013c23df22f210204778dae01f64d43405342e834e1`。 [色块回执](../../outputs/adaptive-reference-20261113/jianying-course-aligned-fallback-20261207/chart/evidence.json) · [真人回执](../../outputs/adaptive-reference-20261113/jianying-course-aligned-fallback-20261207/portrait/results.json)
+
+## 前一课程候选复跑
 
 当前独立候选 `ef945360b13f17ba465cf646a68210cfd7c93844` 使用同一组素材、分析时间、默认微调和强度，从实际软件接口重新导出 3 份色块 MP4 和 22 份真人 MP4。导出、抽帧与核验共 168.3 秒。25 份 MP4、45 份 PNG 均与 `358c0f9` 的对应文件逐字节一致。色块参考误差另从四张实际导出帧复算，人像的全部测区与强度判断与上一候选一致。
 
