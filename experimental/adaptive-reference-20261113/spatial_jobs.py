@@ -35,8 +35,9 @@ def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fi
 
 
 class SpatialJobs(JobManager):
-    def __init__(self, store, temporal=False):
+    def __init__(self, store, temporal=False, *, mp4_srgb_transfer=False):
         self.temporal_enabled = temporal
+        self.mp4_srgb_transfer = mp4_srgb_transfer
         self.encoders = {}
         if temporal:
             self.export_kinds = (*super().export_kinds, 'mov')
@@ -159,15 +160,21 @@ class SpatialJobs(JobManager):
                 filters.append(f'scale={width}:{height}')
                 decoder_args += ['-vf', ','.join(filters)]
                 decoder_args += ['-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1']
+                tag_srgb = self.mp4_srgb_transfer and kind == 'mp4'
+                mp4_filter = ('pad=ceil(iw/2)*2:ceil(ih/2)*2,'
+                              'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p')
+                if tag_srgb:
+                    mp4_filter += ',setparams=color_primaries=bt709:color_trc=iec61966-2-1'
                 codec_options = encoding_options() if timing else [
-                    '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2,scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
+                    '-vf', mp4_filter,
                     '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac',
                 ]
                 encoder_args = [str(media.ffmpeg_path()), '-v', 'error', '-nostdin', '-y', '-f', 'rawvideo',
                                 '-pix_fmt', 'rgb24', '-s', f'{encoded_width}x{height}', '-r', str(rate),
                                 '-i', 'pipe:0', '-i', source['path'], '-map', '0:v:0', '-map', '1:a:0?',
                                 *codec_options, '-colorspace', 'bt709', '-color_primaries', 'bt709',
-                                '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', str(partial)]
+                                '-color_trc', 'iec61966-2-1' if tag_srgb else 'bt709', '-color_range', 'tv',
+                                '-movflags', '+faststart+write_colr' if tag_srgb else '+faststart', str(partial)]
                 with self.lock:
                     if job['status']=='cancelled':return
                     decoder=subprocess.Popen(decoder_args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=log,creationflags=flags)
@@ -225,6 +232,8 @@ class SpatialJobs(JobManager):
                     output_metadata=metadata)
                 if timing:
                     settings.update(fps_rational=str(rate), working_precision_bits=8)
+                if tag_srgb:
+                    settings['encoding'] = 'Lossy H264 CRF18/YUV420p, BT.709 primaries and matrix, sRGB transfer, limited range'
                 if requested_cuts:
                     settings.update(video_cut_frames=sorted(requested_cuts),video_cut_frames_applied=applied_cuts)
                     if timing:

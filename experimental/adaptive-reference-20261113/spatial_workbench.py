@@ -438,7 +438,7 @@ def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_r
     if consistent_video_colors:
         store_type = ConsistentVideoColorStore
     server.store = store_type(root, engine, monochrome_reference=monochrome_reference)
-    server.manager=SpatialJobs(server.store,temporal=enhanced)
+    server.manager=SpatialJobs(server.store, temporal=enhanced, mp4_srgb_transfer=consistent_video_colors)
     server.build_tag=build_tag(enhanced,monochrome_reference=monochrome_reference,
                                consistent_video_colors=consistent_video_colors)
     server.consistent_video_colors=consistent_video_colors
