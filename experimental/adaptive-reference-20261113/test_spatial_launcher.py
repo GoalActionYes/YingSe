@@ -78,7 +78,7 @@ class SpatialLauncherTests(unittest.TestCase):
         ):
             launcher.main()
         probe.assert_called_once_with(root, True)
-        build.assert_called_once_with(True, monochrome_reference=True)
+        build.assert_called_once_with(True, monochrome_reference=True, consistent_video_colors=False)
         stop.assert_not_called()
         popen.assert_not_called()
         open_browser.assert_called_once_with(record["url"])

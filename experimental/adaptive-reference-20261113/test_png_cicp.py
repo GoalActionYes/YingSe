@@ -54,7 +54,7 @@ class PngCicpTests(unittest.TestCase):
 
     def test_unsupported_cicp_keeps_existing_fallback(self):
         expected, _ = self.store.decode(self.add("icc", self.rgb, icc=self.p3))
-        for tag in ((12, 13, 0, 0), (9, 16, 0, 1), (12, 13, 0)):
+        for tag in ((12, 13, 0, 0), (9, 16, 0, 1), (12, 13, 0), (1, 8, 0, 0), (12, 8, 0, 1)):
             with self.subTest(tag=tag):
                 tagged, _ = self.store.decode(self.add("fallback", self.rgb, tag, self.p3))
                 np.testing.assert_array_equal(tagged, expected)
@@ -71,6 +71,31 @@ class PngCicpTests(unittest.TestCase):
         self.assertTrue(after["reference_alpha_weighted"])
         np.testing.assert_array_equal(rgb, original)
         np.testing.assert_array_equal(result, expected)
+
+    def test_linear_cicp_decodes_bt709_primaries_before_the_fallback_profile(self):
+        expected = np.asarray(Image.new("RGB", self.rgb.size, (137, 188, 225)))
+        samples = Image.new("RGB", self.rgb.size, (64, 128, 192))
+        for name, profile in (("only", None), ("with-p3-fallback", self.p3)):
+            with self.subTest(name=name):
+                tagged = self.add(name, samples, (1, 8, 0, 1), profile)
+                rgb, details = self.store.decode(tagged)
+                np.testing.assert_array_equal(rgb, expected)
+                self.assertEqual(details["spatial_color_preparation"]["source_profile"], "linear BT.709 RGB")
+
+    def test_linear_cicp_keeps_reference_alpha_weighting(self):
+        raw = Image.new("RGBA", self.rgb.size, (64, 128, 192, 255))
+        srgb = Image.new("RGBA", raw.size, (137, 188, 225, 255))
+        for image in (raw, srgb):
+            for xy, alpha in (((1, 3), 0), ((5, 8), 90)):
+                image.putpixel(xy, (*image.getpixel(xy)[:3], alpha))
+        linear = self.add("tagged-linear-alpha", raw, (1, 8, 0, 1))
+        standard = self.add("standard-alpha", srgb)
+        out, rgb, details = self.store.decode_reference(linear)
+        expected, expected_rgb, _ = self.store.decode_reference(standard)
+        self.assertTrue(details["reference_alpha_weighted"])
+        np.testing.assert_array_equal(rgb, expected_rgb)
+        np.testing.assert_array_equal(out, expected)
+
 
     def test_linear_png_to_srgb_with_known_or_default_primaries(self):
         linear = Image.new("RGB", (28, 24), (64, 128, 192))

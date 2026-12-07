@@ -26,7 +26,12 @@ from reference_color_app.aligned_reference import fit_aligned,make_mapping
 
 
 DISPLAY_P3_PROFILE = Path(__file__).with_name('DisplayP3-v4.icc')
-PNG_CICP_SPACES = {b'\x01\x0d\x00\x01': 'sRGB', b'\x0c\x0d\x00\x01': 'Display P3'}
+LINEAR_BT709 = 'linear BT.709 RGB'
+PNG_CICP_SPACES = {
+    b'\x01\x0d\x00\x01': 'sRGB',
+    b'\x0c\x0d\x00\x01': 'Display P3',
+    b'\x01\x08\x00\x01': LINEAR_BT709,
+}
 
 
 def png_cicp_space(path):
@@ -171,14 +176,14 @@ class SpatialStore(Store):
             normalized=oriented.convert('RGB')
             if cicp == 'Display P3':
                 normalized.info['icc_profile'] = DISPLAY_P3_PROFILE.read_bytes()
-            elif cicp == 'sRGB':
+            elif cicp in ('sRGB', LINEAR_BT709):
                 normalized.info.pop('icc_profile', None)
             png_linear = (
                 image.format == 'PNG' and cicp is None and not profile_bytes
                 and 'srgb' not in oriented.info and oriented.info.get('gamma') == 1.0
                 and oriented.info.get('chromaticity', SRGB_CHROMATICITY) == SRGB_CHROMATICITY
             )
-            if png_linear:
+            if png_linear or cicp == LINEAR_BT709:
                 normalized = normalized.point(LINEAR_RGB_TO_SRGB_LUT)
             prepared,info=to_srgb(normalized)
             if cicp is not None:
