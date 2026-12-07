@@ -6,6 +6,8 @@
 
 ## 先看当前状态
 
+在工作台完整出片中，让 10 位 sRGB 与 Display P3 走同一 RGB8 取整后，两组等色人像的预览、MP4 和 MOV 逐字节相同。32 个成片的音轨和帧时间不变。26 份旧 10 位 sRGB 出片改变，26 份旧 8 位 sRGB 保持，未通过兼容门槛。 [正常入口成片与复验](research/2026-12-07-display-p3-shared-rgb8-workbench.md)
+
 同画面 sRGB 与 Display P3 的第一组旁路左颊在 RGB 解码后差 0.270，4:2:0 取样后差 0.431，有损 H.264 后差 1.552 RGB8。四份重放复现工作台的全部帧及解码音频。单独把 P3 输出改为 CRF 15 后，两组每帧均出现脸颊超线，原课程版尚未替换。 [实际帧、分阶段结果和复现](research/2026-12-07-display-p3-bypass-encoding.md)
 
 原生 iPhone 16 Pro Max HEIC 的 MakerNote 标记为「标准」。把同坐标缩略图误当成编辑前图，两种颜色读法都明显误调两张目标，近景脸部差 41.58／74.40 RGB8。合照浅墙的明暗方向也相反。同图控制逐像素保持，结束直接重放缩略图差。 [实际成片、原生字段和复验](research/2026-12-07-heic-standard-negative.md)
