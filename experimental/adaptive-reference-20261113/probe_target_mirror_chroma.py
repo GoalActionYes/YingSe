@@ -54,9 +54,9 @@ def save(path, pixels):
     return digest(path)
 
 
-def panel(path, rows):
+def panel(path, rows, *, columns=5):
     width, height = 220, 170
-    board = Image.new("RGB", (5 * (width + 10) + 8, len(rows) * (height + 26) + 8), "#222730")
+    board = Image.new("RGB", (columns * (width + 10) + 8, len(rows) * (height + 26) + 8), "#222730")
     draw = ImageDraw.Draw(board)
     for row, (label, tiles) in enumerate(rows.items()):
         for col, (name, pixels) in enumerate(tiles.items()):
