@@ -50,6 +50,19 @@ def png_cicp_space(path):
     return PNG_CICP_SPACES.get(tag)
 
 
+
+SRGB_CHROMATICITY = (.3127, .3290, .6400, .3300, .3000, .6000, .1500, .0600)
+
+
+def _linear_to_srgb_byte(value):
+    linear = value / 255
+    encoded = 12.92 * linear if linear <= .0031308 else 1.055 * linear ** (1 / 2.4) - .055
+    return round(255 * encoded)
+
+
+LINEAR_RGB_TO_SRGB_LUT = [_linear_to_srgb_byte(value) for value in range(256)] * 3
+
+
 def reference_alpha(image):
     if 'A' in image.getbands():
         return image.getchannel('A')
@@ -160,9 +173,18 @@ class SpatialStore(Store):
                 normalized.info['icc_profile'] = DISPLAY_P3_PROFILE.read_bytes()
             elif cicp == 'sRGB':
                 normalized.info.pop('icc_profile', None)
+            png_linear = (
+                image.format == 'PNG' and cicp is None and not profile_bytes
+                and 'srgb' not in oriented.info and oriented.info.get('gamma') == 1.0
+                and oriented.info.get('chromaticity', SRGB_CHROMATICITY) == SRGB_CHROMATICITY
+            )
+            if png_linear:
+                normalized = normalized.point(LINEAR_RGB_TO_SRGB_LUT)
             prepared,info=to_srgb(normalized)
             if cicp is not None:
                 info.update(policy='PNG cICP to sRGB', source_profile=cicp)
+            elif png_linear:
+                info.update(policy='PNG linear RGB to sRGB', source_profile='linear sRGB (gAMA)')
             if cmyk_profile is not None:
                 info.update(original_mode='CMYK', source_profile=cmyk_profile)
         metadata = dict(record['metadata'], spatial_color_preparation=info)

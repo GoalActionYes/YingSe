@@ -1,5 +1,6 @@
 """PNG cICP keeps the same working RGB as the equivalent ICC declaration."""
 
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +10,10 @@ from PIL import Image, ImageCms, PngImagePlugin
 
 from spatial_store import SpatialStore
 from test_spatial_store import FakeEngine
+
+
+SRGB_PRIMARIES = (31270, 32900, 64000, 33000, 30000, 60000, 15000, 6000)
+P3_PRIMARIES = (31270, 32900, 68000, 32000, 26500, 69000, 15000, 6000)
 
 
 class PngCicpTests(unittest.TestCase):
@@ -21,8 +26,14 @@ class PngCicpTests(unittest.TestCase):
         self.p3 = Path(__file__).with_name("DisplayP3-v4.icc").read_bytes()
         self.srgb = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
 
-    def add(self, filename, image, tag=None, icc=None):
+    def add(self, filename, image, tag=None, icc=None, *, gamma=None, chromaticity=None, standard_srgb=False):
         pnginfo = PngImagePlugin.PngInfo()
+        if gamma is not None:
+            pnginfo.add(b"gAMA", struct.pack(">I", gamma))
+        if chromaticity is not None:
+            pnginfo.add(b"cHRM", struct.pack(">8I", *chromaticity))
+        if standard_srgb:
+            pnginfo.add(b"sRGB", b"\0")
         if tag is not None:
             pnginfo.add(b"cICP", bytes(tag))
         file = self.root / f"{filename}.png"
@@ -60,3 +71,43 @@ class PngCicpTests(unittest.TestCase):
         self.assertTrue(after["reference_alpha_weighted"])
         np.testing.assert_array_equal(rgb, original)
         np.testing.assert_array_equal(result, expected)
+
+    def test_linear_png_to_srgb_with_known_or_default_primaries(self):
+        linear = Image.new("RGB", (28, 24), (64, 128, 192))
+        for name, chromaticity in (("explicit", SRGB_PRIMARIES), ("default", None)):
+            with self.subTest(name=name):
+                asset = self.add(name, linear, gamma=100000, chromaticity=chromaticity)
+                rgb, details = self.store.decode(asset)
+                np.testing.assert_array_equal(rgb, np.asarray(Image.new("RGB", linear.size, (137, 188, 225))))
+                self.assertEqual(details["spatial_color_preparation"]["policy"], "PNG linear RGB to sRGB")
+
+    def test_linear_gamma_cannot_override_other_color_declarations(self):
+        icc_result, _ = self.store.decode(self.add("plain-p3", self.rgb, icc=self.p3))
+        for name, options, expected in (
+            ("icc", {"icc": self.p3}, icc_result),
+            ("cicp", {"tag": (12, 13, 0, 1)}, icc_result),
+            ("srgb", {"standard_srgb": True}, np.asarray(self.rgb)),
+            ("unknown-primaries", {"chromaticity": P3_PRIMARIES}, np.asarray(self.rgb)),
+        ):
+            with self.subTest(name=name):
+                rendered, _ = self.store.decode(self.add("fallback-" + name, self.rgb, gamma=100000, **options))
+                np.testing.assert_array_equal(rendered, expected)
+
+    def test_other_legacy_gamma_values_keep_current_decoding(self):
+        asset = self.add("nonlinear", self.rgb, gamma=45455, chromaticity=SRGB_PRIMARIES)
+        rgb, _ = self.store.decode(asset)
+        np.testing.assert_array_equal(rgb, np.asarray(self.rgb))
+
+    def test_linear_gamma_preserves_alpha_weighting_on_reference(self):
+        linear = Image.new("RGBA", (28, 24), (64, 128, 192, 255))
+        encoded = Image.new("RGBA", linear.size, (137, 188, 225, 255))
+        for image in (linear, encoded):
+            for x, y, alpha in ((2, 4, 0), (9, 7, 82)):
+                image.putpixel((x, y), (*image.getpixel((x, y))[:3], alpha))
+        raw = self.add("linear-alpha", linear, gamma=100000, chromaticity=SRGB_PRIMARIES)
+        standard = self.add("srgb-alpha", encoded)
+        linear_samples, _, linear_info = self.store.decode_reference(raw)
+        encoded_samples, _, encoded_info = self.store.decode_reference(standard)
+        self.assertTrue(linear_info["reference_alpha_weighted"])
+        self.assertTrue(encoded_info["reference_alpha_weighted"])
+        np.testing.assert_array_equal(linear_samples, encoded_samples)
