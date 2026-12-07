@@ -11,12 +11,21 @@
 
 ## 观看对照
 
+- 真人测试的共同输入。先看原片肤色，再看两张参考如何改变冷暖。 [目标原片第 1 秒](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/target-sdr-t1.png) · [青光参考](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/reference-light-only.png) · [同一参考加暖](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/reference-light-and-warm-look.png)
 - [色块满强度、半强度和关闭调色的成片对照](../../outputs/adaptive-reference-20261113/jianying-current-course-paired-20261207/paired-comparison.png)
 - [真人同帧对照](../../outputs/adaptive-reference-20261113/jianying-portrait-strength-20261207-a/暖调与偏色对照.png) · [映色候选暖调成片](../../outputs/adaptive-reference-20261113/jianying-current-course-portrait-20261207/warm-100.mp4) · [映色候选青光成片](../../outputs/adaptive-reference-20261113/jianying-current-course-portrait-20261207/cyan-100.mp4)
 
 课程可展示同画面颜色还原。下一版的跨场景测试要同时回答两个问题。参考里的暖调能否传过来？肤色和浅色背景能否少受参考现场灯色影响？总强度滑杆无法在本例中兼顾两点。
 
-## 当前课程版复跑
+## 最新课程版复跑
+
+课程候选 `358c0f9baf6b1d812c7b2406d2c71c36e253c2cb` 使用相同原素材、参考图、分析位置、测区和强度，经实际应用接口重新导出 3 份色块 MP4 和 22 份真人 MP4，用时 166.3 秒，包括导出、抽帧和文件核对。45 份对照 PNG 和 22 份真人 MP4 与上一候选逐字节一致，两组结果保持相同。剪映一侧使用已经留存并核对哈希的实际成片和原生预览。
+
+[最新色块对照](../../outputs/adaptive-reference-20261113/jianying-course-webp-alpha-20261207/chart/paired-comparison.png) · [最新真人青光成片](../../outputs/adaptive-reference-20261113/jianying-course-webp-alpha-20261207/portrait/cyan-100.mp4) · [最新真人暖调成片](../../outputs/adaptive-reference-20261113/jianying-course-webp-alpha-20261207/portrait/warm-100.mp4)
+
+沿用下方复跑命令时，将课程工作树换成 `course-webp-alpha` 下的项目，并将课程提交身份换为本节的完整提交号。两份本机回执的 SHA-256 为色块 `8325cb6e13675d874b5cb8ab374d958759e5f52fbe39fa4f9144083adb6607c1` 和真人 `53588c95c8a64fc2c563ff98e15e0c1c91a6366ffd9ed475a9ddee31123c6b19`。 [色块回执](../../outputs/adaptive-reference-20261113/jianying-course-webp-alpha-20261207/chart/evidence.json) · [真人回执](../../outputs/adaptive-reference-20261113/jianying-course-webp-alpha-20261207/portrait/results.json)
+
+## 上一课程候选复跑
 
 在课程候选 `fc8e9a195b1cd2b074721b7b290720b8cf6b6483` 中，保持原素材、分析位置、调色设置和测区，走实际应用接口重出 3 份色表 MP4 和 22 份真人 MP4。45 份 PNG 均与上一课程候选的对应文件逐字节一致，真人组的 22 份 MP4 也全部一致。表中胜负和肤色测量保持相同。这次验证确认了 PNG 色彩声明修复对这两组既有对照无影响。
 
