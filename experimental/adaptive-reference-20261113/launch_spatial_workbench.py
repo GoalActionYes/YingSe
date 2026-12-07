@@ -17,6 +17,7 @@ ROOT=Path(__file__).resolve().parents[2]
 DATA=ROOT/'dev-data/spatial-reference'
 ENHANCED_DATA=ROOT/'dev-data/spatial-multiref'
 MONOCHROME_DATA=ROOT/'dev-data/spatial-monochrome-reference'
+CONSISTENT_VIDEO_DATA=ROOT/'dev-data/spatial-consistent-video-colors'
 
 
 def stop_owned(record):
@@ -47,10 +48,14 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--multiref", action="store_true")
     modes.add_argument("--monochrome-reference", action="store_true")
+    parser.add_argument("--consistent-video-colors", action="store_true")
     args = parser.parse_args()
 
-    enhanced = args.multiref or args.monochrome_reference
-    if args.monochrome_reference:
+    monochrome = args.monochrome_reference or args.consistent_video_colors
+    enhanced = args.multiref or monochrome
+    if args.consistent_video_colors:
+        data, mode_flags = CONSISTENT_VIDEO_DATA, ["--consistent-video-colors"]
+    elif args.monochrome_reference:
         data, mode_flags = MONOCHROME_DATA, ["--monochrome-reference"]
     elif args.multiref:
         data, mode_flags = ENHANCED_DATA, ["--multiref"]
@@ -62,7 +67,8 @@ def main():
             if record:
                 stop_owned(record)
             print('局部研究服务已停止' if record else '没有可验证的局部研究服务');return
-        if record and record['build']!=build_tag(enhanced, monochrome_reference=args.monochrome_reference):
+        if record and record['build']!=build_tag(enhanced, monochrome_reference=monochrome,
+                                                 consistent_video_colors=args.consistent_video_colors):
             stop_owned(record)
             deadline=time.monotonic()+10
             while pid_alive(record['pid']) and time.monotonic()<deadline:time.sleep(.1)

@@ -21,7 +21,7 @@ from reference_color_app.storage import _json
 from reference_color_app.adjustments import normalize,transform
 from spatial_render import SpatialEngine,finish_spatial
 from spatial_store import SpatialStore
-from spatial_video_color import CourseVideoColorStore
+from spatial_video_color import ConsistentVideoColorStore, CourseVideoColorStore
 from spatial_jobs import SpatialJobs
 from spatial_build import build_tag
 from spatial_video_playback import stream_mp4
@@ -250,7 +250,7 @@ def live_strength_assets(html, js):
     return html, js + '\n' + script
 
 
-def assets(enhanced=False):
+def assets(enhanced=False, *, consistent_video_colors=False):
     html=(WEB/'index.html').read_text(encoding='utf-8')
     html=html.replace('<title>映色 · 参考图调色</title>','<title>映色 · 局部参考调色研究版</title>')
     cube_option = '<option value="cube">.cube · 颜色映射</option>'
@@ -295,6 +295,8 @@ def assets(enhanced=False):
         html,js=video_cut_assets(html,js)
         html,js=reference_padding_assets(html,js)
         html,js=live_strength_assets(html,js)
+    if consistent_video_colors:
+        html = html.replace('</title>', ' · 视频颜色一致试用</title>', 1)
     result={'/':(html.encode(),'text/html; charset=utf-8'),'/app.js':(js.encode(),'application/javascript; charset=utf-8')}
     if enhanced:
         stylesheet=(WEB/'styles.css').read_bytes()
@@ -348,7 +350,7 @@ class SpatialHandler(Handler):
         if method=='GET' and self.path in self.server.assets:
             body,mime=self.server.assets[self.path];return self.send_bytes(body,mime)
         if method=='GET' and self.path=='/api/health':
-            return self.json(dict(app='spatial-reference-workbench',version=1,pid=os.getpid(),build=self.server.build_tag,variant=self.server.variant,instance=hashlib.sha256(str(self.server.store.root).encode()).hexdigest(),active_exports=len(self.server.manager.active_jobs())))
+            return self.json(dict(app='spatial-reference-workbench',version=1,pid=os.getpid(),build=self.server.build_tag,variant=self.server.variant,instance=hashlib.sha256(str(self.server.store.root).encode()).hexdigest(),active_exports=len(self.server.manager.active_jobs()),consistent_video_colors=self.server.consistent_video_colors))
         parts=self.path.strip('/').split('/')
         if (method=='GET' and len(parts)==4 and parts[:2]==['api','jobs'] and parts[3]=='play'
                 and self.server.variant=='multiref-temporal-v1'):
@@ -421,18 +423,25 @@ class SpatialHandler(Handler):
         return super().handle_route(method)
 
 
-def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_reference=False):
-    if type(enhanced)!=bool or type(monochrome_reference)!=bool:
+def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_reference=False,
+                           consistent_video_colors=False):
+    if any(type(mode) is not bool for mode in (enhanced, monochrome_reference, consistent_video_colors)):
         raise ValueError('Expected explicit workbench modes')
     if monochrome_reference and not enhanced:
         raise ValueError('Black-and-white reference requires the enhanced workbench')
+    if consistent_video_colors and not enhanced:
+        raise ValueError('Consistent video colors require the enhanced workbench')
     engine=engine if engine is not None else SpatialEngine('multiref-v1' if enhanced else 'app8')
     server=ThreadingHTTPServer(('127.0.0.1',port),SpatialHandler);server.daemon_threads=True
-    server.assets=assets(enhanced)
+    server.assets=assets(enhanced, consistent_video_colors=consistent_video_colors)
     store_type = CourseVideoColorStore if enhanced else SpatialStore
+    if consistent_video_colors:
+        store_type = ConsistentVideoColorStore
     server.store = store_type(root, engine, monochrome_reference=monochrome_reference)
     server.manager=SpatialJobs(server.store,temporal=enhanced)
-    server.build_tag=build_tag(enhanced,monochrome_reference=monochrome_reference)
+    server.build_tag=build_tag(enhanced,monochrome_reference=monochrome_reference,
+                               consistent_video_colors=consistent_video_colors)
+    server.consistent_video_colors=consistent_video_colors
     server.variant='multiref-temporal-v1' if enhanced else 'app8'
     server.preview_frames=PreviewFrames();server.token=secrets.token_urlsafe(32);server.operation_lock=threading.RLock();server.stopping=False
     return server
@@ -442,13 +451,19 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--data-dir',type=Path);parser.add_argument('--port',type=int,default=0);parser.add_argument('--multiref',action='store_true')
     parser.add_argument('--monochrome-reference', action='store_true',
                         help='Enable exact black-and-white references in the enhanced workbench')
+    parser.add_argument('--consistent-video-colors', action='store_true',
+                        help='Use shared RGB8 quantization for explicitly tagged ten-bit SDR RGB video')
     args=parser.parse_args()
-    enhanced = args.multiref or args.monochrome_reference
+    monochrome = args.monochrome_reference or args.consistent_video_colors
+    enhanced = args.multiref or monochrome
     default_data = 'spatial-multiref' if enhanced else 'spatial-reference'
-    if args.monochrome_reference:
+    if monochrome:
         default_data = 'spatial-monochrome-reference'
+    if args.consistent_video_colors:
+        default_data = 'spatial-consistent-video-colors'
     directory = args.data_dir or ROOT / 'dev-data' / default_data
-    server=make_spatial_workbench(directory,args.port,enhanced=enhanced,monochrome_reference=args.monochrome_reference)
+    server=make_spatial_workbench(directory,args.port,enhanced=enhanced,monochrome_reference=monochrome,
+                                  consistent_video_colors=args.consistent_video_colors)
     url=f'http://127.0.0.1:{server.server_address[1]}'
     _json(server.store.root/'session.json',dict(url=url,pid=os.getpid(),token=server.token,app='spatial-reference-workbench'))
     print(url,flush=True)
