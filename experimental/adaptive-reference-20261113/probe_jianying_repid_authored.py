@@ -30,7 +30,7 @@ ROLES = {"off": "original", "on": "plus25"}
 
 def export_clip(server, target, mapping, strength, path):
     job = request(server, "/api/export", {
-        "mapping_id": mapping, "media_id": target, "strength": strength, "kind": "mp4",
+        "mapping_id": mapping, "media_id": target, "strength": strength, "kind": path.suffix[1:],
     })
     deadline = monotonic() + 90
     while job["status"] in ("queued", "running") and monotonic() < deadline:
