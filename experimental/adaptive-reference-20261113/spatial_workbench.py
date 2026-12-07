@@ -21,6 +21,7 @@ from reference_color_app.storage import _json
 from reference_color_app.adjustments import normalize,transform
 from spatial_render import SpatialEngine,finish_spatial
 from spatial_store import SpatialStore
+from spatial_video_color import CourseVideoColorStore
 from spatial_jobs import SpatialJobs
 from spatial_build import build_tag
 from spatial_video_playback import stream_mp4
@@ -428,7 +429,8 @@ def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_r
     engine=engine if engine is not None else SpatialEngine('multiref-v1' if enhanced else 'app8')
     server=ThreadingHTTPServer(('127.0.0.1',port),SpatialHandler);server.daemon_threads=True
     server.assets=assets(enhanced)
-    server.store=SpatialStore(root,engine,monochrome_reference=monochrome_reference)
+    store_type = CourseVideoColorStore if enhanced else SpatialStore
+    server.store = store_type(root, engine, monochrome_reference=monochrome_reference)
     server.manager=SpatialJobs(server.store,temporal=enhanced)
     server.build_tag=build_tag(enhanced,monochrome_reference=monochrome_reference)
     server.variant='multiref-temporal-v1' if enhanced else 'app8'

@@ -144,7 +144,7 @@ def probe_media(path) -> dict:
         color_management='FFmpeg normal SDR RGB decoding; native/profile equivalence unvalidated')
 
 
-def decode_frame(path,time_seconds):
+def decode_frame(path,time_seconds,*,prepare_video_filter=None):
     if isinstance(time_seconds,(bool,str)):
         raise ValueError('Frame time must be a finite number')
     try:t=float(time_seconds)
@@ -159,14 +159,16 @@ def decode_frame(path,time_seconds):
         raise ValueError('无法确认视频位深（'+str(metadata.get('pixel_format') or '未知像素格式')+'）；目前支持8位或10位 SDR 视频')
     if any(depth not in (8,10) for depth in depths):
         raise ValueError('暂不支持此视频位深（'+ '/'.join(map(str,depths)) +'位）；目前支持8位或10位 SDR 视频')
+    prepare_filter = prepare_video_filter(metadata) if prepare_video_filter else None
+    color_suffix = ',' + prepare_filter if prepare_filter else ''
     code,png,log=_run(['-ss',format(t,'.17g'),'-copyts','-i',Path(path),'-map','0:v:0',
-        '-an','-sn','-dn','-vf','showinfo','-frames:v','1','-f','image2pipe','-c:v','png','-pix_fmt','rgb24','pipe:1'])
+        '-an','-sn','-dn','-vf','showinfo' + color_suffix,'-frames:v','1','-f','image2pipe','-c:v','png','-pix_fmt','rgb24','pipe:1'])
     used_tail=False
     if not code and not png:
         # A valid time can fall after the last frame's PTS but before duration.
         # Include keyframe preroll so a long-lived low-FPS final frame is kept.
         code,png,log=_run(['-sseof','-1','-noaccurate_seek','-copyts','-i',Path(path),'-map','0:v:0',
-            '-an','-sn','-dn','-vf','showinfo,reverse','-frames:v','1','-f','image2pipe',
+            '-an','-sn','-dn','-vf','showinfo,reverse' + color_suffix,'-frames:v','1','-f','image2pipe',
             '-c:v','png','-pix_fmt','rgb24','pipe:1'])
         used_tail=True
     if code or not png:raise ValueError('Failed to decode requested video frame: '+log[-1000:])

@@ -127,7 +127,10 @@ class SpatialJobs(JobManager):
                 selected=self.store.get_prepared(job['mapping_id'])
                 fixed=selected if isinstance(selected,PreparedAligned) else None
                 monochrome = self.store.monochrome_reference and selected.diagnostics['reference_monochrome']
-                first,_=self.store.decode(source,0);height,width=first.shape[:2]
+                first, source_metadata = self.store.decode(source, 0)
+                height, width = first.shape[:2]
+                prepare_filter = getattr(self.store, 'video_color_filter', None)
+                color_filter = prepare_filter(source_metadata) if prepare_filter else None
                 strength_preview = job.get('strength_preview', False)
                 if strength_preview:
                     scale = min(1., 480 / max(width, height))
@@ -148,10 +151,13 @@ class SpatialJobs(JobManager):
                 rate = timing.rate if timing else 30
                 decoder = None
                 decoder_args = [str(media.ffmpeg_path()), '-v', 'error', '-nostdin', '-i', source['path'], '-an']
+                filters = [] if timing else ['fps=30']
                 if timing:
-                    decoder_args += ['-map', '0:v:0', '-fps_mode', 'passthrough', '-vf', f'scale={width}:{height}']
-                else:
-                    decoder_args += ['-vf', f'fps=30,scale={width}:{height}']
+                    decoder_args += ['-map', '0:v:0', '-fps_mode', 'passthrough']
+                if color_filter:
+                    filters.append(color_filter)
+                filters.append(f'scale={width}:{height}')
+                decoder_args += ['-vf', ','.join(filters)]
                 decoder_args += ['-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1']
                 codec_options = encoding_options() if timing else [
                     '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2,scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
