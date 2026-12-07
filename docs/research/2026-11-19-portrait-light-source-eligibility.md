@@ -23,3 +23,5 @@
 后续核实 Meyer 与 Oulu 两套真人换灯设计，原片和使用范围仍缺可直接查证的小样。也核对了 CI 与三套闪光对照的数据入口。[复核记录](2026-11-20-actual-portrait-light-pairs.md)
 
 后续从 Gros 的开放数据中取到三组暖／冷灯原片。白幕、主体灯与背景灯有采集说明，自动白平衡和不同灯档光量须纳入解释。[已取得的六张原片与限制](2026-11-20-gros-portrait-light-intake.md)
+
+12 月 7 日补查三套真人来源。SoF 的受控部分用单灯从不同方向照射，发布说明没有登记本轮所需的成对灯色。VIBEFACE 确有室内冷白 LED、暖色钨丝灯等条件，但作者记录每场会随机选择手机，下载也需要签署研究许可。VIS-TH 的原图下载和解压密码同样需先交签署的许可。此次未取到同时满足灯档可核实、相机保持和明确授权的小批原片。未下载人像或提交申请。 [SoF 采集说明](https://sites.google.com/view/sof-dataset/home) · [VIBEFACE 采集与许可](https://openaccess.thecvf.com/content/WACV2026W/WVAQ/papers/Bartuzi-Trokielewicz_VIBEFACE_-_Video_and_Image_Biometric_Dataset_for_Evaluation_of_Faces_WACVW_2026_paper.pdf) · [VIS-TH 访问说明](https://vis-th.eurecom.fr/#download)
