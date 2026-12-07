@@ -25,3 +25,5 @@
 后续从 Gros 的开放数据中取到三组暖／冷灯原片。白幕、主体灯与背景灯有采集说明，自动白平衡和不同灯档光量须纳入解释。[已取得的六张原片与限制](2026-11-20-gros-portrait-light-intake.md)
 
 12 月 7 日补查三套真人来源。SoF 的受控部分用单灯从不同方向照射，发布说明没有登记本轮所需的成对灯色。VIBEFACE 确有室内冷白 LED、暖色钨丝灯等条件，但作者记录每场会随机选择手机，下载也需要签署研究许可。VIS-TH 的原图下载和解压密码同样需先交签署的许可。此次未取到同时满足灯档可核实、相机保持和明确授权的小批原片。未下载人像或提交申请。 [SoF 采集说明](https://sites.google.com/view/sof-dataset/home) · [VIBEFACE 采集与许可](https://openaccess.thecvf.com/content/WACV2026W/WVAQ/papers/Bartuzi-Trokielewicz_VIBEFACE_-_Video_and_Image_Biometric_Dataset_for_Evaluation_of_Faces_WACVW_2026_paper.pdf) · [VIS-TH 访问说明](https://vis-th.eurecom.fr/#download)
+
+12 月 8 日找到另一条较符合采集条件的来源。Mbatha 等使用同一手机和预设白平衡、快门及 ISO，在冷暖 LED 等已测光谱的灯下拍摄同人像。取样可先限同位姿的冷暖 LED 原片，保留同框色卡和灯档。论文说明原片按请求提供，现阶段未取得文件和使用范围。若后续取得许可小样，可先用既有准入工具检查配准、同灯漂移以及和已知数字暖调的方向与幅度。这个来源能提供现场照明对照，后期对照仍需单独保存。 [采集及数据声明](https://www.mdpi.com/2313-433X/10/5/109)
