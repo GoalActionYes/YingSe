@@ -17,7 +17,18 @@
 
 课程可展示同画面颜色还原。下一版的跨场景测试要同时回答两个问题。参考里的暖调能否传过来？肤色和浅色背景能否少受参考现场灯色影响？总强度滑杆无法在本例中兼顾两点。
 
-## 最新课程版复跑
+## 当前课程候选复跑
+
+当前独立候选 `ef945360b13f17ba465cf646a68210cfd7c93844` 使用同一组素材、分析时间、默认微调和强度，从实际软件接口重新导出 3 份色块 MP4 和 22 份真人 MP4。导出、抽帧与核验共 168.3 秒。25 份 MP4、45 份 PNG 均与 `358c0f9` 的对应文件逐字节一致。色块参考误差另从四张实际导出帧复算，人像的全部测区与强度判断与上一候选一致。
+
+- **同画面暖色还原。** 映色的优势可以用灰阶和高光现场演示。满强度时，映色与参考的平均误差为 1.62 RGB8，剪映为 10.53。 [两款软件的实际成片帧并排图](../../outputs/adaptive-reference-20261113/jianying-course-linear-png-20261207/chart/paired-comparison.png)
+- **跨场景真人肤色。** 剪映原生预览与映色成片的脸颊暖向响应分别为 10.47 和 10.26 RGB8，青光参考引起的冷向变化分别为 13.40 和 35.21。将映色调至 40% 时，冷向变化为 14.46，暖向响应降至 4.25。看并排图时，先看上排两颊和左侧浅背景，再看下排增加了多少暖色。 [真人同帧对照](../../outputs/adaptive-reference-20261113/jianying-portrait-strength-20261207-a/暖调与偏色对照.png) · [映色青光成片](../../outputs/adaptive-reference-20261113/jianying-course-linear-png-20261207/portrait/cyan-100.mp4) · [映色暖调成片](../../outputs/adaptive-reference-20261113/jianying-course-linear-png-20261207/portrait/warm-100.mp4)
+
+答辩可概括为：“同画面风格还原这组里，映色的灰阶和高光更接近参考。换成另一场景的人像参考，剪映保住肤色的表现更好，这正是映色下一版要改的地方。”
+
+复跑下方命令时将工作树改为 `course-linear-png`，将课程提交身份换为本节的完整提交号。色块回执 SHA-256 为 `1ae30b9d3cb98f2007abf11df9056df4d8d46fae9a56a28ef91c1dacef7938f5`，真人回执为 `7921f31d5539152f1ac978e134c6d41b1001b7e10059ac55013d3abc86943aba`。 [色块回执](../../outputs/adaptive-reference-20261113/jianying-course-linear-png-20261207/chart/evidence.json) · [真人回执](../../outputs/adaptive-reference-20261113/jianying-course-linear-png-20261207/portrait/results.json)
+
+## 上一候选的完整复跑
 
 课程候选 `358c0f9baf6b1d812c7b2406d2c71c36e253c2cb` 使用相同原素材、参考图、分析位置、测区和强度，经实际应用接口重新导出 3 份色块 MP4 和 22 份真人 MP4，用时 166.3 秒，包括导出、抽帧和文件核对。45 份对照 PNG 和 22 份真人 MP4 与上一候选逐字节一致，两组结果保持相同。剪映一侧使用已经留存并核对哈希的实际成片和原生预览。
 
