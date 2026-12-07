@@ -35,7 +35,7 @@ def decode(ffmpeg, path):
     )
 
 
-def sample(data, size, viewport=None):
+def sample(data, size, viewport=None, regions=REGIONS):
     with Image.open(BytesIO(data)) as source:
         if source.size != size:
             raise ValueError(f"Expected {size}, found {source.size}")
@@ -43,7 +43,7 @@ def sample(data, size, viewport=None):
     if viewport is not None:
         image = image.transform(SIZE, Image.Transform.EXTENT, viewport, Image.Resampling.BILINEAR)
     results = {}
-    for region, box in REGIONS.items():
+    for region, box in regions.items():
         pixels = np.asarray(image.crop(box), dtype=np.float64)
         mean = pixels.mean(axis=(0, 1))
         results[region] = {

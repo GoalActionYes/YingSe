@@ -9,6 +9,8 @@
 
 色块与同画面的参考可做逐像素比较，平均差越小代表还原越接近。真人组的参考来自另一场景。测试先用同一张参考加暖前后的脸颊红蓝差对齐暖调，再检查只用青光参考时的肤色变化。剪映调色成片导出需要会员，真人组沿用留存的原生预览。两组均为已使用过的开发素材，跨场景总体画质与视频运动稳定性仍需独立验证。 [色块成片测试与限制](2026-12-07-jianying-course-paired.md) · [真人测区与预览限制](2026-12-07-jianying-portrait-strength.md)
 
+另一张浅幕布人像用同两份参考也已复测。映色 80% 与剪映在这例的脸颊暖调相差 0.77 RGB8，青光冷向相差 5.87 RGB8。浅幕布的两边变化也不同。 [第二个目标的并排图与结果](2026-12-07-jianying-gros-second-target.md)
+
 ## 观看对照
 
 - 真人测试的共同输入。先看原片肤色，再看两张参考如何改变冷暖。 [目标原片第 1 秒](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/target-sdr-t1.png) · [青光参考](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/reference-light-only.png) · [同一参考加暖](../../outputs/adaptive-reference-20261113/jianying-native-cross-scene-20261207/reference-light-and-warm-look.png)

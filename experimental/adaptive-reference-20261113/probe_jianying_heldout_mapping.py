@@ -26,7 +26,7 @@ SCREENSHOTS = {
 MODES = ("affine", "rgb", "rgb-position")
 
 
-def preview_files(source, evidence):
+def preview_files(source, evidence, regions):
     native = evidence["local_preview_capture"]
     assets = {}
     for label, filename in SCREENSHOTS.items():
@@ -43,9 +43,10 @@ def preview_files(source, evidence):
     movie = source / "jianying-bypass.mp4"
     if sha256(movie.read_bytes()).hexdigest() != evidence["jianying"]["bypass_sha256"]:
         raise ValueError("The preview bypass comparator changed.")
-    screen = sample((source / "native-preview-comparison" / SCREENSHOTS["off"]).read_bytes(), tuple(assets["off"].size), VIEWPORT)
-    disk = sample(decode(ffmpeg_path(), movie), SIZE)
-    gaps = {zone: screen[zone]["red_minus_blue"] - disk[zone]["red_minus_blue"] for zone in REGIONS}
+    screen = sample((source / "native-preview-comparison" / SCREENSHOTS["off"]).read_bytes(), tuple(assets["off"].size),
+                    VIEWPORT, regions=regions)
+    disk = sample(decode(ffmpeg_path(), movie), SIZE, regions=regions)
+    gaps = {zone: screen[zone]["red_minus_blue"] - disk[zone]["red_minus_blue"] for zone in regions}
     if any(abs(gap) > 2 for gap in gaps.values()):
         raise ValueError(f"The saved bypass preview exceeds the calibration limit: {gaps}")
     return {key: np.asarray(value.crop(VIEWPORT)) for key, value in assets.items() if key != "repeat"}, gaps
@@ -151,10 +152,11 @@ def run(source, manifest, output, reverse):
     inputs = json.loads(manifest.read_bytes())
     if inputs["jianying"]["build"] != "11.9.3.14954":
         raise ValueError("Expected the original 11.9.3 preview.")
-    frames, calibration = preview_files(source, inputs)
+    regions = inputs.get("measurement_regions", REGIONS)
+    frames, calibration = preview_files(source, inputs, regions)
     filtered = {key: cv2.blur(value.astype(float), (5, 5)) for key, value in frames.items()}
     original = filtered["off"]
-    training, masks = training_masks(original.shape[:2], REGIONS)
+    training, masks = training_masks(original.shape[:2], regions)
     prepared, distance = transforms(original, training)
     supported = distance <= 4
     output.mkdir()
