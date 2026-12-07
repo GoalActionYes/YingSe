@@ -10,6 +10,28 @@ from spatial_render import finish_spatial
 
 
 class AlignedSpatialTests(unittest.TestCase):
+
+    def test_low_color_diversity_pair_requires_shared_fine_detail(self):
+        from aligned_spatial import linear_to_srgb, srgb_to_linear
+        from reference_color_app.aligned_reference import fit_aligned
+
+        rng = np.random.default_rng(14)
+        y, x = np.indices((96, 128))
+        brightness = 38 + 7 * (x // 16) + 6 * (y // 16)
+        pattern = np.stack((brightness + 2 * ((x // 16) % 3 - 1),
+                            brightness, brightness + 2 * ((y // 16) % 3 - 1)), axis=-1)
+        source = (pattern + rng.integers(-3, 4, (96, 128, 1))).astype(np.uint8)
+        reshot = (pattern + rng.integers(-3, 4, (96, 128, 1))).astype(np.uint8)
+
+        def preference(frame):
+            linear = srgb_to_linear(frame.astype(float) / 255) @ np.diag([1.17, .98, .82])
+            return np.rint(255 * linear_to_srgb(np.clip(linear, 0, 1))).astype(np.uint8)
+
+        calibrated = fit_aligned(source, preference(source))
+        self.assertTrue(calibrated['accepted'], calibrated)
+        self.assertEqual(calibrated['version'], 'aligned-linear-rgb-v1')
+        self.assertFalse(fit_aligned(source, preference(reshot))['accepted'])
+
     def test_shift_and_local_content_change_rejected(self):
         from reference_color_app.aligned_reference import fit_aligned
         source=np.random.default_rng(12).integers(30,210,(96,96,3),dtype=np.uint8)

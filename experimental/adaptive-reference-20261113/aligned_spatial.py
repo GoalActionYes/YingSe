@@ -1,6 +1,7 @@
 """Prepared fixed mapping for certified same-frame references, not a model."""
 import numpy as np
 from reference_color_app.adjustments import is_neutral, normalize, transform
+from reference_color_app.aligned_reference import linear_to_srgb, srgb_to_linear
 from reference_color_app.contracts import Mapping
 from reference_color_app.lut import apply_mapping, cube_text, _sample, _strength
 from spatial_render import finish_spatial, validate_rgb
@@ -15,15 +16,6 @@ def cube_encoding_for(kind, encoding=None):
     if kind != 'cube' or not isinstance(encoding, str) or encoding not in CUBE_COLOR_SPACES:
         raise ValueError('色表编码必须用于 CUBE，可选 sRGB 或 Rec.709 Gamma 2.4。')
     return encoding
-
-
-def linear_to_srgb(linear):
-    return np.where(linear <= .0031308, linear * 12.92, 1.055 * linear**(1/2.4) - .055)
-
-
-def srgb_to_linear(srgb):
-    srgb = np.clip(srgb, 0, 1)
-    return np.where(srgb <= .04045, srgb / 12.92, ((srgb + .055) / 1.055)**2.4)
 
 
 class PreparedAligned:
