@@ -225,6 +225,8 @@ async function main() {
     if(requireCube){
       assert(await page.locator('#format option[value=cube]').evaluate(o => !o.hidden && !o.disabled));
       assert.match(await page.locator('#fixed-cube-status').textContent(), /同画面校验通过，可导出 CUBE/);
+      assert.match(await page.locator('#fixed-cube-status').textContent(), /整段视频使用同一套固定颜色映射/);
+      assert.doesNotMatch(await page.locator('#status').textContent(), /视频逐帧自适应处理/);
       report.cube_from_video_frame = await exportFile('cube','browser-video.cube','srgb');
       report.cube_video_gamma24 = await exportFile('cube','browser-video-gamma24.cube','rec709-gamma24');
     }

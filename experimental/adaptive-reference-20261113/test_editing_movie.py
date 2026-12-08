@@ -59,6 +59,8 @@ class EditingMovieTests(unittest.TestCase):
             self.assertEqual(row['settings']['video_cut_frames_applied'], [])
             self.assertEqual(row['settings']['fps'], 25)
             self.assertEqual(row['settings']['frames'], 12)
+            self.assertEqual(row['settings']['output_metadata']['precision_note'],
+                             '以 8 位工作精度处理，保存为 10 位 ProRes 422 HQ。')
             result = manager.result_file(job)
             output = media.probe_media(result)
             self.assertEqual(output['pixel_format'], 'yuv422p10le')

@@ -223,6 +223,7 @@ class SpatialJobs(JobManager):
                         metadata['width'], metadata['height'], metadata['pixel_format'], metadata['has_audio']
                     ) != (width, height, 'yuv422p10le', source['metadata']['has_audio']):
                         raise ValueError('导出成片的帧序、尺寸、位深或音轨与预期不符。')
+                    metadata['precision_note'] = '以 8 位工作精度处理，保存为 10 位 ProRes 422 HQ。'
                 settings=dict(width=encoded_width,height=height,frames=count,fps=float(rate) if timing else rate,
                     frame_rate_policy='Preserved constant source frame rate' if timing else 'Resampled to constant 30fps',
                     algorithm='Certified same-frame fixed affine LUT' if fixed is not None else 'Recompute spatial grid per frame from constant reference',

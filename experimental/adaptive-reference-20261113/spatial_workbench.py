@@ -270,7 +270,7 @@ def assets(enhanced=False, *, consistent_video_colors=False):
     html=html.replace('本地独立实现 · 算法一致性仍在验证','本地课程研究 · 空间自适应调色')
     html=html.replace('图片保留原分辨率；.cube 包含当前强度。','图片保留原尺寸；视频导出为30fps。局部效果请导出图片或视频。')
     html=html.replace('分析帧','预览帧')
-    js=(WEB/'app.js').read_text(encoding='utf-8').replace('图片、视频和 CUBE 导出','当前已选的导出格式').replace('导出使用相同映射与当前强度','图片导出包含当前局部效果；视频逐帧自适应处理')
+    js=(WEB/'app.js').read_text(encoding='utf-8').replace('图片、视频和 CUBE 导出','当前已选的导出格式').replace('导出使用相同映射与当前强度','导出区显示当前可用格式')
     js=js.replace('原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。','局部调色视频 · 统一30fps（可补帧／丢帧）；原尺寸，奇数边补齐偶数；H.264 / AAC 有损编码，保留首条可用音轨。')
     restore_line="$('diagnostics').href='/api/diagnostics/'+state.mapping;$('diagnostics').hidden=false;setButtons();requestPreview();"
     if js.count(restore_line)!=1:raise ValueError('工程恢复脚本发生变化，需重新适配')

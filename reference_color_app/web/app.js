@@ -60,6 +60,7 @@ function setButtons() {
           message = '当前没有生效的调整。开启色彩克隆并提高强度，或应用手动微调后，可导出 CUBE。';
         } else {
           message = '同画面校验通过，可导出 CUBE。色表包含当前强度和手动微调。';
+          if (state.target?.kind === 'video' && effectiveStrength() > 0) message += '整段视频使用同一套固定颜色映射。';
         }
       }
       guidance.hidden = !message;
