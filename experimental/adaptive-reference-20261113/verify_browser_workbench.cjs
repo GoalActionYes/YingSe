@@ -72,6 +72,7 @@ async function main() {
     if(requireCube){
       const cube = page.locator('#format option[value=cube]');
       assert(await cube.evaluate(o => !o.hidden && !o.disabled));
+      assert.match(await page.locator('#fixed-cube-status').textContent(), /同画面校验通过，可导出 CUBE/);
       await page.locator('#strength-number').fill('50');
       await page.locator('#strength-number').blur();
       await page.locator('#adjust-brightness-number').fill('10');
@@ -82,6 +83,7 @@ async function main() {
       await page.reload({waitUntil:'networkidle'});
       await settled();
       assert.equal(await page.inputValue('#format'),'cube');
+      assert.match(await page.locator('#fixed-cube-status').textContent(), /可导出 CUBE/);
       assert.equal(await page.inputValue('#cube-encoding'),'srgb');
       assert.equal(await page.inputValue('#strength'),'50');
       assert.equal(await page.inputValue('#adjust-brightness-number'),'10');
@@ -213,6 +215,7 @@ async function main() {
     await settled(); await decoded();
     if(requireCube){
       assert(await page.locator('#format option[value=cube]').evaluate(o => o.hidden && o.disabled));
+      assert.match(await page.locator('#fixed-cube-status').textContent(), /可导出 MP4 或 MOV。.*应用此帧/);
       report.cube_hidden_for_different_content=true;
     }
     if(mode==='aligned' || requireCube){
@@ -221,6 +224,7 @@ async function main() {
     }
     if(requireCube){
       assert(await page.locator('#format option[value=cube]').evaluate(o => !o.hidden && !o.disabled));
+      assert.match(await page.locator('#fixed-cube-status').textContent(), /同画面校验通过，可导出 CUBE/);
       report.cube_from_video_frame = await exportFile('cube','browser-video.cube','srgb');
       report.cube_video_gamma24 = await exportFile('cube','browser-video-gamma24.cube','rec709-gamma24');
     }

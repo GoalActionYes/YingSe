@@ -264,6 +264,7 @@ def assets(enhanced=False, *, consistent_video_colors=False):
                             '<label for="cube-encoding">色表编码</label>'
                             '<select id="cube-encoding"><option value="srgb">sRGB</option>'
                             '<option value="rec709-gamma24">Rec.709 Gamma 2.4</option></select></div>'
+                            '<p class="export-note" id="fixed-cube-status" role="status" hidden></p>'
                             '<p class="export-note" id="export-note">')
     html=html.replace('映色 · 1.3 可撤销调色','映色 · 局部参考调色（课程研究）')
     html=html.replace('本地独立实现 · 算法一致性仍在验证','本地课程研究 · 空间自适应调色')

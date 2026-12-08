@@ -48,6 +48,23 @@ function setButtons() {
     cube.hidden = !ready || !state.fixedCube;
     cube.disabled = cube.hidden || (effectiveStrength() === 0 && controls.count() === 0);
     if (cube.disabled && $('format').value === 'cube') $('format').value = state.target?.kind === 'video' ? 'mp4' : 'png';
+    const guidance = $('fixed-cube-status');
+    if (guidance) {
+      let message = '';
+      if (ready && !waiting) {
+        if (!state.fixedCube) {
+          message = '当前效果无法用单个 CUBE 保存。' + (state.target?.kind === 'video'
+            ? '可导出 MP4 或 MOV。若参考来自这条视频，定位到对应帧后点击「应用此帧」再检查。'
+            : '可导出 PNG，保留当前调色效果。');
+        } else if (cube.disabled) {
+          message = '当前没有生效的调整。开启色彩克隆并提高强度，或应用手动微调后，可导出 CUBE。';
+        } else {
+          message = '同画面校验通过，可导出 CUBE。色表包含当前强度和手动微调。';
+        }
+      }
+      guidance.hidden = !message;
+      if (guidance.textContent !== message) guidance.textContent = message;
+    }
   }
   const cubeEncoding = $('cube-encoding');
   if (cubeEncoding) {
