@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>匿名评审 · 照片调色</title><style>
+*{box-sizing:border-box}body{background:#171a1b;color:#f4f3ed;font:16px/1.55 "Microsoft YaHei",sans-serif;max-width:1300px;margin:auto;padding:16px}a{color:#a9d9d4}header,nav,fieldset{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}header{font-size:21px}p,small{color:#c3cdcf}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}img{width:100%;display:block;object-fit:contain;background:#0c0f10;max-height:35vh}#inputs img{max-height:22vh}figure{margin:0}figcaption{text-align:center;padding:5px}button,select{background:#303537;border:1px solid #768385;border-radius:5px;padding:7px;color:inherit;font:inherit}fieldset{padding:6px 0;margin:0;border:none;border-bottom:1px solid #393f41}label,button{cursor:pointer}label{padding:5px 10px}label:has(:checked),button:hover{background:#a2dbd3;color:#0d2223;border-radius:5px}fieldset b{width:230px}nav{margin-top:18px}#warn{color:#ffdc93}input{accent-color:#2a6762}@media(max-width:720px){fieldset b{width:100%}body{font-size:14px}label{padding:3px}}
+</style>
+<header><b>照片调色　／　匿名比较</b><span id="progress"></span><select aria-label="选择组别" id="jump"></select></header>
+<p>每张原片与三种配对分别比较，顺序随机。先看参考想要的色调，再看原片需要保留的地方。左右均已统一显示尺寸，其中有软件预览，细节只能初看。看不出差别选平局，无对应区域或无法判断选不适用。</p>
+<div id="inputs" class="pair"><figure><img id="ref" alt="参考"><figcaption>参考色调</figcaption></figure><figure><img id="original" alt="目标"><figcaption>目标原片</figcaption></figure></div>
+<div class="pair"><figure><img id="a" alt="左图"><figcaption>A　左</figcaption></figure><figure><img id="b" alt="右图"><figcaption>B　右</figcaption></figure></div>
+<div id="form"></div><nav><button id="prev">上一个</button><span id="warn" role="status"></span><button id="next">下一个</button><button id="save">下载匿名答卷</button></nav>
+<p>约 10–15 分钟，可跳过，未答会保留为空。作答仅保存在本页内存，离开或刷新前请下载答卷。文件不含姓名或设备信息，交给组织者即可。请在同一显示器、同一亮度下独立评价。<a href="来源.html" target="_blank">来源与许可</a></p>
+<script>
+const scenes=/*DATA*/null, $=id=>document.getElementById(id), q=['色调更像参考','明暗层次更合适','色彩更准确或可信','肤色更自然','主体与环境更协调','细节保留更好','整体更自然','明显偏色、损坏的图','调色太弱的图','愿意交给剪辑的图'];
+const pick=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const order=scenes.map(c=>shuffle(c.pairs.slice())),list=[];
+for(let i=0;i<3;i++)for(const j of shuffle(scenes.map((_,k)=>k))){
+ const c=scenes[j],pair=shuffle(order[j][i].slice());list.push({id:c.id,kind:c.kind,a:pair[0],b:pair[1],answers:q.map(()=>null)});
+}
+let index=0;
+const complete=t=>t.answers.every(Boolean);
+function count(){$('warn').textContent='完整作答 '+list.filter(complete).length+' / '+list.length}
+list.forEach((t,i)=>$('jump').add(new Option((i+1)+'　'+t.id+' '+t.kind,i)));
+function show(i){
+ index=Math.max(0,Math.min(list.length-1,i));const t=list[index],s=scenes.find(v=>v.id===t.id);
+ $('jump').value=index;$('progress').textContent=(index+1)+' / '+list.length+'　'+s.name;
+ $('ref').src=s.ref;$('original').src=s.original;$('a').src=t.a;$('b').src=t.b;
+ $('form').replaceChildren();
+ q.forEach((text,k)=>{
+ const f=document.createElement('fieldset');f.innerHTML='<b>'+text+'</b>';
+ const choices=k===7||k===8?['A','B','都有','都没有','不适用']:['A','B','平局','不适用'];
+ for(const v of choices){
+ const l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='q'+k;r.value=v;
+ r.checked=v===t.answers[k];r.onchange=()=>{t.answers[k]=v;count()};l.append(r,' '+v);f.append(l)}
+ $('form').append(f)});
+ $('prev').disabled=index===0;$('next').disabled=index===list.length-1;count();scrollTo(0,0)
+}
+$('jump').onchange=()=>show(+$('jump').value);$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+$('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,questions:q,items:list},null,2)],{type:'application/json'}));link.download='匿名答卷-'+pick(1e8)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+show(0);
+</script></html>
