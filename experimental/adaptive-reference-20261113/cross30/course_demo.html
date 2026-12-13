@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映色 · 课程演示与验收</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1180px;background:#121617;color:#e5e9e7;font:16px/1.75 'Microsoft YaHei',sans-serif}a{color:#a6ddd0;text-underline-offset:4px}b{color:#fff}h1,h2,p{margin:8px 0}h1{font-size:clamp(23px,4vw,40px)}h2{font-size:23px}section{border-top:1px solid #425050;padding:25px 0;margin:12px 0}header,nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;color:#b9c9c6;font-size:14px}nav{margin:15px 0}.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}figure{margin:0}img,video{width:100%;display:block}video{max-height:420px;background:black}figcaption,small{color:#c5cecc;font-size:14px}aside{background:#1d2a29;padding:14px 20px;border-left:3px solid #88d1bc;margin:12px 0}strong{color:#ffcf96}details{padding:12px 0}summary{cursor:pointer;color:#b8e3da}button{color:#13221d;background:#a9dacd;padding:10px 16px;cursor:pointer;border:0;border-radius:4px;font:inherit}textarea{width:100%;background:#1a2424;color:white;font:inherit;min-height:9em;border:1px solid #687c76;padding:12px}@media(max-width:700px){.panels{grid-template-columns:1fr}body{padding:14px}}
+</style>
+<header>映色　/　课程试用版　4bb87ff　·　12 月 13 日验收<a href="../2026-12-12-映色跨场景30组/结论.html">研究数据与限制 ↗</a></header>
+<h1>借一张照片的颜色，调自己的镜头</h1>
+<p>本机演示约 3 分钟。双击本目录的 <b>1-打开映色课程版.cmd</b>，等待浏览器打开。首次加载可能较慢。演示无须联网。备用结果就在本页。</p>
+<nav><a href="#photo">01　照片</a><a href="#motion">02　不同场景的视频</a><a href="#fixed">03　交给剪辑</a><a href="#test">04　同学试用</a></nav>
+<section id="photo"><h2>01　把赛场的低饱和色调借给帆船</h2>
+<p>打开「演示输入 / 01-照片」。左侧选目标帆船，右侧选参考赛场。等待分析，强度从 0 拖到 100%，再试 50%。微调亮度，试一次撤销和重做。要和这里的图对上，恢复手调并用 100% 导出 PNG。</p>
+<div class="panels">
+<figure><img src="演示输入/01-照片/目标帆船.png" alt="原片"><figcaption>目标原片　·　看水面和船底</figcaption></figure>
+<figure><img src="演示输入/01-照片/参考赛场.png" alt="低饱和参考"><figcaption>参考图　·　借颜色，不借画面内容</figcaption></figure>
+<figure><img src="photos/T10.png" alt="课程版实际输出"><figcaption>课程版实测导出　·　100% 强度</figcaption></figure></div>
+<nav><a href="../2026-12-12-映色跨场景30组/打开对照.html#T10">和剪映、原模型同屏</a><a href="../2026-12-12-映色跨场景30组/打开对照.html#T08">反例 · 暖调码头偏亮</a><a href="photos/T10.png">实际导出 PNG</a></nav>
+<aside>软件导出的 35 张照片和实验输出逐像素一致。其中 15 组有可比较的剪映成片，13 号更接近指定效果的有 10 组，明显落后的有 4 组。当前只建议做初调。</aside></section>
+<section id="motion"><h2>02　换成会动的人物，保留赛场参考</h2>
+<p>打开「演示输入 / 02-跨场景视频」。左侧选择目标视频，右侧选择赛场参考。分析帧时间设为 1 秒，点击「应用此帧」。选「准备播放预览」，准备好后播放并调节强度。导出 MP4 回看。</p>
+<video controls muted playsinline preload="metadata" src="motion/preview.mp4"></video>
+<small>左边是原片，右边是满强度预览。实拍人物配合成背景，预览用于对比，正式成片另附。</small>
+<p>蓝天变成灰蓝，黄外套变淡。脸也变白了，实际剪辑前请单独看肤色。画面不同位置可以使用不同调色，因此这条路线无法完整存入普通 CUBE。</p>
+<nav><a href="target.mp4">三秒原片</a><a href="motion/motion.mp4">带声音的正式 MP4</a></nav></section>
+<section id="fixed"><h2>03　已有同镜头调好的样帧，想复用到全段</h2>
+<p>打开「演示输入 / 03-同镜头交接」。左侧选择同一段视频，右侧改用第 1 秒的已调色样帧。<strong>分析帧时间填 1，再点「应用此帧」。</strong>默认首帧未通过校验。确认固定映射可用后，设 100% 强度，手动调整归零。</p>
+<nav><a href="reference.png">已调样帧</a><a href="yingse.mov">剪辑用 MOV</a><a href="yingse.cube" download>原片用 sRGB CUBE</a><a href="yingse.mp4">回看 MP4</a></nav>
+<aside>剪辑时二选一。直接用已经调色的 MOV，或在匹配的 sRGB 环境把 CUBE 套给原片。不要把 CUBE 再套到已调色的 MOV 上。本例 MOV 保留 25 fps、75 帧和声音。MP4 为 30 fps，未过同一精度线，仅供回看。</aside>
+<details><summary>看测量结果</summary>把原片套上 CUBE，和 MOV 统一到相同色彩空间逐帧比。最差一帧的 RGB 平均绝对误差为 0.95，MP4 为 1.91，预定上限为 1.5。这里用 FFmpeg 回读，尚未验证团队的 PR 或达芬奇工程。<nav><a href="交接核验.json">读回数字</a><a href="results.json">照片与固定映射</a><a href="motion/results.json">跨场景视频</a></nav></details></section>
+<section id="test"><h2>04　第一次用的人能否独立交片？</h2>
+<p>请一名没用过映色的电影制作同学在这台电脑上试 10–15 分钟。只给软件入口、演示输入文件夹和下面的任务，不事先讲操作。遇到困难可以帮忙，记下卡在哪里。先做完试用，再看上面的演示。</p>
+<aside>请把第一组的帆船调成赛场参考的风格，按你认可的强度导出照片。再用第三组已调色样帧，把全段交给剪辑，同时给出可套在原片上的颜色文件。用你平时的剪辑软件打开结果，说说你还会改哪里。</aside>
+<textarea aria-label="本地试用记录" id="notes">完成用时和实际软件版本：
+照片是否能独立导出，哪里需要微调：
+视频能否独立交付，哪一步需要提示：
+剪辑软件与项目色彩设置，首中尾画面、声音有无异常：
+最影响使用的问题，是否愿意在真实短片上用：</textarea>
+<p><button id="save">保存本机试用记录</button> <small>无需姓名，离开前保存。不会自动上传。</small></p>
+<p>如需单独比较画质，另用<a href="../2026-12-12-映色跨场景30组/匿名评审/开始评审.html">匿名短卷</a>，请未看过答案的人填写。</p>
+</section>
+<footer><small>仅限本机课程研究。<a href="../2026-12-12-映色跨场景30组/匿名评审/来源.html">素材与许可</a>　·　视频取自既有 MediaPipe 人物动作课例，使用测试音轨。本页不包含可异机安装的模型。</small></footer>
+<script>
+document.getElementById('save').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([document.getElementById('notes').value],{type:'text/plain;charset=utf-8'}));
+ a.download='映色试用记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+</script></html>
