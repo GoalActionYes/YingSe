@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映色 · 电影制作试用记录</title><style>*{box-sizing:border-box}body{margin:0;background:#15191c;color:#e5ecef;font:16px/1.65 "Microsoft YaHei",sans-serif}main{width:min(1620px,94%);margin:25px auto 60px}h1,h2,p{margin:.45em 0}h1{font-size:clamp(25px,3.1vw,40px);letter-spacing:-1px}h2{font-size:21px}a{color:#8de6d3}button,select,input,textarea{color:inherit;font:inherit;accent-color:#91ead8}button,select,textarea,input[type=text],input[type=number]{border:1px solid #445055;padding:7px 14px;background:#232b2f;border-radius:7px}button,label:has(input),select{cursor:pointer}button:hover,button:focus-visible,select:focus,textarea:focus{border-color:#90e4d1}button:disabled{cursor:auto;opacity:.42}.accent,.brand{color:#90e4d1}.brand{letter-spacing:2px;font-size:14px;font-weight:700}.cta{background:#92ead4;color:#132728;font-weight:700;border-color:transparent}section,.card{padding:22px;background:#202629;border-radius:12px;border:1px solid #333d42;margin:1em 0}small,.muted{font-size:14px;color:#b4c0c5}.amber{color:#f3c180}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.bar .end{margin-left:auto}label{display:inline-block}label:has(input[type=radio]:checked){background:#283f3e;box-shadow:0 0 0 1px #78d1c0;border-radius:5px;color:#b2fbe9}fieldset{border:0;margin:0;min-width:0;padding:7px 0 11px;border-bottom:1px solid #343f44}fieldset label{padding:2px 7px;margin-right:4px;font-size:14px}input{margin-right:5px}textarea{width:100%}[hidden]{display:none!important}figure{margin:0;min-width:0}figcaption{color:#d3dbdf;font-size:14px;padding:4px 0}img{width:100%;height:100%;object-fit:contain;display:block}dialog{max-width:97vw;max-height:97vh;background:#1b2023;color:inherit;border:1px solid #435057;border-radius:8px}dialog::backdrop{background:#040709dc}dialog img{max-width:90vw;height:80vh}.scroll{overflow:auto}table{font-size:14px;border-collapse:collapse;width:100%}td,th{padding:7px 10px;text-align:left;border-bottom:1px solid #424a4e;white-space:nowrap}th{color:#a0dfd6}@media print{body,main,section,.card{background:white;color:#111}button{display:none}section,fieldset,tr{break-inside:avoid}*{color:black!important}}
+main{max-width:1020px}section{margin:1.2em 0}h2{font-size:20px}.task{display:grid;grid-template-columns:1fr auto;gap:1.2em;align-items:center;border-bottom:1px solid #404a4f;padding:14px 0}
+.task em{font-size:13px;display:block;color:#aabdc4;font-style:normal}textarea{resize:vertical;margin:8px 0}strong{color:#a9ead5}#elapsed{font-size:23px;font-variant-numeric:tabular-nums}.row{margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid label{display:block}.grid input,.grid select{width:100%;margin-top:4px}.flag{border-left:4px solid #e1bd83;padding:0 16px}
+@media(max-width:720px){.grid,.task{grid-template-columns:1fr}}@media print{.bar a,button,#consent{display:none}section{break-inside:auto}.task{break-inside:avoid}textarea{min-height:90px}}
+</style></head><body><main>
+<div class="bar"><span class="brand">映色　/　联合制作 · 交片记录</span><a class="end" href="../00-从这里开始.html">回首页</a></div>
+<h1>把一个镜头交给剪辑</h1>
+<p>预计 10–15 分钟。请用自己习惯的剪辑软件。如果也要参加<a href="匿名看图/开始看图.html">匿名看图</a>，请先交回看图答卷，再做本次试用。</p>
+<p class="flag">无需写姓名、账号或个人文件名。关闭页面前请导出记录，内容只在本机处理。可以中途退出或不提交。未操作的项目请保留「未做」。</p>
+<section><h2>01　电影制作同学先定要求</h2>
+<div class="grid"><label>试用角色<select id="role"><option value="">请选择</option><option>摄影</option><option>导演</option><option>剪辑</option><option>调色</option><option>其他电影制作</option><option>技术开发自查</option></select></label>
+<label>试用素材<select id="scene"><option>电影片段 · 8 秒</option><option>人物运动 · 3 秒</option><option>自己获准使用的素材</option></select></label></div>
+<p>先看<a href="../02-演示输入/04-电影片段/原片/scene.mp4" target="_blank">电影原片</a>与<a href="../02-演示输入/04-电影片段/参考/reference.png" target="_blank">参考图</a>，或<a href="../02-演示输入/02-人像找帧/原片/target.mp4" target="_blank">人物原片</a>与<a href="../02-演示输入/02-人像找帧/参考/reference.png" target="_blank">参考图</a>。每次只选一组。</p>
+<label>你准备给镜头什么情绪？哪些颜色或亮度需要保住？
+<textarea id="intent" rows="2" maxlength="450" placeholder="先写希望观众看到的效果，再打开软件。"></textarea></label>
+</section>
+<section><h2>02　独立做一次，再记下卡住的地方</h2>
+<p>双击交付目录中的「启动映色.cmd」。从下列第一项开始计时，得到最终文件后停止。请开发同学先观察，遇到求助时再提供提示并记录。</p>
+<div class="bar"><button id="start">开始计时</button><button id="stop" disabled>停止计时</button><output id="elapsed">未计时</output></div>
+<div id="tasks"></div>
+<div class="grid row"><label>选用的效果<select id="method"><option value="">未选</option><option>同帧还原</option><option>13 号分区</option><option>参考曲线</option><option>保持原样</option><option>黑白</option><option>其他</option></select></label>
+<label>最终调色强度（%）<input type="number" id="strength" min="0" max="100" step="1"></label></div>
+<label>在哪个时间点发现偏色、跳变、遮挡、丢细节或音画问题？用了什么办法处理？
+<textarea id="problem" rows="3" maxlength="700" placeholder="记录时间码、位置、手调内容和求助步骤。没发生的情况不要推测。"></textarea></label>
+</section>
+<section><h2>03　放进剪辑时间线交叉检查</h2>
+<p>请分别检查成片和色表。成片已经带效果。把色表应用到<strong>未调色原片</strong>，对齐同一帧再比较，避免叠加两次。分区调色没有普通 CUBE；对应项目选「不适用」。只试过随附文件时请注明。</p>
+<div class="grid"><label>剪辑软件与版本<input id="editor" type="text" maxlength="80" placeholder="未实测请留空"></label>
+<label>输入色彩空间与时间线设置<input id="color" type="text" maxlength="130"></label>
+<label>实际回读的文件<select id="evidence"><option>未回读</option><option>本人现场导出</option><option>只读随附样片</option><option>两者都读</option></select></label>
+<label>回读使用的色表<select id="lut"><option>未做</option><option>sRGB</option><option>Rec.709 Gamma 2.4</option><option>不适用</option></select></label></div>
+<div id="handoff"></div>
+<p class="muted">需要排除现场导出故障时，可以检查随附的<a href="../03-成片与色表/04-电影片段/剪辑成片.mov">电影 MOV</a>、<a href="../03-成片与色表/04-电影片段/fixed-srgb.cube">sRGB 色表</a>、<a href="../03-成片与色表/04-电影片段/fixed-709.cube">Rec.709 色表</a>。选择与实际工作空间一致的一份。</p>
+<label>你的决定<select id="verdict"><option value="">尚未判断</option><option>可以作为本镜头交片</option><option>可以作为初调，还要返修</option><option>保留原片，重新调色</option><option>无法判断</option></select></label>
+<label style="display:block;margin-top:14px">为什么？给技术同学一条具体修改意见。
+<textarea id="reason" rows="2" maxlength="600"></textarea></label>
+</section>
+<section><h2>04　技术同学复核，同一位制作同学回看</h2>
+<label>复现用的素材代号、时间点、选择的路线、修正和复测结果
+<textarea id="tech" rows="3" maxlength="700" placeholder="技术同学填写。没有复测就留空。"></textarea></label>
+<label>原试用者复看<select id="follow"><option>未复看</option><option>问题解决并采用</option><option>有所改善，仍须修改</option><option>没有改善</option><option>无法判断</option></select></label>
+</section>
+<label><input type="checkbox" id="consent">我自愿将交回的这份记录用于本次课程研究。</label>
+<div class="bar row"><button class="cta" id="save" disabled>导出试用记录 JSON</button><button id="paper">打印空表或当前记录</button><span role="status" class="muted" id="notice"></span></div>
+</main>
+<script src="匿名看图/questions.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const work=[
+ ['input','载入同一组原片和参考图','可用「快速体验」或手动导入，参照最初写下的要求。'],
+ ['locate','确认找帧位置和路线','自动没有匹配时，记录你怎样找到所需画面。'],
+ ['play','一边播放一边调强度，按住查看原片','记录等待、拖动、肤色或画面跳变问题。'],
+ ['tune','试一次手调、撤销和重做','暂停复查实际结果，不把播放代理当成最终成片。'],
+ ['film','导出成片并完整播放','记录 MP4 或 MOV，检查音频、细节和切镜。'],
+ ['cube','如适用，导出匹配工作空间的 CUBE','记录导出限制。若不能导出，能否看懂原因？']];
+const inputs=[
+ ['mov','成片能导入时间线，音画和帧率符合预期','核对片首、片尾以及运动位置。'],
+ ['apply','原片加一次色表，和成片相同时间点比较','看亮部、暗部和人物，不要给已调色的成片再套色表。'],
+ ['reopen','保存剪辑工程，重新打开后检查结果','观察色表是否丢失或出现颜色变化。']];
+const formLabels={};
+for(const [items,key,choices] of [[work,'tasks',['未做','独立完成','需帮助','未能完成','不适用']],[inputs,'handoff',['未做','符合','发现问题','无法判断','不适用']]]){
+ for(const [id,title,hint] of items) {
+  const label=document.createElement('label');label.className='task';
+  const txt=document.createElement('span');txt.textContent=title;
+  const note=document.createElement('em');note.textContent=hint;txt.append(note);
+  const input=document.createElement('select');input.id=id;choices.forEach(c=>input.add(new Option(c,c)));
+  formLabels[id]=title;label.append(txt,input);$(key).append(label);
+ }
+}
+let t=0,elapsed=null,timer=0;
+function read(){
+ const seconds=timer?(performance.now()-t)/1000:elapsed;
+ $('elapsed').textContent=seconds===null?'未计时':Math.round(seconds)+' 秒';
+ return seconds;
+}
+$('start').onclick=()=>{t=performance.now()-(elapsed||0)*1000;timer=setInterval(read,500);read();$('start').disabled=true;$('stop').disabled=false;};
+$('stop').onclick=()=>{elapsed=read();clearInterval(timer);timer=0;$('start').disabled=false;$('start').textContent='继续计时';$('stop').disabled=true;};
+$('consent').onchange=()=>$('save').disabled=!$('consent').checked;
+$('paper').onclick=()=>window.print();
+$('save').onclick=()=>{
+ if(!$('strength').reportValidity())return;
+ const fields={};
+ for(const e of document.querySelectorAll('input:not([type=checkbox]),textarea,select'))fields[e.id]=e.value.trim()||null;
+ const result={version:'yingse-cut-trial-1',purpose:'电影制作试用，单独记录，不能计为盲评投票',
+   elapsed_seconds:read(),clock:timer?'仍在计时':elapsed===null?'未计时':'已停止',fields,formLabels};
+ FORM.save(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),'剪辑试用-'+crypto.getRandomValues(new Uint32Array(1))[0]+'.json');
+ $('notice').textContent='请检查下载目录，无须提交私人素材或个人信息。';
+};
+</script></body></html>

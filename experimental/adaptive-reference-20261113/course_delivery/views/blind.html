@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>参考调色 · 匿名看图</title><style>
+*{box-sizing:border-box}body{margin:0;background:#15191c;color:#e5ecef;font:16px/1.65 "Microsoft YaHei",sans-serif}main{width:min(1620px,94%);margin:25px auto 60px}h1,h2,p{margin:.45em 0}h1{font-size:clamp(25px,3.1vw,40px);letter-spacing:-1px}h2{font-size:21px}a{color:#8de6d3}button,select,input,textarea{color:inherit;font:inherit;accent-color:#91ead8}button,select,textarea,input[type=text],input[type=number]{border:1px solid #445055;padding:7px 14px;background:#232b2f;border-radius:7px}button,label:has(input),select{cursor:pointer}button:hover,button:focus-visible,select:focus,textarea:focus{border-color:#90e4d1}button:disabled{cursor:auto;opacity:.42}.accent,.brand{color:#90e4d1}.brand{letter-spacing:2px;font-size:14px;font-weight:700}.cta{background:#92ead4;color:#132728;font-weight:700;border-color:transparent}section,.card{padding:22px;background:#202629;border-radius:12px;border:1px solid #333d42;margin:1em 0}small,.muted{font-size:14px;color:#b4c0c5}.amber{color:#f3c180}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.bar .end{margin-left:auto}label{display:inline-block}label:has(input[type=radio]:checked){background:#283f3e;box-shadow:0 0 0 1px #78d1c0;border-radius:5px;color:#b2fbe9}fieldset{border:0;margin:0;min-width:0;padding:7px 0 11px;border-bottom:1px solid #343f44}fieldset label{padding:2px 7px;margin-right:4px;font-size:14px}input{margin-right:5px}textarea{width:100%}[hidden]{display:none!important}figure{margin:0;min-width:0}figcaption{color:#d3dbdf;font-size:14px;padding:4px 0}img{width:100%;height:100%;object-fit:contain;display:block}dialog{max-width:97vw;max-height:97vh;background:#1b2023;color:inherit;border:1px solid #435057;border-radius:8px}dialog::backdrop{background:#040709dc}dialog img{max-width:90vw;height:80vh}.scroll{overflow:auto}table{font-size:14px;border-collapse:collapse;width:100%}td,th{padding:7px 10px;text-align:left;border-bottom:1px solid #424a4e;white-space:nowrap}th{color:#a0dfd6}@media print{body,main,section,.card{background:white;color:#111}button{display:none}section,fieldset,tr{break-inside:avoid}*{color:black!important}}
+#intro{max-width:800px;margin:7vh auto}#intro section{padding:28px}#intro p{margin-bottom:20px}
+#judge{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,440px);gap:24px}
+#view{position:sticky;top:8px;align-self:start}.images{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+figure button{cursor:zoom-in;display:block;background:#101315;width:100%;height:clamp(124px,25vh,310px);padding:0}
+figure.output button{height:clamp(180px,42vh,510px)}#ask legend{font-size:14px;font-weight:700;padding-top:7px}
+#ask fieldset{padding:3px 0 8px}#foot{position:sticky;bottom:0;background:#15191cf2;padding:12px 0;z-index:2}
+#bar{border-bottom:1px solid #435057;padding:10px 0}#count{font-variant-numeric:tabular-nums}
+@media(max-width:1000px){#judge{display:block}#view{position:static}.images{gap:6px}figure button{height:25vw}figure.output button{height:34vw}}
+</style></head><body><main>
+<div id="intro"><span class="brand">影视后期 · 自愿匿名试用</span><h1>哪种调色更适合这个镜头？</h1>
+<p>上排是同一份原片和参考图。下排是两种方法的结果，左右顺序随机。请在相同屏幕和环境下看图，不查方法和分数。点击图片可放大。</p>
+<section><label>本次只选一份卷　<select id="pack"></select></label>
+<p id="tip" class="muted"></p>
+<fieldset id="prior"><legend>之前看过这些样片的结果、方法或分数吗？</legend></fieldset>
+<p>答卷不记录姓名、设备或联系方式。你可以跳题、退出或只提交部分答案。仅在导出后由你自行决定是否把文件交给课程组。此页面不会上传任何内容。</p>
+<label><input id="consent" type="checkbox">我同意课程组将我交回的匿名答卷用于本次课程研究。</label>
+<div class="bar" style="margin-top:20px"><button id="start" class="cta" disabled>开始看图</button><button id="resume" hidden>继续本次作答</button></div></section>
+<small>请先看图再做软件试用。若本机已有人作答，请点击「开始看图」开启自己的答卷。刷新页签可能丢失尚未导出的作答。</small></div>
+<div hidden id="review">
+<div class="bar" id="bar"><strong id="progress"></strong><button id="prev">上一组</button><select aria-label="定位到题目" id="jump"></select><button id="next">下一组</button>
+<span class="end muted" id="count" role="status"></span><button id="export">保存答卷</button></div>
+<div id="judge">
+<div id="view"><div class="images">
+<figure><figcaption>原片　未调色</figcaption><button><img id="original" alt="原片"></button></figure>
+<figure><figcaption>参考图　希望借用的风格</figcaption><button><img id="ref" alt="参考图"></button></figure>
+<figure class="output"><figcaption>左图</figcaption><button><img id="left" alt="左图"></button></figure>
+<figure class="output"><figcaption>右图</figcaption><button><img id="right" alt="右图"></button></figure>
+</div><p class="muted">看颜色和明暗，忽略参考与原片的构图差异。没有人物时，人物相关问题可以选「不适用」。两项橙色问题选有问题的一边。</p>
+<p class="amber" id="warning" role="alert"></p></div>
+<div><div id="ask"></div><div class="bar" id="foot"><button id="clear">清空本组</button><button id="advance" class="cta end"></button></div></div></div>
+<small id="saved" role="status"></small></div>
+<dialog id="large"><div class="bar"><b id="caption"></b><button class="end" id="close">关闭 ✕</button></div><img id="detail" alt="放大图"></dialog>
+</main>
+<script src="pack.js"></script><script src="questions.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id), {groups}=PACK, sessionKey='yingse-'+PACK.set;
+let ballot,index=0;
+function rnd() {return crypto.getRandomValues(new Uint32Array(1))[0];}
+function shuffle(list){
+ for(let i=list.length-1;i>0;--i){const j=rnd()%(i+1);[list[i],list[j]]=[list[j],list[i]];}return list;
+}
+function radio(parent,name,labels,chosen,fn) {
+ for(const text of labels){
+  const label=document.createElement('label'), input=document.createElement('input');
+  input.type="radio";input.name=name;input.value=text;input.checked=text===chosen;
+  input.onchange=()=>fn(text);label.append(input,text);parent.append(label);
+ }
+}
+for(const [id,group] of Object.entries(groups))$('pack').add(new Option(group.label,id));
+function status(){
+ $('start').disabled=!$('consent').checked||!document.querySelector('input[name="seen"]:checked');
+ $('tip').textContent=$('pack').value==='S'?'体验卷用来找问题，结果单独统计。':'每次只做一卷。如果不确定选哪卷，请按组织者事先分配的字母作答。';
+}
+radio($('prior'),'seen',FORM.prior,null,status);$('consent').onchange=$('pack').onchange=status;status();
+function count() {
+ const n=ballot.rows.filter(item=>item.picks.every(Boolean)).length;
+ $('count').textContent='完整作答  '+n+' / '+ballot.rows.length;
+ for(let i=0;i<ballot.rows.length;i++)$('jump').options[i].textContent='第 '+(i+1)+' 组'+(ballot.rows[i].picks.every(Boolean)?'  ✓':'');
+ try{sessionStorage.setItem(sessionKey,JSON.stringify({ballot,index}));}catch(e){}
+}
+function display(slot) {
+ index=Math.min(Math.max(0,slot),ballot.rows.length-1);
+ const row=ballot.rows[index], src=groups[ballot.group].items.find(x=>x.key===row.key);
+ $('progress').textContent=(index+1)+' / '+ballot.rows.length;
+ $('jump').value=index;$('prev').disabled=index===0;$('next').disabled=index+1===ballot.rows.length;
+ $('advance').textContent=index+1===ballot.rows.length?'导出匿名答卷':'下一组 →';
+ $('warning').textContent='';$('saved').textContent='';
+ for(const [id,token] of Object.entries({original:src.original,ref:src.ref,left:row.left,right:row.right})){
+  const img=$(id);img.src='images/'+token+'.png';
+  img.onerror=()=>{$('warning').textContent='图片没有载入，请检查样片文件夹。暂时跳过本组。';};
+  img.parentElement.onclick=()=>{$('caption').textContent=img.alt;$('detail').src=img.src;$('large').showModal();};
+ }
+ $('ask').replaceChildren();
+ FORM.questions.forEach(([key,title,negative],j)=>{
+  const item=document.createElement('fieldset'),label=document.createElement('legend');
+  label.textContent=(j+1)+'　'+title;if(negative)label.className="amber";
+  item.append(label);
+  radio(item,'q'+j,FORM.answers(negative),row.picks[j],text=>{row.picks[j]=text;count();});
+  $('ask').append(item);
+ });count();window.scrollTo(0,0);
+}
+function openBook(slot=0){
+ $('intro').hidden=true;$('review').hidden=false;$('jump').replaceChildren();
+ ballot.rows.forEach((_,i)=>$('jump').add(new Option('',i)));display(slot);
+}
+$('start').onclick=()=>{
+ const group=$('pack').value, items=shuffle(groups[group].items.slice());
+ const orientation=shuffle(items.map((_,i)=>(i%2)^(items.length%2&&i===items.length-1?rnd()%2:0)));
+ ballot={version:FORM.version,set:PACK.set,group,prior:document.querySelector('[name="seen"]:checked').value,
+  serial:Array.from({length:4},()=>rnd().toString(16).padStart(8,'0')).join(''),
+  rows:items.map((entry,i)=>{const flip=orientation[i];return {key:entry.key,
+   left:entry.slots[flip],right:entry.slots[1-flip],picks:FORM.questions.map(()=>null)};})};
+ openBook();
+};
+try {
+ const data=JSON.parse(sessionStorage.getItem(sessionKey));
+ if(data?.ballot?.set===PACK.set&&data.ballot.version===FORM.version){
+  $('resume').hidden=false;
+  $('resume').onclick=()=>{ballot=data.ballot;openBook(data.index);};
+ }
+}catch(e){}
+$('close').onclick=()=>$('large').close();
+$('prev').onclick=()=>display(index-1);$('next').onclick=()=>display(index+1);
+$('clear').onclick=()=>{ballot.rows[index].picks.fill(null);display(index);};
+$('jump').onchange=()=>display(+$('jump').value);
+function download(){
+ FORM.save(new Blob([JSON.stringify(ballot,null,2)],{type:'application/json'}),'看图答卷-'+ballot.serial.slice(-8)+'.json');
+ $('saved').textContent='已请求浏览器保存答卷。请检查下载目录，只交回最后一份。使用公用电脑时请关闭本页。';
+ try{sessionStorage.removeItem(sessionKey);}catch(e){}
+}
+$('advance').onclick=()=>index+1===ballot.rows.length?download():display(index+1);
+$('export').onclick=download;
+</script></body></html>

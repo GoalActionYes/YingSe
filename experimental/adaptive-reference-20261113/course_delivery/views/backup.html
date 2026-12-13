@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映色 · 离线备演</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0f1417;color:#edf1ef;font:16px/1.7 "Microsoft YaHei",sans-serif}
+main{width:min(97%,1860px);margin:1.2rem auto}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px auto}
+header b{font-size:24px;color:#96e8d5;margin-right:10px}h1{font-size:21px;margin:0 auto 0 0}small{font-size:14px;color:#acb9bb}
+button{font:inherit;font-size:15px;color:inherit;background:#20292d;border:1px solid #38444c;cursor:pointer;border-radius:6px;padding:7px 14px}
+button[aria-pressed=true],button:hover{border-color:#88dfce;color:#b3f4df;background:#18433d}#reset{margin-left:auto}
+section{background:#0b1012;text-align:center;border-radius:9px}img,video{display:block;width:100%;height:clamp(310px,68vh,1050px);object-fit:contain;margin:auto}
+img{cursor:zoom-in}section.zoom{overflow:auto;max-height:76vh}section.zoom img{width:auto;height:auto;cursor:zoom-out}
+[hidden]{display:none!important}footer span{color:#9ae6ce;margin-left:auto}footer{font-size:14px;color:#b5c3c8}
+#note{font-size:17px;margin:13px 0;color:#d9e3e3}
+@media(max-width:760px){img,video{height:48vw}nav,header{gap:6px}#note{font-size:15px}button{padding:5px 10px}#reset{margin-left:0}main{margin-top:8px}}
+</style></head><body><main>
+<header><b>映色</b><h1 id="title">课程离线样片</h1><small>本机备演　/　只看已生成结果，无实时调色功能</small></header>
+<nav id="menu"><button id="reset">适应窗口</button></nav>
+<section id="stage"><img id="plate" alt="实测图" hidden><video id="movie" controls playsinline preload="metadata" hidden></video></section>
+<p id="note" aria-live="polite"></p>
+<footer>左右键切换。照片点按查看原尺寸。视频使用播放器控制。<span>仅限本机非商业课程研究</span></footer>
+<small>Kodak PhotoCD · MIT-Adobe FiveK · Hald CLUT / RawTherapee · Berkeley BSDS300 · MediaPipe 人物课例（合成背景与音轨） · 《Tears of Steel》Blender Foundation，CC BY 3.0，片段经剪辑和调色。参考曲线与 13 号均为课程候选的实际输出。剪映仅按真实导出比较。</small>
+</main><script type="application/json" id="assets">__MEDIA__</script>
+<script>
+const $=k=>document.getElementById(k),items=JSON.parse($('assets').textContent);
+let pos=0;
+function show(i){
+ pos=(i+items.length)%items.length;
+ const item=items[pos],video=item.mime==='video/mp4',p=video?$('movie'):$('plate');
+ $('stage').classList.remove('zoom');$('movie').pause();
+ $('plate').hidden=video;$('movie').hidden=!video;
+ p.src='data:'+item.mime+';base64,'+item.bytes;
+ $('note').textContent=item.note;$('title').textContent=item.title;
+ for(const b of document.querySelectorAll('nav [data-i]'))b.setAttribute('aria-pressed',String(+b.dataset.i===pos));
+}
+items.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.name;b.dataset.i=i;b.onclick=()=>show(i);$('menu').insertBefore(b,$('reset'));});
+$('reset').onclick=()=>$('stage').classList.remove('zoom');
+$('plate').onclick=()=>$('stage').classList.toggle('zoom');
+window.addEventListener('keydown',e=>{
+ if(e.target.tagName==='VIDEO')return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1));}
+});show(0);
+</script></body></html>

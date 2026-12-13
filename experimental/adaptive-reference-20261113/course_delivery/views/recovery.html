@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映色 · 环境和回退</title>
+<link rel="stylesheet" href="../01-使用与答辩/reader.css"><style>code,pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mint)}pre{background:#14191c;padding:16px}td:first-child{min-width:9em}</style></head>
+<body><header><nav><a href="../00-从这里开始.html" class="brand">映色 <small>参考调色</small></a><a href="../00-从这里开始.html">首页</a><a href="../01-使用与答辩/使用说明.html">操作</a><a href="../04-全部对照/逐图对照.html">逐图对照</a><a href="../03-成片与色表/成片与色表.html">成片和色表</a><a href="../05-实验与核验/验收结论.html">实测结论</a><a href="../01-使用与答辩/答辩讲解.html">答辩</a><a href="../06-联合试用/先读我.html">联合试用</a><a aria-current="page" class="pick" href="../07-回退与环境/环境与回退.html">回退</a></nav></header>
+<main>
+<div class="kicker">现场保障　/　校验与回退</div>
+<h1>先确认能打开，再开始演示</h1>
+<p class="lead">日常用根目录的「启动映色.cmd」。若投影电脑缺少显卡或临时不能启动，直接播放内嵌的 4 张实测对照和 4 段成片。备演页可以单独在本机离线打开，只展示已有结果。</p>
+<div class="row"><a class="button primary" href="现场备用演示.html">打开现场备用演示</a><a class="button" href="../01-使用与答辩/使用说明.html">实时操作步骤</a><a class="button" href="../03-成片与色表/成片与色表.html">单独选择视频</a></div>
+<section><h2>上台前在这台电脑做一次</h2>
+<ol>
+<li>保留整个交付文件夹。双击本目录的「检查交付文件.cmd」。它按 <a href="文件核对表.json">本机文件核对表</a> 逐个检查大小和 SHA-256，再实际分配一块 CUDA 显存。文件多，请等待结果。清单没有收录后来新增的工程和缓存。</li>
+<li>在上一级双击「启动映色.cmd」。本机服务就绪后默认浏览器会打开，首次启动需要等模型加载。先在快速体验选「海滩」，看到原片和调色结果后再准备投屏。</li>
+<li>点「原片 · 参考 · 两种效果」。看完照片再选电影示例。正常定位约 3.375 秒。现场可先放 8 秒对比，完整导出速度受显卡、散热和编码影响。</li>
+<li>演示结束先确认已保存工程，已下载成片，再双击本目录的「停止当前课程版.cmd」。只关网页不会停止本机服务。导出尚未结束时请等任务完成。</li>
+</ol>
+<div class="warn">不要把测试结果直接覆盖到 02 或 03 目录的交付样片上。另存到自己的文件夹。校验通过只说明本机的已列出文件一致和 CUDA 可用，不能证明画质或剪辑端兼容。</div>
+</section>
+<section><h2>如果现场遇到问题</h2>
+<div class="scroll"><table><thead><tr><th>现象</th><th>先怎么处理</th></tr></thead><tbody>
+<tr><td>没有出现页面</td><td>保留命令窗口，等它打印本机地址。再次运行同一入口会尝试复用当前服务。若文件检查失败，先播备用页，核实缺失项。无需打开外网访问或关闭安全软件。</td></tr>
+<tr><td>画面不对或偏色</td><td>先按住看原片，清除手动微调，再按同一强度比较两种效果。跨镜头保留 13 号为默认。发现不需要迁移时可以降至零，原素材保留。相同画面的目标参考尽量保留原构图。</td></tr>
+<tr><td>没有找到帧</td><td>确认参考来自同一段视频、未裁切。播放到相近的位置再找一次，或取当前帧。无法通过校验时不要把近似画面称为精确匹配。</td></tr>
+<tr><td>MOV 不可用</td><td>检查原素材是否为恒定帧率、从零开始、偶数宽高、方形像素。不符合时先用 MP4 预览，或在剪辑端规范素材后重新导入。不要仅修改扩展名。</td></tr>
+<tr><td>没有 CUBE</td><td>分区与时序效果导出成片。需要调色表时可切到参考曲线，或使用通过校验的同帧映射。选对色彩空间，避免在已调成片上再套一次。</td></tr>
+<tr><td>需要上一版</td><td>先停止本版，再双击「回退到原16号课程版.cmd」。16 是原启动入口编号。旧版有单独程序、权重和项目目录，不会自动导入本版新功能或改写现有工程。需要素材时请用原片重新导入。旧版本身也需要 CUDA。</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>环境、文件和版本</h2>
+<p>实测 Windows x64，GeForce RTX 4060 Laptop GPU，Python 3.12、PyTorch 2.6.0 + CUDA 12.4、NumPy、Pillow、FFmpeg 7.1。运行依赖和两份应用程序已放在本机目录，约 6 GiB，另需可写空间保存缓存、工程和成片。系统需有兼容的 NVIDIA 驱动和现代浏览器。此处没有跨电脑实测。</p>
+<p>两个程序均仅在本机 127.0.0.1 提供页面，工作目录里的文件由启动程序管理。启动入口与检查工具本身不要求登录或购买。勿将本机研究权重、个人项目或整包上传。</p>
+<div class="duo"><div class="card"><h3>课程候选</h3><p>应用源码 ac6ea48，构建 fbfbc6450416。13 号分区照旧，参考曲线需主动选用。</p>
+<p><a href="../运行依赖/app/snapshot.json">程序文件指纹</a></p><code>运行依赖/app/dev-data/spatial-course-final</code></div>
+<div class="card"><h3>原 16 号入口</h3><p>应用源码 4bb87ff。原有工作区、稳定版和历史实验均保留，回退副本独立读写。</p>
+<p><a href="../运行依赖/old/snapshot.json">旧版文件指纹</a></p><code>运行依赖/old/dev-data/spatial-consistent-video-colors</code></div></div>
+<p>需要排查时，查看对应工作目录中的 workbench.log。备份工程前请停止本机服务，完整复制对应工作目录并保留原始素材。请勿把一个版本的工作目录直接覆盖到另一个版本上。</p>
+<details><summary>技术同学如何不打开窗口核验</summary>
+<p>在交付根目录用 PowerShell 运行以下命令。第一行启动服务并打印地址，不打开浏览器。第二行停止它。第三行仅做文件检查，跳过显卡。旧版入口也支持同样的启动和停止参数。</p>
+<pre>.\启动映色.cmd --check
+.\启动映色.cmd --stop
+.\07-回退与环境\检查交付文件.cmd --files-only</pre></details>
+</section></main>
+<footer>映色　/　创新联合作业　·　课程候选版　　仅限本机非商业课程研究　　<a href="../01-使用与答辩/资料来源.html">素材来源和用途</a>　　<a href="../00-从这里开始.html">回首页</a></footer>
+</body></html>

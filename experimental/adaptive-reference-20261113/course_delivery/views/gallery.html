@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映色 ｜ 全部参考调色对照</title>
+<style>
+:root{color-scheme:dark;--fg:#eff3f4;--muted:#a8b8bf;--line:#364248;--mint:#86e5cd;--amber:#ffcd89;--red:#ff9384}
+*{box-sizing:border-box}body{margin:0 auto;max-width:2360px;padding:16px 2.15vw 36px;font:14px/1.6 "Microsoft YaHei",sans-serif;background:#101517;color:var(--fg)}a{color:var(--mint);text-decoration:none}
+header,nav,.controls,.bar,.jump,figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.brand b{font-weight:700;color:var(--mint);font-size:21px}.brand a{color:var(--muted)}
+button,select,.action{font:inherit;line-height:1.3;cursor:pointer;padding:8px 12px;color:inherit;background:#202a2e;border-radius:7px;border:1px solid var(--line)}button:hover,select:hover,.action:hover{border-color:var(--mint)}
+button[aria-pressed=true],.strong{background:#16443b;color:#bdfce9;border-color:#3c766d}
+select{max-width:min(100%,270px)}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--mint)}
+.jump{margin-top:11px;padding:10px 0;border-block:1px solid var(--line);gap:14px}
+.jump span,.light,.foot,.reading{color:var(--muted)}.jump a{color:#d3dee2;font-size:13px}.jump a:hover,.jump a.active{color:var(--mint)}
+h1{font-size:clamp(19px,1.55vw,28px);margin:15px 0 10px}h1 span{font-size:.65em;color:var(--muted);font-weight:400;margin-left:12px}.bar h1{margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 14px}
+figure{min-width:0;margin:0;border:1px solid #2b353a;background:#181f22;border-radius:8px;overflow:hidden}
+figcaption{padding:6px 11px;font-size:14px;line-height:1.35;justify-content:space-between}
+figcaption b{font-variant-numeric:tabular-nums;font-size:17px}figcaption strong{font-weight:500}
+figcaption span{color:var(--muted);font-size:11px}
+figure.accent{border-color:#3b6c60}figure.accent figcaption{color:var(--mint)}
+figure.answer figcaption{color:var(--amber)}
+.screen{height:clamp(135px,min(15.5vw,27vh),424px);width:100%;background:#0b0e10;display:grid;place-items:center;overflow:hidden;border:0;border-radius:0;padding:0;position:relative;cursor:zoom-in}
+.screen.empty{cursor:auto;color:#96a5ac;background:#1b2225}.screen img{height:100%;width:100%;position:absolute;inset:0;object-fit:contain}
+body.pair .grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.pair .screen{height:min(50vh,37vw)}
+body.pair .preview-source .screen{height:16vh}.bar{align-items:center}.controls{margin:0 0 10px}
+#position{font-variant-numeric:tabular-nums;min-width:60px;text-align:center}.summary{font-size:14px;line-height:1.75;margin:13px 0 5px;padding:10px 13px;background:#192427;border-radius:6px;border-left:3px solid var(--mint)}
+.summary.bad{border-color:var(--red)}.summary.neutral{border-color:var(--amber)}
+#conclusion{font-weight:600;color:var(--fg)}.reading{font-size:13px;margin:10px 0}.foot{margin-top:12px;font-size:12px}
+dialog{padding:14px;background:#14191b;color:var(--fg);border:1px solid var(--line);border-radius:10px;width:96vw;height:96vh;max-width:none;max-height:none}dialog::backdrop{background:#000d}
+dialog[open]{display:flex;flex-direction:column;gap:8px}dialog .bar strong{margin-right:auto}
+#enlarged{background:#0c1011;min-width:0;min-height:0;width:100%;flex:1;overflow:auto;display:grid;place-items:center}
+#enlarged img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}#enlarged.pixels img{width:auto;height:auto;min-width:100%;object-fit:contain}
+table{width:100%;border-collapse:collapse;color:var(--muted);font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left;color:var(--fg)}
+details{padding:8px 0;border-top:1px solid var(--line);margin-top:10px}summary{cursor:pointer;color:var(--mint)}
+[hidden]{display:none!important}@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.screen{height:27vw}.controls{gap:5px}figcaption{font-size:13px}#metrics{overflow:auto}button,select{font-size:12px;padding:7px}}
+@media(max-width:560px){body{padding:10px}.jump{gap:10px}.grid{gap:8px}.screen{height:32vw}figcaption{font-size:11px}figcaption b{font-size:13px}.reading{font-size:12px}h1 span{display:block;margin:3px 0}.foot{font-size:11px}}
+</style>
+<script src="panels.js"></script>
+</head>
+<body>
+<header><div class="brand"><b>映色</b><span>参考调色对照</span><a href="../00-从这里开始.html">返回交付首页</a></div>
+<nav><select id="filter" aria-label="筛选案例"><option value="all">全部 67 个条件</option><option>剪映实测</option><option>人物与墙面</option><option>电影参考</option><option>独立原片</option><option>附加背景</option><option value="loss">比 13 号严重退步</option><option value="jyfail">对剪映失分或平局</option></select>
+<button id="prev">← 上一组</button><span id="position"></span><button id="next">下一组 →</button>
+<select id="cases" aria-label="选择案例"></select></nav></header>
+<div class="jump"><span>上台路线</span><a href="#T13">海滩 · 两项均改善</a><a href="#T08">码头 · 暗部与水色</a><a href="#T26">人像 · 灰墙</a><a href="#T31">人像 · 绿墙</a><a href="#T03">帽子 · 失分</a><a href="#T05">漂流 · 平局</a><a href="#U18">原色 · 误判</a></div>
+<div class="bar"><h1 id="heading"></h1>
+<button id="toggle" aria-pressed="false">只看画面</button><button id="pair" aria-pressed="false">选两种放大比较</button>
+<a id="board" class="action strong" target="_blank">打开高清拼版 ↗</a></div>
+<div class="controls" id="method-row" hidden><label>左图 <select id="left"></select></label><label>右图 <select id="right"></select></label><button id="swap">左右互换</button></div>
+<section id="grid" class="grid" aria-label="原片、参考、核验与调色结果"></section>
+<div id="summary" class="summary" role="status"><span id="conclusion"></span>　<span id="note"></span></div>
+<p class="reading" id="help">数字是 RGB8 平均绝对误差，越小越接近核验图。原片和参考是软件输入，核验图只在调色后用于评分。点击任意画面放大。按左右方向键可换组。</p>
+<details id="more"><summary>展开全部数值和第一次微调结果 App8</summary><div id="metrics"></div>
+<p class="foot">亮度偏移为有符号差值，正值偏亮。ΔE00 是另一种综合色差，和 RGB8 的排序可能不同。两项都不能代替真实观众评审。误差相差不超过 0.1 记平局，增加同时超过 5 和 25% 记严重退步。</p></details>
+<p class="foot">T01–15 来自 15 组剪映 100 档真实成片。T16–25 没有唯一答案。T26–35 为 5 对换墙诊断。U01–24 是保留的 24 张独立原片，末尾字母代表追加的同源背景条件。仅限非商业课程研究。<a href="../01-使用与答辩/资料来源.html">来源与用途</a>　<a href="../05-实验与核验/逐图数值.csv">导出全部数值</a></p>
+<dialog id="zoom"><div class="bar"><strong id="zoom-title"></strong><button id="pixels">查看大图</button><a id="open" class="action" target="_blank">原始文件 ↗</a><button id="close">关闭 ✕</button></div><div id="enlarged"><img id="detail" alt="选中画面"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), names={original:'原片',reference:'参考图',answer:'核验图',jianying:'剪映实际成片',palette:'八预设混合',author:'Hist2Style 原模型',app8:'第一次微调 App8',tuned:'映色 13 号分区',candidate:'映色参考曲线'};
+const notes={T13:'看沙滩和人物的明暗。新曲线的 RGB8 与 ΔE00 都低于剪映、13 号和开源原模型。换到保留集 U09 与 U10，相同胶片风格却连续严重失分。',T02:'两项误差都下降。脸部彩绘有色彩变化，数值无法回答肤色偏好。',T08:'13 号把码头抬得太亮，新曲线恢复了暗部。水面仍偏绿，ΔE00 高于剪映，不能把亮度改善当成所有颜色更准。',T03:'新曲线比剪映更亮，RGB8 误差严重退步。另一项 ΔE00 却更小，两个指标都要看。',T05:'两种方法的 RGB8 误差只差约 0.02，按预定规则是平局。',T10:'13 号比新曲线更接近这张核验图。两条路线都留在软件里。',U18:'参考没有调过色。新曲线把室内的暗光当成了风格，压暗了瀑布。原片就是这里的核验图。'};
+let active,rows=PANELS,paired=false,blind=false;
+const mainOrder=['original','reference','answer','jianying','palette','author','tuned','candidate'];
+function show(m) {
+  if (!active.files[m])return;
+  $('detail').src=active.files[m]; $('open').href=active.files[m];
+  $('zoom-title').textContent=active.id+'   /   '+names[m];
+  $('enlarged').classList.remove('pixels');$('pixels').textContent='查看大图';$('zoom').showModal();
+}
+function figure(m) {
+  const item=document.createElement('figure');
+  if(m==='candidate')item.classList.add('accent');
+  if(m==='answer')item.classList.add('answer');
+  if(['reference','original'].includes(m))item.classList.add('preview-source');
+  const caption=document.createElement('figcaption'), name=document.createElement('strong');
+  name.textContent=names[m];caption.append(name);
+  if(!blind&&active.scores[m]){
+    const score=document.createElement('b');score.textContent=active.scores[m].mae.toFixed(2);caption.append(score);
+  }
+  const panel=document.createElement(active.files[m]?'button':'div'); panel.className='screen';
+  if(active.files[m]){
+    const img=document.createElement('img');img.alt=names[m];img.src=active.files[m];panel.append(img);
+    panel.onclick=()=>show(m);
+  }else{
+    panel.classList.add('empty');
+    panel.textContent=m==='jianying'?'无有效调色成片':'无独立核验图';
+  }
+  item.append(caption,panel);return item;
+}
+function paint() {
+  const methods=paired?['original','reference',$('left').value,$('right').value]:mainOrder;
+  $('grid').replaceChildren(...methods.map(figure));
+  document.body.classList.toggle('pair',paired);$('method-row').hidden=!paired;
+  $('pair').textContent=paired?'返回全部方法':'选两种放大比较';
+  $('pair').setAttribute('aria-pressed',String(paired));$('toggle').setAttribute('aria-pressed',String(blind));
+  $('toggle').textContent=blind?'显示分数':'只看画面';
+  for(const id of ['summary','help','more'])$(id).hidden=blind;
+}
+function choose(id) {
+  active=rows.find(r=>r.id===id)||rows[0];
+  $('position').textContent=(rows.indexOf(active)+1)+' / '+rows.length;
+  $('cases').value=active.id;$('board').href=active.board;
+  $('heading').textContent=active.id+'   '+active.title+'  ·  '+active.style;
+  const small=document.createElement('span');small.textContent=active.source+'  /  '+active.group;$('heading').append(small);
+  document.querySelectorAll('.jump a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active.id));
+  const cmp=active.files.jianying?'jianying':'tuned', score=active.files.jianying?active.jianying:active.spatial;
+  $('conclusion').textContent=score==='无成绩'?'只看画面，不打分':'参考曲线对'+names[cmp]+'  ·  '+score;
+  $('summary').className='summary '+(score==='严重退步'?'bad':score!=='误差更低'?'neutral':'');
+  let note='分数只描述这张照片。请对照核验图看明暗、环境颜色和局部细节。';
+  if(active.group==='人物与墙面')note='同一原片，参考人物和预设暖调不变，只换墙色。对照 '+('T'+(Number(active.id.slice(1))+(Number(active.id.slice(1))<=30?5:-5)))+' 看人物有没有被背景带偏。';
+  if(active.group==='电影参考')note='电影参考没有对应的标准成片，观察肤色、背景与风格，不计算误差。';
+  if(active.group==='附加背景')note='这条记录与同编号的原片同源，单独观察背景干扰，不重复计入 24 张保留集均值。';
+  $('note').textContent=notes[active.id]||note;
+  for(const id of ['left','right']){
+    const prior=$(id).value;
+    $(id).replaceChildren(...Object.keys(names).filter(m=>active.files[m]).map(m=>new Option(names[m],m)));
+    $(id).value=active.files[prior]?prior:id==='left'?'tuned':'candidate';
+  }
+  const table=document.createElement('table');
+  let tr=table.insertRow();
+  for(const h of ['方法','RGB8 误差','ΔE00','亮度偏移','梯度误差','端点比例 %','原尺寸']){const th=document.createElement('th');th.textContent=h;tr.append(th);}
+  for(const m of Object.keys(names)){
+    if(!active.files[m])continue;
+    tr=table.insertRow();tr.insertCell().textContent=names[m];
+    for(const key of ['mae','de00','y_bias','grad_error','end_pct'])tr.insertCell().textContent=active.scores[m]?.[key]?.toFixed(3)??'—';
+    const open=document.createElement('button');open.textContent='查看';open.onclick=()=>show(m);tr.insertCell().append(open);
+  }
+  $('metrics').replaceChildren(table);paint();
+  if(location.hash!=='#'+active.id){
+    try{history.replaceState(null,'','#'+active.id);}catch(error){
+      if(error.name!=='SecurityError'||location.protocol!=='file:')throw error;
+    }
+  }
+}
+function fill(id) {
+  const f=$('filter').value;
+  rows=PANELS.filter(r=>f==='all'||r.group===f||f==='loss'&&r.spatial==='严重退步'||f==='jyfail'&&r.files.jianying&&r.jianying!=='误差更低');
+  $('cases').replaceChildren(...rows.map(r=>new Option(r.id+'  '+r.title,r.id)));
+  choose(id);
+}
+function go(delta){choose(rows[(rows.indexOf(active)+delta+rows.length)%rows.length].id);}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('cases').onchange=e=>choose(e.target.value);
+$('filter').onchange=()=>fill(active.id);
+$('toggle').onclick=()=>{blind=!blind;paint();};
+$('pair').onclick=()=>{paired=!paired;paint();};
+$('left').onchange=$('right').onchange=paint;
+$('swap').onclick=()=>{const v=$('left').value;$('left').value=$('right').value;$('right').value=v;paint();};
+$('pixels').onclick=()=>{$('pixels').textContent=$('enlarged').classList.toggle('pixels')?'适应窗口':'查看大图';};
+$('close').onclick=()=>$('zoom').close();
+window.addEventListener('keydown',e=>{
+  if($('zoom').open||/SELECT|INPUT/.test(e.target.tagName)) return;
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(e.key==='ArrowLeft'?-1:1);}
+});
+document.querySelectorAll('.jump a').forEach(a=>a.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey)return;
+  event.preventDefault();$('filter').value='all';fill(a.hash.slice(1));
+}));
+window.addEventListener('hashchange',()=>{$('filter').value='all';fill(location.hash.slice(1));});
+fill(location.hash.slice(1)||'T13');
+</script></body></html>

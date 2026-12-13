@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映色 · 从这里开始</title>
+<link rel="stylesheet" href="01-使用与答辩/reader.css"><style>
+main,footer,nav{width:min(1320px,93%)}main{padding-top:30px}.mast,.demogrid,.cinema{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(300px,1fr);gap:36px;align-items:start}
+.mast{align-items:center}.mast h1{font-size:clamp(29px,3.4vw,48px)}.mast .lead{font-size:17px}
+aside{padding:17px 20px;border:1px solid #405553;border-radius:12px;background:#182725}aside p{font-size:14px;margin-top:4px}aside .row{margin:12px 0 0}
+.options{margin:15px 0;min-height:40px;gap:7px}.options select,.options button{font-size:14px;padding:6px 10px}.options label{font-size:13px}
+.wipe{position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;--pos:45%;border-radius:11px;background:#151a1d}
+.wipe img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;border-radius:0}
+#two{clip-path:inset(0 0 0 var(--pos))}
+.wipe span{position:absolute;top:14px;font-size:13px;color:white;background:#101517db;border-radius:5px;padding:4px 12px;pointer-events:none}#label1{left:14px}#label2{right:14px}
+.wipe i{position:absolute;left:var(--pos);top:0;height:100%;width:2px;background:#fff;box-shadow:0 0 12px #0007}
+.wipe i:after{content:"↔";position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:#edf5f4;color:#142224;border-radius:50%;height:41px;width:41px;font:24px/40px Arial;text-align:center;box-shadow:0 2px 14px #0005}
+.wipe input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+.wipe:focus-within{outline:3px solid var(--mint);outline-offset:3px}
+#caption h3{margin-top:20px}#caption p{font-size:15px}#ref{aspect-ratio:3/2;object-fit:contain}
+#numeric{margin:13px 0;display:flex;gap:9px}#numeric div{flex:1;background:#20272a;padding:10px 15px;border-radius:8px}
+#numeric strong{display:block;font:600 26px/1.25 "Segoe UI";color:var(--mint)}
+#chapters{display:grid;gap:10px}#chapters button{display:grid;width:100%;text-align:left;justify-content:stretch;gap:6px;padding:14px}
+#chapters b{font-size:17px}#chapters button[aria-pressed=true] b{color:var(--mint)}
+@media(max-width:1010px){.mast,.demogrid,.cinema{gap:18px;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}}
+@media(max-width:780px){.mast,.demogrid,.cinema{display:block}aside{margin:18px 0}#caption{display:flow-root}#ref{float:left;width:43%;margin-right:15px}#numeric{clear:both;padding-top:9px}}
+</style></head>
+<body><header><nav><a href="00-从这里开始.html" class="brand">映色 <small>参考调色</small></a><a aria-current="page" class="pick" href="00-从这里开始.html">首页</a><a href="01-使用与答辩/使用说明.html">操作</a><a href="04-全部对照/逐图对照.html">逐图对照</a><a href="03-成片与色表/成片与色表.html">成片和色表</a><a href="05-实验与核验/验收结论.html">实测结论</a><a href="01-使用与答辩/答辩讲解.html">答辩</a><a href="06-联合试用/先读我.html">联合试用</a><a href="07-回退与环境/环境与回退.html">回退</a></nav></header>
+<main>
+<div class="mast">
+ <div><div class="kicker">创新联合作业　 /　 课程候选版</div><h1>用一张参考，给镜头调色。</h1>
+ <p class="lead">提供一张参考图，再选一张照片或一段视频。先看两种调法，再把选定的结果交给剪辑。</p></div>
+ <aside><b>启动软件</b><p>在这个文件夹双击 <strong class="mint">启动映色.cmd</strong>，等待本机页面打开。第一次推荐点「海滩」。</p>
+ <div class="row"><a class="button primary" href="01-使用与答辩/使用说明.html">跟着做一遍</a><a class="button" href="#watch">直接播短片 ↓</a><a href="07-回退与环境/现场备用演示.html">无显卡备演页</a></div></aside>
+</div>
+<div class="demogrid">
+ <div>
+ <div class="row options" id="cases" aria-label="选择示例"></div>
+ <div id="wipe" class="wipe">
+  <img id="one" src="04-全部对照/原尺寸/T13/original.png" alt="未调色原片">
+  <img id="two" src="04-全部对照/原尺寸/T13/candidate.png" alt="参考曲线">
+  <span id="label1">原片</span><span id="label2">参考曲线</span><i></i>
+  <input type="range" id="ratio" min="0" max="100" value="45" aria-label="拖动分界线比较两张图">
+ </div>
+ <div class="row options">
+  <label>左边　<select id="a"></select></label><label>右边　<select id="b"></select></label>
+  <button id="swap">互换</button><a id="open" class="push" href="04-全部对照/逐图对照.html#T13">看八格对照 ↗</a>
+ </div></div>
+ <div id="caption"><div class="row options"><b>参考图</b><span id="casecode" class="small push"></span></div>
+ <a id="ref-link" href="04-全部对照/原尺寸/T13/reference.png" target="_blank"><img id="ref" src="04-全部对照/原尺寸/T13/reference.png" alt="同一张参考"></a>
+ <h3 id="scene">海滩与胶片参考</h3><p id="description"></p>
+ <div id="numeric"></div><small>与独立核验图比较，RGB8 误差越小越接近它。这里的分数不代表观众偏好。</small>
+ </div>
+</div>
+<p class="small">拖动画面分界线，或选中后用方向键移动。左右都能换方法。原片和参考图是输入，核验图只在调色结束后用于比较。</p>
+<noscript><p>交互对照需要本地脚本。可以直接看下方短片，或打开「04-全部对照」里的高清拼版。</p></noscript>
+<section id="watch"><div class="kicker">01　/　现场演示</div><h2>先看成片，再试软件</h2>
+<div class="cinema"><div><video controls playsinline preload="metadata" id="movie" src="03-成片与色表/映色_01_电影调色前后_8秒.mp4"></video>
+<div class="row"><a id="viewfile" href="03-成片与色表/映色_01_电影调色前后_8秒.mp4">单独打开当前 MP4</a>
+<a class="push" href="03-成片与色表/成片与色表.html">查看原片、成片和 CUBE ↗</a></div></div>
+<div id="chapters">
+<button data-file="03-成片与色表/映色_01_电影调色前后_8秒.mp4" aria-pressed="true"><b>电影找帧</b><small>8 秒 · 自动从 192 帧里找到 3.375 秒的参考位置。</small></button>
+<button data-file="03-成片与色表/映色_04_遮挡对背景的影响_半速6秒.mp4" aria-pressed="false"><b>人物遮挡</b><small>6 秒 · 半速无声。对照左侧窗户，观看合成遮挡的影响。</small></button>
+<button data-file="03-成片与色表/映色_02_人物调色前后_3秒.mp4" aria-pressed="false"><b>人物运动</b><small>3 秒 · 看脸颊、手部和衣服。参考来自同一帧。</small></button>
+<button data-file="03-成片与色表/映色_03_两条路线与切镜_8秒.mp4" aria-pressed="false"><b>跨镜头切换</b><small>8 秒 · 同一张晚霞参考，比较局部调色和固定曲线。</small></button>
+</div></div></section>
+<section><div class="kicker">02　/　画质实测</div><h2>什么情况下值得用</h2>
+<div class="trio">
+ <div class="card"><b>有指定目标效果的 15 张</b><span class="big">18.32 → 13.20</span><p>新曲线比 13 号平均误差低 27.97%。对剪映为 12 胜 1 平 2 负。彩色帽子严重落后。</p><a href="04-全部对照/逐图对照.html#T03">查看严重退步 ↗</a></div>
+ <div class="card"><b>换墙后脸颊的颜色变化</b><span class="big">6.98 → 0</span><p>五张人像共用同一对参考。改变合成背景墙色，保留约八成指定暖调。这只说明本组抗干扰效果。</p><a href="04-全部对照/换墙人像_FiveK_肤色对照_B02_0068_灰墙与绿墙_V1.png">放大看五组脸颊 ↗</a></div>
+ <div class="card"><b>另取 24 张新原片</b><span class="big gold">7 张严重退步</span><p>新曲线比 13 号平均误差低 7.97%，但 17 张还不如原片不调。遇到不确定的跨镜头，默认保留 13 号，先做对照。</p><a href="04-全部对照/逐图对照.html#U18">看不该调色的反例 ↗</a></div>
+</div>
+<p class="warn">课程候选版可以演示、微调和导出。跨镜头画质未通过独立验收，已用 MLT 命令行回读，尚无真人偏好或 Premiere、达芬奇实机结论。普通 CUBE 只保存全局颜色变换。</p>
+<a href="05-实验与核验/验收结论.html">按原定标准核对每一项 →</a>　<a href="08-剪辑时间线/剪辑回读.html">查看三条剪辑时间线实测 →</a>
+</section>
+<section><div class="kicker">03　/　课程交付</div><h2>按角色取用</h2>
+<div class="trio"><div class="card"><h3>主讲人</h3><p>按原理、样片、反例和交片顺序讲，备有追问回答。</p><p><a href="01-使用与答辩/答辩讲解.html">上台口述与问题</a></p></div>
+<div class="card"><h3>电影制作同学</h3><p>先独立看图，再做一次交片。已看到本页分数，请在卷里如实选择。</p><p><a href="06-联合试用/先读我.html">试用和答卷</a>　<a href="08-剪辑时间线/剪辑回读.html#check">交片自检</a></p></div>
+<div class="card"><h3>技术与现场保障</h3><p>检查运行环境、校验文件，必要时使用上一版或直接播样片。</p><p><a href="07-回退与环境/环境与回退.html">现场排查和回退</a></p></div></div>
+</section></main>
+<footer>映色　/　创新联合作业　·　课程候选版　　仅限本机非商业课程研究　　<a href="01-使用与答辩/资料来源.html">素材来源和用途</a>　　<a href="00-从这里开始.html">回首页</a></footer>
+
+<script src="04-全部对照/panels.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names={original:'原片',candidate:'参考曲线',tuned:'13 号分区',jianying:'剪映',author:'开源原模型',palette:'八预设',app8:'第一次微调',answer:'核验图'};
+const scenes=[
+ ['T13','海滩','original','candidate','看天空、沙地与人物。胶片参考下，新曲线的 RGB 误差和 ΔE00 都比剪映、13 号和开源原模型低。'],
+ ['T02','彩绘人像','jianying','candidate','观察脸部与彩绘的明暗。两项还原误差都更低，肤色是否更讨喜仍需真人判断。'],
+ ['T08','码头帆船','tuned','candidate','新曲线减轻了码头过亮。对剪映，RGB 误差降低，但水面的色相还原有差距，ΔE00 反而更高。'],
+ ['T10','夕阳帆船','jianying','tuned','低饱和赛场参考调海面。13 号保留更多亮度，两项还原误差都比新曲线和剪映低。'],
+ ['T03','彩色帽子','jianying','candidate','严重退步。按事先规定的 RGB 误差，新曲线明显落后剪映。另一项色差排序相反，不能看完结果再换指标。'],
+ ['U18','原色反例','original','candidate','参考没有刻意调色，两条路线都多做了处理。新曲线误差达到 39.82。先对照原片，必要时把强度降到零。']];
+let active;
+function uri(k){return '04-全部对照/'+active.files[k];}
+function paint(){
+ const a=$('a').value,b=$('b').value;$('one').src=uri(a);$('two').src=uri(b);
+ $('label1').textContent=$('one').alt=names[a];$('label2').textContent=$('two').alt=names[b];
+ $('numeric').replaceChildren();
+ for(const k of [a,b]){
+  const d=document.createElement('div'),l=document.createElement('small'),v=document.createElement('strong');
+  l.textContent=names[k];v.textContent=active.scores[k]?.mae.toFixed(2)??'0.00';d.append(l,v);$('numeric').append(d);
+ }
+}
+function select(row){
+ active=PANELS.find(p=>p.id===row[0]);$('ref-link').href=$('ref').src=uri('reference');
+ $('casecode').textContent=active.id+'  /  '+active.style;
+ $('open').href='04-全部对照/逐图对照.html#'+active.id;
+ $('scene').textContent=active.title+' · '+active.style;$('description').textContent=row[4];
+ for(const [i,id] of ['a','b'].entries()){
+   $(id).replaceChildren(...Object.keys(names).filter(k=>active.files[k]).map(k=>new Option(names[k],k)));
+   $(id).value=row[2+i];
+ }
+ for(const x of $('cases').children)x.setAttribute('aria-pressed',String(x.dataset.id===active.id));
+ $('ratio').value=45;$('ratio').oninput();paint();
+}
+$('ratio').oninput=()=>$('wipe').style.setProperty('--pos',$('ratio').value+'%');
+$('swap').onclick=()=>{const v=$('a').value;$('a').value=$('b').value;$('b').value=v;paint();};
+$('a').onchange=$('b').onchange=paint;
+for(const s of scenes){let b=document.createElement('button');b.textContent=s[1];b.dataset.id=s[0];b.onclick=()=>select(s);$('cases').append(b);}
+for(const button of $('chapters').children)button.onclick=()=>{
+ for(const btn of $('chapters').children)btn.setAttribute('aria-pressed',String(btn===button));
+ const v=$('movie');v.src=$('viewfile').href=button.dataset.file;v.play()?.catch(()=>{});
+};
+select(scenes[0]);
+</script></body></html>

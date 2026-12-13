@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映色 · 实测与验收</title>
+<link rel="stylesheet" href="../01-使用与答辩/reader.css"><style>video{max-height:360px}.scroll table{font-size:14px}.scroll td,.scroll th{padding:9px 12px} .trio figure img{aspect-ratio:3/2}#holdout table{font-size:13px}</style></head>
+<body><header><nav><a href="../00-从这里开始.html" class="brand">映色 <small>参考调色</small></a><a href="../00-从这里开始.html">首页</a><a href="../01-使用与答辩/使用说明.html">操作</a><a href="../04-全部对照/逐图对照.html">逐图对照</a><a href="../03-成片与色表/成片与色表.html">成片和色表</a><a aria-current="page" class="pick" href="../05-实验与核验/验收结论.html">实测结论</a><a href="../01-使用与答辩/答辩讲解.html">答辩</a><a href="../06-联合试用/先读我.html">联合试用</a><a href="../07-回退与环境/环境与回退.html">回退</a></nav></header>
+<main><div class="kicker">验收记录　/　2026 年 12 月 13–14 日</div>
+<h1>课程候选版可以交片到哪一步</h1>
+<p class="lead">可运行，保留原有 13 号分区，新增可导出全局色表的参考曲线。照片开发组达到三项量化目标，新内容出现系统性失败。只作为用户可选的调法，未通过正式画质验收。</p>
+<div class="row noprint"><a href="#photos" class="button">看照片</a><a href="#face" class="button">人物与背景</a><a href="#video" class="button">视频和色表</a><a href="#speed" class="button">1080p 速度</a><a href="#open" class="button">未通过项</a><button onclick="window.print()">打印</button></div>
+<div class="trio"><div class="card"><strong>15 组　对 13 号</strong><span class="big">−27.97%</span><p>平均绝对误差从 18.3188 降至 13.1959。冲刺目标为至少下降 10%。逐图 7 胜 1 平 7 负。</p></div>
+<div class="card"><strong>15 组　对剪映</strong><span class="big">12 胜 1 平 2 负</span><p>严重退步由 13 号的 4 组减至 1 组。达到 12 胜和最多 1 组严重退步的冲刺线，未达零严重退步的正式线。</p></div>
+<div class="card"><strong>另 24 组　对 13 号</strong><span class="big gold">7 组严重退步</span><p>平均降低 7.97%，但 U09、U10 在同一种风格上连续严重退步，U18 无编辑参考也严重偏色。两项否决条件触发。</p></div></div>
+<p class="small">运行代码 <code>ac6ea48</code>，工作台构建指纹 <code>fbfbc6450416…</code>。原 16 号课程入口为 <code>4bb87ff</code>。13 号指 11 月 13 日的空间模型，不是软件版本号或训练轮数。</p>
+<section id="photos"><div class="kicker">01　/　先把比较对象分清</div><h2>为什么能算还原误差</h2>
+<div class="trio"><figure><img loading="lazy" src="../04-全部对照/原尺寸/T13/original.png" alt="输入一 · 海滩原片"><figcaption><b>输入一 · 海滩原片</b><br>要被调色的照片。</figcaption></figure><figure><img loading="lazy" src="../04-全部对照/原尺寸/T13/reference.png" alt="输入二 · 调过色的木屋"><figcaption><b>输入二 · 调过色的木屋</b><br>和海滩内容不同。软件只收到这两张。</figcaption></figure><figure><img loading="lazy" src="../04-全部对照/原尺寸/T13/answer.png" alt="仅在事后核验 · 海滩"><figcaption><b>仅在事后核验 · 海滩</b><br>把同一个指定的全局效果施加到海滩，得到一份已知答案。</figcaption></figure></div>
+<p>像素位置一一对应才能算误差。每个像素的 R、G、B 分别求绝对差，三个通道和全图一起平均，取值 0–255，再按原片等权平均。ΔE00 在 D65 条件下由 sRGB 转 Lab 后计算，是另一项综合色差。两个数都越小越接近指定效果。没有把不同内容的木屋和海滩直接相减。</p>
+<p>这组题目有意测试一张参考能否还原已知全局风格，天然更接近全局色表任务。不能据此推导所有局部调色、现场光和审美偏好。五种风格每种配三张原片，共 15 个条件，只有五张独立参考。先固定规则，再看结果。</p>
+<p class="ok">按此前规则，RGB 误差差距不超过 0.1 算平局。比对手同时多出 5 级以上且增加超过 25% 算严重退步。降幅为两组均值之差除以原均值。调色强度统一为 100%，没有手动补偿。</p>
+<h3>整组对照</h3>
+<div class="scroll" id="overall"></div>
+<p>13 号比作者原权重平均误差低 39.48%，11 胜 4 负，其中 2 组严重退步。新曲线比作者原权重低 56.41%，12 胜 3 负。这些数字说明本批已知颜色规则的还原情况。训练图片数量、配对方式和训练预算同时变化，无法单独归因于某一个训练技巧。</p>
+<div class="row"><a class="button primary" href="../04-全部对照/逐图对照.html#T13">逐图看全套方法</a><a href="逐图数值.csv">逐图数值 CSV</a><a href="整组照片独立复算.json">复算原始数值</a></div>
+<h3>剪映的真实输出能支持哪一句话</h3>
+<p>沿用原有剪映专业版「色彩克隆」100 档导出，每张 5 秒，30 fps。从实际文件按零起算的第 75、225、375 帧依次取样。15 张与此前按时间提取的画面逐像素一致。视频 75 秒之后的 20 组没有核实为有效调色，未记入剪映列。</p>
+<div class="scroll" id="fifteen"></div>
+<p>「关闭重导」是同一原片在剪映关闭调色后导出、解码得到的 RGB8 误差。这 15 张均值为 1.619。它反映编码等处理的影响，不能当成误差上限，也没有从剪映分数里扣除。12 胜中 T01、T12、T14 的优势比各自关闭重导的差异还小。</p>
+<p>在 T02、T04、T07、T10、T11、T13、T15，RGB 误差优势大于各自关闭重导的差异，ΔE00 也更低。这是事后补充检查。T08 码头的明暗有所恢复，但水色和第二项色差落后剪映。T03 帽子的第二项指标较低，按主指标仍计严重退步。平局 T05 和失分 T09 都保留。</p>
+<p class="small"><a href="剪映原始回读/first.mp4">剪映原始导出，只有前 75 秒计分</a>　<a href="剪映原始回读/off.mp4">关闭效果导出</a>　<a href="剪映原始回读/first.json">原抽帧清单</a>　<a href="原35条件约定.md">原测试约定</a></p>
+<h3>独立保留的 24 张照片</h3>
+<p>旧批次 30 张原片共 35 个条件，已用于诊断和方案选择。冻结算法后，另取 BSDS300 的 48 个不同源文件，24 张做目标、24 张做参考。按内容和近重复指纹排除与已知旧样本重合。没有使用分割标注，不保证公开底座预训练从未接触这些公开图片。另外 8 个换背景变体与末 4 张同源，不计入这 24 张的均值。</p>
+<div class="scroll" id="holdout"></div>
+<p class="warn">相较 13 号，保留组 15 胜 9 负。U09、U10、U12、U13、U15、U18、U24 均严重退步。新曲线的 24 张均值是 24.97，原片不动是 14.38。17 张比原片不动更差。两条路线都可能把普通场景当作强风格。新曲线停止调整，不能在这些照片上重选参数后再声称独立通过。</p>
+<p><a href="../04-全部对照/逐图对照.html#U09">U09 胶片</a>　<a href="../04-全部对照/逐图对照.html#U18">U18 原色</a>　<a href="保留集事前编组.json">保留集编组</a>　<a href="实验前约定.md">停止规则</a></p>
+<p class="small">复算从成片文件读取 57 个有核验图的条件，共 357 组逐图方法读数，与存档的六位小数一致。T16–25 仅有电影风格参考，不计算像素误差。最终交付副本通过本机接口把全部 67 个条件的两种输出重新导出，共 134 张与冻结图像的 RGB8 像素完全一致。<a href="交付程序逐图回放.json">回放记录</a></p>
+</section>
+<section id="face"><div class="kicker">02　/　区域和运动</div><h2>换背景不能把暖调一起弄丢</h2>
+<figure><a href="../04-全部对照/换墙人像_FiveK_肤色对照_B02_0068_灰墙与绿墙_V1.png"><img src="../04-全部对照/换墙人像_FiveK_肤色对照_B02_0068_灰墙与绿墙_V1.png" alt="五组换墙参考与人像脸颊对照" loading="lazy"></a><figcaption>左侧框为离线测量位置。点击打开高清图。<a href="换墙脸颊复核.json">精确区域和逐项数据</a></figcaption></figure>
+<p>五张不同人像分别搭配同一对参考。只换参考中合成的灰墙或绿墙，保持人物与已知暖调一致。暖调按相对原片的红蓝差变化衡量。两个条件各自应保留已知暖调的 75%–125%，绿偏绝对值和两次脸颊的像素平均差均不能超过 5。13 号 0/5，参考曲线 5/5，平均脸颊变化从 6.98 降到 0。参考只是一对，不能当作五次独立风格识别。</p>
+<p>在 360 张原曝光照片的人工色偏控制里，高光特征仅够判断 37 张，重压 JPEG 后 0 张触发。另四组保留素材添加灰边或绿边，整图输出差从 6.76、6.43、16.09、6.79 降到 0、1.57、5.33、1.30。没有剪映对应调色成片，不能说更懂肤色，也没有证明所有白墙、换灯或白球服都能保护。</p>
+<div class="duo"><video controls preload="metadata" src="../03-成片与色表/映色_04_遮挡对背景的影响_半速6秒.mp4"></video><div><h3>人物被挡住时，背景会不会跳色</h3><p>在同一段 25 fps 人物课例的第 20–39 帧人为加入遮挡。未遮住的窗户输入逐像素相同。上下两次实际 MOV 输出对比，13 号的窗户平均变化 6.40 级，参考曲线 0.11 级。遮挡撤除后，整幅差异持续不超过 1 级，13 号用了 0.36 秒，参考曲线当帧恢复。</p></div></div>
+<p>额外检查固定颜色是否只靠减弱效果。事后用 T26 已知的 RGB 偏移（+14、+2、−13）做核验，排除遮挡区和边缘。目标暖调变化 26.76，参考曲线 21.76，13 号 84.45。实际还原误差分别为参考曲线 2.82、13 号 29.69，原片不调 9.58。这是合成干扰诊断，不能替代独立视频审美评审。</p>
+<p class="small"><a href="遮挡测试方法.md">事前约定和补充说明</a>　<a href="遮挡核验.json">逐帧差异</a>　<a href="补充暖调核验.json">补充暖调核验</a>　<a href="遮挡实测导出.json">实际导出记录</a></p></section><section id="video"><div class="kicker">03　/　视频和色表</div><h2>真实导出的文件能否回读</h2>
+<p>电影同帧例在 192 帧中找到第 81 帧（从零起算，3.375 秒），人物片段在 75 帧中找到 1 秒。两张参考都用原视频某一帧做后期处理，测试的是找回并复用一种已知调色。电影的参考帧 RGB 误差由原片 10.27 降到 MOV 的 0.71。人物由 7.94 降到 0.92。只对同帧任务成立。</p>
+<div class="card"><h3>自动找帧能否换一段继续用</h3>
+<p>另取《Tears of Steel》从第 254 秒起的 12 秒画面，288 帧。预先固定第 0、17、56、93、144、187、242、287 帧，轮流施加两种调色。8 张 PNG 逐帧准确命中，其中 4 张另存为质量 88 的 JPEG 后也全部命中。定位耗时 1.00 至 2.07 秒，不含导入、完整调色和成片导出。</p>
+<p>无关电影画面、人像、裁切放大和纯灰 4 个负例均未误认。这里仅调用冻结的定位器，没有做人工选帧或看答案重试。8 个不同位置都来自一部影片。复杂运动、重复画面、跨设备重编码或更长视频仍可能需要手选。</p>
+<a href="找帧事前编组.md">预先选定的位置和要求</a>　<a href="找帧分段复核.json">16 次定位的原始记录</a></div>
+<div class="scroll" id="films"></div>
+<p>时间单位为秒。「导出」从提交导出任务至软件报告完成，包含解码、处理、编码、音轨与封装，不含导入、前面已做的分析和 HTTP 下载。每个视频逐帧解码，按输出帧率对齐。固定路线比较剪辑件与从原片重新应用 CUBE 的结果，分区路线与同一算法另行逐帧回放比较。后一项只说明导出保真，不能评价画质是否自然。</p>
+<div class="duo"><div class="card"><h3>切镜与连续变化</h3><p>切镜例自动在 MP4 第 83、138 帧，MOV 第 66、110 帧重置。手工传入的 30 fps 标记转换成 MOV 的 67、111 帧，晚一帧，可能造成额外重置。以分区 MP4 为例，排除已标出的切镜附近后，调色引起的整帧平均通道变化相邻步长的第 95 百分位为 0.165，不能排除局部闪烁。</p></div>
+<div class="card"><h3>编码与音轨</h3><p>保留源帧率的四个主样例 MOV 逐帧平均误差最大值均低于 1.5，解码后的音频样本数与源片一致，16 位对读最大差 1。MP4 统一到 30 fps，部分即使用高质量模式仍超出 1.5 的互换检查线。非方形像素测试正确拒绝 MOV，保留 MP4 入口。</p></div></div>
+<h3>在播放中调整强度</h3>
+<p>实际生成一段 960 × 270、90 帧的左右双画面代理，准备任务耗时 8.92 秒。把两个半幅按 73% 强度混合，与相同时刻缩放后的正式 MP4 比较，平均误差 2.57。另取同一强度的 CUBE 在原片重放，MP4 和 MOV 分别平均差 1.37、0.92。预览只用于选强度。手调结果应再看成片。</p>
+<p>真实本机服务加内存页面的事件测试覆盖载入、路线选择、同点取色、缩放、撤销与重做、保存恢复、拖动和按住原片、跳到播放时刻、下载色表及分段读取。浏览器解码、画布和鼠标事件是模拟的。成片、代理视频和色表则由实际文件回读。两条路线同图保持及 0 强度无手调都逐像素相同，0 强度加手调仍生效，分区 CUBE 请求被拒绝。</p>
+<h3>独立读回 12 个 64³ 色表</h3>
+<p>每表用同一批 262,144 个 RGB8 输入，包括灰阶和各纯色梯度，在 FFmpeg 和 OpenColorIO 2.6.0 的四面体插值下，量化到 RGB8 后结果完全一致。三线性与四面体插值最大差 1 级。6 个有配套 PNG 的色表包含手调示例，正确转换色彩空间后，软件与色表回放之间的最大单通道差为 1。不能据此宣布 Premiere Pro 或 DaVinci Resolve 已通过实机验收。</p>
+<p class="small"><a href="../03-成片与色表/成片与色表.html">全部文件</a>　<a href="交付构建导出.json">最终构建回执</a>　<a href="独立回读.json">编码回读</a>　<a href="OpenColorIO回读.json">色表双读</a>　<a href="空间视频复核.json">分区时序</a>　<a href="播放代理与73强度.json">73% 与负例</a>　<a href="电影参考构造.json">电影参考构造</a></p>
+</section>
+<p class="ok"><a href="../08-剪辑时间线/剪辑回读.html">保存并重开三组剪辑时间线</a>。Shotcut 所带 MLT 引擎按原片和 CUBE 重新渲染，电影与切镜最差帧误差 1.067、1.034，人像 1.593 未通过。另有<a href="媒体全解码.json">交付媒体逐文件记录</a>和<a href="交片自检.json">交片自检</a>。媒体清单包含 32 份视频文件和 909 张解码图片，重复文件不当作新增素材。</p>
+<section id="speed"><div class="kicker">04　/　性能</div><h2>1080p 处理，哪些时间算进去了</h2>
+<p>同一台 Windows 笔记本，RTX 4060 Laptop。将实际 1280 × 534、24 fps 电影片段裁切放大并重采样到 1920 × 1080、30 fps，3 秒共 90 帧，含一次切镜和音轨。用于测负载，不作为原生高清画质证据。同帧测试有单独的匹配参考，另两条路线共用同一张晚霞参考。强度 100%，手调为零，MP4 高质量。先列交付副本第一次完整测量，随后列出同一版本的两次复跑。</p>
+<div class="scroll" id="runtime"></div>
+<h3>三次导出用时，含每次实际等待</h3><div class="scroll" id="repeat"></div>
+<p>同一路线三次输出的文件 SHA-256 一致。第一次较快，另外两次更慢。报告保留全部耗时，不能以最快一次代表通常速度。仅对这台电脑和这段素材负责，未控制温度或系统负载。</p>
+<p>前后指本次同一候选算法的性能改动前后，三个路线的成片各自逐字节一致。导出帧率用 90 除以导出任务耗时。全流程为本机上传两份输入、分析、首个预览和导出至本地保存的分项和，不含应用启动、额外 12 次交互测量和人工操作。</p>
+<div class="scroll" id="timing"></div>
+<p>上表是工作线程分项。解码和编码在 FFmpeg 子进程中重叠，读管道、写管道、尾部等待只是阻塞时间，不能解释成独占的编解码时间。新曲线和同帧只在前面估计一次，工作线程的逐帧网络调用为 0。分区逐帧运行 90 次。其余处理包括网格平滑、逐像素调色和强度混合。</p>
+<div class="scroll" id="preview"></div>
+<p>交互为 960 × 540 已缓存预览的 12 次本机请求，含 JSON 解析，三条路线实测 P95 均低于 200 毫秒。P50 为中位数，P95 为第 95 百分位。逐帧段取 90 帧从读管道到写入结束的耗时，不含任务准备与尾部封装。完整 1080p 处理未达 30 fps。真实显示器上从按下到看到画面的延迟没有测过。</p>
+<p class="small"><a href="1080p/测试条件.json">检查条件</a>　<a href="1080p/hd-base.json">初始构建</a>　<a href="1080p/hd-fast.json">强度和预览</a>　<a href="1080p/hd-gpu.json">显卡查表</a>　<a href="1080p/hd-package.json">第一次</a>　<a href="1080p/hd-repeat2.json">第二次</a>　<a href="1080p/hd-repeat3.json">第三次</a></p>
+</section>
+<section id="open"><div class="kicker">05　/　交付边界</div><h2>还缺什么</h2>
+<ol><li><b>跨镜头可靠性。</b>新曲线没有通过新增内容检查。仍可能误判灯光、肤色、浅墙和本来不需要改变的照片。不能覆盖默认 13 号或宣称全面优于剪映。</li>
+<li><b>真人和剪辑软件。</b>本轮没有收到真人票。既有自然评价目标是至少三分之二有效偏好，必须报告人数、场景、平局与全部失败。<a href="../08-剪辑时间线/剪辑回读.html">MLT 时间线</a>已重开验证。真人剪辑操作、Premiere 和达芬奇实机回读、最终采用情况待确认。</li>
+<li><b>交付精度与性能。</b>常规 SDR 课程使用已验证。内部仍以 8 位为主，未验收 HDR、Log、原生高位深全流程及 1080p 全链路实时处理。</li>
+<li><b>版本状态。</b>独立任务分支，原稳定版未改动。未签发正式版本、未创建升级 PR、未合并主线。<a href="新版本冷启动.json">新版</a>和<a href="回退版冷启动.json">回退版</a>均在空工程目录重新启动并实测。正式升级需要新的独立验收。</li></ol>
+<p><a href="实测汇总.json">数据汇总</a>　<a href="逐图证据.json">全图证据</a>　<a href="../06-联合试用/先读我.html">安排一次真实试用</a>　<a href="../01-使用与答辩/答辩讲解.html">按当前证据讲解</a></p></section></main>
+<footer>映色　/　创新联合作业　·　课程候选版　　仅限本机非商业课程研究　　<a href="../01-使用与答辩/资料来源.html">素材来源和用途</a>　　<a href="../00-从这里开始.html">回首页</a></footer>
+<script src="../04-全部对照/panels.js"></script><script src="实测汇总.js"></script><script>
+'use strict';
+const $=k=>document.getElementById(k),r=COURSE_REPORT,p=r.photo;
+const modes={aligned:'同帧',spatial:'13 号分区',tone:'参考曲线'};
+const names={original:'原片',palette:'早期八预设',author:'Hist2Style 原权重',app8:'首次微调 App8',tuned:'13 号分区',candidate:'新参考曲线',jianying:'剪映 100 档'};
+const f=x=>Number(x).toFixed(2), score=(m,g)=>g[m]?f(g[m].mae)+' / '+f(g[m].de00):'无实测';
+function table(id,fields,data){
+ const t=document.createElement('table');t.className='numbers';const head=t.createTHead().insertRow(),body=t.createTBody();
+ for(const h of fields){const th=document.createElement('th');th.textContent=h;head.append(th);}
+ for(const row of data){
+   const tr=body.insertRow();if(row[0]===names.candidate)tr.className='focus';
+   for(const val of row){const td=tr.insertCell();if(val instanceof Node)td.append(val);else td.textContent=String(val);}
+ }
+ $(id).replaceChildren(t);
+}
+table('overall',['方法','15 张 RGB','15 张 ΔE00','曲线对该方法胜 / 平 / 负','曲线严重退步'],Object.keys(names).map(m=>{
+ const x=p.comparison[m], v=p.fifteen[m];
+ return [names[m],f(v.mae),f(v.de00),x?[x.wins.length,x.ties.length,x.losses.length].join(' / '):'—',x?x.severe.join('、')||'无':'—'];
+}));
+table('fifteen',['逐图查看','13 号','新曲线','剪映','关闭重导','新曲线 ΔE00','剪映 ΔE00','主指标'],PANELS.slice(0,15).map(v=>{
+ const a=document.createElement('a');a.href='../04-全部对照/逐图对照.html#'+v.id;a.textContent=v.id+'　'+v.title;
+ const s=v.scores;return [a,f(s.tuned.mae),f(s.candidate.mae),f(s.jianying.mae),f(p.original_grades[v.id].off_rgb_mae),f(s.candidate.de00),f(s.jianying.de00),v.jianying];
+}));
+table('holdout',['24 张新原片','原片','八预设','开源原模型','App8','13 号','新曲线','剪映'],[['RGB / ΔE00',...Object.keys(names).map(m=>score(m,p.reserved))]]);
+table('films',['实际文件','帧数','fps','导入 s','分析 s','首预览 s','导出 s','平均误差','最差帧'],r.video.map(v=>{
+ const a=document.createElement('a');a.textContent=v.scene.slice(0,2)+'  '+v.name;a.href='../03-成片与色表/'+v.scene+'/'+v.name;
+ return [a,v.frames,v.fps,...[v.upload,v.analysis,v.preview,v.export,v.mean,v.peak].map(f)];
+}));
+table('runtime',['路线','导入 s','分析 s','首预览 s','优化前导出 s','本版导出 s','导出 fps','全流程 s'],r.bench.map(v=>[modes[v.mode],...[v.upload,v.analysis,v.preview,v.before_export,v.export,v.export_fps,v.overall].map(f)]));
+table('repeat',['路线','首次 s','复跑 2 s','复跑 3 s','中位数 s','三次中最高预览 P95 ms'],r.bench.map(v=>[modes[v.mode],...v.repeat_exports.map(f),f([...v.repeat_exports].sort((a,b)=>a-b)[1]),f(Math.max(...v.repeat_p95))]));
+table('timing',['路线','准备 s','读管道 s','逐帧网络 s','渲染等 s','写管道 s','尾部 s','工作线程 s'],r.bench.map(v=>[modes[v.mode],...[v.setup,v.read,v.inference,v.render,v.write,v.tail,v.worker].map(f)]));
+table('preview',['路线','交互 P50 ms','交互 P95 ms','逐帧段 P50 ms','逐帧段 P95 ms'],r.bench.map(v=>[modes[v.mode],...[...v.interactive_ms,v.frame_ms.p50.read_through_write,v.frame_ms.p95.read_through_write].map(f)]));
+</script></body></html>

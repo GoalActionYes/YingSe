@@ -1,0 +1,627 @@
+{
+  "application_commit": "ac6ea480bd55ac2c32b3d39a8e6b9399825aa2eb",
+  "previous_commit": "4bb87ff46b1e0d0865d9eb19cc38f8072f05b9d4",
+  "builds": [
+    "fbfbc645041684fb3e3abe800991515c66becacac2e4f9da392fb62374c53767",
+    "c963f551c7b0a60d43c7e28f6f5d56ed70a900494a52f7e5d85061606113e455"
+  ],
+  "cold_checks": [
+    8,
+    1
+  ],
+  "dev15": {
+    "mean_rgb8_and_ciede2000": {
+      "original": {
+        "mae": 20.870881466666667,
+        "de00": 12.433822866666668
+      },
+      "candidate": {
+        "mae": 13.195949333333335,
+        "de00": 8.588102933333333
+      },
+      "palette": {
+        "mae": 23.578724866666672,
+        "de00": 11.441377666666666
+      },
+      "author": {
+        "mae": 30.270620199999996,
+        "de00": 12.878359199999998
+      },
+      "app8": {
+        "mae": 21.776046333333333,
+        "de00": 10.000800599999998
+      },
+      "tuned": {
+        "mae": 18.318808333333333,
+        "de00": 9.133800400000002
+      },
+      "jianying": {
+        "mae": 19.8532978,
+        "de00": 9.810868466666669
+      }
+    },
+    "curve_vs_13": {
+      "wins": 7,
+      "ties": 1,
+      "losses": 7,
+      "severe": 0
+    },
+    "curve_vs_jianying": {
+      "wins": 12,
+      "ties": 1,
+      "losses": 2,
+      "severe": 1
+    },
+    "winners_beyond_observed_export_residual": 9,
+    "both_metrics_and_beyond_observed_residual": [
+      "T02",
+      "T04",
+      "T07",
+      "T10",
+      "T11",
+      "T13",
+      "T15"
+    ],
+    "mean_jianying_reexport_rgb8": 1.6186200742368344
+  },
+  "new24": {
+    "mean_rgb8_and_ciede2000": {
+      "original": {
+        "mae": 14.376273375000002,
+        "de00": 9.170469083333334
+      },
+      "palette": {
+        "mae": 32.566402125,
+        "de00": 15.701914791666667
+      },
+      "author": {
+        "mae": 45.701803874999996,
+        "de00": 21.35935875
+      },
+      "app8": {
+        "mae": 30.474598375,
+        "de00": 15.658671333333332
+      },
+      "tuned": {
+        "mae": 27.137872708333333,
+        "de00": 14.333680833333332
+      },
+      "candidate": {
+        "mae": 24.974368916666666,
+        "de00": 11.676894916666667
+      }
+    },
+    "curve_vs_13": {
+      "wins": 15,
+      "ties": 0,
+      "losses": 9,
+      "severe": 7
+    },
+    "curve_vs_source": {
+      "wins": 7,
+      "ties": 0,
+      "losses": 17,
+      "severe": 14
+    },
+    "independent_veto": true
+  },
+  "equal_png_exports": 134,
+  "paired_wall_test": {
+    "tuned": {
+      "mean_delta": 6.978587820561505,
+      "passed": 0
+    },
+    "candidate": {
+      "mean_delta": 0.0,
+      "passed": 5
+    }
+  },
+  "occlusion": {
+    "原片": {
+      "window_mean": 0.0,
+      "window_peak": 0.0,
+      "elapsed_after_clear": 0.0
+    },
+    "分区": {
+      "window_mean": 6.3957907159716765,
+      "window_peak": 7.767604248623131,
+      "elapsed_after_clear": 0.36
+    },
+    "曲线": {
+      "window_mean": 0.10917256753212692,
+      "window_peak": 0.15863493312352478,
+      "elapsed_after_clear": 0.0
+    }
+  },
+  "locator_single_film": [
+    {
+      "type": "png",
+      "expected_frame": 0,
+      "actual_frame": 0,
+      "correct": true,
+      "seconds": 1.0943390000029467
+    },
+    {
+      "type": "png",
+      "expected_frame": 17,
+      "actual_frame": 17,
+      "correct": true,
+      "seconds": 1.0380369999984396
+    },
+    {
+      "type": "jpeg",
+      "expected_frame": 17,
+      "actual_frame": 17,
+      "correct": true,
+      "seconds": 0.9999093000005814
+    },
+    {
+      "type": "png",
+      "expected_frame": 56,
+      "actual_frame": 56,
+      "correct": true,
+      "seconds": 1.284674200003792
+    },
+    {
+      "type": "png",
+      "expected_frame": 93,
+      "actual_frame": 93,
+      "correct": true,
+      "seconds": 1.303552800003672
+    },
+    {
+      "type": "jpeg",
+      "expected_frame": 93,
+      "actual_frame": 93,
+      "correct": true,
+      "seconds": 1.1142906999957631
+    },
+    {
+      "type": "png",
+      "expected_frame": 144,
+      "actual_frame": 144,
+      "correct": true,
+      "seconds": 1.3003186999994796
+    },
+    {
+      "type": "png",
+      "expected_frame": 187,
+      "actual_frame": 187,
+      "correct": true,
+      "seconds": 1.5394558000043617
+    },
+    {
+      "type": "jpeg",
+      "expected_frame": 187,
+      "actual_frame": 187,
+      "correct": true,
+      "seconds": 1.2243032000042149
+    },
+    {
+      "type": "png",
+      "expected_frame": 242,
+      "actual_frame": 242,
+      "correct": true,
+      "seconds": 1.7725859999991371
+    },
+    {
+      "type": "png",
+      "expected_frame": 287,
+      "actual_frame": 287,
+      "correct": true,
+      "seconds": 1.954323199999635
+    },
+    {
+      "type": "jpeg",
+      "expected_frame": 287,
+      "actual_frame": 287,
+      "correct": true,
+      "seconds": 2.065054099999543
+    },
+    {
+      "type": "unrelated-film",
+      "expected_frame": null,
+      "actual_frame": null,
+      "correct": true,
+      "seconds": 1.1072456000038073
+    },
+    {
+      "type": "unrelated-person",
+      "expected_frame": null,
+      "actual_frame": null,
+      "correct": true,
+      "seconds": 1.050762200000463
+    },
+    {
+      "type": "crop",
+      "expected_frame": null,
+      "actual_frame": null,
+      "correct": true,
+      "seconds": 0.9815536999958567
+    },
+    {
+      "type": "flat",
+      "expected_frame": null,
+      "actual_frame": null,
+      "correct": true,
+      "seconds": 0.1491667000009329
+    }
+  ],
+  "mp4_mov": [
+    {
+      "case": "02",
+      "name": "成片-高质量.mp4",
+      "mode": "aligned",
+      "frames": 90,
+      "fps": 30,
+      "mean": 1.3824242058899179,
+      "peak": 1.472605613425926,
+      "upload": 0.6719999999986612,
+      "analysis": 1.6869999999980791,
+      "preview": 0.46899999999732245,
+      "export": 1.4690000000045984,
+      "copied": 1.4840000000040163
+    },
+    {
+      "case": "02",
+      "name": "成片-标准.mp4",
+      "mode": "aligned",
+      "frames": 90,
+      "fps": 30,
+      "mean": 1.7209482220936214,
+      "peak": 1.9080396412037037,
+      "upload": 0.6719999999986612,
+      "analysis": 1.6869999999980791,
+      "preview": 0.46899999999732245,
+      "export": 1.25,
+      "copied": 1.264999999999418
+    },
+    {
+      "case": "02",
+      "name": "剪辑成片.mov",
+      "mode": "aligned",
+      "frames": 75,
+      "fps": 25.0,
+      "mean": 0.9302936728395059,
+      "peak": 0.950708912037037,
+      "upload": 0.6719999999986612,
+      "analysis": 1.6869999999980791,
+      "preview": 0.46899999999732245,
+      "export": 1.3289999999979045,
+      "copied": 1.375
+    },
+    {
+      "case": "04",
+      "name": "成片-高质量.mp4",
+      "mode": "aligned",
+      "frames": 240,
+      "fps": 30,
+      "mean": 1.4335700003901375,
+      "peak": 1.576725870006242,
+      "upload": 0.8119999999980791,
+      "analysis": 2.0,
+      "preview": 0.8280000000013388,
+      "export": 4.734000000004016,
+      "copied": 4.76600000000326
+    },
+    {
+      "case": "04",
+      "name": "剪辑成片.mov",
+      "mode": "aligned",
+      "frames": 192,
+      "fps": 24.0,
+      "mean": 0.6870058971695537,
+      "peak": 0.7720432467228464,
+      "upload": 0.8119999999980791,
+      "analysis": 2.0,
+      "preview": 0.8280000000013388,
+      "export": 3.9690000000045984,
+      "copied": 4.25
+    },
+    {
+      "case": "05",
+      "name": "参考曲线-高质量.mp4",
+      "mode": "tone",
+      "frames": 240,
+      "fps": 30,
+      "mean": 1.5226097389503763,
+      "peak": 1.7360894097222221,
+      "upload": 0.5469999999986612,
+      "analysis": 1.4060000000026776,
+      "preview": 0.5,
+      "export": 5.094000000004598,
+      "copied": 5.125
+    },
+    {
+      "case": "06",
+      "name": "参考曲线-高质量.mp4",
+      "mode": "tone",
+      "frames": 240,
+      "fps": 30,
+      "mean": 1.4505271324256137,
+      "peak": 1.6032800795880149,
+      "upload": 0.75,
+      "analysis": 1.7339999999967404,
+      "preview": 0.6719999999986612,
+      "export": 5.297000000005937,
+      "copied": 5.4060000000026776
+    },
+    {
+      "case": "06",
+      "name": "参考曲线-剪辑.mov",
+      "mode": "tone",
+      "frames": 192,
+      "fps": 24.0,
+      "mean": 0.6757286779790236,
+      "peak": 0.8141088288077403,
+      "upload": 0.75,
+      "analysis": 1.7339999999967404,
+      "preview": 0.6719999999986612,
+      "export": 3.9069999999992433,
+      "copied": 4.171999999998661
+    },
+    {
+      "case": "06",
+      "name": "分区-高质量.mp4",
+      "mode": "spatial",
+      "frames": 240,
+      "fps": 30,
+      "mean": 1.4799337985720973,
+      "peak": 1.6539262445380774,
+      "upload": 0.75,
+      "analysis": 0.625,
+      "preview": 0.1879999999946449,
+      "export": 19.2190000000046,
+      "copied": 19.32800000000134
+    },
+    {
+      "case": "06",
+      "name": "分区-手标切镜.mov",
+      "mode": "spatial",
+      "frames": 192,
+      "fps": 24.0,
+      "mean": 0.761027127447299,
+      "peak": 0.9929185198189763,
+      "upload": 0.75,
+      "analysis": 0.625,
+      "preview": 0.1879999999946449,
+      "export": 15.187999999994645,
+      "copied": 15.515999999995984
+    }
+  ],
+  "benchmark_three_seconds_1080p": [
+    {
+      "mode": "aligned",
+      "before_export": 8.578000000001339,
+      "repeat_exports": [
+        4.234000000004016,
+        5.984000000004016,
+        5.813000000001921
+      ],
+      "repeat_p95": [
+        132.79479999982868,
+        186.253189998024,
+        192.66273000139333
+      ],
+      "setup": 0.7313145000007353,
+      "read": 0.9975387000158662,
+      "inference": 0.0,
+      "render": 0.5445180000097025,
+      "write": 0.3183414000013727,
+      "tail": 1.2648994000046514,
+      "worker": 4.0282874000040465,
+      "overall": 8.781000000002678
+    },
+    {
+      "mode": "tone",
+      "before_export": 9.890999999995984,
+      "repeat_exports": [
+        5.436999999998079,
+        7.39100000000326,
+        7.203000000001339
+      ],
+      "repeat_p95": [
+        121.94578499875206,
+        181.8869099985022,
+        148.10976999942795
+      ],
+      "setup": 1.7693679000003613,
+      "read": 1.0819758999859914,
+      "inference": 0.0,
+      "render": 0.5751186999914353,
+      "write": 0.3350427000259515,
+      "tail": 1.3339280000000144,
+      "worker": 5.280207600000722,
+      "overall": 8.343999999997322
+    },
+    {
+      "mode": "spatial",
+      "before_export": 15.26600000000326,
+      "repeat_exports": [
+        11.546000000002095,
+        14.578000000001339,
+        14.73399999999674
+      ],
+      "repeat_p95": [
+        118.60816500193323,
+        177.0670600028097,
+        170.95876999810568
+      ],
+      "setup": 0.45821520000026794,
+      "read": 0.7458419000395224,
+      "inference": 2.3556908999817097,
+      "render": 6.312256300036097,
+      "write": 0.23441750000347383,
+      "tail": 1.1462080999990576,
+      "worker": 11.422210299999279,
+      "overall": 13.404999999998836
+    }
+  ],
+  "mlt_version": "melt.exe 7.43.0",
+  "mlt_command_line": [
+    {
+      "case": "02",
+      "fps": 25,
+      "frames": 75,
+      "cli_roundtrip": true,
+      "metrics": {
+        "source_roundtrip": {
+          "average": 1.532847164351852,
+          "worst": 1.5666507523148148,
+          "worst_index": 0
+        },
+        "cube_end_to_end": {
+          "average": 1.553039872685185,
+          "worst": 1.5925766782407407,
+          "worst_index": 0
+        },
+        "cube_filter": {
+          "average": 0.5420475308641975,
+          "worst": 0.5683695023148149,
+          "worst_index": 0
+        },
+        "cube_effect": {
+          "average": 7.97278410493827,
+          "worst": 7.982973090277778,
+          "worst_index": 23
+        },
+        "mov_file_managed": {
+          "average": 0.9302936728395059,
+          "worst": 0.950708912037037,
+          "worst_index": 4
+        },
+        "mov_host_plain": {
+          "average": 5.662994656635803,
+          "worst": 5.725345775462963,
+          "worst_index": 57
+        },
+        "mov_host_managed": {
+          "average": 1.379479571759259,
+          "worst": 1.3971339699074075,
+          "worst_index": 4
+        },
+        "mov_host_vs_cube_plain": {
+          "average": 5.005212847222222,
+          "worst": 5.063981481481481,
+          "worst_index": 57
+        },
+        "mov_host_vs_cube_managed": {
+          "average": 2.274230979938272,
+          "worst": 2.307855902777778,
+          "worst_index": 0
+        }
+      }
+    },
+    {
+      "case": "04",
+      "fps": 24,
+      "frames": 192,
+      "cli_roundtrip": true,
+      "metrics": {
+        "source_roundtrip": {
+          "average": 1.3078854729521041,
+          "worst": 1.3344091370162297,
+          "worst_index": 60
+        },
+        "cube_end_to_end": {
+          "average": 1.0352864811929423,
+          "worst": 1.0668705134207241,
+          "worst_index": 60
+        },
+        "cube_filter": {
+          "average": 0.7534812873272015,
+          "worst": 0.7636689489700375,
+          "worst_index": 96
+        },
+        "cube_effect": {
+          "average": 10.530905950183527,
+          "worst": 10.655104459269664,
+          "worst_index": 164
+        },
+        "mov_file_managed": {
+          "average": 0.6870058971695537,
+          "worst": 0.7720432467228464,
+          "worst_index": 96
+        },
+        "mov_host_plain": {
+          "average": 6.600010416361872,
+          "worst": 6.7029065230961296,
+          "worst_index": 24
+        },
+        "mov_host_managed": {
+          "average": 1.2148111623572746,
+          "worst": 1.2650958762484394,
+          "worst_index": 96
+        },
+        "mov_host_vs_cube_plain": {
+          "average": 6.078742209445225,
+          "worst": 6.178896496566791,
+          "worst_index": 24
+        },
+        "mov_host_vs_cube_managed": {
+          "average": 1.7256328428778804,
+          "worst": 1.7633782966604246,
+          "worst_index": 96
+        }
+      }
+    },
+    {
+      "case": "06",
+      "fps": 24,
+      "frames": 192,
+      "cli_roundtrip": true,
+      "metrics": {
+        "source_roundtrip": {
+          "average": 1.2216939696757636,
+          "worst": 1.3378130852059924,
+          "worst_index": 66
+        },
+        "cube_end_to_end": {
+          "average": 0.9311112726523486,
+          "worst": 1.0337210323033708,
+          "worst_index": 24
+        },
+        "cube_filter": {
+          "average": 0.7853608968403752,
+          "worst": 0.8287458060237204,
+          "worst_index": 110
+        },
+        "cube_effect": {
+          "average": 25.95273626726764,
+          "worst": 34.61093847534332,
+          "worst_index": 14
+        },
+        "mov_file_managed": {
+          "average": 0.6757286779790236,
+          "worst": 0.8141088288077403,
+          "worst_index": 110
+        },
+        "mov_host_plain": {
+          "average": 9.511290132329705,
+          "worst": 10.710079197877652,
+          "worst_index": 110
+        },
+        "mov_host_managed": {
+          "average": 1.1925963669680477,
+          "worst": 1.2353088912297128,
+          "worst_index": 24
+        },
+        "mov_host_vs_cube_plain": {
+          "average": 9.43296288066837,
+          "worst": 10.940829334425718,
+          "worst_index": 191
+        },
+        "mov_host_vs_cube_managed": {
+          "average": 1.4444039118175847,
+          "worst": 1.7205729166666666,
+          "worst_index": 24
+        }
+      }
+    }
+  ],
+  "handoff_tests": 13,
+  "exact_handoff_frame_scores": 879,
+  "release": false,
+  "human_results_collected": false,
+  "premiere_or_resolve_tested": false
+}

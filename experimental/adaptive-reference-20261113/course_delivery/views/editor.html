@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映色 · 剪辑时间线</title>
+<link rel="stylesheet" href="../01-使用与答辩/reader.css"></head>
+<body><header><nav><a href="../00-从这里开始.html" class="brand">映色 <small>参考调色</small></a><a href="../00-从这里开始.html">首页</a><a href="../01-使用与答辩/使用说明.html">操作</a><a href="../04-全部对照/逐图对照.html">逐图对照</a><a href="../03-成片与色表/成片与色表.html">成片和色表</a><a href="../05-实验与核验/验收结论.html">实测结论</a><a href="../01-使用与答辩/答辩讲解.html">答辩</a><a href="../06-联合试用/先读我.html">联合试用</a><a href="../07-回退与环境/环境与回退.html">回退</a></nav></header>
+<main>
+<div class="kicker">剪辑交接　/　桌面渲染引擎实测</div>
+<h1>同一张色表，在剪辑时间线上能还原吗</h1>
+<p class="lead">把同一段原片和映色导出的色表交给 Shotcut 所带的 MLT 渲染引擎。三组都能套表、保存成独立工程并重新加载。按最差帧误差不超过 1.5 级的原要求，电影和切镜通过，人物没有通过。</p>
+<div class="row"><a class="button primary" href="../03-成片与色表/成片与色表.html">查看实际成片</a><a class="button" href="editor-report.json">全部逐帧数据</a><a class="button" href="回读方法.md">测试前约定</a><a class="button" href="../06-联合试用/剪辑试用.html">记录一次真实剪辑</a></div>
+<p class="warn">实测使用命令行读取项目文件，未操作图形界面。未测试 Premiere Pro、DaVinci Resolve 或其他电脑。MLT 的滤镜和 FFmpeg 都会用到 libavfilter，两者并非两套独立的插值算法。另有 OpenColorIO 独立核验。</p>
+<section id="check"><div class="kicker">新工具　/　不用打开剪辑软件</div><h2>检查自己的原片、色表和成片</h2>
+<p>双击本目录的 <strong class="mint">交片核对.cmd</strong>。按 1 试海滩照片，按 2 试 8 秒电影，按 3 核对自己的文件。输入数字再按回车。按提示依次拖入原片、CUBE、成片，每次按回车。等它逐帧跑完，能看到平均差、最差帧位置及音轨解码时长。</p>
+<ol><li>从映色按完全相同的强度和手动参数，分别导出一张色表和一份成片。原片必须与当时导入的内容一致。这里不再需要风格参考图。</li>
+<li>图片用两张同尺寸 8 位 RGB PNG。视频用未二次裁切或变速的常规 SDR 原片和带原始色彩标记的映色 MOV 或 MP4。建议先用 3 到 8 秒片段。依实际帧数，检查可能比播放慢。文件保留在本机。</li>
+<li>检查不通过时先核对文件、强度和色表。压缩也会改变颜色，必要时把同一设置导出的 MOV 和 MP4 分开测试。若两者都只有很小变化，也要确认是否误用了零强度。</li></ol>
+<p>按本版标题识别 sRGB 或 Rec.709 Gamma 2.4 的 64³ CUBE。仅适用于可交全局色表的两种路线。额外 ICC、透明 PNG、HDR、旋转、不同机位或剪辑后重新定时的文件不在核验范围。第三方调色表、剪辑软件重导或空间分区成片请另行核验。工具只检查当前文件的匹配程度。</p>
+<details><summary>通过要求与实际自检记录</summary><p>PNG 单通道最大差不超过 1。视频最差帧 RGB8 平均绝对差不超过 1.5，原片音轨存在情况与输出相符，解码时长差小于 0.1 秒和两帧中较长的时间。只测音轨是否存在和时长，不判断口型、音质和审美。</p>
+<p><a href="../05-实验与核验/交片自检.json">13 种输入记录</a>中，3 份 MOV 通过。人像高质量 MP4 为 1.473，标准 MP4 为 1.908，电影高质量 MP4 为 1.577。后两项超过门槛。六段共 879 帧逐项匹配之前的独立回读。两份照片色表、拿错表、截断表、重复选原片、尺寸和格式不匹配也已验证。返回 0 代表数值通过，1 代表超限，2 表示输入或运行异常。</p></details></section>
+<section><h2>如果现在就要交一个镜头</h2>
+<div class="duo"><div class="card"><h3>还要继续调</h3><p>优先用 04 电影片段。把未调色的 <a href="04/source.mp4">原片</a> 和 <a href="04/grade.cube">对应色表</a> 一起交给剪辑。选择正确的输入色彩空间，加载一次色表。此例是按原片解出的 RGB 数值使用 sRGB 版本，四面体插值。对照<a href="../02-演示输入/04-电影片段/参考/reference.png">这张参考</a>与 3.375 秒处的画面。</p></div>
+<div class="card"><h3>已经调完</h3><p>导入<a href="04/graded.mov">同一段的 ProRes 422 HQ 成片</a>。按 MOV 的 Rec.709 标记解读，核对时间线和显示转换。已经有颜色，无须再套一次色表。使用位置相关的分区调色时应交成片。</p></div></div>
+<p>以下 02、04、06 子目录均为可复现的本机交接样例。每组含同一原片、同一张表、一个已经调好的 MOV 和三份可读的 MLT 工程。移动时保留每组内部的相对位置。请将自己的试剪另存为新工程。</p>
+<div class="scroll"><table><thead><tr><th>组别</th><th>原片与表</th><th>不套表</th><th>套表一次</th><th>成片读入</th></tr></thead><tbody>
+<tr><td>04　8 秒电影 · 同帧</td><td><a href="04/source.mp4">原片</a>　<a href="04/grade.cube">CUBE</a>　<a href="04/graded.mov">MOV</a></td><td><a href="04/original.mlt">original.mlt</a></td><td><a href="04/cube.mlt">cube.mlt</a></td><td><a href="04/baked.mlt">baked.mlt</a></td></tr>
+<tr><td>06　8 秒切镜 · 曲线</td><td><a href="06/source.mp4">原片</a>　<a href="06/grade.cube">CUBE</a>　<a href="06/graded.mov">MOV</a></td><td><a href="06/original.mlt">original.mlt</a></td><td><a href="06/cube.mlt">cube.mlt</a></td><td><a href="06/baked.mlt">baked.mlt</a></td></tr>
+<tr><td>02　3 秒人像 · 同帧</td><td><a href="02/source.mp4">原片</a>　<a href="02/grade.cube">CUBE</a>　<a href="02/graded.mov">MOV</a></td><td><a href="02/original.mlt">original.mlt</a></td><td><a href="02/cube.mlt">cube.mlt</a></td><td><a href="02/baked.mlt">baked.mlt</a></td></tr>
+</tbody></table></div></section>
+<section><h2>误差来自哪里</h2>
+<p>表中每格依次为整段平均和最差帧 RGB8 平均绝对差。同一条片先关调色，确认光是解码和格式变化会造成多少差。然后保持相同的输入像素比较色表。最后从原始文件走完时间线，检查交给剪辑的整体结果。</p>
+<div class="scroll"><table><thead><tr><th>条件</th><th>关调色时进出</th><th>只看滤镜</th><th>全程套表</th><th>最差帧序号</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>04　电影 192 帧</td><td>1.308 / 1.334</td><td>0.753 / 0.764</td><td>1.035 / 1.067</td><td>60</td><td class="mint">通过</td></tr>
+<tr><td>06　切镜 192 帧</td><td>1.222 / 1.338</td><td>0.785 / 0.829</td><td>0.931 / 1.034</td><td>24</td><td class="mint">通过</td></tr>
+<tr><td>02　人像 75 帧</td><td>1.533 / 1.567</td><td>0.542 / 0.568</td><td>1.553 / 1.593</td><td>0</td><td class="gold">未通过</td></tr>
+</tbody></table></div>
+<p class="small">帧序号从 0 开始。只看滤镜用引擎不套表时导出的 RGB 再施加同一色表。全程套表的核验图由原视频按映色入口的解码约定独立计算。三列的基准各自不同，不能直接做差。全程误差只衡量交接保真，不表示更自然、更好看或优于剪映。</p>
+<p>人像关闭调色之后，最差帧误差已达到 1.567，因此不能把全部偏差归因于色表。无标签视频的矩阵解释、色度重采样和范围处理都可能影响结果。这里只定位在进出时间线环节，没有证明唯一成因。</p>
+</section>
+<section><h2>直接用 MOV 时也要检查色彩管理</h2>
+<p>以原片按映色约定套表为共同核验。下表是最差帧。直接拿时间线读出的 Rec.709 编码值与 sRGB 核验值比较，会出现很大差异。按已知标记做显示转换后误差明显缩小。最后一列专门比较两种实际交付路径，三组仍超过 1.5，不能承诺直接互换后逐帧一样。</p>
+<div class="scroll"><table><thead><tr><th>片段</th><th>MOV 文件按标记回读</th><th>时间线直接取值</th><th>时间线按标记转回</th><th>时间线 MOV 转回与套表之差</th></tr></thead>
+<tbody><tr><td>04 电影</td><td>0.772</td><td>6.703</td><td>1.265</td><td>1.763</td></tr><tr><td>06 切镜</td><td>0.814</td><td>10.710</td><td>1.235</td><td>1.721</td></tr><tr><td>02 人像</td><td>0.951</td><td>5.725</td><td>1.397</td><td>2.308</td></tr></tbody></table></div>
+</section>
+<section><h2>复核方式</h2>
+<p>使用 <a href="https://github.com/mltframework/shotcut/releases/tag/v26.11.15">Shotcut 26.11.15 官方便携版</a> 自带的 <a href="https://www.mltframework.org/docs/melt/">melt 7.43.0</a>。按 <a href="https://www.mltframework.org/docs/mltxml/">MLT XML</a> 保存工程，使用 <a href="https://www.mltframework.org/plugins/FilterAvfilter-lut3d/">avfilter.lut3d</a> 加载色表。样片原视频未标明矩阵，按本次 RGB 解码约定明确给出 601 系数，已调 MOV 使用 709 系数。这是这些工程的测试设置，不应无条件套用到其他素材。</p>
+<p>每组渲染原片、套表、已调 MOV 和再次打开的套表工程，输出无损 FFV1 和 PCM。首次在对应子目录，重复时改用其他工作目录和工程绝对路径。两次解码像素和 PCM 的 SHA-256 逐组一致。每条时间线输出帧数和音频采样数符合原时长。人像原片的 AAC 解码有丢弃样本时间戳警告，三个相关任务均已记录。人像输出仍为 75 帧、单声道 132300 个采样，套表音频与独立解码的原音频重合部分最大采样差为 0。</p>
+<p>要重做测试请使用仓库的 course_delivery/editor_timeline.py。仅保存相对路径工程和实测记录到本地交付目录。不把第三方剪辑软件、测试素材或无损中间文件打包进源码。</p></section></main>
+<footer>映色　/　创新联合作业　·　课程候选版　　仅限本机非商业课程研究　　<a href="../01-使用与答辩/资料来源.html">素材来源和用途</a>　　<a href="../00-从这里开始.html">回首页</a></footer>
+</body></html>

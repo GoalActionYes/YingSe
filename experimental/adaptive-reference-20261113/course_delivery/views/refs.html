@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映色 · 资料来源和使用边界</title>
+<link rel="stylesheet" href="../01-使用与答辩/reader.css"></head>
+<body><header><nav><a href="../00-从这里开始.html" class="brand">映色 <small>参考调色</small></a><a href="../00-从这里开始.html">首页</a><a href="../01-使用与答辩/使用说明.html">操作</a><a href="../04-全部对照/逐图对照.html">逐图对照</a><a href="../03-成片与色表/成片与色表.html">成片和色表</a><a href="../05-实验与核验/验收结论.html">实测结论</a><a href="../01-使用与答辩/答辩讲解.html">答辩</a><a href="../06-联合试用/先读我.html">联合试用</a><a href="../07-回退与环境/环境与回退.html">回退</a></nav></header>
+<main>
+<div class="kicker">课程研究　/　资料与署名</div>
+<h1>模型、图片和电影从哪里来</h1>
+<p class="lead">本目录仅供获准的本机非商业课程研究。源代码、公开参考实现、模型权重和样片各有来源。不能据此把整套文件公开发布或当成已获商业授权的产品。</p>
+<p class="warn">本批不包含个人相机、E 盘摄影文件夹或 U 盘私人照片。不要把整个交付目录推送到 GitHub，也不要把工作目录、试用原始答卷或带个人信息的项目对外发送。若改作公开展映、比赛或商业使用，应先按用途另行核验权利。</p>
+<section><h2>公开研究基础与我们做的部分</h2>
+<div class="scroll"><table><thead><tr><th>基础</th><th>具体用途</th><th>本机或原始记录</th></tr></thead><tbody>
+<tr><td>Hist2Style</td><td>按直方图引导双边网格调色的公开研究实现。保留框架和局部映射，在配对数据上微调。没有自行发明这套网络。</td><td><a href="https://github.com/dgalor/hist2style">作者仓库</a> · <a href="https://dgalor.github.io/hist2style/">项目介绍</a><br><a href="来源记录/Adobe-Research-License.txt">Adobe Research License</a><br><a href="来源记录/Hist2Style来源.json">代码清单</a></td></tr>
+<tr><td>TST100K</td><td>按原作者的三元组配对训练。13 号延续第一次微调权重，同一张目标在训练中分别配四张不同参考。没有把验证答案传入产品。</td><td><a href="https://huggingface.co/datasets/ToneStyle/TST100K">数据卡</a> · <a href="https://github.com/GoalActionYes/YingSe/blob/5539235/docs/research/2026-11-13-multiref-study.md">多参考训练记录</a></td></tr>
+<tr><td>COCO 自然照片</td><td>在 256 张原片上合成 98,304 个条件训练小型曲线回归器，48 张用于选检查点，另 56 张做合成诊断。没有用本次五张风格表或剪映结果做训练答案。</td><td><a href="https://cocodataset.org/">COCO</a> · <a href="../05-实验与核验/实验前约定.md">校准前约定</a></td></tr>
+<tr><td>剪映专业版</td><td>只用已有色彩克隆 100 档导出做参照。核验 15 个有效调色画面，同时保留关闭效果控制。未读取或发布剪映内部代码，不归因其内部实现。</td><td><a href="../05-实验与核验/剪映原始回读/first.json">成片提帧记录</a> · <a href="../05-实验与核验/剪映原始回读/off.json">关闭对照记录</a></td></tr>
+</tbody></table></div>
+<p>团队实现了样本组织和训练、参考曲线预测、高光判断、匹配帧检索与核对、局部调色的时序处理、手动调节、不同格式的导出边界和成片回读。详见<a href="答辩讲解.html">上台讲解</a>与<a href="../05-实验与核验/验收结论.html">数据和失败条件</a>。</p>
+</section>
+<section><h2>画面来源与处理</h2>
+<div class="scroll"><table><thead><tr><th>案例</th><th>来源</th><th>处理方式</th></tr></thead><tbody>
+<tr><td>T01–T15</td><td><a href="https://r0k.us/graphics/kodak/">Kodak PhotoCD 图像集</a></td><td>参考和目标分别取不同照片。参考图、目标核验图使用同一份已知风格。15 个原片、5 张参考，插值规则由测试脚本固定。</td></tr>
+<tr><td>指定色调</td><td><a href="https://github.com/cedeber/hald-clut">RawTherapee Film Simulation Collection</a></td><td>TealOrange、CrispWinter、LateSunset、BleachBypass2、Kodak Kodachrome 25。所用 Hald CLUT 资料标注 CC BY-SA 4.0。<a href="来源记录/README.txt">原作者署名与说明</a></td></tr>
+<tr><td>T16–T35</td><td><a href="https://data.csail.mit.edu/graphics/fivek/">MIT-Adobe FiveK</a></td><td>前十个场景使用不同内容的电影参考，无唯一核验图。后十个为五张照片与两种合成背景参考。<a href="来源记录/LicenseAdobe.txt">Adobe 条款</a> · <a href="来源记录/LicenseAdobeMIT.txt">Adobe 与 MIT 条款</a></td></tr>
+<tr><td>U01–U24 与变体</td><td><a href="https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/bsds/">Berkeley BSDS300</a></td><td>D. Martin、C. Fowlkes、D. Tal、J. Malik，ICCV 2001。数字为原始内容分组，附加字母表示同源变体。未使用数据集的分割标签。<a href="../05-实验与核验/保留集事前编组.json">分组清单</a></td></tr>
+<tr><td>电影镜头</td><td><a href="https://mango.blender.org/">Tears of Steel</a>，Blender Foundation，<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></td><td>使用影片截帧和片段。电影定位例从 25.5 秒起 8 秒，切镜例从 37.5 秒起 8 秒。进行裁切、缩放、已知颜色处理、对照排版与重新编码。原片《Tears of Steel》著作权归 Blender Foundation 等原权利人。</td></tr>
+<tr><td>人物与遮挡</td><td><a href="https://mediapipe.dev/images/selfie_segmentation_web.mp4">MediaPipe 官方人物动作课例</a></td><td>沿用项目归档的 3 秒人物运动片段，画面为真人与合成背景，另配测试音轨。参考为同帧已知调色。08、09 的对照另用 T26 参考，下排加入 20 帧人工遮挡。不是实际摄影现场的自然遮挡。</td></tr>
+</tbody></table></div>
+<p><a href="来源记录/实拍照片与电影来源.json">原片、风格与参考的来源地址及 SHA-256</a>　<a href="../05-实验与核验/逐图证据.json">输入与输出逐图索引</a></p>
+</section>
+<section><h2>解码与独立核对</h2>
+<p>本地使用 FFmpeg 7.1、Python 3.12、PyTorch、NumPy 与 Pillow。评估环境另用 scikit-image 计算 CIEDE2000，用 <a href="https://opencolorio.readthedocs.io/en/latest/guides/developing/usage_examples.html">OpenColorIO</a> 独立读取 3D LUT。使用 <a href="https://github.com/mltframework/shotcut/releases/tag/v26.11.15">Shotcut 官方 Windows 便携版</a> 所含 MLT 进行<a href="../08-剪辑时间线/剪辑回读.html">剪辑回读测试</a>。便携版未随本交付包分发。评估依赖不参与用户导入和调色。</p>
+<p><a href="来源记录/FFmpeg-license.txt">本机 FFmpeg 许可提示</a>　<a href="来源记录/imageio-ffmpeg-License.txt">imageio-ffmpeg 许可</a>　<a href="../07-回退与环境/环境与回退.html">本机环境</a></p>
+<p>保留运行依赖目录中原有组件的许可材料。上面是本次使用范围和资料索引，不代表对任意第三方用途的授权。</p></section></main>
+<footer>映色　/　创新联合作业　·　课程候选版　　仅限本机非商业课程研究　　<a href="../01-使用与答辩/资料来源.html">素材来源和用途</a>　　<a href="../00-从这里开始.html">回首页</a></footer>
+</body></html>

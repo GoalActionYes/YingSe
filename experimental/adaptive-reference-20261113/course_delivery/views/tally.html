@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映色 · 整理看图答卷</title><style>*{box-sizing:border-box}body{margin:0;background:#15191c;color:#e5ecef;font:16px/1.65 "Microsoft YaHei",sans-serif}main{width:min(1620px,94%);margin:25px auto 60px}h1,h2,p{margin:.45em 0}h1{font-size:clamp(25px,3.1vw,40px);letter-spacing:-1px}h2{font-size:21px}a{color:#8de6d3}button,select,input,textarea{color:inherit;font:inherit;accent-color:#91ead8}button,select,textarea,input[type=text],input[type=number]{border:1px solid #445055;padding:7px 14px;background:#232b2f;border-radius:7px}button,label:has(input),select{cursor:pointer}button:hover,button:focus-visible,select:focus,textarea:focus{border-color:#90e4d1}button:disabled{cursor:auto;opacity:.42}.accent,.brand{color:#90e4d1}.brand{letter-spacing:2px;font-size:14px;font-weight:700}.cta{background:#92ead4;color:#132728;font-weight:700;border-color:transparent}section,.card{padding:22px;background:#202629;border-radius:12px;border:1px solid #333d42;margin:1em 0}small,.muted{font-size:14px;color:#b4c0c5}.amber{color:#f3c180}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.bar .end{margin-left:auto}label{display:inline-block}label:has(input[type=radio]:checked){background:#283f3e;box-shadow:0 0 0 1px #78d1c0;border-radius:5px;color:#b2fbe9}fieldset{border:0;margin:0;min-width:0;padding:7px 0 11px;border-bottom:1px solid #343f44}fieldset label{padding:2px 7px;margin-right:4px;font-size:14px}input{margin-right:5px}textarea{width:100%}[hidden]{display:none!important}figure{margin:0;min-width:0}figcaption{color:#d3dbdf;font-size:14px;padding:4px 0}img{width:100%;height:100%;object-fit:contain;display:block}dialog{max-width:97vw;max-height:97vh;background:#1b2023;color:inherit;border:1px solid #435057;border-radius:8px}dialog::backdrop{background:#040709dc}dialog img{max-width:90vw;height:80vh}.scroll{overflow:auto}table{font-size:14px;border-collapse:collapse;width:100%}td,th{padding:7px 10px;text-align:left;border-bottom:1px solid #424a4e;white-space:nowrap}th{color:#a0dfd6}@media print{body,main,section,.card{background:white;color:#111}button{display:none}section,fieldset,tr{break-inside:avoid}*{color:black!important}}
+#load{display:block;max-width:100%;margin:16px 0}#outcome{font-weight:700;font-size:19px}.scroll{margin:12px 0}#msg{white-space:pre-wrap}
+</style></head><body><main>
+<div class="bar"><b class="brand">映色　/　课程组使用</b><a class="end" href="../00-从这里开始.html">回首页</a></div>
+<h1>整理看图答卷</h1>
+<p>只在所有人交卷后使用。多选同一批次的「看图答卷」JSON 文件。读取在本机完成，每次选择会重新汇总。文件未上传。</p>
+<section>
+<input type="file" id="load" accept=".json" multiple>
+<strong id="outcome" aria-live="polite">尚未载入答卷，没有真人结论。</strong>
+<p id="msg" class="amber"></p>
+<div class="bar"><label>查看问题　<select id="metric"></select></label><button id="save" disabled>导出逐条明细 CSV</button><button id="saveCounts" disabled>导出分组计数 CSV</button></div>
+<div class="scroll" id="counts"></div>
+<p class="muted">左、右已经换回方法名。「偏色」和「过弱」两项统计的是问题出现在哪边。分组按卷、素材、方法和事先是否看过样片统计。体验卷、看过答案、同源条件不要合并为独立结果。</p>
+</section>
+<h2>如何解读</h2>
+<p>答卷数只等于载入的不同答卷编号数。请另记真实参与人数、独立原片数及同源关系。每人只做一卷。重复编号整组排除，请只保留本人最后一次确认的文件后再选。被试不确定有没有看过时单列。</p>
+<p>有效偏好只取明确选一边的「交付」回答。未答、平局、不适用、无法判断逐项保留。仅对预先固定的正式评估检查三分之二偏好线，并同时检查所有严重退化。当前材料用于诊断，任何计数都不会自动宣告通过。</p>
+<details><summary>卷别及比较对象</summary><div class="scroll" id="legend"></div></details>
+<details><summary>逐组来源与左右对应</summary><div class="scroll" id="detail"></div></details>
+<script src="匿名看图/questions.js"></script><script src="../05-实验与核验/评审对应表.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let sheets=[],serial=0;
+const metrics=FORM.questions.map(q=>q[0]);
+const detailed=['卷','答卷序号','此前看过','场景','类别','左图','右图',...metrics];
+function table(id,rows){
+ const t=document.createElement('table');
+ rows.forEach((row,i)=>{let tr=t.insertRow();row.forEach(value=>{
+  let cell=document.createElement(i===0?'th':'td');cell.textContent=String(value);tr.append(cell);});});
+ $(id).replaceChildren(t);
+}
+function csv(name,rows) {
+ const text=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ FORM.save(new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'}),name+'.csv');
+}
+function validate(data) {
+ if(!data||data.version!==FORM.version||data.set!==KEYS.set||!FORM.prior.includes(data.prior)||
+   !Object.hasOwn(KEYS.groups,data.group)||typeof data.serial!=='string'||!/^[a-f0-9]{32}$/.test(data.serial))throw Error('批次或编号不符');
+ const expected=new Set(KEYS.groups[data.group]);
+ if(!Array.isArray(data.rows)||data.rows.length!==expected.size)throw Error('记录数不符');
+ const rows=data.rows.map(row=>{
+  if(!expected.delete(row.key))throw Error('多余、遗漏或重复的记录');
+  const info=KEYS.items[row.key];
+  if(!info.slots.includes(row.left)||!info.slots.includes(row.right)||row.left===row.right)throw Error('方法不符');
+  const first=KEYS.methods[info.first],second=KEYS.methods[info.second];
+  const left=row.left===KEYS.tokens[info.id][info.first]?first:second;
+  const right=left===first?second:first;
+  if(!Array.isArray(row.picks)||row.picks.length!==metrics.length)throw Error('问题数量不符');
+  const answers=row.picks.map((v,i)=>{
+   if(v===null)return '未答';
+   if(!FORM.answers(FORM.questions[i][2]).includes(v))throw Error('未知答案');
+   return v==='左'?left:v==='右'?right:v;
+  });
+  return {id:info.id,scene:info.group,first,second,left,right,answers};
+ });
+ return {group:data.group,seen:data.prior,serial:data.serial,rows};
+}
+function summary(index){
+ const counts=new Map();
+ for(const sheet of sheets)for(const row of sheet.rows){
+  const data=[sheet.group,sheet.seen,row.scene,metrics[index],row.first,row.second];
+  const key=JSON.stringify(data);
+  if(!counts.has(key))counts.set(key,{data,labels:[row.first,row.second,'平局','都有','都没有','无法判断','不适用','未答'],freq:Array(8).fill(0)});
+  const item=counts.get(key);
+  item.freq[item.labels.indexOf(row.answers[index])]++;
+ }
+ return Array.from(counts.values(),r=>[...r.data,...r.freq]).sort((a,b)=>a.join('|').localeCompare(b.join('|')));
+}
+const fields=['卷','此前看过','类别','问题','方法一','方法二','一','二','平局','都有','都没有','无法判断','不适用','未答'];
+function render(){
+ const detail=[detailed,...sheets.flatMap((s,i)=>s.rows.map(r=>[s.group,i+1,s.seen,r.id,r.scene,r.left,r.right,...r.answers]))];
+ table('counts',[fields,...summary(+$('metric').value)]);table('detail',detail);
+ $('save').disabled=$('saveCounts').disabled=!sheets.length;
+ $('save').onclick=()=>csv('逐条答卷',detail);
+ $('saveCounts').onclick=()=>csv('分组计数',[fields,...metrics.flatMap((_,i)=>summary(i))]);
+}
+async function collect(files) {
+ const run=++serial,errors=[],valid=[],seen=new Map();
+ for(const [i,file] of Array.from(files).entries()){
+  try{
+   if(file.size>250000)throw Error('大小超过答卷范围');
+   const result=validate(JSON.parse(await file.text()));
+   valid.push(result);seen.set(result.serial,(seen.get(result.serial)||0)+1);
+  }catch(e){errors.push('文件 '+(i+1)+' 未计入，请检查格式、批次与完整性。');}
+ }
+ if(run!==serial)return;
+ sheets=valid.filter(s=>seen.get(s.serial)===1);
+ if(valid.length!==sheets.length)errors.push('有 '+(valid.length-sheets.length)+' 份文件的编号重复，均未计入。');
+ $('msg').textContent=errors.join('\n');
+ const answered=sheets.reduce((n,b)=>n+b.rows.filter(row=>row.answers.some(x=>x!=='未答')).length,0);
+ $('outcome').textContent='已载入 '+sheets.length+' 份不同编号的答卷，至少回答一项的记录有 '+answered+' 条。';
+ render();
+}
+$('load').onchange=()=>collect($('load').files);
+metrics.forEach((v,i)=>$('metric').add(new Option(v,i)));$('metric').value=7;$('metric').onchange=render;
+const legend=[['卷','题数','方法一','方法二']];
+for(const [id,keys] of Object.entries(KEYS.groups)){
+ const sets={};
+ for(const key of keys){const x=KEYS.items[key],pair=x.first+' '+x.second;sets[pair]=(sets[pair]||0)+1;}
+ for(const [pair,n] of Object.entries(sets))legend.push([id,n,...pair.split(' ').map(k=>KEYS.methods[k])]);
+}
+table('legend',legend);
+</script></main></body></html>

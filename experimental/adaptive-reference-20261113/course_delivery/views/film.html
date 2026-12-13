@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映色 · 成片与色表</title>
+<link rel="stylesheet" href="../01-使用与答辩/reader.css"></head>
+<body><header><nav><a href="../00-从这里开始.html" class="brand">映色 <small>参考调色</small></a><a href="../00-从这里开始.html">首页</a><a href="../01-使用与答辩/使用说明.html">操作</a><a href="../04-全部对照/逐图对照.html">逐图对照</a><a aria-current="page" class="pick" href="../03-成片与色表/成片与色表.html">成片和色表</a><a href="../05-实验与核验/验收结论.html">实测结论</a><a href="../01-使用与答辩/答辩讲解.html">答辩</a><a href="../06-联合试用/先读我.html">联合试用</a><a href="../07-回退与环境/环境与回退.html">回退</a></nav></header>
+<main>
+<div class="kicker">影视制作　/　实物交接</div><h1>先播放，再取原始导出文件</h1>
+<p class="lead">本页的对照短片方便讲解。下表里的 PNG、MP4、MOV 和 CUBE 才是程序实际保存的文件。需要继续剪辑时，请从下面的交接表取文件。</p>
+<div class="row"><a class="button primary" href="#files">选要交给剪辑的文件</a><a class="button" href="#lut">怎么用 CUBE</a><a class="button" href="../05-实验与核验/验收结论.html#video">实测和耗时</a><a class="button" href="../08-剪辑时间线/剪辑回读.html">有声时间线样例与回读</a><a class="button" href="../08-剪辑时间线/剪辑回读.html#check">核对自己的 CUBE 和成片</a></div>
+<div class="duo"><figure><video controls playsinline preload="metadata" src="映色_01_电影调色前后_8秒.mp4" aria-label="同画面还原"></video><figcaption><a href="映色_01_电影调色前后_8秒.mp4">同画面还原 ↗</a>　8 秒 · 听音轨，看运动和高光。参考位置是 3.375 秒。</figcaption></figure><figure><video controls playsinline preload="metadata" src="映色_02_人物调色前后_3秒.mp4" aria-label="人物运动"></video><figcaption><a href="映色_02_人物调色前后_3秒.mp4">人物运动 ↗</a>　3 秒 · 看肤色、动作和衣服。参考位置是 1.000 秒。</figcaption></figure><figure><video controls playsinline preload="metadata" src="映色_03_两条路线与切镜_8秒.mp4" aria-label="跨镜头调色"></video><figcaption><a href="映色_03_两条路线与切镜_8秒.mp4">跨镜头调色 ↗</a>　8 秒 · 同一晚霞参考，比较分区与曲线，注意切镜前后。</figcaption></figure><figure><video controls playsinline preload="metadata" src="映色_04_遮挡对背景的影响_半速6秒.mp4" aria-label="遮挡对窗户颜色的影响"></video><figcaption><a href="映色_04_遮挡对背景的影响_半速6秒.mp4">遮挡对窗户颜色的影响 ↗</a>　6 秒 · 半速无声。上排无遮挡，下排加入人工遮挡。</figcaption></figure></div>
+<p class="small">电影片段来自 Blender Foundation 的《Tears of Steel》。人物运动素材采用 MediaPipe 的人物与合成背景，另加测试音轨。短片的标题、缩放和再次编码会影响像素值。数据取自下列原始导出文件。</p>
+<section id="files"><div class="kicker">01　/　视频</div><h2>需要音轨和源帧率，优先选 MOV</h2>
+<div class="scroll"><table><thead><tr><th>示例与路线</th><th>同一组输入</th><th>成片</th><th>64³ CUBE</th></tr></thead><tbody>
+<tr><td>电影 · 同帧</td><td><a href="../02-演示输入/04-电影片段/原片/scene.mp4">原片</a>　<a href="../02-演示输入/04-电影片段/参考/reference.png">参考</a></td><td><a href="04-电影片段/成片-高质量.mp4">高质量 MP4</a>　<a href="04-电影片段/剪辑成片.mov">MOV</a></td><td><a href="04-电影片段/fixed-srgb.cube" download>sRGB</a>　<a href="04-电影片段/fixed-709.cube" download>709</a></td></tr>
+<tr><td>人物 · 同帧</td><td><a href="../02-演示输入/02-人像找帧/原片/target.mp4">原片</a>　<a href="../02-演示输入/02-人像找帧/参考/reference.png">参考</a></td><td><a href="02-人像找帧/成片-高质量.mp4">高质量 MP4</a>　<a href="02-人像找帧/剪辑成片.mov">MOV</a>　<a href="02-人像找帧/成片-标准.mp4">标准 MP4</a></td><td><a href="02-人像找帧/fixed-srgb.cube" download>sRGB</a>　<a href="02-人像找帧/fixed-709.cube" download>709</a></td></tr>
+<tr><td>切镜 · 参考曲线</td><td><a href="../02-演示输入/06-原比例切镜/原片/scene-cuts.mp4">原片</a>　<a href="../02-演示输入/06-原比例切镜/参考/R03.png">参考</a></td><td><a href="06-原比例切镜/参考曲线-高质量.mp4">高质量 MP4</a>　<a href="06-原比例切镜/参考曲线-剪辑.mov">MOV</a></td><td><a href="06-原比例切镜/tone-srgb.cube" download>sRGB</a></td></tr>
+<tr><td>切镜 · 13 号分区</td><td><a href="../02-演示输入/06-原比例切镜/原片/scene-cuts.mp4">原片</a>　<a href="../02-演示输入/06-原比例切镜/参考/R03.png">参考</a></td><td><a href="06-原比例切镜/分区-高质量.mp4">自动切镜 MP4</a>　<a href="06-原比例切镜/分区-手标切镜.mov">加手标 MOV</a></td><td>保留成片</td></tr>
+<tr><td>非方形像素 · 曲线</td><td><a href="../02-演示输入/05-跨镜头切换/原片/shot-change.mp4">原片</a>　<a href="../02-演示输入/05-跨镜头切换/参考/R03.png">参考</a></td><td><a href="05-跨镜头切换/参考曲线-高质量.mp4">MP4</a>　<a href="../05-实验与核验/非方形像素拒绝.json">MOV 拒绝记录</a></td><td><a href="05-跨镜头切换/tone-srgb.cube" download>sRGB</a></td></tr>
+<tr><td>人像 · 运动基准</td><td><a href="../02-演示输入/08-运动基准/原片/motion.mp4">原片</a>　<a href="../02-演示输入/08-运动基准/参考/reference.png">参考</a></td><td><a href="08-运动基准/分区.mov">分区 MOV</a>　<a href="08-运动基准/曲线.mov">曲线 MOV</a></td><td>仅做稳定性诊断</td></tr><tr><td>人像 · 加入遮挡</td><td><a href="../02-演示输入/09-遮挡干扰/原片/motion.mp4">原片</a>　<a href="../02-演示输入/09-遮挡干扰/参考/reference.png">参考</a></td><td><a href="09-遮挡干扰/分区.mov">分区 MOV</a>　<a href="09-遮挡干扰/曲线.mov">曲线 MOV</a></td><td>仅做稳定性诊断</td></tr>
+</tbody></table></div>
+<p>电影的 MOV 保留 24 fps、192 帧。人物的 MOV 保留 25 fps、75 帧。MP4 会重采样到 30 fps。切镜的 MOV 手动标记来自 30 fps 时间轴，换回 24 fps 后可能晚一帧。请逐帧核对。</p>
+<p>MP4 采用 H.264 与首条音轨 AAC，标准为 CRF 18，高质量为 CRF 7。人物样片最差帧的平均误差从 1.91 降至 1.47，文件也从 213 KB 增至 707 KB。电影高质量 MP4 最差帧为 1.58，仍超过 1.5 的检查线，MOV 为 0.77。</p>
+<div class="warn">剪辑 MOV 使用 ProRes 422 HQ、10 位容器与首条音轨 PCM，内部仍是 8 位处理。需要从零起步的恒定帧率、方形像素及偶数宽高。非方形像素例子能导出 MP4，导出 MOV 时会拒绝。浏览器无法播放 MOV 时请在本机兼容的播放器或剪辑软件里打开。</div>
+</section>
+<section><div class="kicker">02　/　照片</div><h2>取原尺寸照片与对应色表</h2>
+<div class="scroll"><table><thead><tr><th>示例与路线</th><th>同一组输入</th><th>原尺寸 PNG</th><th>64³ CUBE</th></tr></thead><tbody>
+<tr><td>海滩</td><td><a href="../02-演示输入/07-海滩/原片/T13.png">原片</a>　<a href="../02-演示输入/07-海滩/参考/R05.png">参考</a></td><td><a href="07-海滩/海滩_Kodak_分区_B03_0006_13号_V1.png">13 号</a>　<a href="07-海滩/海滩_Kodak_胶片_B03_0007_参考曲线_V1.png">参考曲线</a></td><td><a href="07-海滩/tone-srgb.cube" download>sRGB</a>　<a href="07-海滩/tone-709.cube" download>709</a></td></tr>
+<tr><td>码头帆船</td><td><a href="../02-演示输入/01-码头帆船/原片/T08.png">原片</a>　<a href="../02-演示输入/01-码头帆船/参考/R03.png">参考</a></td><td><a href="01-码头帆船/码头帆船_Kodak_分区_B03_0001_13号_V1.png">13 号</a>　<a href="01-码头帆船/码头帆船_Kodak_暖调_B03_0002_参考曲线_V1.png">参考曲线</a></td><td><a href="01-码头帆船/tone-srgb.cube" download>sRGB</a>　<a href="01-码头帆船/tone-709.cube" download>709</a></td></tr>
+<tr><td>码头 · 手调</td><td><a href="../02-演示输入/01-码头帆船/原片/T08.png">原片</a>　<a href="../02-演示输入/01-码头帆船/参考/R03.png">参考</a></td><td><a href="01-码头帆船/码头帆船_Kodak_微调_B03_0003_曲线和HSL_V1.png">强度 73% + 微调</a></td><td><a href="01-码头帆船/manual-srgb.cube" download>sRGB</a>　<a href="01-码头帆船/manual-709.cube" download>709</a></td></tr>
+<tr><td>原色反例</td><td><a href="../02-演示输入/03-原色反例/原片/U18.png">原片</a>　<a href="../02-演示输入/03-原色反例/参考/U18.png">参考</a></td><td><a href="03-原色反例/原色反例_BSDS_分区_B03_0004_13号_V1.png">13 号</a>　<a href="03-原色反例/原色反例_BSDS_曲线_B03_0005_错误调色_V1.png">参考曲线</a></td><td>不推荐应用</td></tr>
+</tbody></table></div>
+<p>海滩和码头附带的 CUBE 对应参考曲线。手调示例将强度设为 73%，亮度 +8、色温 −6、蓝色 HSL 为 +5、+7、−3，RGB 曲线经过 40% 输入、43% 输出。其余为默认值。表中「709」指 Rec.709 Gamma 2.4。</p></section>
+<section id="lut"><div class="kicker">03　/　剪辑交接</div><h2>色表和成片，选一条路径</h2>
+<div class="duo"><div class="card"><h3>直接用成片</h3><p>希望保留人物、背景局部处理和时序平滑时，交付渲染后的视频。不要再叠一次相同的色表。对齐入点、出点、帧率和音画。</p></div>
+<div class="card"><h3>从原片加载 CUBE</h3><p>希望继续改效果时，导入原片，确认应用色表节点的输入与输出编码。sRGB 和 Rec.709 Gamma 2.4 分别使用对应文件。只套一次，检查暗部、高光及肤色。</p></div></div>
+<ol><li>原片、参考、核对成片及色表来自同一行。先比同一时间点，确认缩放、色彩管理和数据范围设置一致。</li>
+<li>同帧映射的 CUBE 是固定调色，参考曲线的 CUBE 是对创作风格的估计。两者都包括导出时的强度和手调。新镜头光线不同，应再次检查。</li>
+<li>相同的 RGB 在不同位置或不同时刻可能需要多个输出值，普通 CUBE 只能给一种结果。分区效果不能完整装进去。Log 与 HDR 素材超出本次验证范围。</li></ol>
+<p class="ok">12 份色表用 FFmpeg 和 OpenColorIO 独立读取。6 份有对应 PNG 的色表在约定转换下，单通道最大差 1 级。尚未在 Premiere Pro 或 DaVinci Resolve 里实测。需要真实确认可使用<a href="../06-联合试用/剪辑试用.html">剪辑试用表</a>。</p></section>
+<script>document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(x=>{if(x!==v)x.pause();})));</script></main>
+<footer>映色　/　创新联合作业　·　课程候选版　　仅限本机非商业课程研究　　<a href="../01-使用与答辩/资料来源.html">素材来源和用途</a>　　<a href="../00-从这里开始.html">回首页</a></footer>
+</body></html>

@@ -28,11 +28,21 @@ async function page() {
   w.HTMLMediaElement.prototype.pause = function(){};
   w.HTMLDialogElement.prototype.showModal = function(){this.open=true;};
   w.HTMLDialogElement.prototype.close = function(){this.open=false;};
-  w.fetch = async (path, init) => {
+  // Headers can arrive long before a large PNG body has finished. Track both
+  // phases so that closing jsdom cannot race the last autosave or a preview.
+  let pending=0,activity=Date.now();
+  const track=async fn=>{
+    pending++;
+    try {return await fn();}
+    finally {pending--;activity=Date.now();}
+  };
+  w.fetch = (path, init) => track(async ()=>{
     const res = await fetch(new URL(path, origin), init);
     if (!res.ok && path !== '/api/projects/latest') problems.push([path,res.status,await res.clone().text()]);
+    const json=res.json.bind(res);
+    res.json=()=>track(json);
     return res;
-  };
+  });
   for (const script of w.document.querySelectorAll('script[src]')) {
     const src=script.getAttribute('src');
     require('node:vm').runInContext(await read(src), dom.getInternalVMContext(), {filename:src});
@@ -52,7 +62,12 @@ async function page() {
     id(key).dispatchEvent(new w.Event(event, {bubbles:true}));
   };
   const click = key => {assert.ok(!id(key).disabled, key+' disabled');id(key).click();};
-  return {dom,w,id,click,wait,input,layers,problems};
+  const settle=async ()=>{
+    // Include the 350 ms save debounce and 500 ms export poll.
+    await wait(()=>pending===0 && Date.now()-activity>650,'API response bodies and delayed saves');
+    assert.deepEqual(problems,[]);
+  };
+  return {dom,w,id,click,wait,input,layers,problems,settle};
 }
 
 test('course controls, real API, saved project and preview transport', {skip:!origin}, async t => {
@@ -98,6 +113,7 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(file.status,200);
   assert.match((await file.text()).slice(0,140),/Rec.709 Gamma 2.4/);
   await wait(()=>id('save-state').textContent.includes('已保存'),'saved');
+  await first.settle();
   assert.deepEqual(first.problems,[]);
   const second = await page();
   t.after(()=>second.dom.window.close());
@@ -153,6 +169,13 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   second.w.document.querySelector('[data-example="beach"]').click();
   await second.wait(()=>b('course-route').textContent==='13 号分区' &&
     !b('course-compare').disabled && b('format').value==='png','new beach example');
-  await second.wait(()=>b('save-state').textContent.includes('已保存'),'beach saved');
+  await second.wait(()=>b('save-state').textContent.includes('已保存') &&
+    b('status').textContent.includes('预览已更新') && !b('after').hidden,'beach saved and rendered');
+  await second.settle();
+  const responseLatest=await fetch(new URL('/api/projects/latest',origin));
+  assert.equal(responseLatest.status,200);
+  const latest=await responseLatest.json();
+  assert.equal(latest.output_settings.kind,'png');
+  assert.match(JSON.stringify(latest.target),/海滩/);
   assert.deepEqual(second.problems,[]);
 });
