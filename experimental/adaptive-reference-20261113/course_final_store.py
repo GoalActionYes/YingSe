@@ -3,6 +3,7 @@ from collections import OrderedDict
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import threading
 
@@ -18,6 +19,69 @@ from spatial_video_color import ConsistentVideoColorStore
 import course_locator
 from course_lookup import VideoLookup
 import course_tone
+
+
+def _shared_read(path):
+    """Windows handle allowing readers, denying write/delete until the course server closes."""
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes
+    dll = ctypes.WinDLL("kernel32", use_last_error=True)
+    create = dll.CreateFileW
+    create.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p,
+                       wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    create.restype = wintypes.HANDLE
+    # GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL.
+    handle = create(str(path), 0x80000000, 1, None, 3, 0x80, None)
+    if handle == ctypes.c_void_p(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        fd = msvcrt.open_osfhandle(handle, os.O_BINARY | os.O_RDONLY)
+    except OSError:
+        dll.CloseHandle(wintypes.HANDLE(handle))
+        raise
+    return os.fdopen(fd, "rb")
+
+
+class PrivateDecoder:
+    """Reuse SHA only for the Windows teaching copy while the very same file is pinned."""
+    def __init__(self, binary):
+        self.binary = Path(binary)
+        self.lock = threading.Lock()
+        self.stream = None
+
+    def _release(self):
+        if self.stream is not None:
+            self.stream.close()
+            self.stream = None
+
+    def close(self):
+        with self.lock:
+            self._release()
+
+    def __call__(self, filename):
+        if os.name != "nt" or Path(filename).resolve() != self.binary:
+            return pipeline.file_sha256(filename)
+        with self.lock:
+            try:
+                state = self.binary.stat()
+                if self.stream is not None:
+                    held = os.fstat(self.stream.fileno())
+                    if (os.path.samestat(held, state) and self.size == state.st_size
+                            and self.mtime == state.st_mtime_ns):
+                        return self.sha
+                    self._release()
+                self.stream = _shared_read(self.binary)
+                held = os.fstat(self.stream.fileno())
+                if not held.st_ino or not os.path.samestat(held, self.binary.stat()):
+                    self._release()
+                else:
+                    self.size, self.mtime = held.st_size, held.st_mtime_ns
+                    self.sha = hashlib.file_digest(self.stream, "sha256").hexdigest()
+                    return self.sha
+            except (OSError, ImportError, ValueError):
+                self._release()
+            return pipeline.file_sha256(filename)
 
 
 class PreparedTone(PreparedAligned):
@@ -63,6 +127,11 @@ class FinalCourseStore(ConsistentVideoColorStore):
         self.tone_cache = OrderedDict()
         self.tone_model = None
         self.video_lookup = VideoLookup()
+        base = Path(__file__).resolve().parents[2]
+        if base.name == "app" and base.parent.name == "运行依赖":
+            # Never hold the shared development tools or user input open.
+            self.decoder_checksum = PrivateDecoder(
+                base / ".deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe")
 
     def _key(self, reference):
         with self.tone_lock:

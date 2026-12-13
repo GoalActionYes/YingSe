@@ -14,7 +14,7 @@ from spatial_render import finish_spatial, monochrome_basis
 
 
 def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fixed_prepared=None,*,
-                      original_reference=None,monochrome_reference=False):
+                      original_reference=None,monochrome_reference=False,finish=finish_spatial):
     if strength==0:
         graded=rgb
         if temporal is not None:temporal.reset()
@@ -32,7 +32,7 @@ def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fi
         graded=prepared.apply(rgb,1)
     if monochrome_reference and graded is not rgb:
         graded = monochrome_basis(graded)
-    return finish_spatial(rgb,graded,strength,adjustments)
+    return finish(rgb,graded,strength,adjustments)
 
 
 class _InferenceTimer:
@@ -219,18 +219,25 @@ class SpatialJobs(JobManager):
                 cuts = set(to_native_cuts(requested_cuts, rate) if timing else requested_cuts)
                 timer = _InferenceTimer(self.store.engine)
                 read_time = grade_time = write_time = 0.
+                finish = finish_spatial
+                frame_samples = []
+                if course:
+                    from course_lookup import finish_neutral_video
+                    finish = finish_neutral_video
                 setup_time = time.perf_counter() - started
                 applied_cuts = []
                 while True:
                     with self.lock:
                         if job['status']=='cancelled':return
-                    begin = time.perf_counter()
+                    begin = frame_start = time.perf_counter()
+                    prior_inference = timer.seconds
                     raw=bytearray()
                     while len(raw)<frame_size:
                         chunk=decoder.stdout.read(frame_size-len(raw))
                         if not chunk:break
                         raw.extend(chunk)
-                    read_time += time.perf_counter() - begin
+                    frame_read = time.perf_counter() - begin
+                    read_time += frame_read
                     if not raw:break
                     if len(raw)!=frame_size:raise ValueError('视频解码帧不完整')
                     rgb=np.frombuffer(raw,np.uint8).reshape(height,width,3)
@@ -241,13 +248,19 @@ class SpatialJobs(JobManager):
                             applied_cuts.append(count)
                         output=grade_video_frame(timer,rgb,ref,job['strength'],job['adjustments'],
                                                  temporal,fixed,original_reference=original_ref,
-                                                 monochrome_reference=monochrome)
-                        grade_time += time.perf_counter() - begin
+                                                 monochrome_reference=monochrome,finish=finish)
+                        frame_grade = time.perf_counter() - begin
+                        grade_time += frame_grade
                     begin = time.perf_counter()
                     if strength_preview:
                         output = np.concatenate((rgb, output), axis=1)
                     encoder.stdin.write(output.tobytes());count+=1
-                    write_time += time.perf_counter() - begin
+                    end = time.perf_counter()
+                    write_time += end - begin
+                    if course and len(frame_samples) < 3600:
+                        inference = timer.seconds - prior_inference
+                        frame_samples.append((frame_read, inference, frame_grade-inference,
+                                              end-begin, end-frame_start))
                     with self.lock:
                         job['progress']=min(.99,count/max(1,timing.frames if timing else duration*30))
                         if count%15==0:self._persist(job)
@@ -284,12 +297,20 @@ class SpatialJobs(JobManager):
                 if course:
                     if hasattr(fixed, 'lookup_mode'):
                         settings['lookup_mode'] = fixed.lookup_mode
+                        settings['lookup_device'] = getattr(fixed, 'lookup_device', 'cpu')
                     settings['timing_seconds'] = dict(
                         scope='Job worker only, excludes upload, analysis and HTTP download. Pipes overlap. '
                               'Read/write are blocked I/O, not exclusive codec execution times.',
                         setup=setup_time, read_pipe=read_time, grid_inference=timer.seconds,
                         grid_calls=timer.calls, rendering=grade_time-timer.seconds,
                         write_pipe=write_time, final_flush=flush_time, worker=time.perf_counter()-started)
+                    columns = ('read_pipe', 'grid_inference', 'rendering', 'write_pipe', 'read_through_write')
+                    percentiles = np.percentile(np.array(frame_samples)*1000., [50, 95], axis=0)
+                    settings['frame_timings_ms'] = dict(
+                        scope='First frames, elapsed read through write. Includes render-lock wait. '
+                              'Excludes setup, final flush, HTTP and progress persistence. Codecs overlap.',
+                        frames=len(frame_samples), p50=dict(zip(columns, percentiles[0].tolist())),
+                        p95=dict(zip(columns, percentiles[1].tolist())))
                 if requested_cuts:
                     settings.update(video_cut_frames=sorted(requested_cuts),video_cut_frames_applied=applied_cuts)
                     if timing:

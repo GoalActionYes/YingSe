@@ -1,5 +1,7 @@
 """Independent loopback spatial-grading app, preserving the stable editor UI."""
 import argparse
+import base64
+import io
 import hashlib
 import json
 import os
@@ -27,6 +29,17 @@ from spatial_build import build_tag
 from spatial_video_playback import stream_mp4
 from temporal_grid import normalize_video_cut_frames
 from reference_black_padding import toggle_reference_padding
+
+
+def _course_preview_png(rgb):
+    # Only the downsampled loopback preview uses this compression level.
+    # Exported PNGs and the original editor keep their own encoding policy.
+    image = Image.fromarray(rgb)
+    if image.width > 1440 or image.height > 960:
+        return png(rgb)
+    out = io.BytesIO()
+    image.save(out, format='PNG', compress_level=1)
+    return 'data:image/png;base64,' + base64.b64encode(out.getbuffer()).decode('ascii')
 
 
 def strength_preview_script(js):
@@ -427,15 +440,18 @@ class SpatialHandler(Handler):
                 rgb,meta=store.decode(source,record['analysis_time']);image=Image.fromarray(rgb)
                 image.thumbnail((960,640) if interactive else (1440,960),Image.Resampling.BILINEAR)
                 return np.array(image),meta
-            rgb,meta,before=self.server.preview_frames.get((source['id'],source['sha256'],record['analysis_time'],interactive),load,png)
+            encode = _course_preview_png if self.server.course_final and interactive else png
+            rgb,meta,before=self.server.preview_frames.get((source['id'],source['sha256'],record['analysis_time'],interactive),load,encode)
             if include_basis:
                 full=store.render(identifier,rgb,1,None,preview=True,verified_target=source)
                 after=finish_spatial(rgb,full,strength,data.get('adjustments'))
             else:after=store.render(identifier,rgb,strength,data.get('adjustments'),preview=True,verified_target=source)
-            result=dict(mapping_id=identifier,strength=strength,before=before,after=png(after),metadata=public_metadata(meta),preview_renderer='spatial-cuda')
+            result=dict(mapping_id=identifier,strength=strength,before=before,after=encode(after),metadata=public_metadata(meta),preview_renderer='spatial-cuda')
             if self.server.course_final:
                 result['preview_renderer'] = record['diagnostics']['course']['route']
-            if include_basis:result['basis']=dict(version=1,width=rgb.shape[1],height=rgb.shape[0],full=png(full))
+            if include_basis:
+                payload = result['after'] if self.server.course_final and np.array_equal(full, after) else encode(full)
+                result['basis']=dict(version=1,width=rgb.shape[1],height=rgb.shape[0],full=payload)
             return self.json(result)
         if method=='POST' and self.path=='/api/curve-sample':
             data=self.body(('mapping_id','strength','x','y'),('adjustments',));store=self.server.store
@@ -450,6 +466,16 @@ class SpatialHandler(Handler):
         return super().handle_route(method)
 
 
+class _CourseHTTPServer(ThreadingHTTPServer):
+    def server_close(self):
+        try:
+            super().server_close()
+        finally:
+            decoder = getattr(getattr(self, 'store', None), 'decoder_checksum', None)
+            if decoder is not None:
+                decoder.close()
+
+
 def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_reference=False,
                            consistent_video_colors=False, course_final=False):
     if any(type(mode) is not bool for mode in (enhanced, monochrome_reference, consistent_video_colors, course_final)):
@@ -461,7 +487,8 @@ def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_r
     if consistent_video_colors and not enhanced:
         raise ValueError('Consistent video colors require the enhanced workbench')
     engine=engine if engine is not None else SpatialEngine('multiref-v1' if enhanced else 'app8')
-    server=ThreadingHTTPServer(('127.0.0.1',port),SpatialHandler);server.daemon_threads=True
+    server_type = _CourseHTTPServer if course_final else ThreadingHTTPServer
+    server=server_type(('127.0.0.1',port),SpatialHandler);server.daemon_threads=True
     server.assets=assets(enhanced, consistent_video_colors=consistent_video_colors)
     store_type = CourseVideoColorStore if enhanced else SpatialStore
     if consistent_video_colors:

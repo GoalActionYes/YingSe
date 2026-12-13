@@ -123,7 +123,8 @@ class SpatialStore(Store):
         # Callers supply freshly SHA-verified owned media. Reuse only the
         # metadata probe, keyed by those bytes and the current decoder/code.
         fingerprint=pipeline.algorithm_fingerprint()
-        decoder_sha=pipeline.file_sha256(media.ffmpeg_path()) if target['kind']=='video' else None
+        checksum = getattr(self, "decoder_checksum", pipeline.file_sha256)
+        decoder_sha=checksum(media.ffmpeg_path()) if target['kind']=='video' else None
         decoder={}
         for name,record in [('target',target),('reference',reference)]:
             key=(str(Path(record['path']).resolve()),record['sha256'],record['kind'],decoder_sha if record['kind']=='video' else None,fingerprint)

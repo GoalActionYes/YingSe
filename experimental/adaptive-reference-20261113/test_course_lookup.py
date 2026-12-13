@@ -64,6 +64,20 @@ class LookupTest(unittest.TestCase):
         for strength in (0., .37, 1.):
             np.testing.assert_array_equal(table.apply(pixels, strength, 19), self.prepared.apply(pixels, strength))
 
+    def test_gpu_memory_fallback_retries_on_cpu_without_changing_rgb(self):
+        clip = self.rng.integers(0, 256, (64, 118, 3), dtype=np.uint8)
+        table = np.broadcast_to(np.array([[9, 33, 250]], np.uint8), (256**3, 3))
+        prepared = PreparedLookup(self.prepared, table)
+        prepared.accelerate = True
+        prepared.gpu_table = object()
+        with patch.object(prepared, "_gather", side_effect=torch.cuda.OutOfMemoryError()) as gather:
+            for _ in range(2):
+                np.testing.assert_array_equal(prepared.apply(clip), np.broadcast_to(table[0], clip.shape))
+            gather.assert_called_once()
+        self.assertIsNone(prepared.gpu_table)
+        self.assertFalse(prepared.accelerate)
+        self.assertIn("fallback", prepared.lookup_device)
+
     @unittest.skipUnless(os.environ.get("YINGSE_EXHAUSTIVE"), "optional exhaustive interpolation test")
     def test_every_rgb8_triplet(self):
         for builder in [compile_table] + ([lambda c: compile_accelerated(c, self.device)]

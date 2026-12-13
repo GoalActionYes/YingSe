@@ -1,8 +1,9 @@
 """Fast, byte-exact reuse of a fixed 64^3 LUT across an RGB8 clip.
 
-Only aligned mappings are eligible. The temporary 48 MiB lookup is the complete
+Only aligned mappings and single estimated reference curves are eligible. The temporary 48 MiB lookup is the complete
 set of responses to RGB8 triplets for this particular LUT, not a portable CUBE.
 """
+from functools import lru_cache
 import hashlib
 import json
 import threading
@@ -11,10 +12,36 @@ import numpy as np
 
 from aligned_spatial import PreparedAligned
 from reference_color_app import pipeline
+from reference_color_app.adjustments import is_neutral, normalize
 from reference_color_app.lut import _strength
 from spatial_render import finish_spatial, validate_rgb
 
 MIN_PIXELS = 12_000_000
+
+
+@lru_cache(maxsize=8)
+def _byte_mix(strength):
+    """Original RGB8 rounding for all 256 x 256 pairs at this exact strength."""
+    v = np.arange(256, dtype=np.uint8)
+    a = np.broadcast_to(v[:, None, None], (256, 256, 3))
+    b = np.broadcast_to(v[None, :, None], (256, 256, 3))
+    table = finish_spatial(a, b, strength)[:, :, 0].copy()
+    table.setflags(write=False)
+    return table
+
+
+def finish_neutral_video(rgb, graded, strength, adjustments):
+    """Course video only. Manual edits retain the unrounded floating-point mix."""
+    validate_rgb(rgb)
+    validate_rgb(graded)
+    if rgb.shape != graded.shape:
+        raise ValueError("Grade dimensions changed")
+    strength = float(_strength(strength))
+    if not is_neutral(normalize(adjustments)):
+        return finish_spatial(rgb, graded, strength, adjustments)
+    if strength in (0., 1.):
+        return (graded if strength else rgb).copy()
+    return _byte_mix(strength)[rgb, graded]
 
 
 def compile_table(cube):
@@ -90,17 +117,51 @@ class PreparedLookup(PreparedAligned):
     def __init__(self, selected, table):
         super().__init__(selected.engine, selected.grid, selected.diagnostics, selected.mapping)
         self.table = table
+        self.device = getattr(selected.engine, "device", None)
+        self.accelerate = getattr(self.device, "type", "") == "cuda"
+        self.gpu_table = None
+        self.lookup_device = "cpu"
         if selected.diagnostics.get("estimated_curve"):
             self.lookup_mode = "Exact RGB8 precomputed from estimated reference curve"
 
-    def apply(self, rgb, strength=1., chunk_rows=256):
+    @torch.inference_mode()
+    def _gather(self, rgb, chunk_rows):
+        if self.gpu_table is None:
+            self.gpu_table = torch.from_numpy(self.table.copy()).to(self.device)
+        # Keep transient index storage bounded for wide and high-resolution media.
+        rows = min(chunk_rows, max(1, 2_200_000 // rgb.shape[1]))
+        output = None if rows >= len(rgb) else np.empty_like(rgb)
+        for start in range(0, len(rgb), rows):
+            band = np.ascontiguousarray(rgb[start:start+rows])
+            if not band.flags.writeable:
+                band = band.copy()
+            x = torch.from_numpy(band).to(self.device)
+            index = x[..., 0].int()
+            index.mul_(256).add_(x[..., 1]).mul_(256).add_(x[..., 2])
+            result = self.gpu_table[index].cpu().numpy()
+            if output is None:
+                return result
+            output[start:start+rows] = result
+        return output
+
+    def apply(self, rgb, strength=1., chunk_rows=1080):
         validate_rgb(rgb)
         strength = float(_strength(strength))
         if type(chunk_rows) is not int or chunk_rows < 1:
             raise ValueError("Positive integer band height required")
         if strength == 0:
             return rgb.copy()
+        if self.accelerate:
+            try:
+                output = self._gather(rgb, chunk_rows)
+                self.lookup_device = "cuda"
+                return output if strength == 1 else finish_spatial(rgb, output, strength)
+            except (torch.cuda.OutOfMemoryError, MemoryError):
+                self.gpu_table = None
+                self.accelerate = False
+                self.lookup_device = "cpu after memory fallback"
         output = np.empty_like(rgb)
+        chunk_rows = min(chunk_rows, 256)
         for start in range(0, len(rgb), chunk_rows):
             block = rgb[start:start+chunk_rows]
             index = block[..., 0].astype(np.int32)
