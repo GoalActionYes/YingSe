@@ -22,7 +22,7 @@ from reference_color_app.adjustments import normalize,transform
 from spatial_render import SpatialEngine,finish_spatial
 from spatial_store import SpatialStore
 from spatial_video_color import ConsistentVideoColorStore, CourseVideoColorStore
-from spatial_jobs import SpatialJobs
+from spatial_jobs import SpatialJobs, validate_mp4_quality
 from spatial_build import build_tag
 from spatial_video_playback import stream_mp4
 from temporal_grid import normalize_video_cut_frames
@@ -326,12 +326,16 @@ class SpatialHandler(Handler):
         return {'fixed_cube_supported': self.server.store.supports_fixed_cube(record)}
 
     def export_extra_fields(self):
+        if getattr(self.server, 'course_final', False):
+            return ('cube_encoding', 'video_cut_frames', 'mp4_quality')
         return ('cube_encoding', 'video_cut_frames') if self.server.variant=='multiref-temporal-v1' else ('cube_encoding',)
 
     def project_extra_fields(self):
         return self.export_extra_fields()
 
     def normalize_project_extras(self, settings):
+        if 'mp4_quality' in settings:
+            validate_mp4_quality(settings['kind'], settings['mp4_quality'])
         if 'cube_encoding' in settings:
             settings['cube_encoding'] = cube_encoding_for(settings['kind'], settings['cube_encoding'])
         if 'video_cut_frames' in settings:
@@ -351,7 +355,26 @@ class SpatialHandler(Handler):
         if method=='GET' and self.path in self.server.assets:
             body,mime=self.server.assets[self.path];return self.send_bytes(body,mime)
         if method=='GET' and self.path=='/api/health':
-            return self.json(dict(app='spatial-reference-workbench',version=1,pid=os.getpid(),build=self.server.build_tag,variant=self.server.variant,instance=hashlib.sha256(str(self.server.store.root).encode()).hexdigest(),active_exports=len(self.server.manager.active_jobs()),consistent_video_colors=self.server.consistent_video_colors))
+            return self.json(dict(app='spatial-reference-workbench',version=1,pid=os.getpid(),build=self.server.build_tag,variant=self.server.variant,instance=hashlib.sha256(str(self.server.store.root).encode()).hexdigest(),active_exports=len(self.server.manager.active_jobs()),consistent_video_colors=self.server.consistent_video_colors,
+                                  **({'course_final': True} if self.server.course_final else {})))
+        if method == 'POST' and self.server.course_final:
+            if self.path == '/api/course-mov':
+                from course_preflight import check_mov
+                data = self.body(('media_id',))
+                return self.json(check_mov(self.server.store.get_media(self.identifier(data['media_id']))))
+            if self.path == '/api/course-example':
+                from course_examples import load
+                return self.json(load(self.server.store, self.body(('kind',))['kind']))
+            if self.path == '/api/analyze':
+                data = self.body(('target_id', 'reference_id'), ('time_seconds', 'strategy', 'auto_frame'))
+                record = self.server.store.analyze(
+                    self.identifier(data['target_id']), self.identifier(data['reference_id']),
+                    self.number(data.get('time_seconds', 0)), strategy=data.get('strategy', 'spatial'),
+                    auto_frame=data.get('auto_frame', 'time_seconds' not in data))
+                meta = record['diagnostics']['inputs']['target']['metadata']
+                return self.json(dict(mapping_id=record['id'], analysis_time=record['analysis_time'],
+                                      metadata=public_metadata(meta), course=record['diagnostics']['course'],
+                                      **self.analysis_extra_fields(record)))
         parts=self.path.strip('/').split('/')
         if (method=='GET' and len(parts)==4 and parts[:2]==['api','jobs'] and parts[3]=='play'
                 and self.server.variant=='multiref-temporal-v1'):
@@ -382,7 +405,8 @@ class SpatialHandler(Handler):
             return self.json(dict(id=project['id'],mapping_id=None if needs_analysis else record['id'],needs_analysis=needs_analysis,
                 strength=project['strength'],output_settings=project['output_settings'],analysis_time=record['analysis_time'],
                 target=public_media(target),reference=public_media(reference),
-                fixed_cube_supported=not needs_analysis and store.supports_fixed_cube(record)))
+                fixed_cube_supported=not needs_analysis and store.supports_fixed_cube(record),
+                **({'course': record['diagnostics'].get('course')} if self.server.course_final else {})))
         if method=='POST' and self.path=='/api/reference-black-padding' and self.server.variant=='multiref-temporal-v1':
             data=self.body(('reference_id',))
             store=self.server.store
@@ -409,6 +433,8 @@ class SpatialHandler(Handler):
                 after=finish_spatial(rgb,full,strength,data.get('adjustments'))
             else:after=store.render(identifier,rgb,strength,data.get('adjustments'),preview=True,verified_target=source)
             result=dict(mapping_id=identifier,strength=strength,before=before,after=png(after),metadata=public_metadata(meta),preview_renderer='spatial-cuda')
+            if self.server.course_final:
+                result['preview_renderer'] = record['diagnostics']['course']['route']
             if include_basis:result['basis']=dict(version=1,width=rgb.shape[1],height=rgb.shape[0],full=png(full))
             return self.json(result)
         if method=='POST' and self.path=='/api/curve-sample':
@@ -425,9 +451,11 @@ class SpatialHandler(Handler):
 
 
 def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_reference=False,
-                           consistent_video_colors=False):
-    if any(type(mode) is not bool for mode in (enhanced, monochrome_reference, consistent_video_colors)):
+                           consistent_video_colors=False, course_final=False):
+    if any(type(mode) is not bool for mode in (enhanced, monochrome_reference, consistent_video_colors, course_final)):
         raise ValueError('Expected explicit workbench modes')
+    if course_final:
+        enhanced = monochrome_reference = consistent_video_colors = True
     if monochrome_reference and not enhanced:
         raise ValueError('Black-and-white reference requires the enhanced workbench')
     if consistent_video_colors and not enhanced:
@@ -438,10 +466,16 @@ def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_r
     store_type = CourseVideoColorStore if enhanced else SpatialStore
     if consistent_video_colors:
         store_type = ConsistentVideoColorStore
+    server.course_final = course_final
+    if course_final:
+        from course_final_store import FinalCourseStore
+        from course_assets import enrich
+        server.assets = enrich(server.assets)
+        store_type = FinalCourseStore
     server.store = store_type(root, engine, monochrome_reference=monochrome_reference)
     server.manager=SpatialJobs(server.store, temporal=enhanced, mp4_srgb_transfer=consistent_video_colors)
     server.build_tag=build_tag(enhanced,monochrome_reference=monochrome_reference,
-                               consistent_video_colors=consistent_video_colors)
+                               consistent_video_colors=consistent_video_colors, course_final=course_final)
     server.consistent_video_colors=consistent_video_colors
     server.variant='multiref-temporal-v1' if enhanced else 'app8'
     server.preview_frames=PreviewFrames();server.token=secrets.token_urlsafe(32);server.operation_lock=threading.RLock();server.stopping=False
@@ -454,7 +488,11 @@ def main():
                         help='Enable exact black-and-white references in the enhanced workbench')
     parser.add_argument('--consistent-video-colors', action='store_true',
                         help='Use shared RGB8 quantization for explicitly tagged ten-bit SDR RGB video')
+    parser.add_argument('--course-final', action='store_true',
+                        help='Use the isolated final course application, including the optional estimated response')
     args=parser.parse_args()
+    if args.course_final:
+        args.consistent_video_colors = True
     monochrome = args.monochrome_reference or args.consistent_video_colors
     enhanced = args.multiref or monochrome
     default_data = 'spatial-multiref' if enhanced else 'spatial-reference'
@@ -462,9 +500,11 @@ def main():
         default_data = 'spatial-monochrome-reference'
     if args.consistent_video_colors:
         default_data = 'spatial-consistent-video-colors'
+    if args.course_final:
+        default_data = 'spatial-course-final'
     directory = args.data_dir or ROOT / 'dev-data' / default_data
     server=make_spatial_workbench(directory,args.port,enhanced=enhanced,monochrome_reference=monochrome,
-                                  consistent_video_colors=args.consistent_video_colors)
+                                  consistent_video_colors=args.consistent_video_colors, course_final=args.course_final)
     url=f'http://127.0.0.1:{server.server_address[1]}'
     _json(server.store.root/'session.json',dict(url=url,pid=os.getpid(),token=server.token,app='spatial-reference-workbench'))
     print(url,flush=True)

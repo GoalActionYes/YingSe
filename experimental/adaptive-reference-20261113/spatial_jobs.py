@@ -178,6 +178,10 @@ class SpatialJobs(JobManager):
                     if timing is None:
                         return
                 rate = timing.rate if timing else 30
+                lookup = getattr(self.store, 'video_lookup', None)
+                if lookup is not None and fixed is not None and job['strength'] > 0:
+                    frames_expected = timing.frames if timing else round(duration * 30)
+                    fixed = lookup.get(fixed, frames_expected * width * height)
                 decoder = None
                 decoder_args = [str(media.ffmpeg_path()), '-v', 'error', '-nostdin', '-i', source['path'], '-an']
                 filters = [] if timing else ['fps=30']
@@ -278,6 +282,8 @@ class SpatialJobs(JobManager):
                 if tag_srgb:
                     settings['encoding'] = f'Lossy H264 CRF{crf}/YUV420p, BT.709 primaries and matrix, sRGB transfer, limited range'
                 if course:
+                    if hasattr(fixed, 'lookup_mode'):
+                        settings['lookup_mode'] = fixed.lookup_mode
                     settings['timing_seconds'] = dict(
                         scope='Job worker only, excludes upload, analysis and HTTP download. Pipes overlap. '
                               'Read/write are blocked I/O, not exclusive codec execution times.',

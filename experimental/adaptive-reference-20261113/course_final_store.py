@@ -16,6 +16,7 @@ from aligned_spatial import PreparedAligned
 from spatial_render import finish_spatial, validate_rgb
 from spatial_video_color import ConsistentVideoColorStore
 import course_locator
+from course_lookup import VideoLookup
 import course_tone
 
 
@@ -61,6 +62,7 @@ class FinalCourseStore(ConsistentVideoColorStore):
         self.tone_lock = threading.RLock()
         self.tone_cache = OrderedDict()
         self.tone_model = None
+        self.video_lookup = VideoLookup()
 
     def _key(self, reference):
         with self.tone_lock:

@@ -1,0 +1,143 @@
+// In-memory event integration. Requires a throw-away course server, jsdom and the local teaching examples.
+// No installed browsers, mouse drivers, GUI automation, or external web services.
+const {JSDOM} = require('jsdom');
+const assert = require('node:assert/strict');
+const {test} = require('node:test');
+const origin = process.env.YINGSE_TEST_SERVER;
+const tick = ms => new Promise(resolve=>setTimeout(resolve, ms));
+
+async function page() {
+  assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+  const read = async path => {
+    const res = await fetch(new URL(path, origin));
+    assert.equal(res.status, 200, path);
+    return res.text();
+  };
+  const dom = new JSDOM(await read('/'), {runScripts:'outside-only',url:origin,pretendToBeVisual:true});
+  const w = dom.window;
+  const id = key => w.document.getElementById(key);
+  const problems = [], layers = [];
+  w.addEventListener('error', e => {problems.push(e.message);});
+  w.HTMLCanvasElement.prototype.getContext = () => ({
+    globalAlpha:1, drawImage(){layers.push(this.globalAlpha);}
+  });
+  w.HTMLMediaElement.prototype.load = function(){};
+  w.HTMLMediaElement.prototype.pause = function(){};
+  w.HTMLDialogElement.prototype.showModal = function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close = function(){this.open=false;};
+  w.fetch = async (path, init) => {
+    const res = await fetch(new URL(path, origin), init);
+    if (!res.ok && path !== '/api/projects/latest') problems.push([path,res.status,await res.clone().text()]);
+    return res;
+  };
+  for (const script of w.document.querySelectorAll('script[src]')) {
+    const src=script.getAttribute('src');
+    require('node:vm').runInContext(await read(src), dom.getInternalVMContext(), {filename:src});
+  }
+  const wait = async (fn, label) => {
+    const started = Date.now();
+    while (!fn()) {
+      if (problems.length || Date.now()-started>120000) {
+        throw Error(JSON.stringify([label,problems,id('status').textContent,id('job-status').textContent,
+          id('course-summary').textContent,id('live-video-message').textContent]));
+      }
+      await tick(70);
+    }
+  };
+  const input = (key,value,event='input') => {
+    id(key).value = value;
+    id(key).dispatchEvent(new w.Event(event, {bubbles:true}));
+  };
+  const click = key => {assert.ok(!id(key).disabled, key+' disabled');id(key).click();};
+  return {dom,w,id,click,wait,input,layers,problems};
+}
+
+test('course controls, real API, saved project and preview transport', {skip:!origin}, async t => {
+  const first = await page();
+  t.after(()=>first.dom.window.close());
+  const {id,click,input,wait,w}=first;
+  const ready = label => id('course-route').textContent===label && !id('course-compare').disabled;
+  await wait(()=>!id('save-state').textContent.includes('将在'), 'initial');
+  w.document.querySelector('[data-example="harbor"]').click();
+  await wait(()=>ready('13 号分区') && !id('after').hidden,'initial analysis');
+  assert.equal(id('format').querySelector('[value="cube"]').disabled, true);
+  input('adjust-brightness', 15);
+  input('strength',73);
+  click('course-compare');
+  await wait(()=>!id('course-use-tone').disabled,'paired renders');
+  for (const name of ['source','ref','left','right']) assert.match(id('board-'+name).src,/^data:image\/png;base64,/);
+  assert.notEqual(id('board-left').src,id('board-right').src);
+  click('course-zoom');
+  assert.equal(id('course-grid').classList.contains('is-zoomed'),true);
+  click('course-use-tone');
+  await wait(()=>ready('参考曲线'),'tone');
+  assert.equal(id('strength').value,'73');
+  assert.equal(id('adjust-brightness').value,'15');
+  click('manual-undo');
+  assert.equal(id('adjust-brightness').value,'0');
+  click('manual-redo');
+  assert.equal(id('adjust-brightness').value,'15');
+  input('format','cube','change');
+  input('cube-encoding','rec709-gamma24','change');
+  assert.match(id('fixed-cube-status').textContent,/估计/);
+  assert.doesNotMatch(id('export-note').textContent,/同画面/);
+  click('export');
+  await wait(()=>!id('result-links').hidden,'cube export');
+  const file = await fetch(id('result-link').href);
+  assert.equal(file.status,200);
+  assert.match((await file.text()).slice(0,140),/Rec.709 Gamma 2.4/);
+  await wait(()=>id('save-state').textContent.includes('已保存'),'saved');
+  assert.deepEqual(first.problems,[]);
+  const second = await page();
+  t.after(()=>second.dom.window.close());
+  const b=second.id;
+  await second.wait(()=>b('save-state').textContent.includes('已恢复'),'restored');
+  assert.equal(b('course-route').textContent,'参考曲线');
+  assert.equal(b('strength').value,'73');
+  assert.equal(b('adjust-brightness').value,'15');
+  assert.equal(b('format').value,'cube');
+  assert.equal(b('cube-encoding').value,'rec709-gamma24');
+  second.click('course-spatial');
+  await second.wait(()=>b('course-route').textContent==='13 号分区' && !b('course-compare').disabled,'back to spatial');
+  assert.equal(b('format').value,'png');
+  second.w.document.querySelector('[data-example="person"]').click();
+  await second.wait(()=>b('course-route').textContent==='同帧还原' && !b('course-find').disabled,'matching');
+  assert.equal(Number(b('frame-time').value),1);
+  assert.match(b('course-match').textContent,/75/);
+  second.input('frame-time',0);
+  second.click('frame-load');
+  await second.wait(()=>b('course-route').textContent==='13 号分区','manual frame');
+  assert.equal(Number(b('frame-time').value),0);
+  second.click('course-find');
+  await second.wait(()=>b('course-route').textContent==='同帧还原','re-find');
+  second.input('format','mov','change');
+  await second.wait(()=>b('course-mov-hint').textContent.includes('25 fps'),'native frame rate');
+  assert.equal(b('export').disabled,false);
+  second.input('format','mp4','change');
+  second.input('course-quality','standard','change');
+  second.click('live-video-prepare');
+  const video=b('live-video-source');
+  await second.wait(()=>video.hasAttribute('src'),'video stream');
+  const response=await fetch(video.src, {headers:{Range:'bytes=0-31'}});
+  assert.equal(response.status,206);
+  assert.equal((await response.arrayBuffer()).byteLength,32);
+  // The transport above is real. Only decoder events and canvas commands are simulated.
+  Object.defineProperties(video, {videoWidth:{value:960},videoHeight:{value:270},readyState:{value:3},duration:{value:3}});
+  video.dispatchEvent(new second.w.Event('loadeddata'));
+  assert.equal(b('live-video-player').hidden,false);
+  second.input('course-strength',39);
+  assert.equal(b('strength').value,'39');
+  assert.equal(second.layers.at(-1),.39);
+  b('course-hold').dispatchEvent(new second.w.Event('pointerdown'));
+  assert.equal(second.layers.at(-1),0);
+  b('course-hold').dispatchEvent(new second.w.Event('pointerup'));
+  assert.equal(second.layers.at(-1),.39);
+  video.currentTime=.48;
+  second.click('course-use-time');
+  await second.wait(()=>b('course-route').textContent==='13 号分区', 'use playback cursor');
+  assert.equal(Number(b('frame-time').value),.48);
+  assert.equal(b('course-quality').value,'standard');
+  await second.wait(()=>b('save-state').textContent.includes('已保存') &&
+    b('status').textContent.includes('预览已更新'), 'last save and full preview');
+  assert.deepEqual(second.problems,[]);
+});

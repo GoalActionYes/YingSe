@@ -74,7 +74,7 @@ function setButtons() {
   }
   const gamma24 = cubeEncoding?.value === 'rec709-gamma24';
   const note=$('format').value==='mov'?'剪辑用 ProRes 422 HQ · 保持已确认的源帧率 · 保留首条音轨。':$('format').value==='mp4'?'原尺寸视频（奇数边补齐偶数）；H.264 / AAC 有损编码，保留首条可用音轨。':$('format').value==='cube'?(cube?(gamma24?'同画面固定映射 · LUT 处理位置的输入和输出均须是 Rec.709 Gamma 2.4。':'同画面固定映射 · sRGB SDR · 包含当前强度与微调。'):'.cube 包含克隆强度与基础 / HSL / 曲线微调，供支持 3D LUT 的软件使用。'):'PNG 保留原分辨率；预览显示会缩放。';
-  $('export-note').textContent=note+(state.target?.kind!=='video'?' 导入视频后可导出 MP4。':'')+(state.target?.metadata?.precision_conversion?' 输入为10位 SDR，调色在8位工作空间完成。':'');
+  $('export-note').textContent=note+(state.target?.kind!=='video'?' 导入视频后可导出 MP4。':'')+(state.target?.metadata?.precision_conversion?' 输入为10位 SDR，调色在8位工作空间完成。'+($('format').value==='mp4'?'MP4输出为8位。':$('format').value==='mov'?'MOV 以 10 位封装，无法恢复调色前的精度。':''):'');
 }
 function invalidate(message='素材已更改，等待分析。') {
   ++state.generation; ++pickVersion; controls.clearSample();controls.resetHistory(); state.mapping=null; state.fixedCube=false; state.analyzing=false; state.previewNext=null;

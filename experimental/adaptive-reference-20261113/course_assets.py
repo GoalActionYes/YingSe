@@ -1,0 +1,125 @@
+"""Append course controls only to the final profile, after other optional features."""
+from pathlib import Path
+
+BASE = Path(__file__).parent
+MODES = """
+<section class="course-modes" aria-label="参考调色方式">
+  <div class="section-label">跨镜头调色</div>
+  <div class="course-switch" role="group" aria-label="选择调色方式">
+    <button id="course-spatial" aria-pressed="true">13 号分区</button>
+    <button id="course-tone" aria-pressed="false">参考曲线</button>
+  </div>
+  <p id="course-hint">分区保留局部变化。想把整体色调带入剪辑软件，可以试用参考曲线。</p>
+  <button id="course-compare" class="secondary" disabled>原片 · 参考 · 两种效果 ↗</button>
+</section>
+<section class="course-cases" aria-label="实拍练习">
+  <div class="section-label">快速体验</div>
+  <button data-example="harbor"><span>01　码头帆船</span><small>对比两种调色</small></button>
+  <button data-example="person"><span>02　人物运动</span><small>自动定位</small></button>
+  <button data-example="failure"><span>03　保留原色</span><small>查看反例</small></button>
+  <button data-example="movie"><span>04　电影片段</span><small>试播与导出</small></button>
+</section>
+"""
+ROUTE = """
+<div class="course-route" aria-live="polite">
+  <strong id="course-route">先选素材</strong><span id="course-detail">左侧选原片，右侧选参考。也可从快速体验开始。</span>
+</div>
+"""
+MATCH = """
+<button id="course-find" class="secondary" type="button">自动找帧</button>
+<small id="course-match" role="status"></small>
+"""
+LIVE = """
+<div class="time-row course-live-controls">
+  <label for="course-strength">播放强度</label>
+  <input type="range" id="course-strength" min="0" max="100" value="100">
+  <output id="course-percent" for="course-strength">100%</output>
+  <button class="secondary" type="button" id="course-hold" aria-pressed="false">按住看原片</button>
+  <button class="quiet" type="button" id="course-use-time">用播放时刻</button>
+</div>
+"""
+QUALITY = """
+<p id="course-mov-hint" role="status" hidden></p>
+<div class="export-row" id="course-quality-row" hidden>
+  <label for="course-quality">MP4 画质</label>
+  <select id="course-quality">
+    <option value="fine" selected>高质量 · 文件较大</option>
+    <option value="standard">标准 · 便于分享</option>
+  </select>
+</div>
+"""
+BOARD = """
+<dialog id="course-board" aria-labelledby="course-heading">
+  <div class="course-heading">
+    <div><h2 id="course-heading">同一原片，两种调色</h2><p id="course-summary" role="status"></p></div>
+    <button id="course-zoom" class="secondary" aria-pressed="false" disabled>同步放大</button>
+    <button id="course-close" class="quiet" type="button">关闭 ✕</button>
+  </div>
+  <div class="course-grid" id="course-grid">
+    <figure><figcaption>原片</figcaption><div><img id="board-source" alt="原片"></div></figure>
+    <figure><figcaption>参考图</figcaption><div><img id="board-ref" alt="参考图"></div></figure>
+    <figure><figcaption id="board-left-label">13 号分区</figcaption><div><img id="board-left" alt="第一种结果"></div></figure>
+    <figure id="board-right-panel"><figcaption>参考曲线</figcaption><div><img id="board-right" alt="整体参考曲线结果"></div></figure>
+  </div>
+  <div class="course-choice">
+    <p id="course-foot">放大后在原片或结果上移动指针，可检查同一位置。</p>
+    <button id="course-use-spatial" class="secondary" disabled>用 13 号分区</button>
+    <button id="course-use-tone" class="secondary" disabled>用参考曲线</button>
+  </div>
+</dialog>
+"""
+
+
+def once(text, old, new):
+    if text.count(old) != 1:
+        raise RuntimeError("课程版界面发生变化，需重新适配 " + old[:50])
+    return text.replace(old, new, 1)
+
+
+def enrich(original):
+    assets = original.copy()
+    html = assets["/"][0].decode()
+    js = assets["/app.js"][0].decode()
+    for old, new in [
+        ("映色 · 自适应参考调色研究版 · 视频颜色一致试用", "映色 · 参考调色工作台"),
+        ("参考图调色</span>", "参考调色　/　课程交付候选</span>"),
+        ('<div class="demo-actions">', MODES+'<div class="demo-actions">'),
+        ('<div class="preview-toolbar"', ROUTE+'<div class="preview-toolbar"'),
+        ('<small id="actual-time">', MATCH+'<small id="actual-time">'),
+        ('step="0.01" value="0" aria-label="预览帧时间', 'step="any" value="0" aria-label="预览帧时间'),
+        ('<canvas id="live-video-canvas"', LIVE+'<canvas id="live-video-canvas"'),
+        ('<div id="cube-encoding-row"', QUALITY+'<div id="cube-encoding-row"'),
+        ('.cube · 同画面调色', '.cube · 全局色表'),
+        ('本地课程研究 · 空间自适应调色', '本地课程研究 · 分区和全局调色'),
+        ('自动生成颜色映射。', '自动生成调色预览。'),
+        ("</body>", BOARD+"</body>"),
+    ]:
+        html = once(html, old, new)
+    for old, new in [
+        ("setButtons();restore();", ""),
+        ("fastStrength.clear(); ++state.generation;", "window.course?.reset(); fastStrength.clear(); ++state.generation;"),
+        ("\n}\nfunction invalidate(message=", "\n  window.course?.sync();\n}\nfunction invalidate(message="),
+        ("'分析时间已更改，点击“应用此帧”更新颜色映射。');", "'分析时间已更改，点击“应用此帧”更新颜色映射。',true);"),
+        ("status('画面已更新，即将自动分析。');autoAnalyze();", "status('画面已更新，即将自动分析。');await analyze(true,false);"),
+        ("!state.mapping)return analyze();", "!state.mapping)return analyze(false,true);"),
+        ("async function analyze(keepHistory=false){", "async function analyze(keepHistory=false,search=false){"),
+        ("state.analyzing=true;setButtons();status('正在分析两份素材并生成颜色映射，请稍候…'",
+         "state.analyzing=true;setButtons();status(search&&target.kind==='video'?'正在按画面结构找帧，并复核颜色关系…':'正在分析原片与参考…'"),
+        ("reference_id:reference.id,time_seconds:Number($('frame-time').value)",
+         "reference_id:reference.id,strategy:course.strategy(),auto_frame:search&&target.kind==='video',time_seconds:Number($('frame-time').value)"),
+        ("state.mapping=result.mapping_id;state.fixedCube=", "state.mapping=result.mapping_id;course.receive(result);state.fixedCube="),
+        ("$('analyze').addEventListener('click',analyze);", "$('analyze').addEventListener('click',()=>analyze(true,true));"),
+        ("function cubeEncodingSettings(kind) {", "function cubeEncodingSettings(kind) {\n  if(kind==='mp4')return {mp4_quality:$('course-quality').value};"),
+        ("const demo=await api('/api/demo',{kind})", "const demo=await api(['image','video'].includes(kind)?'/api/demo':'/api/course-example',{kind})"),
+        ("state.fixedCube=project.fixed_cube_supported===true;", "state.fixedCube=project.fixed_cube_supported===true;course.receive(project);"),
+        ("await analyze();return;", "await analyze(true,false);return;"),
+        ("await analyze(true);", "await analyze(true,true);"),
+        ("ctx.globalAlpha = effectiveStrength();", "ctx.globalAlpha = window.course?.holding() ? 0 : effectiveStrength();"),
+    ]:
+        js = once(js, old, new)
+    js += "\n" + (BASE/"course_controls.js").read_text(encoding="utf-8") + "\nsetButtons();restore();\n"
+    assets["/"] = (html.encode(), assets["/"][1])
+    assets["/app.js"] = (js.encode(), assets["/app.js"][1])
+    assets["/styles.css"] = (assets["/styles.css"][0]+b"\n"+(BASE/"course_controls.css").read_bytes(),
+                              assets["/styles.css"][1])
+    return assets

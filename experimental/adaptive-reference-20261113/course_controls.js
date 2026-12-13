@@ -1,0 +1,291 @@
+// Final course profile. Share the existing editor's history, export and preview queues.
+const course = window.course = (() => {
+  const board = $('course-board');
+  const modes = ['spatial', 'tone'];
+  const names = {spatial:'13 号分区', tone:'参考曲线', aligned:'同帧还原', identity:'原色保持', monochrome:'黑白参考'};
+  const messages = {
+    spatial:'按画面位置调整。人物与背景可能各有变化，请看肤色和白墙。可导出成片。',
+    tone:'整张画面共用一条估计曲线。请检查过暗、过暖和肤色。可带入剪辑软件。',
+    aligned:'画面结构与颜色校验通过。整段使用同一套调色，可输出全局色表。',
+    identity:'当前画面与参考相同。保留原色，仍可手动微调。',
+    monochrome:'按黑白参考处理。局部结果保留在成片中。'
+  };
+  let strategy = 'spatial', current = null, peer = null, loading = false;
+  let boardRequest = 0, holding = false, zoom = false;
+  const compare = $('course-compare');
+  const available = () => Boolean(state.mapping && current && modes.includes(current.route));
+  const busy = () => loading || state.analyzing || state.uploading > 0;
+  const video = () => state.target?.kind === 'video';
+
+  function receive(result) {
+    current = result.course ?? null;
+    if (modes.includes(current?.strategy)) strategy = current.strategy;
+    if (result.output_settings) $('course-quality').value = result.output_settings.mp4_quality === 'standard' ? 'standard' : 'fine';
+    if (video() && Number.isFinite(result.analysis_time)) {
+      $('frame-time').value = String(result.analysis_time);
+      if (result.metadata) actualTime(result.metadata);
+      if (current?.location?.matched && !result.output_settings) {
+        const generation = state.generation;
+        showFrame('target').catch(error => {
+          if (state.generation === generation) status(error.message, 'error');
+        });
+      }
+    }
+  }
+
+  function matchText(location) {
+    if (!location) return '';
+    const scope = location.limited ? '在所选时刻附近限时查找，最多 60 秒或 3600 帧。' : '';
+    if (location.matched) {
+      return '已检查 ' + location.examined + ' 帧，定位到 ' + location.preview_seconds.toFixed(3) + ' 秒。' + scope;
+    }
+    if (location.status === 'scan_unavailable') return '定位超时或缩略图不可用。可以手动指定时刻。';
+    if (location.status === 'flat') return '参考缺少纹理，无法可靠定位。';
+    if (location.status === 'alpha') return '参考含透明区域，请手动选帧。';
+    return scope + '未找到可验证的同帧调色，保留所选时刻。';
+  }
+
+  let timing = null;
+  function showMovCheck() {
+    const hint = $('course-mov-hint');
+    hint.hidden = $('format').value !== 'mov' || !video();
+    if (hint.hidden) return;
+    const source = state.target.id;
+    if (timing?.id !== source) {
+      timing = {id:source, pending:true, message:'正在检查尺寸和时间戳…'};
+      api('/api/course-mov', {media_id:source}).then(result => {
+        if (state.target?.id === source) {timing = {...result, id:source}; setButtons();}
+      }).catch(() => {
+        if (state.target?.id === source) {
+          timing = {id:source, message:'预检查暂不可用，导出时会再次检查。'};
+          setButtons();
+        }
+      });
+    }
+    hint.textContent = timing.message;
+    hint.dataset.state = timing.supported === false ? 'blocked' : 'normal';
+    if (timing.pending || timing.supported === false) $('export').disabled = true;
+  }
+
+  function sync() {
+    const ready = Boolean(state.mapping && current);
+    const route = ready ? current.route : null;
+    const waiting = busy();
+    const fixed = ready && !modes.includes(route);
+    for (const mode of modes) {
+      $('course-'+mode).disabled = waiting || fixed;
+      $('course-'+mode).setAttribute('aria-pressed', String(!fixed && strategy === mode));
+    }
+    $('course-hint').textContent = fixed ? '当前画面已使用专用处理。更换参考后可继续选择跨镜头方式。'
+      : strategy === 'tone' ? '估计整体色调。现场光可能被当成风格，先并排看看再决定。'
+      : '分区保留局部变化。想导出全局色表时，可试用参考曲线。';
+    $('course-route').textContent = ready ? names[route] : waiting ? '处理中' : state.target ? '等待分析' : '先选素材';
+    $('course-detail').textContent = ready ? messages[route] : '左侧选原片，右侧选参考。也可从快速体验开始。';
+    if (ready && current.method === 'cast') {
+      $('course-detail').textContent = '根据亮部推算统一偏色。请核对肤色和墙面，可输出全局色表。';
+    }
+    compare.disabled = !ready || waiting;
+    compare.textContent = fixed ? '原片 · 参考 · 调色结果 ↗' : '原片 · 参考 · 两种效果 ↗';
+    document.querySelectorAll('[data-example]').forEach(b => {b.disabled = waiting;});
+    $('course-find').disabled = !video() || !state.reference || waiting;
+    $('course-match').textContent = video() && ready ? matchText(current.location) : '';
+    $('course-match').hidden = !$('course-match').textContent;
+    $('course-quality-row').hidden = $('format').value !== 'mp4';
+    $('course-strength').disabled = $('strength').disabled;
+    $('course-strength').value = $('strength').value;
+    $('course-percent').textContent = Math.round(effectiveStrength()*100) + '%';
+    $('course-use-time').disabled = waiting;
+    const guidance = $('fixed-cube-status');
+    if (ready && !waiting && guidance && !guidance.hidden && route === 'tone' &&
+        (effectiveStrength() > 0 || controls.count() > 0)) {
+      guidance.textContent = '可导出估计的全局曲线和当前微调。未做同帧还原认证，应用到其他镜头前请复核。';
+    }
+    if (ready && route === 'spatial' && guidance && !guidance.hidden) {
+      guidance.textContent = '分区效果随位置变化，单个 CUBE 无法保存。导出成片，或并排比较参考曲线。';
+    }
+    if (ready && route === 'identity' && guidance && !guidance.hidden) {
+      guidance.textContent = '原色保持模式可直接导出图片或视频。';
+    }
+    showMovCheck();
+    const note = $('export-note');
+    if (route === 'tone') note.textContent = note.textContent.replaceAll('同画面固定映射', '估计的全局曲线');
+    if (route === 'tone' || route === 'aligned') note.textContent = note.textContent.replace('局部调色视频', '全局调色视频');
+    if ($('format').value === 'mp4' && $('course-quality').value === 'fine' && !note.textContent.startsWith('高质量模式')) {
+      note.textContent = '高质量模式压缩较轻，文件更大。' + note.textContent;
+    }
+  }
+
+  function reset() {
+    current = null;
+    peer = null;
+    holding = false;
+    loading = false;
+    $('course-hold').setAttribute('aria-pressed','false');
+    if (board.open) board.close();
+    ++boardRequest;
+  }
+
+  async function otherMapping() {
+    const mode = current.route === 'tone' ? 'spatial' : 'tone';
+    if (peer && peer.course.route === mode) return peer;
+    const mapping = state.mapping;
+    const serial = state.generation;
+    const result = await api('/api/analyze', {target_id:state.target.id, reference_id:state.reference.id,
+      time_seconds:Number($('frame-time').value), auto_frame:false, strategy:mode});
+    if (serial !== state.generation || mapping !== state.mapping) return null;
+    if (result.course?.route !== mode) throw Error('素材状态已变化，请重新分析。');
+    result.course.location = current.location;
+    peer = result;
+    return result;
+  }
+
+  async function select(mode) {
+    if (busy()) return;
+    if (board.open) board.close();
+    if (!state.mapping) {
+      strategy = mode;
+      sync();
+      if (state.target && state.reference) await analyze(true, true);
+      return;
+    }
+    if (!available() || current.route === mode) return;
+    const serial = state.generation;
+    loading = true;
+    sync();
+    status('正在计算另一种调色，当前画面仍可使用。', 'busy');
+    let result;
+    try {
+      result = await otherMapping();
+    } catch(error) {
+      if (serial === state.generation) status(error.message, 'error');
+    } finally {
+      if (serial === state.generation) { loading = false; sync(); }
+    }
+    if (!result || serial !== state.generation) return;
+    const previous = {mapping_id:state.mapping, course:current,
+      fixed_cube_supported:state.fixedCube, analysis_time:Number($('frame-time').value)};
+    invalidate('正在切换调色方式。', true);
+    peer = previous;
+    state.mapping = result.mapping_id;
+    state.fixedCube = result.fixed_cube_supported === true;
+    receive(result);
+    $('diagnostics').href = '/api/diagnostics/' + state.mapping;
+    $('diagnostics').hidden = false;
+    setButtons();
+    requestPreview();
+    scheduleSave();
+  }
+
+  function zoomTo(on) {
+    zoom = on;
+    $('course-zoom').setAttribute('aria-pressed', String(on));
+    $('course-zoom').textContent = on ? '恢复全图' : '同步放大';
+    $('course-grid').classList.toggle('is-zoomed', on);
+    for (const key of ['source','left','right']) $('board-'+key).style.transformOrigin = '50% 50%';
+  }
+
+  async function openBoard() {
+    if (!state.mapping || busy()) return;
+    const sequence = ++boardRequest;
+    const serial = state.generation;
+    const pair = available();
+    const settings = {strength:effectiveStrength(), adjustments:controls.snapshot(), interactive:false};
+    const unchanged = () => board.open && serial === state.generation && boardRequest === sequence;
+    zoomTo(false);
+    $('course-heading').textContent = pair ? '同一原片，两种调色' : '原片、参考和调色结果';
+    $('course-summary').textContent = '正在生成同一尺寸、同一强度的对照…';
+    $('course-zoom').disabled = true;
+    $('course-grid').classList.toggle('single', !pair);
+    $('board-right-panel').hidden = !pair;
+    $('board-left-label').textContent = pair ? names.spatial : names[current.route];
+    for (const k of ['source','left','right','ref']) clearImage('board-'+k);
+    image('board-ref', $('reference-thumb').src);
+    for (const mode of modes) {
+      $('course-use-'+mode).hidden = !pair;
+      $('course-use-'+mode).disabled = true;
+    }
+    $('course-foot').textContent = '点同步放大后，移动指针可检查同一位置。';
+    board.showModal();
+    try {
+      const first = await api('/api/preview', {mapping_id:state.mapping, ...settings});
+      if (!unchanged()) return;
+      image('board-source', first.before);
+      const isTone = current.route === 'tone';
+      image(isTone ? 'board-right' : 'board-left', first.after);
+      if (pair) {
+        const other = await otherMapping();
+        if (!other || !unchanged()) return;
+        const second = await api('/api/preview', {mapping_id:other.mapping_id, ...settings});
+        if (!unchanged()) return;
+        image(isTone ? 'board-left' : 'board-right', second.after);
+        for (const mode of modes) {
+          const button = $('course-use-'+mode);
+          button.disabled = false;
+          button.textContent = (mode === current.route ? '当前 · ' : '选用 ') + names[mode];
+          button.className = mode === current.route ? 'secondary' : 'primary';
+        }
+      }
+      $('course-zoom').disabled = false;
+      $('course-summary').textContent = '当前为' + names[current.route] + '　·　强度 ' + Math.round(settings.strength*100) +
+        '%　·　微调 ' + controls.count() + ' 项　·　缩放预览';
+      if (settings.strength === 0) $('course-foot').textContent = '当前克隆强度为零，结果仅包含手动调整。';
+    } catch(error) {
+      if (unchanged()) $('course-summary').textContent = error.message;
+    }
+  }
+
+  for (const mode of modes) {
+    $('course-'+mode).addEventListener('click', () => select(mode));
+    $('course-use-'+mode).addEventListener('click', () => select(mode));
+  }
+  document.querySelectorAll('[data-example]').forEach(button => {
+    button.addEventListener('click', () => loadDemo(button.dataset.example));
+  });
+  compare.addEventListener('click', openBoard);
+  $('course-close').addEventListener('click', () => board.close());
+  $('course-zoom').addEventListener('click', () => zoomTo(!zoom));
+  const frames = ['source', 'left', 'right'].map(k => $('board-'+k));
+  for (const frame of frames) frame.parentElement.addEventListener('pointermove', event => {
+    if (!zoom) return;
+    const area = frame.parentElement.getBoundingClientRect();
+    const scale = Math.min(area.width / frame.naturalWidth, area.height / frame.naturalHeight);
+    const w = frame.naturalWidth * scale, h = frame.naturalHeight * scale;
+    if (!w || !h) return;
+    const norm = (offset, outer, inner) => Math.min(100, Math.max(0, 50 + 100*(offset-outer/2)/inner));
+    const x = norm(event.clientX-area.left, area.width, w), y = norm(event.clientY-area.top, area.height, h);
+    // object-fit letterboxing is included in the transform's coordinate system.
+    const px = 50+(x-50)*w/area.width, py = 50+(y-50)*h/area.height;
+    for (const link of frames) link.style.transformOrigin = px + '% ' + py + '%';
+  });
+  $('course-find').addEventListener('click', () => analyze(true, true));
+  $('course-quality').addEventListener('change', () => {invalidateExport();setButtons();scheduleSave();});
+  $('course-strength').addEventListener('input', () => {
+    $('strength').value = $('course-strength').value;
+    strengthChanged();
+  });
+  $('course-use-time').addEventListener('click', () => {
+    const player = $('live-video-source');
+    if (!video() || !Number.isFinite(player.currentTime) || busy()) return;
+    const time = Math.min(Math.max(0, state.target.metadata.duration_seconds-.001), player.currentTime);
+    $('frame-time').value = time.toFixed(5);
+    $('frame-time').dispatchEvent(new Event('input'));
+    $('frame-load').click();
+  });
+  const hold = $('course-hold');
+  function raw(on) {
+    holding = on;
+    hold.setAttribute('aria-pressed', String(on));
+    window.strengthVideo?.sync();
+  }
+  hold.addEventListener('pointerdown', event => {
+    hold.setPointerCapture?.(event.pointerId);
+    raw(true);
+  });
+  for (const type of ['pointerup','pointercancel','lostpointercapture','blur']) {
+    hold.addEventListener(type, () => raw(false));
+  }
+  hold.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') {e.preventDefault();raw(true);} });
+  hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') raw(false); });
+  window.addEventListener('blur', () => {if (holding) raw(false);});
+  return {sync, reset, receive, strategy: () => strategy, holding: () => holding};
+})();
