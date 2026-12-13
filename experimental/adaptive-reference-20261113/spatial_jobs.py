@@ -1,5 +1,6 @@
 """Owned asynchronous PNG/video export for the spatial academic workbench."""
 import os
+import time
 import subprocess
 import numpy as np
 from PIL import Image
@@ -34,6 +35,27 @@ def grade_video_frame(engine,rgb,reference,strength,adjustments,temporal=None,fi
     return finish_spatial(rgb,graded,strength,adjustments)
 
 
+class _InferenceTimer:
+    """Count only the neural prepare call. Per-frame CUDA work synchronizes there."""
+    def __init__(self, engine):
+        self.engine = engine
+        self.seconds = 0.
+        self.calls = 0
+
+    def prepare(self, source, reference):
+        start = time.perf_counter()
+        prepared = self.engine.prepare(source, reference)
+        self.seconds += time.perf_counter() - start
+        self.calls += 1
+        return prepared
+
+
+def validate_mp4_quality(kind, quality):
+    if quality is not None and (kind != "mp4" or quality not in ("standard", "fine")):
+        raise ValueError("MP4 质量选项无效。")
+    return quality
+
+
 class SpatialJobs(JobManager):
     def __init__(self, store, temporal=False, *, mp4_srgb_transfer=False):
         self.temporal_enabled = temporal
@@ -47,7 +69,8 @@ class SpatialJobs(JobManager):
         return TemporalGrid(relative_cut=True) if self.temporal_enabled else None
 
     def start_export(self,mapping_id,media_id,strength,kind,adjustments=None,*,video_cut_frames=(),strength_preview=False,
-                     cube_encoding=None):
+                     cube_encoding=None, mp4_quality=None):
+        validate_mp4_quality(kind, mp4_quality)
         encoding = cube_encoding_for(kind, cube_encoding)
         if kind == 'cube':
             record = self.store.get_mapping_record(mapping_id)
@@ -62,6 +85,8 @@ class SpatialJobs(JobManager):
             raise ValueError('播放预览仅用于支持视频平滑的 MP4 任务。')
         self.store.get_prepared(mapping_id)
         options = {'video_cut_frames': cuts} if cuts else {}
+        if mp4_quality is not None:
+            options['mp4_quality'] = mp4_quality
         if strength_preview:
             options['strength_preview'] = True
         if kind == 'cube' and encoding != 'srgb':
@@ -106,12 +131,15 @@ class SpatialJobs(JobManager):
         return parse_timing(raw.decode('ascii'))
 
     def _run(self,identifier,mapping,source):
+        started = time.perf_counter()
         directory=self.store.root/'jobs'/identifier;decoder=encoder=None;log=None
         try:
             with self.lock:
                 job=self.jobs[identifier]
                 if job['status']=='cancelled':return
                 job.update(status='running',duration_seconds=source['metadata'].get('duration_seconds'));self._persist(job)
+            course = job.get('diagnostics', {}).get('course', {})
+            is_tone = course.get('route') == 'tone'
             kind=job['kind'];partial=directory/('partial.'+kind)
             if kind=='png':
                 rgb,meta=self.store.decode(source)
@@ -122,7 +150,7 @@ class SpatialJobs(JobManager):
                 encoding = job.get('cube_encoding', 'srgb')
                 partial.write_text(aligned_cube_text(mapping, job['strength'], job['adjustments'], encoding=encoding),
                                    encoding='ascii', newline='\n')
-                settings = dict(size=64, color_space=CUBE_COLOR_SPACES[encoding], mapping_scope='certified_same_frame_fixed',
+                settings = dict(size=64, color_space=CUBE_COLOR_SPACES[encoding], mapping_scope=('estimated_reference_curve' if is_tone else 'certified_same_frame_fixed'),
                                 combined_final_strength=True, includes_manual_adjustments=True)
             else:
                 selected=self.store.get_prepared(job['mapping_id'])
@@ -165,9 +193,10 @@ class SpatialJobs(JobManager):
                               'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p')
                 if tag_srgb:
                     mp4_filter += ',setparams=color_primaries=bt709:color_trc=iec61966-2-1'
+                crf = '7' if job.get('mp4_quality') == 'fine' and not strength_preview else '18'
                 codec_options = encoding_options() if timing else [
                     '-vf', mp4_filter,
-                    '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac',
+                    '-c:v', 'libx264', '-crf', crf, '-c:a', 'aac',
                 ]
                 encoder_args = [str(media.ffmpeg_path()), '-v', 'error', '-nostdin', '-y', '-f', 'rawvideo',
                                 '-pix_fmt', 'rgb24', '-s', f'{encoded_width}x{height}', '-r', str(rate),
@@ -184,33 +213,44 @@ class SpatialJobs(JobManager):
                 count=0;frame_size=width*height*3;temporal=self.temporal_state() if fixed is None else None
                 requested_cuts = job.get('video_cut_frames', ())
                 cuts = set(to_native_cuts(requested_cuts, rate) if timing else requested_cuts)
+                timer = _InferenceTimer(self.store.engine)
+                read_time = grade_time = write_time = 0.
+                setup_time = time.perf_counter() - started
                 applied_cuts = []
                 while True:
                     with self.lock:
                         if job['status']=='cancelled':return
+                    begin = time.perf_counter()
                     raw=bytearray()
                     while len(raw)<frame_size:
                         chunk=decoder.stdout.read(frame_size-len(raw))
                         if not chunk:break
                         raw.extend(chunk)
+                    read_time += time.perf_counter() - begin
                     if not raw:break
                     if len(raw)!=frame_size:raise ValueError('视频解码帧不完整')
                     rgb=np.frombuffer(raw,np.uint8).reshape(height,width,3)
                     with self.store.render_lock:
+                        begin = time.perf_counter()
                         if count in cuts and temporal is not None and job['strength'] > 0:
                             temporal.reset()
                             applied_cuts.append(count)
-                        output=grade_video_frame(self.store.engine,rgb,ref,job['strength'],job['adjustments'],
+                        output=grade_video_frame(timer,rgb,ref,job['strength'],job['adjustments'],
                                                  temporal,fixed,original_reference=original_ref,
                                                  monochrome_reference=monochrome)
+                        grade_time += time.perf_counter() - begin
+                    begin = time.perf_counter()
                     if strength_preview:
                         output = np.concatenate((rgb, output), axis=1)
                     encoder.stdin.write(output.tobytes());count+=1
+                    write_time += time.perf_counter() - begin
                     with self.lock:
                         job['progress']=min(.99,count/max(1,timing.frames if timing else duration*30))
                         if count%15==0:self._persist(job)
+                begin = time.perf_counter()
                 encoder.stdin.close();encoder.stdin=None
                 if decoder.wait(timeout=30) or encoder.wait(timeout=120):raise ValueError('视频编解码失败，请查看导出记录')
+                flush_time = time.perf_counter() - begin
                 if count==0:raise ValueError('视频未解码出任何帧')
                 if cuts and max(cuts) >= count:
                     raise ValueError(f'切镜标记超出实际视频范围，最后一帧为 {count - 1}。请删除超出范围的标记后重试。')
@@ -226,21 +266,32 @@ class SpatialJobs(JobManager):
                     metadata['precision_note'] = '以 8 位工作精度处理，保存为 10 位 ProRes 422 HQ。'
                 settings=dict(width=encoded_width,height=height,frames=count,fps=float(rate) if timing else rate,
                     frame_rate_policy='Preserved constant source frame rate' if timing else 'Resampled to constant 30fps',
-                    algorithm='Certified same-frame fixed affine LUT' if fixed is not None else 'Recompute spatial grid per frame from constant reference',
+                    algorithm=('Estimated global reference curve, fixed over clip' if is_tone else
+                               'Certified same-frame fixed affine LUT' if fixed is not None else
+                               'Recompute spatial grid per frame from constant reference'),
                     audio='First optional source audio track, PCM 24-bit' if timing else 'First optional source audio track, AAC',
                     temporal=temporal.settings() if temporal is not None else None,
-                    encoding='ProRes 422 HQ, 10-bit SDR BT.709 limited' if timing else 'Lossy H264 CRF18/YUV420p, SDR BT709 limited',
+                    encoding='ProRes 422 HQ, 10-bit SDR BT.709 limited' if timing else f'Lossy H264 CRF{crf}/YUV420p, SDR BT709 limited',
                     output_metadata=metadata)
                 if timing:
                     settings.update(fps_rational=str(rate), working_precision_bits=8)
                 if tag_srgb:
-                    settings['encoding'] = 'Lossy H264 CRF18/YUV420p, BT.709 primaries and matrix, sRGB transfer, limited range'
+                    settings['encoding'] = f'Lossy H264 CRF{crf}/YUV420p, BT.709 primaries and matrix, sRGB transfer, limited range'
+                if course:
+                    settings['timing_seconds'] = dict(
+                        scope='Job worker only, excludes upload, analysis and HTTP download. Pipes overlap. '
+                              'Read/write are blocked I/O, not exclusive codec execution times.',
+                        setup=setup_time, read_pipe=read_time, grid_inference=timer.seconds,
+                        grid_calls=timer.calls, rendering=grade_time-timer.seconds,
+                        write_pipe=write_time, final_flush=flush_time, worker=time.perf_counter()-started)
                 if requested_cuts:
                     settings.update(video_cut_frames=sorted(requested_cuts),video_cut_frames_applied=applied_cuts)
                     if timing:
                         settings['video_cut_frames_native'] = sorted(cuts)
                 if strength_preview:
                     settings['preview_panel_width'] = width
+            if course:
+                settings['route'] = course['route']
             with self.lock:
                 if job['status']=='cancelled':return
                 os.replace(partial,directory/('result.'+kind));job.update(status='done',settings=settings,progress=1.);self._persist(job)
