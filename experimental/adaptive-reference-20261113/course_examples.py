@@ -3,8 +3,11 @@ from pathlib import Path
 
 from reference_color_app.server import public_media
 
-ROOT = Path(__file__).resolve().parents[2] / "outputs/2026-12-13-映色最终课程版" / "02-演示输入"
+APP = Path(__file__).resolve().parents[2]
+BUNDLED = APP.name == "app" and APP.parent.name == "运行依赖"
+ROOT = (APP.parent.parent if BUNDLED else APP / "outputs/2026-12-13-映色最终课程版") / "02-演示输入"
 EXAMPLES = {
+    "beach": ("07-海滩", "T13.png", "R05.png"),
     "harbor": ("01-码头帆船", "T08.png", "R03.png"),
     "person": ("02-人像找帧", "target.mp4", "reference.png"),
     "failure": ("03-原色反例", "U18.png", "U18.png"),

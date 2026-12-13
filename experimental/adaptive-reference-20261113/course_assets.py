@@ -14,10 +14,11 @@ MODES = """
 </section>
 <section class="course-cases" aria-label="实拍练习">
   <div class="section-label">快速体验</div>
-  <button data-example="harbor"><span>01　码头帆船</span><small>对比两种调色</small></button>
-  <button data-example="person"><span>02　人物运动</span><small>自动定位</small></button>
-  <button data-example="failure"><span>03　保留原色</span><small>查看反例</small></button>
-  <button data-example="movie"><span>04　电影片段</span><small>试播与导出</small></button>
+  <button data-example="beach"><span>海滩</span><small>胶片参考</small></button>
+  <button data-example="harbor"><span>码头帆船</span><small>对比两种调色</small></button>
+  <button data-example="person"><span>人物运动</span><small>自动定位</small></button>
+  <button data-example="failure"><span>保留原色</span><small>查看反例</small></button>
+  <button data-example="movie"><span>电影片段</span><small>试播与导出</small></button>
 </section>
 """
 ROUTE = """
@@ -52,14 +53,15 @@ BOARD = """
 <dialog id="course-board" aria-labelledby="course-heading">
   <div class="course-heading">
     <div><h2 id="course-heading">同一原片，两种调色</h2><p id="course-summary" role="status"></p></div>
+    <button id="course-read" class="secondary" type="button" disabled>同点取色</button>
     <button id="course-zoom" class="secondary" aria-pressed="false" disabled>同步放大</button>
     <button id="course-close" class="quiet" type="button">关闭 ✕</button>
   </div>
   <div class="course-grid" id="course-grid">
-    <figure><figcaption>原片</figcaption><div><img id="board-source" alt="原片"></div></figure>
+    <figure><figcaption>原片 <output id="board-source-rgb"></output></figcaption><div><img id="board-source" alt="原片"></div></figure>
     <figure><figcaption>参考图</figcaption><div><img id="board-ref" alt="参考图"></div></figure>
-    <figure><figcaption id="board-left-label">13 号分区</figcaption><div><img id="board-left" alt="第一种结果"></div></figure>
-    <figure id="board-right-panel"><figcaption>参考曲线</figcaption><div><img id="board-right" alt="整体参考曲线结果"></div></figure>
+    <figure><figcaption><span id="board-left-label">13 号分区</span> <output id="board-left-rgb"></output></figcaption><div><img id="board-left" alt="第一种结果"></div></figure>
+    <figure id="board-right-panel"><figcaption>参考曲线 <output id="board-right-rgb"></output></figcaption><div><img id="board-right" alt="整体参考曲线结果"></div></figure>
   </div>
   <div class="course-choice">
     <p id="course-foot">放大后在原片或结果上移动指针，可检查同一位置。</p>

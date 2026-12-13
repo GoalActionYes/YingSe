@@ -19,7 +19,10 @@ async function page() {
   const problems = [], layers = [];
   w.addEventListener('error', e => {problems.push(e.message);});
   w.HTMLCanvasElement.prototype.getContext = () => ({
-    globalAlpha:1, drawImage(){layers.push(this.globalAlpha);}
+    globalAlpha:1, drawImage(){layers.push(this.globalAlpha);},
+    getImageData(x,y,w,h) {
+      return {data:Uint8ClampedArray.from({length:w*h*4},(_,i)=>[20,90,150,255][i%4])};
+    }
   });
   w.HTMLMediaElement.prototype.load = function(){};
   w.HTMLMediaElement.prototype.pause = function(){};
@@ -67,6 +70,14 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   await wait(()=>!id('course-use-tone').disabled,'paired renders');
   for (const name of ['source','ref','left','right']) assert.match(id('board-'+name).src,/^data:image\/png;base64,/);
   assert.notEqual(id('board-left').src,id('board-right').src);
+  for(const name of ['source','left','right']) {
+    Object.defineProperties(id('board-'+name),{naturalWidth:{value:768},naturalHeight:{value:512}});
+  }
+  click('course-read');
+  for(const name of ['source','left','right']) {
+    assert.match(id('board-'+name+'-rgb').textContent,/RGB\s+20\s+\/\s+90\s+\/\s+150/);
+  }
+  assert.match(id('course-foot').textContent,/9 × 9/);
   click('course-zoom');
   assert.equal(id('course-grid').classList.contains('is-zoomed'),true);
   click('course-use-tone');
@@ -139,5 +150,9 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(b('course-quality').value,'standard');
   await second.wait(()=>b('save-state').textContent.includes('已保存') &&
     b('status').textContent.includes('预览已更新'), 'last save and full preview');
+  second.w.document.querySelector('[data-example="beach"]').click();
+  await second.wait(()=>b('course-route').textContent==='13 号分区' &&
+    !b('course-compare').disabled && b('format').value==='png','new beach example');
+  await second.wait(()=>b('save-state').textContent.includes('已保存'),'beach saved');
   assert.deepEqual(second.problems,[]);
 });

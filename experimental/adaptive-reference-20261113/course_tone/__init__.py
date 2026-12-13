@@ -6,8 +6,9 @@ import numpy as np
 from .frozen import CHECKSUM, apply, load_model, prepare
 
 ROOT = Path(__file__).resolve().parents[3]
-WEIGHTS = (ROOT / "outputs/2026-12-13-映色最终课程版" / "运行依赖" / "tone.npz",
-           ROOT / "outputs/2026-12-13-映色冲刺验证" / "curve-b1" / "tone.npz")
+BUNDLED = ROOT.name == "app" and ROOT.parent.name == "运行依赖"
+WEIGHTS = ((ROOT.parent / "tone.npz",) if BUNDLED else (ROOT / "outputs/2026-12-13-映色最终课程版" / "运行依赖" / "tone.npz",
+           ROOT / "outputs/2026-12-13-映色冲刺验证" / "curve-b1" / "tone.npz"))
 
 
 def model():

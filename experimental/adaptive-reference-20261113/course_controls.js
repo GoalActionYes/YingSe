@@ -181,7 +181,11 @@ const course = window.course = (() => {
     $('course-zoom').setAttribute('aria-pressed', String(on));
     $('course-zoom').textContent = on ? '恢复全图' : '同步放大';
     $('course-grid').classList.toggle('is-zoomed', on);
-    for (const key of ['source','left','right']) $('board-'+key).style.transformOrigin = '50% 50%';
+    for (const key of ['source','left','right']) {
+      $('board-'+key).style.transformOrigin = '50% 50%';
+      $('board-'+key).parentElement.classList.remove('sampled');
+      $('board-'+key+'-rgb').textContent = '';
+    }
   }
 
   async function openBoard() {
@@ -195,6 +199,11 @@ const course = window.course = (() => {
     $('course-heading').textContent = pair ? '同一原片，两种调色' : '原片、参考和调色结果';
     $('course-summary').textContent = '正在生成同一尺寸、同一强度的对照…';
     $('course-zoom').disabled = true;
+    $('course-read').disabled = true;
+    for (const frame of frames) {
+      $(frame.id+'-rgb').textContent = '';
+      frame.parentElement.classList.remove('sampled');
+    }
     $('course-grid').classList.toggle('single', !pair);
     $('board-right-panel').hidden = !pair;
     $('board-left-label').textContent = pair ? names.spatial : names[current.route];
@@ -226,6 +235,7 @@ const course = window.course = (() => {
         }
       }
       $('course-zoom').disabled = false;
+      $('course-read').disabled = false;
       $('course-summary').textContent = '当前为' + names[current.route] + '　·　强度 ' + Math.round(settings.strength*100) +
         '%　·　微调 ' + controls.count() + ' 项　·　缩放预览';
       if (settings.strength === 0) $('course-foot').textContent = '当前克隆强度为零，结果仅包含手动调整。';
@@ -245,8 +255,54 @@ const course = window.course = (() => {
   $('course-close').addEventListener('click', () => board.close());
   $('course-zoom').addEventListener('click', () => zoomTo(!zoom));
   const frames = ['source', 'left', 'right'].map(k => $('board-'+k));
+  // Sample only decoded display pixels. Never send a coordinate into either estimator.
+  const sampler = document.createElement('canvas');
+  const ctx = sampler.getContext('2d', {willReadFrequently:true});
+  sampler.width = sampler.height = 9;
+  function sample(frame, x, y) {
+    const w = frame.naturalWidth, h = frame.naturalHeight;
+    if (!w || !h) throw Error('图像仍在载入，请稍后再试。');
+    const px = Math.min(w-1, Math.floor(x*w)), py = Math.min(h-1, Math.floor(y*h));
+    const l = Math.max(0, px-4), t = Math.max(0, py-4);
+    const width = Math.min(w,px+5)-l, height = Math.min(h,py+5)-t;
+    ctx.drawImage(frame,l,t,width,height,0,0,width,height);
+    const data = ctx.getImageData(0,0,width,height).data;
+    const sums = [0,0,0];
+    for (let i=0; i<data.length; i+=4) {
+      for (let ch=0; ch<3; ++ch) sums[ch] += data[i+ch];
+    }
+    return sums.map(v => Math.round(v/(width*height)));
+  }
+  function readAt(x,y) {
+    if ($('course-read').disabled) return;
+    const shown = frames.filter(frame=>!frame.hidden);
+    try {
+      const values = shown.map(frame=>sample(frame,x,y));
+      shown.forEach((frame,i)=>{
+        const area = frame.parentElement.getBoundingClientRect();
+        const fit = Math.min(area.width/frame.naturalWidth, area.height/frame.naturalHeight);
+        const px = area.width/2 + (x-.5)*frame.naturalWidth*fit;
+        const py = area.height/2 + (y-.5)*frame.naturalHeight*fit;
+        frame.parentElement.style.setProperty('--mx',px+'px');
+        frame.parentElement.style.setProperty('--my',py+'px');
+        frame.parentElement.classList.add('sampled');
+        frame.style.transformOrigin = px+'px '+py+'px';
+        $(frame.id+'-rgb').textContent='RGB  '+values[i].join('  /  ');
+      });
+      $('course-foot').textContent = '预览像素均值，取样范围最大 9 × 9。点击原片或结果换位置，参考图不参与同点测量。';
+    } catch(error) {$('course-foot').textContent = error.message;}
+  }
+  $('course-read').addEventListener('click',()=>readAt(.5,.5));
+  for (const frame of frames) frame.parentElement.addEventListener('click',event=>{
+    const area = frame.parentElement.getBoundingClientRect();
+    const scale = Math.min(area.width/frame.naturalWidth,area.height/frame.naturalHeight);
+    const x = .5+(event.clientX-area.left-area.width/2)/(frame.naturalWidth*scale);
+    const y = .5+(event.clientY-area.top-area.height/2)/(frame.naturalHeight*scale);
+    if (x>=0 && x<1 && y>=0 && y<1) readAt(x,y);
+  });
   for (const frame of frames) frame.parentElement.addEventListener('pointermove', event => {
     if (!zoom) return;
+    for (const image of frames) image.parentElement.classList.remove('sampled');
     const area = frame.parentElement.getBoundingClientRect();
     const scale = Math.min(area.width / frame.naturalWidth, area.height / frame.naturalHeight);
     const w = frame.naturalWidth * scale, h = frame.naturalHeight * scale;

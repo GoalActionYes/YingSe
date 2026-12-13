@@ -65,6 +65,9 @@ def main():
         data, mode_flags = ENHANCED_DATA, ["--multiref"]
     else:
         data, mode_flags = DATA, []
+    # Reading CUDA libraries for the first time from a teaching copy can exceed 30 seconds.
+    wait_seconds = 180 if args.course_final else 30
+    notify = args.course_final and not args.check and not args.stop
     with startup_lock(data):
         record=probe(data,enhanced);pending=data/'starting.json'
         if args.stop:
@@ -85,26 +88,39 @@ def main():
                 try:previous=json.loads(pending.read_text(encoding='utf-8'))
                 except (OSError,ValueError):previous=None
             if previous and type(previous.get('pid')) is int and pid_alive(previous['pid']):
-                deadline=time.monotonic()+30
+                if notify:
+                    print('映色正在加载本机资源，请稍候，无须重复打开。', flush=True)
+                deadline=time.monotonic()+wait_seconds
                 while time.monotonic()<deadline and pid_alive(previous['pid']):
                     record=probe(data,enhanced)
                     if record:break
                     time.sleep(.2)
                 if record is None and pid_alive(previous['pid']):raise RuntimeError('已记录的研究进程仍在运行；服务未通过验证，不会重复启动')
         if record is None:
+            if notify:
+                print('正在载入调色模型和显卡运行库。首次读取可能需要一分钟，请保留本窗口。', flush=True)
             with (data/'workbench.log').open('ab') as log:
                 command=[sys.executable,str(Path(__file__).with_name('spatial_workbench.py')),'--data-dir',str(data)]+mode_flags
                 child=subprocess.Popen(command,cwd=ROOT,
                     stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,env=dict(os.environ,PYTHONUTF8='1'),creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-            temporary=pending.with_suffix('.tmp');temporary.write_text(json.dumps(dict(pid=child.pid)),encoding='utf-8');os.replace(temporary,pending);deadline=time.monotonic()+30
+            temporary=pending.with_suffix('.tmp');temporary.write_text(json.dumps(dict(pid=child.pid)),encoding='utf-8');os.replace(temporary,pending)
+            start=time.monotonic()
+            deadline=start+wait_seconds
+            reminder=start+12
             while time.monotonic()<deadline:
+                if notify and time.monotonic() >= reminder:
+                    print(f'仍在启动，已等待 {int(time.monotonic()-start)} 秒。完成后会打开本地页面。', flush=True)
+                    reminder+=15
                 record=probe(data,enhanced)
                 if record:break
                 if child.poll() is not None:raise RuntimeError(f'研究版启动失败，详见{data}/workbench.log')
                 time.sleep(.2)
             if record is None:raise RuntimeError('服务仍在启动，不重复启动；请稍后重试')
         pending.unlink(missing_ok=True);print(record['url'])
-        if not args.check:webbrowser.open(record['url'])
+        if not args.check:
+            if notify:
+                print('映色已就绪。若没有自动打开，请复制上方地址到浏览器。', flush=True)
+            webbrowser.open(record['url'])
 
 
 if __name__=='__main__':
