@@ -89,8 +89,8 @@ const course = window.course = (() => {
       monochrome:'已识别黑白参考。需要保留局部变化，请导出成片。'
     };
     const next = !target && !ref ? '先选原片和参考图，或点下方示例。'
-      : !target ? '参考图已就绪。请在左侧选择要调色的原片。'
-      : !ref ? '原片已就绪。请在右侧选择一张参考图。'
+      : !target ? '参考图已就绪。请在原片框选择要调色的素材。'
+      : !ref ? '原片已就绪。请在参考图框选择图片。'
       : '两份素材已就绪。可重新分析。';
     advice.textContent = waiting ? '正在准备画面，请稍候。'
       : !ready ? next : fixed ? hints[route]
@@ -138,6 +138,7 @@ const course = window.course = (() => {
       guidance.textContent = '黑白参考含局部调整，请导出图片或视频。';
     }
     showMovCheck();
+    window.updateStudio?.();
     const note = $('export-note');
     if (route === 'tone') note.textContent = note.textContent.replaceAll('同画面固定映射', '估计的全局曲线');
     if (route === 'tone' || route === 'aligned') note.textContent = note.textContent.replace('局部调色视频', '全局调色视频');
@@ -389,4 +390,197 @@ const course = window.course = (() => {
   hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') raw(false); });
   window.addEventListener('blur', () => {if (holding) raw(false);});
   return {sync, reset, receive, strategy: () => strategy, holding: () => holding};
+})();
+
+
+// 光台 rearranges the original controls without replacing file inputs or their handlers.
+(() => {
+  const q = selector => document.querySelector(selector);
+  const node = (name, cls, html='') => {
+    const el = document.createElement(name);
+    el.className = cls;
+    el.innerHTML = html;
+    return el;
+  };
+  document.body.classList.add('studio');
+  q('.brand').innerHTML = '<svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#ff794d" d="M0 5h8l10 18h-8z"/><path fill="#ffb570" d="M10 5h8l5 9-4 7z"/><path fill="#ffede0" d="M26 5h8L23 25h-8z"/></svg>映色 <small>YINGSE</small>';
+  q('.project-title').textContent = '光台';
+  const rail = q('.adjustments');
+  const stage = q('.stage');
+  const header = q('.stage .panel-heading');
+  const tools = q('.preview-toolbar');
+  const source = q('.inputs');
+  const clone = q('.clone-section');
+  const modes = q('.course-modes');
+  const samples = q('.course-cases');
+  const comparison = $('comparison');
+  const upload = node('div','source-pair','<div><b>原片</b></div><div><b>参考图</b></div>');
+  rail.prepend(upload);
+  upload.firstChild.append($('target-drop'));
+  upload.firstChild.append($('target-name'),$('target-meta'));
+  upload.firstChild.querySelector('.upload-link').textContent = '图片或视频';
+  upload.lastChild.append($('reference-drop'),$('reference-name'),$('reference-meta'),$('reference-black-padding'));
+  q('.reference-picker .section-label').textContent = '选择参考图';
+  q('.reference-tile').append(node('span','pick-tip','选择图片'));
+  $('target-file').setAttribute('aria-label','导入原片，图片或视频');
+  q('.clone-heading .check-label span').textContent = '参考调色';
+  const more = node('details','file-notes','<summary>导入说明</summary>');
+  more.append(q('.support'),q('.media-help'));
+  more.querySelector('.media-help p').textContent = '左框导入原片，右框导入参考图。完成分析后拖动强度，检查画面再导出。';
+  const title = node('div','source-heading','<h1>素材配对</h1>');
+  title.append(more);
+  rail.prepend(title,upload,modes,clone);
+  q('.adjustments>.panel-heading h2').textContent = '手动精调';
+  q('.clone-heading').append($('course-route'));
+  q('.course-help').append($('course-detail'));
+  q('.course-route').remove();
+  q('.course-help').append(q('.panel-note'));
+
+
+  const film = node('div','film-head','<h2>实拍示例</h2>');
+  film.append(q('.demo-actions'));
+  q('.course-cases .section-label').remove();
+  const captions = {beach:'胶片海滩',harbor:'码头帆船',person:'人物运动',failure:'瀑布反例',movie:'电影片段'};
+  for (const item of samples.querySelectorAll('[data-example]')) {
+    const key = item.dataset.example;
+    const img = document.createElement('img');
+    img.alt = '';
+    img.addEventListener('error',()=>img.hidden=true);
+    img.src = '/studio-'+key+'.jpg';
+    item.prepend(img);
+    item.title = item.querySelector('small').textContent;
+    item.querySelector('span').textContent = captions[key];
+    if (['movie','person'].includes(key)) item.classList.add('film-video');
+  }
+  const strip = node('div','film');
+  strip.append(film,samples);
+  stage.append(strip);
+  source.remove();
+
+  // Layout preferences belong to this browser, never to the color project.
+  const layout = node('div','layout-picker',
+    '<button type="button" id="layout-button" aria-expanded="false" aria-controls="layout-menu">布局 ▾</button>'+
+    '<div id="layout-menu" hidden><b>工作区布局</b><label><input type="checkbox" id="layout-left">工具放左侧</label>'+
+    '<label><input type="checkbox" id="layout-film" checked>显示实拍示例</label></div>');
+  $('top-export').before(layout);
+  const opener = $('layout-button'), menu = $('layout-menu');
+  function layoutMenu(open) {
+    opener.setAttribute('aria-expanded',String(open));
+    menu.hidden = !open;
+  }
+  opener.onclick = () => layoutMenu(menu.hidden);
+  document.addEventListener('click',e=>{if (!layout.contains(e.target)) layoutMenu(false);});
+  layout.addEventListener('focusout',e=>{if (!layout.contains(e.relatedTarget)) layoutMenu(false);});
+  layout.addEventListener('keydown',e=>{
+    if (e.key==='Escape') {e.stopPropagation();layoutMenu(false);opener.focus();}
+  });
+  for (const name of ['left','film']) {
+    const checkbox = $('layout-'+name);
+    const key = 'yingse.layout.'+name;
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null) checkbox.checked = saved === 'true';
+    } catch {} // Private browser sessions may block storage.
+    const apply = () => document.body.classList.toggle('show-'+name,checkbox.checked);
+    apply();
+    checkbox.onchange = () => {
+      apply();
+      try {localStorage.setItem(key,String(checkbox.checked));} catch {}
+    };
+  }
+  const jumps = node('nav','studio-jumps');
+  jumps.setAttribute('aria-label','调色工具导航');
+  const sections = [['素材',title],['调色',modes],['精调',rail.querySelector('.panel-heading')],['导出',$('export-area')]];
+  const links = sections.map(([label,section],index)=>{
+    const b = node('button','jump',label);
+    b.type='button';
+    b.onclick = () => {
+      const top = section.getBoundingClientRect().top - rail.getBoundingClientRect().top + rail.scrollTop;
+      rail.scrollTop = index === 0 ? 0 : Math.max(0,top-jumps.offsetHeight-8);
+    };
+    jumps.append(b);
+    return b;
+  });
+  rail.prepend(jumps);
+  function markSection() {
+    const limit = jumps.getBoundingClientRect().bottom+12;
+    let active = 0;
+    sections.forEach(([,el],i)=>{if(el.getBoundingClientRect().top<=limit) active=i;});
+    if (rail.scrollTop>0 && rail.scrollTop+rail.clientHeight>=rail.scrollHeight-2) active=3;
+    links.forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));
+  }
+  rail.addEventListener('scroll',markSection,{passive:true});
+  markSection();
+  header.querySelector('h2').textContent = '画面预览';
+  header.insertBefore(tools,$('preview-state'));
+  $('view-original').textContent = '原片';
+  $('view-result').textContent = '效果';
+  $('view-compare').textContent = '并排';
+  const switcher = node('button','view-button','滑动对比');
+  $('before-placeholder').querySelector('small').textContent = '在原片框中选择图片或视频';
+  $('after-placeholder').querySelector('small').textContent = '选择原片和参考图，自动分析色彩';
+  switcher.id = 'view-wipe';
+
+  switcher.addEventListener('click',()=>setView('wipe'));
+  tools.append(switcher);
+  const focus = node('button','studio-focus','专注看图');
+  focus.id = 'studio-focus';
+  focus.title = '收起调色栏与示例，按 Esc 退出';
+  header.append(focus);
+  function focusMode(on) {
+    document.body.classList.toggle('focus-mode',on);
+    focus.textContent = on ? '返回编辑' : '专注看图';
+    focus.setAttribute('aria-pressed',String(on));
+    if (!on) markSection();
+  }
+  focusMode(false);
+  focus.onclick = () => focusMode(!document.body.classList.contains('focus-mode'));
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && !$('course-board').open) focusMode(false);
+  });
+  $('top-export').addEventListener('click',()=>focusMode(false),true);
+  const sample = node('div','sample-preview',
+    '<img alt="码头帆船示例原片" src="/studio-original.jpg"><img alt="码头帆船统一风格示例" src="/studio-candidate.jpg">');
+  const handle = node('div','wipe-control',
+    '<span>原片</span><span>调色后</span><i aria-hidden="true">‹　›</i><input id="wipe-position" type="range" min="0" max="100" value="46" aria-label="左右移动查看调色前后">');
+  comparison.append(sample,handle);
+  const slider = $('wipe-position');
+  const move = () => comparison.style.setProperty('--split',slider.value+'%');
+  slider.addEventListener('input',move);
+  slider.addEventListener('dblclick',()=>{slider.value='50';move();});
+  move();
+  const ribbon = node('div','sample-caption','<span>示例预览　/　码头帆船 · 统一风格</span><button type="button">载入统一风格 · 100% ↗</button>');
+  comparison.after(ribbon);
+  const demo = q('[data-example="harbor"]');
+  ribbon.querySelector('button').onclick = () => {
+    if (!idle || demo.disabled || state.target || state.reference) return;
+    focusMode(false);
+    $('course-tone').click();
+    $('strength').value='100';
+    $('clone-enabled').checked=true;
+    syncStrength();
+    demo.click();
+  };
+  let failed = false, idle, lastTarget;
+  function update() {
+    if (state.target?.id && lastTarget !== state.target.id) {
+      lastTarget = state.target.id;
+      rail.scrollTop = 0;
+      stage.scrollTop = 0;
+    }
+    const show = !failed && !state.target && !state.reference && !state.uploading && !state.analyzing;
+    if (idle !== show) {
+      idle = show;
+      comparison.classList.toggle('sample-mode',show);
+      ribbon.hidden = !show;
+      if (show || comparison.dataset.view==='wipe') setView(show?'wipe':'result');
+    }
+    const valid = show || (state.mapping && !$('before').hidden && !$('after').hidden);
+    switcher.disabled = !valid;
+    if (!valid && comparison.dataset.view==='wipe') setView('result');
+    ribbon.querySelector('button').disabled = demo.disabled;
+  }
+  for (const img of sample.children) img.addEventListener('error',()=>{failed=true;update();});
+  window.updateStudio = update;
+  update();
 })();

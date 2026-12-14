@@ -85,15 +85,40 @@ def once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def studio_images(assets):
+    """Use only fixed teaching stills. Never read user project media for the start screen."""
+    from io import BytesIO
+    from PIL import Image
+    from course_examples import ROOT, EXAMPLES
+
+    def add(name, path, width):
+        try:
+            with Image.open(path) as frame:
+                frame.thumbnail((width, width), Image.Resampling.LANCZOS)
+                stream = BytesIO()
+                frame.convert("RGB").save(stream, "JPEG", quality=93)
+        except (OSError, ValueError):
+            return
+        assets["/studio-" + name + ".jpg"] = (stream.getvalue(), "image/jpeg")
+
+    for name, (folder, target, reference) in EXAMPLES.items():
+        still = ("原片", target) if target.endswith(".png") else ("参考", reference)
+        add(name, ROOT.joinpath(folder, *still), 320)
+    pair = ROOT.parent / "04-全部对照/原尺寸/T08"
+    for side in ("original", "candidate"):
+        add(side, pair / (side + ".png"), 1600)
+
+
 def enrich(original):
     assets = original.copy()
+    studio_images(assets)
     html = assets["/"][0].decode()
     js = assets["/app.js"][0].decode()
     for old, new in [
         ('class="section-label">目标素材</div>', 'class="section-label">① 选择要调色的原片</div>'),
         ('选择本地参考图片</span>', '② 选择想借用色调的参考图</span>'),
-        ("映色 · 自适应参考调色研究版 · 视频颜色一致试用", "映色 · 参考调色工作台"),
-        ("参考图调色</span>", "参考调色　/　课程交付候选</span>"),
+        ("映色 · 自适应参考调色研究版 · 视频颜色一致试用", "映色光台 · 参考调色"),
+        ("参考图调色</span>", "参考调色工作台</span>"),
         ('<div class="demo-actions">', MODES+'<div class="demo-actions">'),
         ('<div class="preview-toolbar"', ROUTE+'<div class="preview-toolbar"'),
         ('<small id="actual-time">', MATCH+'<small id="actual-time">'),
@@ -128,6 +153,7 @@ def enrich(original):
         ("ctx.globalAlpha = effectiveStrength();", "ctx.globalAlpha = window.course?.holding() ? 0 : effectiveStrength();"),
     ]:
         js = once(js, old, new)
+    js = once(js, "['result','original','compare']){", "['result','original','compare','wipe']){")
     js += "\n" + (BASE/"course_controls.js").read_text(encoding="utf-8") + "\nsetButtons();restore();\n"
     assets["/"] = (html.encode(), assets["/"][1])
     assets["/app.js"] = (js.encode(), assets["/app.js"][1])
