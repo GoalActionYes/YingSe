@@ -154,6 +154,22 @@ def enrich(original):
     ]:
         js = once(js, old, new)
     js = once(js, "['result','original','compare']){", "['result','original','compare','wipe']){")
+    for old, new in [
+        ("record.width = output.settings.preview_panel_width;", "record.width = output.settings.preview_panel_width; video.dataset.rate = output.settings.fps;"),
+        ("项目已保存在本机 · 重启可恢复", "已保存"),
+        ("已恢复上次项目 · 映射缓存有效", "已恢复"),
+        ("尚无可恢复的有效项目", ""),
+        ("等待保存最新项目…", "保存中…"),
+        ("正在保存最新项目…", "保存中…"),
+        ("当前素材尚未分析", ""),
+        ("$('export-area').scrollIntoView({behavior:'smooth',block:'nearest'});$('export-area').focus({preventScroll:true});",
+         "window.openStudioExport();"),
+        ("$('status').className='status '+type;", """$('status').className='status '+type;
+          $('status').hidden=!type && message.startsWith('预览已更新');"""),
+        ("$('live-video-player').hidden = false;", "$('live-video-player').hidden = false; window.setStudioPlayback(true);"),
+        ("$('live-video-player').hidden = true;", "$('live-video-player').hidden = true; window.setStudioPlayback?.(false);"),
+    ]:
+        js = once(js, old, new)
     js += "\n" + (BASE/"course_controls.js").read_text(encoding="utf-8") + "\nsetButtons();restore();\n"
     assets["/"] = (html.encode(), assets["/"][1])
     assets["/app.js"] = (js.encode(), assets["/app.js"][1])

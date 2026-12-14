@@ -101,7 +101,16 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(id('comparison').dataset.view,'result');
   assert.equal(id('format').querySelector('[value="cube"]').disabled, true);
   assert.match(id('course-hint').textContent,/推荐智能分区/);
+  assert.equal(id('studio-page-1').hidden,false);
+  assert.ok(!w.document.body.textContent.includes('null'));
+  assert.equal(w.document.querySelectorAll('.studio-page:not([hidden])').length,1);
+  assert.equal(w.document.querySelector('.film-dock').hidden,true);
+  assert.equal(id('studio-page-0').hidden,true);
+  click('top-export');
+  assert.ok(id('export-dialog').open);
   assert.match(id('course-cube').textContent,/切换/);
+  click('close-export');
+  assert.ok(!id('export-dialog').open);
   assert.equal(id('course-cube').disabled,false);
   input('adjust-brightness', 15);
   input('strength',73);
@@ -128,7 +137,8 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   click('manual-redo');
   assert.equal(id('adjust-brightness').value,'15');
   assert.equal(id('course-cube').textContent,'选择 CUBE 导出');
-  click('course-cube');
+  click('top-export');
+  input('format','cube','change');
   assert.equal(id('format').value,'cube');
   assert.equal(id('course-cube').hidden,true);
   input('cube-encoding','rec709-gamma24','change');
@@ -159,7 +169,8 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(Number(b('frame-time').value),1);
   assert.equal(b('course-switch').hidden,true);
   assert.match(b('course-hint').textContent,/同帧还原/);
-  assert.match(b('course-match').textContent,/75/);
+  assert.equal(b('course-match').hidden,true);
+  assert.equal(second.w.document.querySelector('.frame-label').textContent,'已匹配参考帧');
   second.input('frame-time',0);
   second.click('frame-load');
   await second.wait(()=>b('course-route').textContent==='智能分区','manual frame');
@@ -183,6 +194,7 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   Object.defineProperties(video, {videoWidth:{value:960},videoHeight:{value:270},readyState:{value:3},duration:{value:3}});
   video.dispatchEvent(new second.w.Event('loadeddata'));
   assert.equal(b('live-video-player').hidden,false);
+  assert.ok(second.w.document.querySelector('.stage').classList.contains('playing-view'));
   second.input('course-strength',39);
   assert.equal(b('strength').value,'39');
   assert.equal(second.layers.at(-1),.39);
@@ -213,6 +225,7 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   await second.settle();
   assert.equal(b('course-cube').disabled,true);
   second.input('strength',69);
+  second.click('top-export');
   second.click('course-cube');
   await second.wait(()=>b('course-route').textContent==='统一风格' &&
     b('format').value==='cube' && b('save-state').textContent.includes('已保存'),'prepare LUT');

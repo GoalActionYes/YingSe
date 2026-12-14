@@ -117,6 +117,7 @@ const course = window.course = (() => {
     document.querySelectorAll('[data-example]').forEach(b => {b.disabled = waiting;});
     $('course-find').disabled = !video() || !state.reference || waiting;
     $('course-match').textContent = video() && ready ? matchText(current.location) : '';
+    $('course-match').dataset.matched = String(!!current?.location?.matched);
     $('course-match').hidden = !$('course-match').textContent;
     $('course-quality-row').hidden = $('format').value !== 'mp4';
     $('course-strength').disabled = $('strength').disabled;
@@ -212,13 +213,16 @@ const course = window.course = (() => {
   // Only a deliberate click can change both the look and export type.
   $('course-cube').addEventListener('click', async () => {
     if ($('course-cube').disabled || !current) return;
-    const id = current.route === 'spatial' ? await select('tone') : state.mapping;
+    const change = current.route === 'spatial';
+    if (change && $('export-dialog').open) $('export-dialog').close();
+    const id = change ? await select('tone') : state.mapping;
     const format = $('format');
     if (!id || id !== state.mapping || !state.fixedCube || busy() || state.job ||
         format.querySelector('[value="cube"]').disabled) return;
     format.value = 'cube';
     format.dispatchEvent(new Event('change', {bubbles:true}));
-    $('export-area').scrollIntoView?.({behavior:'smooth',block:'nearest'});
+    if (change) {status('已切换为统一风格。请核对画面，再点右上角导出。');return;}
+    if (!$('export-dialog').open) window.openStudioExport();
     format.focus({preventScroll:true});
   });
 
@@ -481,36 +485,18 @@ const course = window.course = (() => {
       const saved = localStorage.getItem(key);
       if (saved !== null) checkbox.checked = saved === 'true';
     } catch {} // Private browser sessions may block storage.
-    const apply = () => document.body.classList.toggle('show-'+name,checkbox.checked);
+    const apply = () => {
+      document.body.classList.toggle('show-'+name,checkbox.checked);
+      window.updateStudio?.();
+    };
     apply();
     checkbox.onchange = () => {
       apply();
       try {localStorage.setItem(key,String(checkbox.checked));} catch {}
     };
   }
-  const jumps = node('nav','studio-jumps');
-  jumps.setAttribute('aria-label','调色工具导航');
-  const sections = [['素材',title],['调色',modes],['精调',rail.querySelector('.panel-heading')],['导出',$('export-area')]];
-  const links = sections.map(([label,section],index)=>{
-    const b = node('button','jump',label);
-    b.type='button';
-    b.onclick = () => {
-      const top = section.getBoundingClientRect().top - rail.getBoundingClientRect().top + rail.scrollTop;
-      rail.scrollTop = index === 0 ? 0 : Math.max(0,top-jumps.offsetHeight-8);
-    };
-    jumps.append(b);
-    return b;
-  });
-  rail.prepend(jumps);
-  function markSection() {
-    const limit = jumps.getBoundingClientRect().bottom+12;
-    let active = 0;
-    sections.forEach(([,el],i)=>{if(el.getBoundingClientRect().top<=limit) active=i;});
-    if (rail.scrollTop>0 && rail.scrollTop+rail.clientHeight>=rail.scrollHeight-2) active=3;
-    links.forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));
-  }
-  rail.addEventListener('scroll',markSection,{passive:true});
-  markSection();
+  const panels = mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,menu});
+  const refreshPanels = panels.refresh;
   header.querySelector('h2').textContent = '画面预览';
   header.insertBefore(tools,$('preview-state'));
   $('view-original').textContent = '原片';
@@ -531,12 +517,12 @@ const course = window.course = (() => {
     document.body.classList.toggle('focus-mode',on);
     focus.textContent = on ? '返回编辑' : '专注看图';
     focus.setAttribute('aria-pressed',String(on));
-    if (!on) markSection();
+    if (!on) refreshPanels();
   }
   focusMode(false);
   focus.onclick = () => focusMode(!document.body.classList.contains('focus-mode'));
   document.addEventListener('keydown',e=>{
-    if (e.key==='Escape' && !$('course-board').open) focusMode(false);
+    if (e.key==='Escape' && !$('course-board').open && !$('export-dialog').open) focusMode(false);
   });
   $('top-export').addEventListener('click',()=>focusMode(false),true);
   const sample = node('div','sample-preview',
@@ -568,6 +554,7 @@ const course = window.course = (() => {
       rail.scrollTop = 0;
       stage.scrollTop = 0;
     }
+    panels.refresh();
     const show = !failed && !state.target && !state.reference && !state.uploading && !state.analyzing;
     if (idle !== show) {
       idle = show;
@@ -581,6 +568,232 @@ const course = window.course = (() => {
     ribbon.querySelector('button').disabled = demo.disabled;
   }
   for (const img of sample.children) img.addEventListener('error',()=>{failed=true;update();});
+  const previewReady = new MutationObserver(update);
+  for (const side of ['before','after']) previewReady.observe($(side),{attributes:true,attributeFilter:['hidden']});
   window.updateStudio = update;
   update();
 })();
+
+
+// Separate views reuse the same inputs, export queue and player throughout.
+function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,menu}) {
+  const jumps = node('nav','studio-jumps');
+  jumps.setAttribute('aria-label','工作区');
+  const pages = ['素材','调色','精调'].map((name,i)=>{
+    const pane = node('section','studio-page');
+    pane.id = 'studio-page-'+i;
+    pane.setAttribute('aria-label',name);
+    const b = node('button','jump',name);
+    b.setAttribute('aria-controls',pane.id);
+    b.onclick=()=>selectPage(i);
+    jumps.append(b);
+    return {pane,b};
+  });
+  function selectPage(active) {
+    pages.forEach(({pane,b},i)=>{
+      pane.hidden = i!==active;
+      b.setAttribute('aria-current',String(i===active));
+    });
+    rail.scrollTop = 0;
+  }
+  const source = pages[0].pane, grade = pages[1].pane, manual = pages[2].pane;
+  rail.prepend(jumps,source,grade,manual);
+  source.append(title,upload);
+  const sourceActions = node('div','source-actions',
+    '<button class="primary" id="to-grade">进入调色 →</button><button class="secondary" id="browse-samples">浏览示例</button>');
+  source.append(sourceActions);
+  const refMore = node('details','ref-more','<summary>参考图选项</summary>');
+  refMore.append($('reference-black-padding'));
+  // Only promote the existing crop tool when both edges look like letterbox bars.
+  // Cropping still requires a deliberate user action.
+  $('reference-thumb').addEventListener('load',event=>{
+    const img=event.target;
+    if (img.hidden || !img.naturalWidth) return;
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=64;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0,64,64);
+    const data=ctx.getImageData(0,0,64,64).data;
+    const dark=(x,y)=>{
+      const i=(y*64+x)*4;
+      return data[i+3]>245 && Math.max(data[i],data[i+1],data[i+2])<16;
+    };
+    const line=(n,vertical=false)=>{
+      let count=0;
+      for(let k=0;k<64;k++) if(vertical?dark(n,k):dark(k,n)) count++;
+      return count>=62;
+    };
+    refMore.open=!!state.reference?.metadata?.uncropped_reference_id ||
+      [true,false].some(v=>line(0,v)&&line(63,v)&&!line(32,v));
+  });
+  source.append(refMore);
+  const hints = node('details','studio-info','<summary>帮助与技术信息</summary>');
+  const meta = node('p','file-meta');
+  hints.addEventListener('toggle',()=>{
+    meta.textContent=[$('target-meta'),$('reference-meta')].filter(el=>el.closest('div').querySelector('img:not([hidden])')).map(el=>el.textContent).join(' · ');
+  });
+  hints.append(meta);
+  hints.append(node('p','','照片和视频在本机处理。预览会缩小，导出保留原尺寸。暂不支持 HDR 或 Log 色彩管理。'),$('diagnostics'));
+  source.append(hints);
+  const pair = node('button','pair-link','<span>更换素材</span><span>↗</span>');
+  pair.onclick=()=>selectPage(0);
+  const ref = node('img','grade-thumb');
+  ref.alt='参考图';
+  pair.append(ref);
+  pair.append(pair.children[1]);
+  const thumb = $('reference-thumb');
+  function updateThumb(){
+    ref.hidden=thumb.hidden || !thumb.getAttribute('src');
+    if(!ref.hidden && ref.src!==thumb.src) ref.src=thumb.src;
+  }
+  new MutationObserver(updateThumb).observe(thumb,{attributes:true,attributeFilter:['hidden','src']});
+  updateThumb();
+  const more = node('details','grade-more','<summary>更多选项</summary>');
+  more.append($('analyze'));
+  grade.append(pair,modes,clone,more);
+  const help = modes.querySelector('.course-help');
+  help.querySelector('summary').textContent='?';
+  help.querySelector('summary').setAttribute('aria-label','调色方式说明');
+  modes.querySelector('.section-label').after(help);
+  clone.after(modes.querySelector('#course-compare'));
+  const toManual = node('button','secondary to-manual','手动精调 →');
+  toManual.onclick=()=>selectPage(2);
+  grade.append(toManual);
+  for (const el of rail.querySelectorAll(':scope > .panel-heading,:scope > .tabs,:scope > .manual-overview,:scope > [role=tabpanel]')) manual.append(el);
+  q('.implementation-note').remove();
+  selectPage(0);
+  $('to-grade').onclick=()=>selectPage(1);
+  const samples = node('dialog','sample-dialog','<div class="dialog-head"><h2>实拍示例</h2><button class="quiet">关闭 ✕</button></div>');
+  document.body.append(samples);
+  const dock = node('div','film-dock');
+  stage.append(dock);
+  dock.append(strip);
+  $('browse-samples').onclick=()=>{samples.append(strip);samples.showModal();};
+  samples.querySelector('button').onclick=()=>samples.close();
+  samples.addEventListener('close',()=>dock.append(strip));
+  strip.addEventListener('click',event=>{
+    if (samples.open && event.target.closest('button')) samples.close();
+  },true);
+
+  const dialog = node('dialog','studio-export');
+  dialog.id='export-dialog';
+  dialog.setAttribute('aria-label','导出作品');
+  document.body.append(dialog);
+  const area = $('export-area');
+  dialog.append(area);
+  area.querySelector('h2').textContent='导出作品';
+  const close = node('button','quiet','关闭 ✕');
+  close.id='close-export';
+  close.onclick=()=>dialog.close();
+  area.querySelector('.export-heading').append(close);
+  const settings = node('details','output-details','<summary>编码与输出说明</summary>');
+  settings.append($('export-note'));
+  const run = node('div','export-run');
+  run.append($('cancel'),$('export'));
+  run.querySelector('#export').textContent='开始导出';
+  const download = node('p','download-tip','完成后点击下载，保存位置由浏览器设置决定。');
+  area.append($('course-cube'),settings,download,run,$('job-area'));
+  const check = node('p','output-error');
+  check.setAttribute('role','alert');
+  area.append(check);
+  const mirror = () => {
+    check.textContent=$('status').classList.contains('error') ? $('status').textContent : '';
+  };
+  new MutationObserver(mirror).observe($('status'),{childList:true,attributes:true});
+  window.openStudioExport = ()=>{
+    if (!dialog.open) dialog.showModal();
+    $('format').focus();
+  };
+
+  const frame=$('frame-control'), live=$('live-video-panel'), player=$('live-video-player');
+  const video=$('live-video-source'), prepare=$('live-video-prepare');
+  const options=node('details','video-options','<summary>选帧与切镜</summary>');
+  const actions=node('div','video-actions');
+  const matched=node('span','frame-label');
+  const row=node('div','transport');
+  const clock=node('output','play-clock');
+  const back=node('button','quiet','静帧');
+  back.title='回到静帧对比';
+  const resume=node('button','secondary','继续预览');
+  resume.onclick=()=>window.setStudioPlayback(true);
+  const seek=(step)=>{
+    const b=node('button','quiet',step<0?'◀':'▶');
+    b.title=step<0?'上一帧':'下一帧';
+    b.setAttribute('aria-label',b.title);
+    b.onclick=()=>{
+      video.pause();
+      video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+step/(Number(video.dataset.rate)||30)));
+    };
+    return b;
+  };
+  const stamp=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+  const updateTime=()=>{clock.textContent=stamp(video.currentTime||0)+' / '+stamp(video.duration||0);};
+  for (const event of ['loadeddata','durationchange','timeupdate']) video.addEventListener(event,updateTime);
+  const fullscreen=node('button','quiet','全屏');
+  fullscreen.hidden=!player.requestFullscreen;
+  fullscreen.onclick=async()=>{
+    try {
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else await player.requestFullscreen();
+    } catch { $('live-video-message').textContent='当前窗口不支持全屏，可用专注看图。'; }
+  };
+  document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement?'退出全屏':'全屏';});
+  row.append($('live-video-play'),seek(-1),seek(1),$('live-video-time'),clock,fullscreen,back);
+  const previousRow=player.querySelector(':scope > .time-row:not(.course-live-controls)');
+  previousRow?.remove();
+  player.append(row,q('.course-live-controls'));
+  const note=live.querySelector('p:not([id])');
+  note.textContent='播放仅预览参考强度，手动精调请看静帧或成片。';
+  const retry=node('button','quiet','重新找帧');
+  retry.onclick=()=>$('course-find').click();
+  options.append(frame,$('video-cut-tools'));
+  actions.append(prepare,resume,matched,retry);
+  live.prepend(actions);
+  live.append(options,note);
+  window.setStudioPlayback = on => {
+    if (!on) {
+      video.pause();
+      if (document.fullscreenElement===player) document.exitFullscreen().catch(()=>{});
+    }
+    stage.classList.toggle('playing-view',on);
+    resume.hidden=on || player.hidden;
+    prepare.hidden=!player.hidden;
+    if (on) {options.open=false;stage.scrollTop=0;}
+  };
+  back.onclick=()=>window.setStudioPlayback(false);
+  $('course-use-time').addEventListener('click',()=>window.setStudioPlayback(false));
+  window.setStudioPlayback(false);
+  let lastPair='';
+  function refresh(){
+    const ready=!!state.mapping;
+    const key=[state.target?.id,state.reference?.id].join('/');
+    if (ready && key!==lastPair) {
+      lastPair=key;
+      more.open=false;
+      selectPage(1);
+    }
+    dock.hidden=!!(state.target || state.reference);
+    $('to-grade').disabled=!ready;
+    $('top-export').textContent=state.job?'导出中…':!$('result-links').hidden?'查看导出 ↗':'导出 ↗';
+    $('course-hint').hidden=ready;
+    pair.firstChild.textContent=ready?'参考图 · 更换素材':'选择原片和参考图';
+    $('format').querySelector('[value=mp4]').hidden=state.target?.kind!=='video';
+    $('format').querySelector('[value=png]').hidden=state.target?.kind==='video';
+    $('browse-samples').hidden=!dock.hidden && document.body.classList.contains('show-film');
+    $('to-grade').hidden=!ready;
+    if (!ready && $('status').classList.contains('error') && state.target && state.reference) more.open=true;
+    refMore.hidden=!state.reference;
+    const found=$('course-match').dataset.matched==='true';
+    matched.textContent=found?'已匹配参考帧':'';
+    retry.hidden=!ready || found;
+    retry.disabled=$('course-find').disabled;
+    $('actual-time').hidden=true;
+    $('course-match').hidden=found || !$('course-match').textContent;
+    const cube=$('format').value==='cube';
+    $('course-cube').hidden ||= !$('format').querySelector('[value=cube]').disabled;
+    if(!cube && $('course-cube').hidden) $('fixed-cube-status').hidden=true;
+    // A warning about an estimate or a failed match belongs next to the relevant choice.
+    if (ready && !found && state.target?.kind==='video') retry.title=$('course-match').textContent;
+  }
+  return {refresh};
+}
