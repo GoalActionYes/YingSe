@@ -443,8 +443,12 @@ const course = window.course = (() => {
   const film = node('div','film-head','<h2>实拍示例</h2>');
   film.append(q('.demo-actions'));
   q('.course-cases .section-label').remove();
-  const captions = {parrots:'赛场 → 鹦鹉', flowers:'山谷 → 窗花', beach:'木屋 → 海滩',
-    sunset:'晚霞 → 跨镜头',harbor:'海岛 → 帆船',person:'人物同帧',failure:'瀑布反例',movie:'电影同帧'};
+  const titles = {
+    piano:['夜曲','冷暖迁移'], surf:['潮汐','逆光层次'], parrots:['羽色','低饱和迁移'],
+    dusk:['暮色','跨镜头调色',8], movie:['桥上','自动找帧',8], street:['街影','暗部细节'],
+    beach:['海滩','胶片色调'], harbor:['帆影','双模式对比'], flowers:['花窗','墙面偏色'],
+    failure:['瀑布','原色反例'], person:['人像','播放调强度',3], sunset:['切镜','小尺寸预览',8]
+  };
   const gallery = node('button','quiet','全部示例 ↗');
   gallery.onclick=()=>$('browse-samples').click();
   film.append(gallery);
@@ -455,9 +459,19 @@ const course = window.course = (() => {
     img.addEventListener('error',()=>img.hidden=true);
     img.src = '/studio-'+key+'.jpg';
     item.prepend(img);
-    item.title = item.querySelector('small').textContent;
-    item.querySelector('span').textContent = captions[key];
-    if (['movie','person','sunset'].includes(key)) item.classList.add('film-video');
+    const [name,feature,duration] = titles[key];
+    item.dataset.media=duration?'video':'photo';
+    const ref = document.createElement('img');
+    ref.src='/studio-'+key+'-ref.jpg';
+    ref.alt='';
+    ref.className='case-ref';
+    ref.onerror=()=>{ref.hidden=true;};
+    item.append(ref);
+    item.title = name+' · '+feature;
+    item.querySelector('span').textContent = name;
+    item.querySelector('small').textContent = feature;
+    item.append(node('em','case-type',duration?'▶  '+duration+' 秒':'照片'));
+    if (duration) item.classList.add('film-video');
   }
   const strip = node('div','film');
   strip.append(film,samples);
@@ -529,7 +543,7 @@ const course = window.course = (() => {
   });
   $('top-export').addEventListener('click',()=>focusMode(false),true);
   const sample = node('div','sample-preview',
-    '<img alt="鹦鹉示例原片" src="/studio-original.jpg"><img alt="鹦鹉智能分区示例" src="/studio-candidate.jpg">');
+    '<img alt="夜曲示例原片" src="/studio-original.jpg"><img alt="夜曲智能分区示例" src="/studio-candidate.jpg">');
   const handle = node('div','wipe-control',
     '<span>原片</span><span>调色后</span><i aria-hidden="true">‹　›</i><input id="wipe-position" type="range" min="0" max="100" value="46" aria-label="左右移动查看调色前后">');
   comparison.append(sample,handle);
@@ -538,9 +552,9 @@ const course = window.course = (() => {
   slider.addEventListener('input',move);
   slider.addEventListener('dblclick',()=>{slider.value='50';move();});
   move();
-  const ribbon = node('div','sample-caption','<img src="/studio-race.jpg" alt="赛场参考图"><span>赛场低饱和 → 鹦鹉羽毛</span><button type="button">用智能分区重算 · 100% ↗</button>');
+  const ribbon = node('div','sample-caption','<img src="/studio-piano-ref.jpg" alt="冷蓝室内参考图"><span>夜曲　/　冷蓝室内 → 暖光琴房</span><button type="button">用智能分区重算 · 100% ↗</button>');
   comparison.after(ribbon);
-  const demo = q('[data-example="parrots"]');
+  const demo = q('[data-example="piano"]');
   ribbon.querySelector('button').onclick = () => {
     if (!idle || demo.disabled || state.target || state.reference) return;
     focusMode(false);
@@ -673,15 +687,63 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   selectPage(0);
   $('to-grade').onclick=()=>selectPage(1);
   const samples = node('dialog','sample-dialog','<div class="dialog-head"><h2>实拍示例</h2><button class="quiet">关闭 ✕</button></div>');
+  samples.setAttribute('aria-label','实拍示例');
   document.body.append(samples);
   const dock = node('div','film-dock');
   stage.append(dock);
   dock.append(strip);
-  $('browse-samples').onclick=()=>{samples.append(strip);samples.showModal();};
+  const cases=strip.querySelector('.course-cases');
+  // Keep the alternate resolution accessible without repeating the same movie card.
+  const smallCut=cases.querySelector('[data-example=sunset]');
+  smallCut.className='secondary';
+  smallCut.textContent='暮色 · 小尺寸';
+  strip.querySelector('.demo-actions').append(smallCut);
+  const filters=node('div','case-filters');
+  const intro=node('p','case-key','左侧原片，右侧参考图。选择一组，载入工作台。');
+  const screen=node('video','case-screen');
+  screen.controls=true;
+  screen.playsInline=true;
+  screen.preload='none';
+  screen.hidden=true;
+  screen.setAttribute('aria-label','映色实拍对照短片');
+  const launch=node('button','primary watch-reel','▶　连播 32 秒');
+  const tabs=['精选','照片','视频'].map((name,i)=>{
+    const btn=node('button','case-filter',name);
+    btn.onclick=()=>filter(i);
+    filters.append(btn);
+    return btn;
+  });
+  function filter(which){
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===which)));
+    [...cases.children].forEach((item,i)=>{
+      item.hidden=which===0?i>=6:item.dataset.media!==(which===1?'photo':'video');
+    });
+  }
+  filters.append(launch);
+  samples.append(filters,intro,screen);
+  function watch(on){
+    cases.hidden=on;
+    screen.hidden=!on;
+    tabs.forEach(b=>b.hidden=on);
+    strip.hidden=on;
+    intro.textContent=on?'原片与导出对照 · 无声演示 · 按 Esc 关闭':'左侧原片，右侧参考图。选择一组，载入工作台。';
+    launch.textContent=on?'返回选片':'▶　连播 32 秒';
+    if (on) {
+      if(!screen.hasAttribute('src')) screen.src='/showcase.mp4';
+      screen.currentTime=0;
+      screen.play().catch(()=>{if(!screen.hidden) intro.textContent='未能自动播放。可使用下方播放键，或打开交付目录中的实拍演示。';});
+    } else if(screen.hasAttribute('src')) screen.pause();
+  }
+  launch.onclick=()=>watch(screen.hidden);
+  $('browse-samples').onclick=()=>{filter(0);samples.append(strip);samples.showModal();};
   samples.querySelector('button').onclick=()=>samples.close();
-  samples.addEventListener('close',()=>dock.append(strip));
+  samples.addEventListener('close',()=>{
+    watch(false);
+    for(const item of cases.children) item.hidden=false;
+    dock.append(strip);
+  });
   strip.addEventListener('click',event=>{
-    if (samples.open && event.target.closest('button')) samples.close();
+    if (samples.open && event.target.closest('[data-example],#demo,#video-demo')) samples.close();
   },true);
 
   const dialog = node('dialog','studio-export');

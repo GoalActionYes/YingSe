@@ -77,10 +77,13 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   const ready = label => id('course-route').textContent===label && !id('course-compare').disabled;
   await wait(()=>!id('save-state').textContent.includes('将在'), 'initial');
   assert.ok(id('comparison').classList.contains('sample-mode'));
-  const examples = Array.from(w.document.querySelectorAll('[data-example]'),b=>b.dataset.example);
-  assert.deepEqual(examples.slice(0,4),['parrots','flowers','beach','sunset']);
+  const examples = Array.from(w.document.querySelectorAll('.course-cases [data-example]'),b=>b.dataset.example);
+  assert.deepEqual(examples.slice(0,4),['piano','surf','parrots','dusk']);
   assert.ok(examples.includes('failure') && examples.includes('movie'));
-  assert.match(w.document.querySelector('.sample-caption').textContent,/赛场低饱和/);
+  assert.equal(examples.length,11);
+  assert.ok(w.document.querySelector('.demo-actions [data-example=sunset]'));
+  assert.equal(w.document.querySelectorAll('.case-ref').length,11);
+  assert.match(w.document.querySelector('.sample-caption').textContent,/冷蓝室内/);
   assert.equal(id('comparison').dataset.view,'wipe');
   click('layout-button');
   assert.equal(id('layout-menu').hidden,false);

@@ -8,8 +8,13 @@ BUNDLED = APP.name == "app" and APP.parent.name == "运行依赖"
 ROOT = (APP.parent.parent if BUNDLED else APP / "outputs/2026-12-13-映色最终课程版") / "02-演示输入"
 GALLERY = ROOT.parent / "04-全部对照/原尺寸"
 # Only original and reference files are allowed as analysis inputs.
-PHOTO_PAIRS = {"parrots": ("T11", "赛场与鹦鹉"), "flowers": ("T04", "山谷与窗花")}
+PHOTO_PAIRS = {
+    "piano": ("T18", "夜曲"), "surf": ("T25", "潮汐"), "street": ("T16", "街影"),
+    "parrots": ("T11", "赛场与鹦鹉"), "flowers": ("T04", "山谷与窗花"),
+}
+SHOWCASE = ROOT.parent / "实拍展映" if BUNDLED else APP / "outputs/映色实拍展映"
 EXAMPLES = {
+    "dusk": ("06-原比例切镜", "scene-cuts.mp4", "R03.png"),
     "sunset": ("05-跨镜头切换", "shot-change.mp4", "R03.png"),
     "beach": ("07-海滩", "T13.png", "R05.png"),
     "harbor": ("01-码头帆船", "T08.png", "R03.png"),

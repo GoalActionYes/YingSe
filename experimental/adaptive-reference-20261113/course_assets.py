@@ -21,13 +21,17 @@ MODES = """
 </section>
 <section class="course-cases" aria-label="实拍练习">
   <div class="section-label">快速体验</div>
+  <button data-example="piano"><span>夜曲</span><small>冷暖迁移</small></button>
+  <button data-example="surf"><span>潮汐</span><small>逆光层次</small></button>
   <button data-example="parrots"><span>鹦鹉</span><small>观察红黄羽毛降饱和后是否仍有层次</small></button>
-  <button data-example="flowers"><span>窗边花朵</span><small>观察墙面冷调与红花的对比</small></button>
-  <button data-example="beach"><span>海滩</span><small>胶片参考</small></button>
-  <button data-example="sunset"><span>跨镜头视频</span><small>观察暖调能否延续到切镜后，注意偏色</small></button>
+  <button data-example="dusk"><span>暮色</span><small>跨镜头调色</small></button>
   <button data-example="movie"><span>电影同帧</span><small>同画面调色还原，非跨场景</small></button>
+  <button data-example="street"><span>街影</span><small>暗部细节</small></button>
+  <button data-example="beach"><span>海滩</span><small>胶片参考</small></button>
   <button data-example="harbor"><span>码头帆船</span><small>对比两种调色</small></button>
+  <button data-example="sunset"><span>切镜</span><small>缩小版对比</small></button>
   <button data-example="person"><span>人物运动</span><small>自动定位</small></button>
+  <button data-example="flowers"><span>窗边花朵</span><small>墙面偏色</small></button>
   <button data-example="failure"><span>保留原色</span><small>查看反例</small></button>
 </section>
 """
@@ -92,7 +96,7 @@ def studio_images(assets):
     """Use only fixed teaching stills. Never read user project media for the start screen."""
     from io import BytesIO
     from PIL import Image
-    from course_examples import EXAMPLES, PHOTO_PAIRS, GALLERY, inputs
+    from course_examples import EXAMPLES, PHOTO_PAIRS, GALLERY, SHOWCASE, inputs
 
     def add(name, path, width):
         try:
@@ -106,11 +110,15 @@ def studio_images(assets):
 
     for name in (*PHOTO_PAIRS, *EXAMPLES):
         _, target, reference = inputs(name)
-        add(name, target if target.suffix == ".png" else reference, 320)
+        add(name, target if target.suffix == ".png" else SHOWCASE/(("sunset" if name=="dusk" else name)+".jpg"), 520)
+        add(name+"-ref", reference, 320)
+    reel = SHOWCASE/"映色_实拍演示_32秒.mp4"
+    if reel.is_file() and reel.stat().st_size < 48*1024*1024:
+        assets["/showcase.mp4"] = (reel.read_bytes(), "video/mp4")
     # Frozen still only for the idle screen. Loading the example recomputes the grade.
-    add("original", GALLERY/"T11/original.png", 1600)
-    add("candidate", GALLERY/"T11/tuned.png", 1600)
-    add("race", GALLERY/"T11/reference.png", 320)
+    add("original", GALLERY/"T18/original.png", 1600)
+    add("candidate", GALLERY/"T18/tuned.png", 1600)
+
 
 
 def enrich(original):

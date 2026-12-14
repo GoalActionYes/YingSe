@@ -454,3 +454,53 @@ body.studio {
   .studio .film-head .demo-actions{display:none}
   .studio .sample-dialog .film-head .demo-actions{display:flex}
 }
+
+
+/* Paired contact sheet. The preview strip remains compact in the editor. */
+.studio .film-dock .case-ref,.studio .film-dock .case-type,.studio .film-dock .demo-actions{display:none}
+.studio .film-dock .course-cases button span{bottom:24px;font-size:14px}
+.studio .film-dock .course-cases button small{position:absolute;display:block;bottom:7px;left:12px;font-size:11px;z-index:1;color:#eee}
+.studio .film-dock .course-cases button:before{background:linear-gradient(transparent 8%,#000d)}
+.studio .sample-dialog{width:min(1070px,96vw);padding:24px 28px;background:#1a1a1c}
+.studio .sample-dialog .dialog-head{margin-bottom:16px}
+.studio .sample-dialog .film{padding:0;display:flex;flex-direction:column}
+.studio .sample-dialog .film-head{order:2;margin:14px 0 0}
+.studio .sample-dialog .demo-actions:before{content:"基础练习";font-size:11px;align-self:center;color:#a09ea0}
+.case-filters{display:flex;align-items:center;gap:6px}
+.case-filter{padding:7px 17px;background:transparent;color:#c2c0c0}
+.case-filter[aria-pressed=true]{background:#473429;color:#ffc29b}
+.case-filter:hover{color:var(--accent)}
+.case-key{color:#bdbbbb;font-size:12px;margin:13px 0}
+.studio .watch-reel{margin-left:auto;padding:9px 16px}
+.studio .case-screen{width:100%;max-height:62vh;display:block;background:#101011}
+.studio .sample-dialog .course-cases{display:grid;overflow:visible;padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
+.studio .sample-dialog .course-cases button{
+  display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);grid-template-rows:clamp(100px,17vh,176px) 45px;
+  gap:0 2px;align-items:center;background:#29292c;border-radius:9px;height:auto;width:auto
+}
+.studio .sample-dialog .course-cases button:before,.studio .sample-dialog .film-video:after{display:none}
+.studio .sample-dialog .course-cases button img{position:static;grid-row:1;grid-column:1;min-width:0}
+.studio .sample-dialog .course-cases button .case-ref{grid-column:2}
+.studio .sample-dialog .course-cases button span{position:static;grid-row:2;grid-column:1;padding-left:13px;font-size:14px}
+.studio .sample-dialog .course-cases button small{position:static;display:block;grid-row:2;grid-column:2;text-align:right;padding-right:13px;color:#e4c2a9;font-size:12px}
+.studio .case-type{position:absolute;top:9px;left:9px;background:#141416bd;color:#fff;font-size:11px;font-style:normal;padding:3px 7px;border-radius:4px}
+@media(max-width:900px){
+  .studio .sample-dialog .course-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio .film-dock .course-cases button small{left:6px}
+}
+@media(max-width:600px){
+  .studio .sample-dialog{padding:16px}
+  .studio .case-filter{padding:6px 8px}
+  .studio .watch-reel{padding:7px 9px;font-size:11px}
+  .studio .sample-dialog .course-cases{gap:10px}
+  .studio .sample-dialog .course-cases button{grid-template-rows:96px 26px 23px;grid-template-columns:1.2fr 1fr}
+  .studio .sample-dialog .course-cases button span,.studio .sample-dialog .course-cases button small{grid-column:1/3;padding:2px 8px 0;text-align:left}
+  .studio .sample-dialog .course-cases button small{grid-row:3;font-size:11px;padding-top:0;align-self:start}
+  .studio .case-type{top:4px;left:4px}
+}
+
+.studio .sample-dialog .film-head .demo-actions{flex-wrap:wrap;justify-content:flex-end}
+.studio .sample-dialog .film-head .demo-actions button{flex:none}
+.studio .sample-dialog [data-example=movie] img:first-child{object-position:62% center}
+.studio .sample-dialog [data-example=movie] .case-ref{object-position:38% center}
+.studio .sample-dialog [data-example=person] img:first-child{object-position:50% 30%}
