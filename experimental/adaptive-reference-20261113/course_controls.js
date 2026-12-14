@@ -691,25 +691,65 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   for (const el of rail.querySelectorAll(':scope > .panel-heading,:scope > .tabs,:scope > .manual-overview,:scope > [role=tabpanel]')) manual.append(el);
   // Each look is a complete basic adjustment, independent of the reference strength.
   const looks = [
-    ['柔光人像','柔化反差，轻提肤色亮度',
+    ['人像','柔光人像','柔化反差，轻提肤色亮度',
       {temperature:5,tint:3,contrast:-8,brilliance:14,highlights:-12,saturation:-4}],
-    ['逆光提亮','提亮暗部，压住高光',
+    ['人像','逆光提亮','提亮暗部，压住高光',
       {shadows:32,blacks:-12,brilliance:22,highlights:-24,vibrance:9}],
-    ['日落暖金','增暖并保留亮部层次',
+    ['旅行','日落暖金','增暖并保留亮部层次',
       {temperature:24,tint:3,highlights:-18,contrast:7,vibrance:14}],
-    ['清冷蓝调','降低色温，收敛杂色',
+    ['夜景','清冷蓝调','降低色温，收敛杂色',
       {temperature:-22,tint:-4,saturation:-10,contrast:9,shadows:9}],
-    ['淡彩胶片','抬黑位，降低饱和度',
+    ['电影','淡彩胶片','抬黑位，降低饱和度',
       {temperature:8,blacks:24,shadows:7,highlights:-18,saturation:-19,contrast:4}],
-    ['黑白光影','去色，强调明暗轮廓',
-      {saturation:-100,contrast:17,shadows:11,highlights:-13}]
+    ['电影','黑白光影','去色，强调明暗轮廓',
+      {saturation:-100,contrast:17,shadows:11,highlights:-13}],
+    ['人像','窗边白纱','提亮中间调，压柔窗外高光',
+      {temperature:-4,tint:4,brightness:6,contrast:-16,whites:-6,highlights:-13,saturation:-12}],
+    ['人像','蜜桃柔粉','偏粉暖调，适合自然光近景',
+      {temperature:15,tint:21,shadows:14,brilliance:6,highlights:-17,vibrance:14}],
+    ['人像','午后拿铁','暖棕低饱和，保留五官反差',
+      {temperature:24,tint:-2,saturation:-33,contrast:10,blacks:12,highlights:-26,shadows:6}],
+    ['人像','街头肖像','加深轮廓，压低环境杂色',
+      {temperature:1,contrast:19,highlights:-21,shadows:16,blacks:6,saturation:-29,brilliance:6}],
+    ['旅行','海盐晴空','清澈蓝青，突出海水与晴空',
+      {temperature:-14,tint:-12,contrast:4,shadows:14,highlights:-23,saturation:6,vibrance:17}],
+    ['旅行','雨后山林','绿调偏冷，压亮部、提暗叶',
+      {temperature:-6,tint:-23,vibrance:26,highlights:-28,shadows:16,blacks:-8,brightness:-4}],
+    ['旅行','沙丘余晖','琥珀偏暖，压低正午亮度',
+      {temperature:34,tint:-7,contrast:12,highlights:-36,shadows:16,brightness:-6,saturation:-9}],
+    ['旅行','雪地漫游','冷白低反差，留住亮处的纹理',
+      {temperature:-18,tint:5,contrast:-10,saturation:-28,brilliance:19,highlights:-17,blacks:10}],
+    ['旅行','市集鲜彩','突出摊位色彩，轻压高光',
+      {contrast:5,vibrance:32,saturation:6,highlights:-27,shadows:16,blacks:4}],
+    ['夜景','霓虹紫夜','偏紫蓝，增强招牌与街灯色彩',
+      {temperature:-25,tint:28,contrast:7,vibrance:16,shadows:16,highlights:-33,blacks:5}],
+    ['夜景','钨丝灯下','减轻室内黄光，保留暖灯层次',
+      {temperature:-32,tint:5,brilliance:15,shadows:10,highlights:-24,saturation:-9}],
+    ['夜景','深夜青城','冷青暗调，收紧暗部反差',
+      {temperature:-28,tint:-19,contrast:12,brightness:-6,shadows:20,highlights:-18,saturation:-16}],
+    ['夜景','灯火长街','温暖灯光，增强暗部色彩',
+      {temperature:26,tint:10,contrast:14,vibrance:29,shadows:25,blacks:4,highlights:-34,brilliance:8}],
+    ['夜景','夜行纪实','提亮暗巷，减弱彩色噪点的存在感',
+      {shadows:38,blacks:-13,brilliance:28,highlights:-32,contrast:-3,saturation:-35}],
+    ['电影','银幕漂白','大幅去色，保留硬朗的明暗边界',
+      {saturation:-66,contrast:23,highlights:-20,shadows:20,blacks:11,temperature:-4}],
+    ['电影','旧日放映','泛黄低反差，抬起黑位',
+      {temperature:29,tint:-10,contrast:-12,saturation:-38,blacks:19,highlights:-27,brightness:-3}],
+    ['电影','雨幕灰蓝','低饱和蓝灰，压暗亮面',
+      {temperature:-20,tint:10,saturation:-49,contrast:-3,highlights:-32,brightness:-6,blacks:20}],
+    ['电影','雾面黑白','柔化高光与黑位，营造哑光灰阶',
+      {saturation:-100,contrast:-14,blacks:25,highlights:-22,brilliance:11}]
   ];
-  const builtins=looks.map(([name,hint,values],i)=>({name,hint,values,key:String(i)}));
+  // The first six indices are stored in existing projects. Append new looks only.
+  const builtins=looks.map(([category,name,hint,values],i)=>({category,name,hint,values,key:String(i)}));
   const presets=node('section','basic-looks',`
     <div class="look-head"><b>风格预设</b><button class="quiet" id="save-look">＋ 保存当前基础参数</button></div>
-    <div class="look-filter"><button>全部</button><button>收藏</button><button>我的</button></div>
+    <div class="look-filter" role="group" aria-label="预设分类">
+      <button>精选</button><button>全部</button><button>收藏</button><button>我的</button>
+      <button>人像</button><button>旅行</button><button>夜景</button><button>电影</button>
+    </div>
     <div class="look-grid"></div>
-    <label class="look-mix">预设强度<input type="range" min="0" max="100" value="100" disabled><output>100%</output></label>
+    <label class="look-mix"><span>预设强度</span><input aria-label="预设强度" type="range" min="0" max="100" value="100" disabled><output>100%</output></label>
     <p class="look-note" role="status"></p>
     <div class="look-foot"><button class="quiet" id="look-undo">撤销微调</button><button class="quiet" id="clear-look">重置基础</button></div>`);
   toManual.before(presets);
@@ -732,7 +772,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   const noteText=presets.querySelector('.look-note');
   const noteLook=msg=>noteText.textContent=msg;
   const helpLook='替换基础参数，保留 HSL 和曲线。';
-  let library={items:[],stars:[]}, tab=0, cards=[], selected=null, pendingLook;
+  let library={items:[],stars:[]}, tab='精选', cards=[], selected=null, pendingLook;
   let basis=null, paintTimer, lastPaint='', writing=false, loaded=false;
   const allLooks=()=>builtins.concat(library.items);
   const scaled=(item,weight)=>Object.fromEntries(Object.entries(item.values).map(([k,v])=>[k,Math.round(v*weight/100)]));
@@ -749,6 +789,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     }
     for(const {item,button} of cards)button.setAttribute('aria-pressed',String(item.key===selected?.key));
     mix.disabled=!selected;
+    presets.querySelector('.look-mix span').textContent=selected?.name||'预设强度';
     presets.querySelector('output').textContent=mix.value+'%';
     $('look-undo').disabled=$('manual-undo').disabled;
     if(selected){
@@ -770,7 +811,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     controls.applyBasic(scaled(item,weight),group);
     markLook();
     scheduleSave();
-    noteLook(item.name+' · '+(item.hint||'个人基础预设'));
+    noteLook(item.hint||'个人基础预设');
   }
   mix.onpointerdown=controls.beginLook;
   mix.oninput=()=>applyLook(selected,+mix.value,true);
@@ -814,7 +855,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     writing=true;
     try{
       library=await api('/api/looks',body);
-      if(body.action==='add')tab=2;
+      if(body.action==='add')tab='我的';
       loaded=true;
       drawCards();
       if(pendingLook){window.restoreLook(pendingLook);pendingLook=null;}
@@ -823,12 +864,15 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     finally{writing=false;}
   }
   function drawCards(){
-    lookFilters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+    lookFilters.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===tab)));
+    grid.scrollTop=0;
     cards=[];
     grid.replaceChildren();
     for(const item of allLooks()){
       const starred=library.stars.includes(item.key);
-      if((tab===1&&!starred)||(tab===2&&!library.items.includes(item)))continue;
+      const visible=tab==='全部' || (tab==='精选' && builtins.slice(0,6).includes(item)) ||
+        (tab==='收藏' && starred) || (tab==='我的' && library.items.includes(item)) || item.category===tab;
+      if(!visible)continue;
       const cell=node('div','look-cell'), button=node('button','look-tile');
       const name=node('span','look-name');
       name.textContent=item.name;
@@ -843,7 +887,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
       star.setAttribute('aria-pressed',String(starred));
       star.onclick=()=>libraryAction({action:'star',key:item.key});
       cell.append(button,star);
-      if(tab===2){
+      if(tab==='我的'){
         const remove=node('button','look-delete','×');
         remove.title='删除 '+item.name;
         remove.onclick=()=>{if(confirm('删除个人预设「'+item.name+'」？'))libraryAction({action:'remove',key:item.key});};
@@ -852,18 +896,18 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
       grid.append(cell);
       cards.push({item,button,canvas});
     }
-    if(!cards.length)grid.append(node('p','look-empty',tab===1?'点缩略图上的 ☆ 收藏风格。':'在精调中调好基础参数后，点上方保存。'));
+    if(!cards.length)grid.append(node('p','look-empty',tab==='收藏'?'点缩略图上的 ☆ 收藏风格。':'在精调中调好基础参数后，点上方保存。'));
     markLook();
     scheduleLooks();
   }
-  lookFilters.forEach((button,i)=>button.onclick=()=>{tab=i;drawCards();});
+  lookFilters.forEach(button=>button.onclick=()=>{tab=button.textContent;drawCards();});
   $('save-look').onclick=()=>{
     const basic=controls.snapshot().basic;
     if(!basic.enabled||sameBasic(basic,{})){noteLook('请先选预设或调整基础参数。');return;}
     const name=prompt('为当前基础参数命名（最多 16 字，不包含参考图、HSL 和曲线）');
     if(name?.trim())libraryAction({action:'add',name:name.trim(),basic});
   };
-  window.addEventListener('manual-change',()=>{markLook();scheduleLooks();});
+  window.addEventListener('manual-change',()=>{markLook();noteLook(selected?.hint||helpLook);scheduleLooks();});
   window.addEventListener('manual-restored',markLook);
   quick.onclick=()=>{selectPage(1);presets.scrollIntoView({block:'nearest'});};
   drawCards();

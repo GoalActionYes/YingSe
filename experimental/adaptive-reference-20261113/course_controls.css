@@ -508,10 +508,11 @@ body.studio {
 .studio .basic-looks{border-top:1px solid var(--line);padding:14px 0 8px}
 .studio .look-head,.studio .look-mix,.studio .look-foot,.studio .look-filter{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:12px}
 .studio .look-head b{font-size:14px}
-.studio .look-filter{justify-content:flex-start;margin:10px 0}
-.studio .look-filter button{background:#29292d;border:0;border-radius:16px;padding:5px 13px;color:#babac0;font-size:12px}
+.studio .look-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+.studio .look-filter button{background:#29292d;border:0;border-radius:6px;padding:6px 0;color:#cacacf;font-size:12px}
 .studio .look-filter button[aria-pressed=true]{background:#513a2e;color:#ffb783}
-.studio .look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.studio .look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:245px;overflow-y:auto;scrollbar-width:thin}
+.studio .look-mix span{max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .studio .look-cell{position:relative;min-width:0}
 .studio .look-grid .look-tile{display:block;overflow:hidden;width:100%;border:1px solid #39393e;background:#26262a;color:#eee;padding:0;font-size:12px;border-radius:8px}
 .studio .look-name{display:block;padding:6px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

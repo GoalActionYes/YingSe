@@ -83,7 +83,7 @@ class PresetStore(FinalCourseStore):
                 basic = normalize({"basic": request.get("basic")})["basic"]
                 basic.pop("enabled")
                 items.append(dict(key=_id(), name=name.strip(), values=basic))
-            elif action == "star" and key in [str(i) for i in range(6)] + [x["key"] for x in items]:
+            elif action == "star" and key in [str(i) for i in range(24)] + [x["key"] for x in items]:
                 if key in stars:
                     stars.remove(key)
                 else:

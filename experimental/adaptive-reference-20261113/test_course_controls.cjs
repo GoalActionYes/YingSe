@@ -144,6 +144,26 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(id('adjust-brightness').value,'0');
   click('manual-redo');
   assert.equal(id('adjust-brightness').value,'15');
+  const filter=name=>Array.from(w.document.querySelectorAll('.look-filter button')).find(b=>b.textContent===name).click();
+  const names=()=>Array.from(w.document.querySelectorAll('.look-name'),n=>n.textContent);
+  const groups=new Set();
+  for(const category of ['人像','旅行','夜景','电影']){
+    filter(category);
+    assert.equal(names().length,6);
+    names().forEach(n=>groups.add(n));
+  }
+  assert.equal(groups.size,24);
+  filter('全部');
+  assert.equal(names().length,24);
+  assert.deepEqual(new Set(names()),groups);
+  w.document.querySelectorAll('.look-tile')[23].click();
+  assert.equal(id('adjust-saturation').value,'-100');
+  click('manual-undo');
+  w.document.querySelectorAll('.look-star')[23].click();
+  await wait(()=>w.document.querySelectorAll('.look-star')[23].getAttribute('aria-pressed')==='true','new look starred');
+  filter('收藏');
+  assert.deepEqual(names(),['雾面黑白']);
+  filter('精选');
   const looks=w.document.querySelectorAll('.look-tile');
   assert.equal(looks.length,6);
   looks[5].click();
