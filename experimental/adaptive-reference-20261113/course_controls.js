@@ -443,7 +443,11 @@ const course = window.course = (() => {
   const film = node('div','film-head','<h2>实拍示例</h2>');
   film.append(q('.demo-actions'));
   q('.course-cases .section-label').remove();
-  const captions = {beach:'胶片海滩',harbor:'码头帆船',person:'人物运动',failure:'瀑布反例',movie:'电影同帧'};
+  const captions = {parrots:'赛场 → 鹦鹉', flowers:'山谷 → 窗花', beach:'木屋 → 海滩',
+    sunset:'晚霞 → 跨镜头',harbor:'海岛 → 帆船',person:'人物同帧',failure:'瀑布反例',movie:'电影同帧'};
+  const gallery = node('button','quiet','全部示例 ↗');
+  gallery.onclick=()=>$('browse-samples').click();
+  film.append(gallery);
   for (const item of samples.querySelectorAll('[data-example]')) {
     const key = item.dataset.example;
     const img = document.createElement('img');
@@ -453,7 +457,7 @@ const course = window.course = (() => {
     item.prepend(img);
     item.title = item.querySelector('small').textContent;
     item.querySelector('span').textContent = captions[key];
-    if (['movie','person'].includes(key)) item.classList.add('film-video');
+    if (['movie','person','sunset'].includes(key)) item.classList.add('film-video');
   }
   const strip = node('div','film');
   strip.append(film,samples);
@@ -525,7 +529,7 @@ const course = window.course = (() => {
   });
   $('top-export').addEventListener('click',()=>focusMode(false),true);
   const sample = node('div','sample-preview',
-    '<img alt="码头帆船示例原片" src="/studio-original.jpg"><img alt="码头帆船统一风格示例" src="/studio-candidate.jpg">');
+    '<img alt="鹦鹉示例原片" src="/studio-original.jpg"><img alt="鹦鹉智能分区示例" src="/studio-candidate.jpg">');
   const handle = node('div','wipe-control',
     '<span>原片</span><span>调色后</span><i aria-hidden="true">‹　›</i><input id="wipe-position" type="range" min="0" max="100" value="46" aria-label="左右移动查看调色前后">');
   comparison.append(sample,handle);
@@ -534,13 +538,13 @@ const course = window.course = (() => {
   slider.addEventListener('input',move);
   slider.addEventListener('dblclick',()=>{slider.value='50';move();});
   move();
-  const ribbon = node('div','sample-caption','<span>示例预览　/　码头帆船 · 统一风格</span><button type="button">载入统一风格 · 100% ↗</button>');
+  const ribbon = node('div','sample-caption','<img src="/studio-race.jpg" alt="赛场参考图"><span>赛场低饱和 → 鹦鹉羽毛</span><button type="button">用智能分区重算 · 100% ↗</button>');
   comparison.after(ribbon);
-  const demo = q('[data-example="harbor"]');
+  const demo = q('[data-example="parrots"]');
   ribbon.querySelector('button').onclick = () => {
     if (!idle || demo.disabled || state.target || state.reference) return;
     focusMode(false);
-    $('course-tone').click();
+    $('course-spatial').click();
     $('strength').value='100';
     $('clone-enabled').checked=true;
     syncStrength();

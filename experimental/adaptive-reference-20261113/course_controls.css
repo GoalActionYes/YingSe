@@ -439,3 +439,18 @@ body.studio {
 .studio .studio-page .manual-overview #manual-reset{margin-left:auto}
 .studio .stage:not(.playing-view) .live-video>p:not([id]){display:none}
 .studio .studio-page .course-modes:has(#course-switch[hidden]) .section-label{color:var(--muted);font-size:13px}
+
+
+.studio .film-dock .course-cases button:nth-child(n+6){display:none}
+.studio .film-head .demo-actions{margin-left:auto}
+.studio .sample-dialog .film-head>.quiet{display:none}
+.studio .sample-dialog .course-cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.studio .sample-dialog .course-cases button{min-width:0}
+.studio .sample-caption img{width:68px;height:44px;object-fit:contain;border-radius:5px}
+.studio .sample-caption span{margin-right:auto}
+@media(max-width:740px){
+  .studio .sample-dialog .course-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio .sample-caption img{width:45px;height:32px}
+  .studio .film-head .demo-actions{display:none}
+  .studio .sample-dialog .film-head .demo-actions{display:flex}
+}

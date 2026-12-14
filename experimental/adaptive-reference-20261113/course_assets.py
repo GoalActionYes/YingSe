@@ -21,11 +21,14 @@ MODES = """
 </section>
 <section class="course-cases" aria-label="实拍练习">
   <div class="section-label">快速体验</div>
+  <button data-example="parrots"><span>鹦鹉</span><small>观察红黄羽毛降饱和后是否仍有层次</small></button>
+  <button data-example="flowers"><span>窗边花朵</span><small>观察墙面冷调与红花的对比</small></button>
   <button data-example="beach"><span>海滩</span><small>胶片参考</small></button>
+  <button data-example="sunset"><span>跨镜头视频</span><small>观察暖调能否延续到切镜后，注意偏色</small></button>
+  <button data-example="movie"><span>电影同帧</span><small>同画面调色还原，非跨场景</small></button>
   <button data-example="harbor"><span>码头帆船</span><small>对比两种调色</small></button>
   <button data-example="person"><span>人物运动</span><small>自动定位</small></button>
   <button data-example="failure"><span>保留原色</span><small>查看反例</small></button>
-  <button data-example="movie"><span>电影片段</span><small>试播与导出</small></button>
 </section>
 """
 ROUTE = """
@@ -89,7 +92,7 @@ def studio_images(assets):
     """Use only fixed teaching stills. Never read user project media for the start screen."""
     from io import BytesIO
     from PIL import Image
-    from course_examples import ROOT, EXAMPLES
+    from course_examples import EXAMPLES, PHOTO_PAIRS, GALLERY, inputs
 
     def add(name, path, width):
         try:
@@ -101,12 +104,13 @@ def studio_images(assets):
             return
         assets["/studio-" + name + ".jpg"] = (stream.getvalue(), "image/jpeg")
 
-    for name, (folder, target, reference) in EXAMPLES.items():
-        still = ("原片", target) if target.endswith(".png") else ("参考", reference)
-        add(name, ROOT.joinpath(folder, *still), 320)
-    pair = ROOT.parent / "04-全部对照/原尺寸/T08"
-    for side in ("original", "candidate"):
-        add(side, pair / (side + ".png"), 1600)
+    for name in (*PHOTO_PAIRS, *EXAMPLES):
+        _, target, reference = inputs(name)
+        add(name, target if target.suffix == ".png" else reference, 320)
+    # Frozen still only for the idle screen. Loading the example recomputes the grade.
+    add("original", GALLERY/"T11/original.png", 1600)
+    add("candidate", GALLERY/"T11/tuned.png", 1600)
+    add("race", GALLERY/"T11/reference.png", 320)
 
 
 def enrich(original):
