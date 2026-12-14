@@ -18,10 +18,11 @@ async function page() {
   const id = key => w.document.getElementById(key);
   const problems = [], layers = [];
   w.addEventListener('error', e => {problems.push(e.message);});
+  const PixelArray=w.Uint8ClampedArray;
   w.HTMLCanvasElement.prototype.getContext = () => ({
-    globalAlpha:1, drawImage(){layers.push(this.globalAlpha);},
+    globalAlpha:1, putImageData(){}, clearRect(){}, drawImage(){layers.push(this.globalAlpha);},
     getImageData(x,y,w,h) {
-      return {data:Uint8ClampedArray.from({length:w*h*4},(_,i)=>[20,90,150,255][i%4])};
+      return {data:PixelArray.from({length:w*h*4},(_,i)=>[20,90,150,255][i%4])};
     }
   });
   w.HTMLMediaElement.prototype.load = function(){};
@@ -254,5 +255,25 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(b('strength').value,'69');
   assert.equal(b('result-links').hidden,true);
   await second.settle();
+  const doc=second.w.document;
+  doc.querySelector('.source-actions .quiet').click();
+  await second.wait(()=>b('course-route').textContent==='原片调色','source-only');
+  assert.equal(b('course-compare').hidden,true);
+  const card=doc.querySelectorAll('.look-tile')[2];
+  card.click();
+  const mix=doc.querySelector('.look-mix input');
+  mix.value='50';
+  mix.dispatchEvent(new second.w.Event('input',{bubbles:true}));
+  assert.equal(b('adjust-temperature').value,'12');
+  assert.equal(b('strength').value,'69');
+  doc.querySelectorAll('.look-star')[2].click();
+  await second.wait(()=>doc.querySelectorAll('.look-star')[2].getAttribute('aria-pressed')==='true','star');
+  second.w.prompt=()=>'半暖';
+  second.click('save-look');
+  await second.wait(()=>doc.querySelector('.look-name').textContent==='半暖','save basic preset');
+  await second.settle();
+  const saved=await (await fetch(new URL('/api/projects/latest',origin))).json();
+  assert.equal(saved.reference,null);
+  assert.deepEqual(saved.output_settings.look,{key:'2',mix:50});
   assert.deepEqual(second.problems,[]);
 });

@@ -18,7 +18,7 @@ def build_tag(enhanced=False, *, monochrome_reference=False, consistent_video_co
         digest.update(b'consistent-video-colors-v1')
     if course_final:
         digest.update(b'course-final-v1')
-        files.extend(base/n for n in ['course_examples.py', 'course_final_store.py', 'course_locator.py', 'course_lookup.py',
+        files.extend(base/n for n in ['course_examples.py', 'course_presets.py', 'course_final_store.py', 'course_locator.py', 'course_lookup.py',
                                      'course_assets.py', 'course_controls.js', 'course_controls.css', 'course_preflight.py'])
         files.extend(sorted((base/'course_tone').glob('*.py')))
     for path in files:digest.update(path.name.encode()+b'\0'+path.read_bytes())

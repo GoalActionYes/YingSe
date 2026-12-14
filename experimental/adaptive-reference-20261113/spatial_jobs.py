@@ -140,6 +140,7 @@ class SpatialJobs(JobManager):
                 job.update(status='running',duration_seconds=source['metadata'].get('duration_seconds'));self._persist(job)
             course = job.get('diagnostics', {}).get('course', {})
             is_tone = course.get('route') == 'tone'
+            manual = course.get('route') == 'manual'
             kind=job['kind'];partial=directory/('partial.'+kind)
             if kind=='png':
                 rgb,meta=self.store.decode(source)
@@ -150,7 +151,7 @@ class SpatialJobs(JobManager):
                 encoding = job.get('cube_encoding', 'srgb')
                 partial.write_text(aligned_cube_text(mapping, job['strength'], job['adjustments'], encoding=encoding),
                                    encoding='ascii', newline='\n')
-                settings = dict(size=64, color_space=CUBE_COLOR_SPACES[encoding], mapping_scope=('estimated_reference_curve' if is_tone else 'certified_same_frame_fixed'),
+                settings = dict(size=64, color_space=CUBE_COLOR_SPACES[encoding], mapping_scope=('manual_adjustments' if manual else 'estimated_reference_curve' if is_tone else 'certified_same_frame_fixed'),
                                 combined_final_strength=True, includes_manual_adjustments=True)
             else:
                 selected=self.store.get_prepared(job['mapping_id'])
@@ -166,8 +167,10 @@ class SpatialJobs(JobManager):
                     width = max(2, int(width * scale) // 2 * 2)
                     height = max(2, int(height * scale) // 2 * 2)
                 encoded_width = width * 2 if strength_preview else width
-                reference=self.store.get_media(self.store.get_mapping_record(job['mapping_id'])['reference_id'])
-                ref,original_ref,_=self.store.decode_reference(reference)
+                ref = original_ref = None
+                if not manual:
+                    reference=self.store.get_media(self.store.get_mapping_record(job['mapping_id'])['reference_id'])
+                    ref,original_ref,_=self.store.decode_reference(reference)
                 duration=source['metadata'].get('duration_seconds',0)
                 log=(directory/'ffmpeg.log').open('wb');flags=getattr(subprocess,'CREATE_NO_WINDOW',0)
                 timing = None
@@ -179,7 +182,7 @@ class SpatialJobs(JobManager):
                         return
                 rate = timing.rate if timing else 30
                 lookup = getattr(self.store, 'video_lookup', None)
-                if lookup is not None and fixed is not None and job['strength'] > 0:
+                if not manual and lookup is not None and fixed is not None and job['strength'] > 0:
                     frames_expected = timing.frames if timing else round(duration * 30)
                     fixed = lookup.get(fixed, frames_expected * width * height)
                 decoder = None
@@ -246,7 +249,7 @@ class SpatialJobs(JobManager):
                         if count in cuts and temporal is not None and job['strength'] > 0:
                             temporal.reset()
                             applied_cuts.append(count)
-                        output=grade_video_frame(timer,rgb,ref,job['strength'],job['adjustments'],
+                        output=grade_video_frame(timer,rgb,ref,0 if manual else job['strength'],job['adjustments'],
                                                  temporal,fixed,original_reference=original_ref,
                                                  monochrome_reference=monochrome,finish=finish)
                         frame_grade = time.perf_counter() - begin
@@ -283,7 +286,7 @@ class SpatialJobs(JobManager):
                     metadata['precision_note'] = '以 8 位工作精度处理，保存为 10 位 ProRes 422 HQ。'
                 settings=dict(width=encoded_width,height=height,frames=count,fps=float(rate) if timing else rate,
                     frame_rate_policy='Preserved constant source frame rate' if timing else 'Resampled to constant 30fps',
-                    algorithm=('Estimated global reference curve, fixed over clip' if is_tone else
+                    algorithm=('Global manual adjustments' if manual else 'Estimated global reference curve, fixed over clip' if is_tone else
                                'Certified same-frame fixed affine LUT' if fixed is not None else
                                'Recompute spatial grid per frame from constant reference'),
                     audio='First optional source audio track, PCM 24-bit' if timing else 'First optional source audio track, AAC',

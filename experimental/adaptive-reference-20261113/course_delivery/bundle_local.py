@@ -16,7 +16,7 @@ OLD = ("aligned_spatial.py canonical_model.py editing_movie.py frame_transfer.py
        "spatial_workbench.py temporal_grid.py train_triplet_pilot.py training_checks.py triplet_color.py "
        "launch_spatial_workbench.py launch_workbench.py DisplayP3-v4.icc spatial_live_strength.js "
        "spatial_strength_preview.js spatial_manual_worker.js spatial_manual_preview.js reference_black_padding.js").split()
-NEW = ("course_assets.py course_examples.py course_final_store.py course_locator.py course_lookup.py "
+NEW = ("course_assets.py course_presets.py course_examples.py course_final_store.py course_locator.py course_lookup.py "
        "course_preflight.py course_controls.js course_controls.css course_tone/__init__.py "
        "course_tone/clipped_cast.py course_tone/frozen.py course_tone/tone_probe.py course_tone/tone_response.py").split()
 LIB_A = "torch torchgen torchvision mpmath sympy filelock fsspec jinja2 markupsafe networkx".split()

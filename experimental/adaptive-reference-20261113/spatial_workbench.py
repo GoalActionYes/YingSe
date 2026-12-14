@@ -344,9 +344,15 @@ class SpatialHandler(Handler):
         return ('cube_encoding', 'video_cut_frames') if self.server.variant=='multiref-temporal-v1' else ('cube_encoding',)
 
     def project_extra_fields(self):
-        return self.export_extra_fields()
+        return self.export_extra_fields() + (('look',) if self.server.course_final else ())
 
     def normalize_project_extras(self, settings):
+        if 'look' in settings:
+            look = settings['look']
+            if (not isinstance(look, dict) or set(look) != {'key', 'mix'} or
+                    not isinstance(look['key'], str) or len(look['key']) > 32 or
+                    type(look['mix']) is not int or not 0 <= look['mix'] <= 100):
+                raise ValueError('预设强度无效')
         if 'mp4_quality' in settings:
             validate_mp4_quality(settings['kind'], settings['mp4_quality'])
         if 'cube_encoding' in settings:
@@ -371,6 +377,14 @@ class SpatialHandler(Handler):
             return self.json(dict(app='spatial-reference-workbench',version=1,pid=os.getpid(),build=self.server.build_tag,variant=self.server.variant,instance=hashlib.sha256(str(self.server.store.root).encode()).hexdigest(),active_exports=len(self.server.manager.active_jobs()),consistent_video_colors=self.server.consistent_video_colors,
                                   **({'course_final': True} if self.server.course_final else {})))
         if method == 'POST' and self.server.course_final:
+            if self.path == '/api/looks':
+                return self.json(self.server.store.library(self.body(('action',), ('key','name','basic'))))
+            if self.path == '/api/source-grade':
+                body = self.body(('target_id', 'time_seconds'))
+                record = self.server.store.source_mapping(self.identifier(body['target_id']), self.number(body['time_seconds']))
+                return self.json(dict(mapping_id=record['id'], analysis_time=record['analysis_time'],
+                                      metadata=public_metadata(record['diagnostics']['inputs']['target']['metadata']),
+                                      course=record['diagnostics']['course'], fixed_cube_supported=True))
             if self.path == '/api/course-mov':
                 from course_preflight import check_mov
                 data = self.body(('media_id',))
@@ -410,14 +424,15 @@ class SpatialHandler(Handler):
             store=self.server.store
             identifier=json.loads((store.root/'latest-project.json').read_text(encoding='utf-8'))['project_id'] if parts[2]=='latest' else parts[2]
             project=json.loads(store._record('projects',self.identifier(identifier)).read_text(encoding='utf-8'))
-            record=project['mapping'];target=store.get_media(record['target_id']);reference=store.get_media(record['reference_id'])
+            record=project['mapping'];target=store.get_media(record['target_id'])
+            reference=store.get_media(record['reference_id']) if record['reference_id'] else None
             # Owned-source integrity failures must not be masked as an outdated model.
             needs_analysis=False
             try:store.get_prepared(record['id'])
             except (ValueError,OSError,KeyError,EOFError,zipfile.BadZipFile,zlib.error):needs_analysis=True
             return self.json(dict(id=project['id'],mapping_id=None if needs_analysis else record['id'],needs_analysis=needs_analysis,
                 strength=project['strength'],output_settings=project['output_settings'],analysis_time=record['analysis_time'],
-                target=public_media(target),reference=public_media(reference),
+                target=public_media(target),reference=public_media(reference) if reference else None,
                 fixed_cube_supported=not needs_analysis and store.supports_fixed_cube(record),
                 **({'course': record['diagnostics'].get('course')} if self.server.course_final else {})))
         if method=='POST' and self.path=='/api/reference-black-padding' and self.server.variant=='multiref-temporal-v1':
@@ -495,10 +510,10 @@ def make_spatial_workbench(root,port=0,engine=None,enhanced=False,*,monochrome_r
         store_type = ConsistentVideoColorStore
     server.course_final = course_final
     if course_final:
-        from course_final_store import FinalCourseStore
+        from course_presets import PresetStore
         from course_assets import enrich
         server.assets = enrich(server.assets)
-        store_type = FinalCourseStore
+        store_type = PresetStore
     server.store = store_type(root, engine, monochrome_reference=monochrome_reference)
     server.manager=SpatialJobs(server.store, temporal=enhanced, mp4_srgb_transfer=consistent_video_colors)
     server.build_tag=build_tag(enhanced,monochrome_reference=monochrome_reference,

@@ -182,6 +182,30 @@ def enrich(original):
         ("$('live-video-player').hidden = true;", "$('live-video-player').hidden = true; window.setStudioPlayback?.(false);"),
     ]:
         js = once(js, old, new)
+    html = once(html, '<script src="/app.js"', '<script src="/spatial-manual-preview.js" defer></script><script src="/app.js"')
+    for old, new in [
+        ("function effectiveStrength(){return ", "function effectiveStrength(){if(!state.reference)return 0;return "),
+        ("function autoAnalyze(){if(state.target && state.reference &&", "function autoAnalyze(){if(state.target &&"),
+        ("if(!state.target || !state.reference || state.uploading>0 || state.analyzing)return;",
+         "if(!state.target || state.uploading>0 || state.analyzing)return;"),
+        ("status(search&&target.kind==='video'?", "status(!reference?'正在准备原片…':search&&target.kind==='video'?"),
+        ("const result=await api('/api/analyze',{target_id:target.id,",
+         "const result=!reference ? await api('/api/source-grade',{target_id:target.id,time_seconds:Number($('frame-time').value)}) : await api('/api/analyze',{target_id:target.id,"),
+        ("showMedia('reference',project.reference);", "if(project.reference)showMedia('reference',project.reference);"),
+        ("output_settings:{kind:", "output_settings:{...window.lookSettings?.(),kind:"),
+        ("controls.restore(project.output_settings.adjustments);",
+         "{controls.restore(project.output_settings.adjustments);window.restoreLook?.(project.output_settings.look);}"),
+        ("fastStrength.accept(request.mapping,request.generation,result.before,result.basis);",
+         "{fastStrength.accept(request.mapping,request.generation,result.before,result.basis);window.lookBasis?.(request.mapping,result.before,result.basis.full);}"),
+        ("    timeline.value = video.currentTime;",
+         """    if(!window.course?.holding() && controls.count()){
+      const pixels=ctx.getImageData(0,0,width,height);
+      pixels.data.set(window.SpatialManualPixels(pixels.data,pixels.data,0,controls.snapshot()));
+      ctx.putImageData(pixels,0,0);
+    }
+    timeline.value = video.currentTime;"""),
+    ]:
+        js = once(js, old, new)
     js += "\n" + (BASE/"course_controls.js").read_text(encoding="utf-8") + "\nsetButtons();restore();\n"
     assets["/"] = (html.encode(), assets["/"][1])
     assets["/app.js"] = (js.encode(), assets["/app.js"][1])

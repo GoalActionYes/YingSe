@@ -2,8 +2,9 @@
 const course = window.course = (() => {
   const board = $('course-board');
   const modes = ['spatial', 'tone'];
-  const names = {spatial:'智能分区', tone:'统一风格', aligned:'同帧还原', identity:'原色保持', monochrome:'黑白参考'};
+  const names = {manual:'原片调色', spatial:'智能分区', tone:'统一风格', aligned:'同帧还原', identity:'原色保持', monochrome:'黑白参考'};
   const messages = {
+    manual:'直接在原片上应用预设与微调。',
     spatial:'按画面位置调整。人物与背景可能各有变化，请看肤色和白墙。可导出成片。',
     tone:'整张画面共用一条估计曲线。请检查过暗、过暖和肤色。可带入剪辑软件。',
     aligned:'画面结构与颜色校验通过。整段使用同一套调色，可输出全局色表。',
@@ -84,13 +85,14 @@ const course = window.course = (() => {
       $('course-'+mode).dataset.suggested = String(ready && !fixed && mode === recommend);
     }
     const hints = {
+      manual:'选择预设或手动精调，也可以添加参考图。',
       aligned:'已自动启用同帧还原。可将这套调色导出为 CUBE。',
       identity:'两张画面相同，已保留原色。可继续手动微调。',
       monochrome:'已识别黑白参考。需要保留局部变化，请导出成片。'
     };
     const next = !target && !ref ? '先选原片和参考图，或点下方示例。'
       : !target ? '参考图已就绪。请在原片框选择要调色的素材。'
-      : !ref ? '原片已就绪。请在参考图框选择图片。'
+      : !ref ? '可直接选预设，也可以添加参考图。'
       : '两份素材已就绪。可重新分析。';
     advice.textContent = waiting ? '正在准备画面，请稍候。'
       : !ready ? next : fixed ? hints[route]
@@ -112,7 +114,7 @@ const course = window.course = (() => {
     if (ready && !waiting && video() && controls.count()) {
       detail.textContent += ' 手调以正式导出为准，叠加曲线和 HSL 会明显延长渲染。';
     }
-    compare.disabled = !ready || waiting;
+    compare.disabled = !ready || waiting || !ref;
     compare.textContent = fixed ? '原片 · 参考 · 调色结果 ↗' : '原片 · 参考 · 两种效果 ↗';
     document.querySelectorAll('[data-example]').forEach(b => {b.disabled = waiting;});
     $('course-find').disabled = !video() || !state.reference || waiting;
@@ -132,6 +134,9 @@ const course = window.course = (() => {
     if (ready && route === 'spatial' && guidance && !guidance.hidden) {
       guidance.textContent = '分区效果随位置变化，单个 CUBE 无法保存。导出成片，或选择统一风格后重新核对画面。';
     }
+    if (ready && route === 'manual' && guidance) {
+      guidance.textContent=controls.count()?'可导出全局 CUBE，包含当前预设和微调。':'请先选择预设或手动微调。';
+    }
     if (ready && route === 'identity' && guidance && !guidance.hidden) {
       guidance.textContent = '原色保持模式可直接导出图片或视频。';
     }
@@ -141,6 +146,7 @@ const course = window.course = (() => {
     showMovCheck();
     window.updateStudio?.();
     const note = $('export-note');
+    if (route === 'manual') note.textContent=note.textContent.replaceAll('同画面固定映射','全局微调').replaceAll('局部调色视频','全局调色视频');
     if (route === 'tone') note.textContent = note.textContent.replaceAll('同画面固定映射', '估计的全局曲线');
     if (route === 'tone' || route === 'aligned') note.textContent = note.textContent.replace('局部调色视频', '全局调色视频');
     if ($('format').value === 'mp4' && $('course-quality').value === 'fine' && !note.textContent.startsWith('高质量模式')) {
@@ -685,43 +691,183 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   for (const el of rail.querySelectorAll(':scope > .panel-heading,:scope > .tabs,:scope > .manual-overview,:scope > [role=tabpanel]')) manual.append(el);
   // Each look is a complete basic adjustment, independent of the reference strength.
   const looks = [
-    ['柔光人像','柔化反差，轻提肤色亮度','#754942','#ffdbbb',
+    ['柔光人像','柔化反差，轻提肤色亮度',
       {temperature:5,tint:3,contrast:-8,brilliance:14,highlights:-12,saturation:-4}],
-    ['逆光提亮','提亮暗部，压住高光','#344654','#ffe5b5',
+    ['逆光提亮','提亮暗部，压住高光',
       {shadows:32,blacks:-12,brilliance:22,highlights:-24,vibrance:9}],
-    ['日落暖金','增暖并保留亮部层次','#823928','#ffc261',
+    ['日落暖金','增暖并保留亮部层次',
       {temperature:24,tint:3,highlights:-18,contrast:7,vibrance:14}],
-    ['清冷蓝调','降低色温，收敛杂色','#183354','#9fe1eb',
+    ['清冷蓝调','降低色温，收敛杂色',
       {temperature:-22,tint:-4,saturation:-10,contrast:9,shadows:9}],
-    ['淡彩胶片','抬黑位，降低饱和度','#685a56','#e0cda0',
+    ['淡彩胶片','抬黑位，降低饱和度',
       {temperature:8,blacks:24,shadows:7,highlights:-18,saturation:-19,contrast:4}],
-    ['黑白光影','去色，强调明暗轮廓','#343434','#f2f2f2',
+    ['黑白光影','去色，强调明暗轮廓',
       {saturation:-100,contrast:17,shadows:11,highlights:-13}]
   ];
-  const presets=node('details','basic-looks');
-  presets.open=true;
-  presets.innerHTML='<summary>一键预设</summary><div class="look-grid"></div><p>替换基础参数，保留 HSL 和曲线。可撤销。</p>';
-  const tiles=looks.map(([name,hint,dark,light,values])=>{
-    const tile=node('button','look-tile');
-    tile.type='button';
-    tile.textContent=name;
-    tile.title=hint;
-    tile.style.setProperty('--look-colors',dark+', '+light);
-    tile.onclick=()=>controls.applyBasic(values);
-    presets.querySelector('.look-grid').append(tile);
-    return tile;
-  });
-  $('basic-body').prepend(presets);
+  const builtins=looks.map(([name,hint,values],i)=>({name,hint,values,key:String(i)}));
+  const presets=node('section','basic-looks',`
+    <div class="look-head"><b>风格预设</b><button class="quiet" id="save-look">＋ 保存当前基础参数</button></div>
+    <div class="look-filter"><button>全部</button><button>收藏</button><button>我的</button></div>
+    <div class="look-grid"></div>
+    <label class="look-mix">预设强度<input type="range" min="0" max="100" value="100" disabled><output>100%</output></label>
+    <p class="look-note" role="status"></p>
+    <div class="look-foot"><button class="quiet" id="look-undo">撤销微调</button><button class="quiet" id="clear-look">重置基础</button></div>`);
+  toManual.before(presets);
+  const quick=node('button','secondary','直接选预设 →');
+  quick.id='quick-looks';
+  sourceActions.append(quick);
+  const removeRef=node('button','quiet','移除参考图，仅调原片');
+  removeRef.onclick=()=>{
+    if(state.uploading||state.analyzing)return;
+    ++state.uploadVersion.reference;
+    state.reference=null;
+    clearImage('reference-thumb');
+    $('reference-name').textContent='选择参考图（可选）';
+    $('reference-meta').textContent='';
+    analyze(true,false);
+  };
+  sourceActions.append(removeRef);
+  const grid=presets.querySelector('.look-grid'), mix=presets.querySelector('input');
+  const lookFilters=[...presets.querySelectorAll('.look-filter button')];
+  const noteText=presets.querySelector('.look-note');
+  const noteLook=msg=>noteText.textContent=msg;
+  const helpLook='替换基础参数，保留 HSL 和曲线。';
+  let library={items:[],stars:[]}, tab=0, cards=[], selected=null, pendingLook;
+  let basis=null, paintTimer, lastPaint='', writing=false, loaded=false;
+  const allLooks=()=>builtins.concat(library.items);
+  const scaled=(item,weight)=>Object.fromEntries(Object.entries(item.values).map(([k,v])=>[k,Math.round(v*weight/100)]));
+  const sameBasic=(basic,values)=>basic.enabled && Object.keys(basic).every(k=>k==='enabled'||basic[k]===(values[k]??0));
+  const matches=(item,weight)=>sameBasic(controls.snapshot().basic,scaled(item,weight));
+  const memory=new Map();
   function markLook(){
-    const {basic}=controls.snapshot();
-    tiles.forEach((tile,i)=>{
-      const match=basic.enabled && Object.keys(basic).every(k=>k==='enabled'||basic[k]===(looks[i][4][k]??0));
-      tile.setAttribute('aria-pressed',String(match));
-    });
+    const basic=controls.snapshot().basic, fingerprint=JSON.stringify(basic);
+    if(!selected || !allLooks().some(x=>x.key===selected.key) || !matches(selected,+mix.value)){
+      const prev=memory.get(fingerprint);
+      selected=prev && allLooks().find(item=>item.key===prev.key && matches(item,prev.mix));
+      mix.value=selected ? prev.mix : 100;
+      if(!selected)selected=allLooks().find(item=>matches(item,100));
+    }
+    for(const {item,button} of cards)button.setAttribute('aria-pressed',String(item.key===selected?.key));
+    mix.disabled=!selected;
+    presets.querySelector('output').textContent=mix.value+'%';
+    $('look-undo').disabled=$('manual-undo').disabled;
+    if(selected){
+      memory.set(fingerprint,{key:selected.key,mix:+mix.value});
+      if(memory.size>80)memory.delete(memory.keys().next().value);
+    }
   }
-  window.addEventListener('manual-change',markLook);
+  window.lookSettings=()=>selected ? {look:{key:selected.key,mix:+mix.value}} : {};
+  window.restoreLook=look=>{
+    if(!loaded){pendingLook=look;return;}
+    if(!look)return;
+    const item=allLooks().find(x=>x.key===look.key);
+    if(item && matches(item,look.mix)){selected=item;mix.value=look.mix;markLook();}
+  };
+  function applyLook(item,weight,group=false){
+    if(!item)return;
+    selected=item;
+    mix.value=weight;
+    controls.applyBasic(scaled(item,weight),group);
+    markLook();
+    scheduleSave();
+    noteLook(item.name+' · '+(item.hint||'个人基础预设'));
+  }
+  mix.onpointerdown=controls.beginLook;
+  mix.oninput=()=>applyLook(selected,+mix.value,true);
+  mix.onchange=mix.onpointercancel=mix.onblur=controls.endLook;
+  $('look-undo').onclick=()=>$('manual-undo').click();
+  $('clear-look').onclick=()=>{selected=null;memory.clear();$('basic-reset').click();noteLook(helpLook);};
+  function paintLooks(){
+    if(!basis || basis.id!==state.mapping)return;
+    const settings=controls.snapshot();
+    for(const {item,canvas} of cards){
+      settings.basic={enabled:true,...item.values};
+      const data=window.SpatialManualPixels(basis.before,basis.full,effectiveStrength(),settings);
+      canvas.getContext('2d').putImageData(new ImageData(data,canvas.width,canvas.height),0,0);
+    }
+  }
+  function scheduleLooks(){
+    clearTimeout(paintTimer);
+    paintTimer=setTimeout(paintLooks,120);
+  }
+  window.lookBasis=async(id,before,full)=>{
+    const sample=async src=>{
+      const img=new Image();
+      img.src=src;
+      await img.decode();
+      const surface=document.createElement('canvas');
+      surface.width=144;surface.height=88;
+      const ctx=surface.getContext('2d');
+      const s=Math.max(144/img.width,88/img.height);
+      ctx.drawImage(img,(144-img.width*s)/2,(88-img.height*s)/2,img.width*s,img.height*s);
+      return ctx.getImageData(0,0,144,88).data;
+    };
+    try{
+      const pair=await Promise.all([sample(before),sample(full)]);
+      if(state.mapping!==id)return;
+      basis={id,before:pair[0],full:pair[1]};
+      paintLooks();
+    }catch{if(state.mapping===id)noteLook('缩略图暂不可用，可点选后看主画面。');}
+  };
+  async function libraryAction(body){
+    if(writing)return;
+    writing=true;
+    try{
+      library=await api('/api/looks',body);
+      if(body.action==='add')tab=2;
+      loaded=true;
+      drawCards();
+      if(pendingLook){window.restoreLook(pendingLook);pendingLook=null;}
+      noteLook(body.action==='add'?'已保存到本机「我的」。':helpLook);
+    }catch(error){noteLook(error.message);}
+    finally{writing=false;}
+  }
+  function drawCards(){
+    lookFilters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+    cards=[];
+    grid.replaceChildren();
+    for(const item of allLooks()){
+      const starred=library.stars.includes(item.key);
+      if((tab===1&&!starred)||(tab===2&&!library.items.includes(item)))continue;
+      const cell=node('div','look-cell'), button=node('button','look-tile');
+      const name=node('span','look-name');
+      name.textContent=item.name;
+      button.title=item.hint||item.name;
+      const canvas=node('canvas','look-image');
+      canvas.width=144;canvas.height=88;
+      button.append(canvas,name);
+      button.onclick=()=>applyLook(item,100);
+      const star=node('button','look-star',starred?'★':'☆');
+      star.title=(starred?'取消收藏':'收藏')+' · '+item.name;
+      star.setAttribute('aria-label',star.title);
+      star.setAttribute('aria-pressed',String(starred));
+      star.onclick=()=>libraryAction({action:'star',key:item.key});
+      cell.append(button,star);
+      if(tab===2){
+        const remove=node('button','look-delete','×');
+        remove.title='删除 '+item.name;
+        remove.onclick=()=>{if(confirm('删除个人预设「'+item.name+'」？'))libraryAction({action:'remove',key:item.key});};
+        cell.append(remove);
+      }
+      grid.append(cell);
+      cards.push({item,button,canvas});
+    }
+    if(!cards.length)grid.append(node('p','look-empty',tab===1?'点缩略图上的 ☆ 收藏风格。':'在精调中调好基础参数后，点上方保存。'));
+    markLook();
+    scheduleLooks();
+  }
+  lookFilters.forEach((button,i)=>button.onclick=()=>{tab=i;drawCards();});
+  $('save-look').onclick=()=>{
+    const basic=controls.snapshot().basic;
+    if(!basic.enabled||sameBasic(basic,{})){noteLook('请先选预设或调整基础参数。');return;}
+    const name=prompt('为当前基础参数命名（最多 16 字，不包含参考图、HSL 和曲线）');
+    if(name?.trim())libraryAction({action:'add',name:name.trim(),basic});
+  };
+  window.addEventListener('manual-change',()=>{markLook();scheduleLooks();});
   window.addEventListener('manual-restored',markLook);
-  markLook();
+  quick.onclick=()=>{selectPage(1);presets.scrollIntoView({block:'nearest'});};
+  drawCards();
+  libraryAction({action:'read'});
   q('.implementation-note').remove();
   selectPage(0);
   $('to-grade').onclick=()=>selectPage(1);
@@ -853,7 +999,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   previousRow?.remove();
   player.append(row,q('.course-live-controls'));
   const note=live.querySelector('p:not([id])');
-  note.textContent='播放仅预览参考强度，手动精调请看静帧或成片。';
+  note.textContent='播放预览包含预设与微调，叠加曲线或 HSL 可能降低帧率。';
   const retry=node('button','quiet','重新找帧');
   retry.onclick=()=>$('course-find').click();
   options.append(frame,$('video-cut-tools'));
@@ -886,11 +1032,24 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     $('to-grade').disabled=!ready;
     $('top-export').textContent=state.job?'导出中…':!$('result-links').hidden?'查看导出 ↗':'导出 ↗';
     $('course-hint').hidden=ready;
-    pair.firstChild.textContent=ready?'参考图 · 更换素材':'选择原片和参考图';
+    const standalone=ready && !state.reference;
+    quick.hidden=!state.target;
+    quick.disabled=!ready;
+    removeRef.hidden=!state.reference || !state.target;
+    modes.hidden=clone.hidden=more.hidden=standalone;
+    presets.hidden=!ready;
+    if(ready && lastPaint!==state.mapping+'/'+effectiveStrength()){
+      lastPaint=state.mapping+'/'+effectiveStrength();
+      scheduleLooks();
+    }
+    if(!ready && basis){basis=null;for(const {canvas} of cards)canvas.getContext('2d').clearRect(0,0,144,88);}
+    $('course-compare').hidden=standalone;
+    $('course-strength').parentElement.hidden=standalone;
+    pair.firstChild.textContent=standalone?'添加参考图（可选）':ready?'参考图 · 更换素材':'选择原片和参考图';
     $('format').querySelector('[value=mp4]').hidden=state.target?.kind!=='video';
     $('format').querySelector('[value=png]').hidden=state.target?.kind==='video';
     $('browse-samples').hidden=!dock.hidden && document.body.classList.contains('show-film');
-    $('to-grade').hidden=!ready;
+    $('to-grade').hidden=!ready || standalone;
     if (!ready && $('status').classList.contains('error') && state.target && state.reference) more.open=true;
     refMore.hidden=!state.reference;
     const found=$('course-match').dataset.matched==='true';
@@ -900,7 +1059,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     frameNote.textContent=sameFrame?'同帧参考 · 左侧为原片 '+seconds+' 秒，右侧为对应调色图。':'';
     frameNote.hidden=!sameFrame;
     if (hints.open) refreshMeta();
-    retry.hidden=!ready || found;
+    retry.hidden=!ready || found || standalone;
     retry.disabled=$('course-find').disabled;
     $('actual-time').hidden=true;
     $('course-match').hidden=found || !$('course-match').textContent;
