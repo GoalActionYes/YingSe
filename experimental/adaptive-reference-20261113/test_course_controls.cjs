@@ -143,6 +143,18 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(id('adjust-brightness').value,'0');
   click('manual-redo');
   assert.equal(id('adjust-brightness').value,'15');
+  const looks=w.document.querySelectorAll('.look-tile');
+  assert.equal(looks.length,6);
+  looks[5].click();
+  assert.equal(id('adjust-saturation').value,'-100');
+  looks[2].click();
+  assert.equal(id('adjust-saturation').value,'0');
+  assert.equal(id('strength').value,'73');
+  assert.equal(looks[2].getAttribute('aria-pressed'),'true');
+  click('manual-undo');
+  assert.equal(looks[5].getAttribute('aria-pressed'),'true');
+  click('manual-undo');
+  assert.equal(id('adjust-brightness').value,'15');
   assert.equal(id('course-cube').textContent,'选择 CUBE 导出');
   click('top-export');
   input('format','cube','change');

@@ -135,5 +135,13 @@ window.manualControls = (() => {
     window.dispatchEvent(new CustomEvent('curve-pick',{detail:point}));
   });
   sync();
-  return {snapshot,count,resetHistory(){history.reset(snapshot());updateSummary();},clearSample(){sample=null;$('curve-sample-info').textContent='点击取色后，在画面内选择像素；仅定位，不改曲线。';drawCurve();},setSample(value){sample=value;$('curve-sample-info').textContent=`原图像素 (${value.pixel.join(', ')}) · 曲线输入 RGB ${value.rgb.map(v=>Math.round(v*255)).join(' / ')} · 仅定位`;drawCurve();},restore(value){const defaults=fresh();state=defaults;if(value){for(const group of ['basic','hsl','curves'])if(value[group])Object.assign(state[group],JSON.parse(JSON.stringify(value[group])));}selectedPoint=null;history.reset(snapshot());sync();}};
+  function applyBasic(values){
+    history.end();
+    const next={...fresh().basic,...values};
+    if(Object.keys(next).every(key=>next[key]===state.basic[key]))return;
+    state.basic=next;
+    sync();
+    changed();
+  }
+  return {snapshot,count,applyBasic,resetHistory(){history.reset(snapshot());updateSummary();},clearSample(){sample=null;$('curve-sample-info').textContent='点击取色后，在画面内选择像素；仅定位，不改曲线。';drawCurve();},setSample(value){sample=value;$('curve-sample-info').textContent=`原图像素 (${value.pixel.join(', ')}) · 曲线输入 RGB ${value.rgb.map(v=>Math.round(v*255)).join(' / ')} · 仅定位`;drawCurve();},restore(value){const defaults=fresh();state=defaults;if(value){for(const group of ['basic','hsl','curves'])if(value[group])Object.assign(state[group],JSON.parse(JSON.stringify(value[group])));}selectedPoint=null;history.reset(snapshot());sync();window.dispatchEvent(new Event("manual-restored"));}};
 })();

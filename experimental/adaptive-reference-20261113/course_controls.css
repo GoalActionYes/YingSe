@@ -504,3 +504,11 @@ body.studio {
 .studio .sample-dialog [data-example=movie] img:first-child{object-position:62% center}
 .studio .sample-dialog [data-example=movie] .case-ref{object-position:38% center}
 .studio .sample-dialog [data-example=person] img:first-child{object-position:50% 30%}
+
+.studio .basic-looks{margin:8px 0 12px}
+.studio .basic-looks .look-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:8px 0}
+.studio .look-grid .look-tile{border:1px solid transparent;background:#2c2c30;color:#eee;padding:7px 6px;font-size:12px;border-radius:7px}
+.studio .look-tile::before{content:"";display:block;height:6px;border-radius:3px;margin-bottom:6px;background:linear-gradient(110deg,var(--look-colors))}
+.studio .look-grid .look-tile:hover{background:#39393d}
+.studio .look-grid .look-tile[aria-pressed=true]{border-color:var(--accent,#ffad75);color:var(--accent,#ffad75);background:#42332b}
+.studio .basic-looks p{font-size:11px;color:#bbb;margin:5px 0 10px}

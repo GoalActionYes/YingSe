@@ -683,6 +683,45 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   toManual.onclick=()=>selectPage(2);
   grade.append(toManual);
   for (const el of rail.querySelectorAll(':scope > .panel-heading,:scope > .tabs,:scope > .manual-overview,:scope > [role=tabpanel]')) manual.append(el);
+  // Each look is a complete basic adjustment, independent of the reference strength.
+  const looks = [
+    ['柔光人像','柔化反差，轻提肤色亮度','#754942','#ffdbbb',
+      {temperature:5,tint:3,contrast:-8,brilliance:14,highlights:-12,saturation:-4}],
+    ['逆光提亮','提亮暗部，压住高光','#344654','#ffe5b5',
+      {shadows:32,blacks:-12,brilliance:22,highlights:-24,vibrance:9}],
+    ['日落暖金','增暖并保留亮部层次','#823928','#ffc261',
+      {temperature:24,tint:3,highlights:-18,contrast:7,vibrance:14}],
+    ['清冷蓝调','降低色温，收敛杂色','#183354','#9fe1eb',
+      {temperature:-22,tint:-4,saturation:-10,contrast:9,shadows:9}],
+    ['淡彩胶片','抬黑位，降低饱和度','#685a56','#e0cda0',
+      {temperature:8,blacks:24,shadows:7,highlights:-18,saturation:-19,contrast:4}],
+    ['黑白光影','去色，强调明暗轮廓','#343434','#f2f2f2',
+      {saturation:-100,contrast:17,shadows:11,highlights:-13}]
+  ];
+  const presets=node('details','basic-looks');
+  presets.open=true;
+  presets.innerHTML='<summary>一键预设</summary><div class="look-grid"></div><p>替换基础参数，保留 HSL 和曲线。可撤销。</p>';
+  const tiles=looks.map(([name,hint,dark,light,values])=>{
+    const tile=node('button','look-tile');
+    tile.type='button';
+    tile.textContent=name;
+    tile.title=hint;
+    tile.style.setProperty('--look-colors',dark+', '+light);
+    tile.onclick=()=>controls.applyBasic(values);
+    presets.querySelector('.look-grid').append(tile);
+    return tile;
+  });
+  $('basic-body').prepend(presets);
+  function markLook(){
+    const {basic}=controls.snapshot();
+    tiles.forEach((tile,i)=>{
+      const match=basic.enabled && Object.keys(basic).every(k=>k==='enabled'||basic[k]===(looks[i][4][k]??0));
+      tile.setAttribute('aria-pressed',String(match));
+    });
+  }
+  window.addEventListener('manual-change',markLook);
+  window.addEventListener('manual-restored',markLook);
+  markLook();
   q('.implementation-note').remove();
   selectPage(0);
   $('to-grade').onclick=()=>selectPage(1);
