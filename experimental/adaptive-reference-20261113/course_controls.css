@@ -5,22 +5,22 @@
 .course-modes,.course-cases {border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
 .course-switch {padding:3px;background:#191b1c;border-radius:6px;gap:3px}
 .course-switch button {background:transparent;flex:1;padding:8px 1px;font-weight:500;color:#cbcecf}
-.course-switch button[aria-pressed=true] {background:#134649;color:var(--accent)}
+.course-switch button[aria-pressed=true] {background:#493329;color:var(--accent)}
 .course-modes p,.course-choice p,.course-heading p,.course-route,.course-cases small {
   font-size:11px;line-height:1.65;color:#babfc1
 }
 .course-modes p {margin:10px 0}
-.course-modes #course-compare {width:100%;border:1px solid #477677;background:#263c3e;color:#a0f2ef;line-height:1.5}
+.course-modes #course-compare {width:100%;border:1px solid #76523e;background:#392c26;color:var(--accent);line-height:1.5}
 .course-cases button {width:100%;justify-content:space-between;background:transparent;padding:8px 3px;gap:3px;text-align:left}
-.course-cases button:hover,.course-switch button:hover {background:#313b3c}
+.course-cases button:hover,.course-switch button:hover {background:#3b3533}
 .course-cases small {font-size:10px;color:#a7b2b4}
 .course-route {padding:10px 14px;border-bottom:1px solid var(--line);justify-content:flex-start}
-.course-route strong {font-size:12px;color:#6fe3e6;white-space:nowrap}
+.course-route strong {font-size:12px;color:var(--accent);white-space:nowrap}
 .course-live-controls {padding:6px 0;flex-wrap:wrap}
 .course-live-controls output {font-variant-numeric:tabular-nums;min-width:36px}
 #course-hold {touch-action:none;user-select:none}
-#course-hold[aria-pressed=true] {color:#092d2f;background:var(--accent)}
-#course-match {width:100%;color:#78e0de;line-height:1.7}
+#course-hold[aria-pressed=true] {color:#28170c;background:var(--accent)}
+#course-match {width:100%;color:var(--accent);line-height:1.7}
 #actual-time {color:#bfc2c3}
 #course-quality-row {align-items:center}
 #course-board {
@@ -40,13 +40,13 @@
 .course-grid figcaption {color:#d9e0e1;margin-bottom:5px;line-height:1.45}
 .course-grid figure>div {overflow:hidden;position:relative;background:#101112;flex:1;min-height:0;border-radius:5px}
 .course-grid img {width:100%;height:100%;object-fit:contain;position:absolute;inset:0;pointer-events:none}
-.course-grid figure:nth-child(n+3) figcaption {color:#75e8e5}
+.course-grid figure:nth-child(n+3) figcaption {color:var(--accent)}
 .course-grid.single figure:nth-child(3) {grid-column:span 2}
 .course-grid.is-zoomed figure:not(:nth-child(2)) img {transform:scale(2.8)}
 .course-grid.is-zoomed figure:not(:nth-child(2))>div {cursor:crosshair}
 .stage .comparison {flex:1 1 360px;max-height:calc(100vh - 186px)}
 .stage:has(#live-video-player:not([hidden])) .comparison {flex-basis:230px;min-height:175px;max-height:34vh}
-.course-heading button:focus-visible,.course-choice button:focus-visible,.course-cases button:focus-visible {outline:2px solid #93edeb}
+.course-heading button:focus-visible,.course-choice button:focus-visible,.course-cases button:focus-visible {outline:2px solid var(--accent)}
 @media(max-width:1100px){
   .course-cases small {display:none}
   .course-modes #course-compare {padding:7px 4px}
@@ -61,7 +61,7 @@
   .course-choice button {padding:7px}
 }
 
-#course-mov-hint {font-size:11px;line-height:1.6;color:#80e5da}
+#course-mov-hint {font-size:11px;line-height:1.6;color:var(--accent)}
 #course-mov-hint[data-state=blocked] {color:#ffce8b}
 
 .course-grid figcaption output {float:right;font-size:11px;color:#f1d39f;font-variant-numeric:tabular-nums}
@@ -71,11 +71,11 @@
   box-shadow:0 0 0 1px #171717, inset 0 0 0 1px #171717;border-radius:50%;pointer-events:none}
 .course-switch[hidden],#course-cube[hidden]{display:none}
 .course-switch button[data-suggested=true]:not([aria-pressed=true]){box-shadow:inset 0 0 0 1px #90684f}
-.course-modes #course-hint{font-size:12px;color:#cee1df;min-height:3.3em;overflow-wrap:anywhere}
+.course-modes #course-hint{font-size:12px;color:#d8d4d0;min-height:3.3em;overflow-wrap:anywhere}
 .course-modes #course-cube{width:100%;margin-top:7px;padding:7px 3px;white-space:normal;font-size:12px}
-.course-help{margin-top:10px;font-size:12px;line-height:1.6;color:#b9c6c8}
-.course-help summary{cursor:pointer;color:#9ad7d4}
-.course-help b{color:#e0eeee}
+.course-help{margin-top:10px;font-size:12px;line-height:1.6;color:#c6c3bf}
+.course-help summary{cursor:pointer;color:var(--accent)}
+.course-help b{color:var(--ink)}
 .course-help small{display:block;line-height:1.6}
 .course-route{flex-wrap:wrap;gap:4px 10px}
 .course-route span{flex:1 1 190px;overflow-wrap:anywhere}
@@ -106,7 +106,8 @@ body.studio {
 .studio h1,.studio .panel-heading h2,.film h2{margin:0;font-size:15px;letter-spacing:.5px;color:var(--ink);font-weight:600}
 .studio .preview-toolbar{margin:0 auto;background:#262629;border-radius:9px;padding:4px;gap:2px}
 .studio .view-button,.studio .view-button:hover{background:none;color:#c0bec3;padding:7px 16px;font-size:12px}
-.studio .view-button.active,.studio .view-button:hover:not(:disabled){background:#48484b;color:white}
+.studio .view-button:hover:not(:disabled){background:#48484b;color:white}
+.studio .view-button.active,.studio .view-button.active:hover:not(:disabled){background:#493329;color:#ffc39f}
 .studio #preview-state{font-size:11px;border:none;background:none;color:#b3b0b3;padding:0}
 .studio .stage .comparison{position:relative;isolation:isolate;background:#0d0d0e;border-radius:10px;overflow:hidden;flex:1 0 310px;min-height:270px;padding:0;max-height:none}
 .studio .image-well{border:none;min-height:0;background:transparent}
@@ -212,7 +213,7 @@ body.studio {
 .studio .tabs button.selected{background:#504038;color:#ffccab}
 .studio .adjustments>.manual-overview{position:static;padding:7px 0;background:none;color:#c1bdb9}
 .studio .manual-group,.studio .export-area{padding:15px 0}
-.studio .adjust-row input[type=range]{accent-color:#dad8d4}
+.studio .adjust-row input[type=range],.studio #adjust-temperature{accent-color:var(--accent)}
 .studio .stage:has(#live-video-player:not([hidden])) .comparison{flex:0 0 190px;min-height:190px}
 .studio #course-hold[aria-pressed=true]{color:#28170c}
 @media(max-width:1100px){
@@ -320,7 +321,7 @@ body.studio {
 .studio .studio-page .strength-row label{font-size:13px}
 .studio .studio-page #course-compare,.studio .to-manual{margin:18px 0 0;width:100%;background:#343436;color:#f6f2ee;padding:11px;border:0}
 .studio .to-manual{margin-top:10px;background:none;border:1px solid #464649}
-.studio .studio-page button:hover:enabled:not(.color-choice):not(.primary){color:var(--accent)}
+.studio .studio-page button:hover:enabled:not(.color-choice,.primary,[aria-pressed=true]){color:var(--accent)}
 .studio .pair-link{width:100%;display:flex;justify-content:space-between;background:none;color:#bebec2;padding:12px 0;margin-top:5px;border-bottom:1px solid var(--line);border-radius:0}
 .studio .studio-page .source-pair :is(.reference-tile,.upload){height:clamp(105px,17vh,195px)}
 .studio .source-actions{display:grid;gap:10px;margin:20px 0}
@@ -408,7 +409,23 @@ body.studio {
 .studio .studio-page #course-route{font-size:12px}
 .studio .studio-export .export-row select{flex:auto}
 .studio .studio-export .result-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.studio .studio-export .result-button{background:var(--accent);color:#201817}
+.studio .studio-export .result-button{background:var(--accent);color:#201817;border-color:var(--accent)}
+.studio .result-links>a:not(.result-button){color:var(--muted)}
+.studio .result-links>a:not(.result-button):hover,.studio .row-reset:hover{color:var(--accent)}
+/* Accent belongs to UI states. Preserve the plotted channel colors and HSL swatches. */
+.studio .curve-channels button.active,.studio #curve-pick[aria-pressed=true]{
+  background:var(--accent);color:#28170c
+}
+.studio .curve-channels button.active:hover,.studio #curve-pick[aria-pressed=true]:hover{
+  background:#ffc39e;color:#28170c
+}
+.studio #panel-curves:has([data-channel].active:not([data-channel="rgb"])) #curve-editor circle[fill="none"]{
+  stroke:var(--accent)
+}
+.studio #curve-editor circle[data-point][r="6"]{stroke:var(--accent);stroke-width:2}
+.studio .studio-page .curve-channels button:focus-visible,.studio #curve-pick:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px
+}
 @media(max-width:740px){
   .studio .stage:not(.playing-view):has(#live-video-player:not([hidden])) .comparison{flex-basis:150px}
   .studio .studio-page .source-pair :is(.reference-tile,.upload){height:100px}
