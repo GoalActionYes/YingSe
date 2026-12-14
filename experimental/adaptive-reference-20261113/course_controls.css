@@ -69,3 +69,14 @@
 .course-grid .sampled::after {content:'';position:absolute;inset:var(--my) auto auto var(--mx);
   width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid #ffffff;
   box-shadow:0 0 0 1px #171717, inset 0 0 0 1px #171717;border-radius:50%;pointer-events:none}
+.course-switch[hidden],#course-cube[hidden]{display:none}
+.course-switch button[data-suggested=true]:not([aria-pressed=true]){box-shadow:inset 0 0 0 1px #528c89}
+.course-modes #course-hint{font-size:12px;color:#cee1df;min-height:3.3em;overflow-wrap:anywhere}
+.course-modes #course-cube{width:100%;margin-top:7px;padding:7px 3px;white-space:normal;font-size:12px}
+.course-help{margin-top:10px;font-size:12px;line-height:1.6;color:#b9c6c8}
+.course-help summary{cursor:pointer;color:#9ad7d4}
+.course-help b{color:#e0eeee}
+.course-help small{display:block;line-height:1.6}
+.course-route{flex-wrap:wrap;gap:4px 10px}
+.course-route span{flex:1 1 190px;overflow-wrap:anywhere}
+.course-modes button:focus-visible,.course-help summary:focus-visible{outline:2px solid #77f0ed;outline-offset:2px}

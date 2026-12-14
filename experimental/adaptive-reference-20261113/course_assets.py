@@ -4,13 +4,20 @@ from pathlib import Path
 BASE = Path(__file__).parent
 MODES = """
 <section class="course-modes" aria-label="参考调色方式">
-  <div class="section-label">跨镜头调色</div>
-  <div class="course-switch" role="group" aria-label="选择调色方式">
-    <button id="course-spatial" aria-pressed="true">13 号分区</button>
-    <button id="course-tone" aria-pressed="false">参考曲线</button>
+  <div class="section-label">调色方式</div>
+  <div id="course-switch" class="course-switch" role="group" aria-label="选择调色方式">
+    <button id="course-spatial" aria-pressed="true">智能分区</button>
+    <button id="course-tone" aria-pressed="false">统一风格</button>
   </div>
-  <p id="course-hint">分区保留局部变化。想把整体色调带入剪辑软件，可以试用参考曲线。</p>
-  <button id="course-compare" class="secondary" disabled>原片 · 参考 · 两种效果 ↗</button>
+  <p id="course-hint">选好两份素材，自动检查是否来自同一画面。</p>
+  <button id="course-compare" class="secondary" disabled>对比两种效果 ↗</button>
+  <button type="button" id="course-cube" class="secondary" hidden disabled>选择 CUBE 导出</button>
+  <details class="course-help"><summary>这三种方式怎么选？</summary>
+    <p><b>智能分区</b>　不同位置分别调色。适合检查人物与背景的关系。局部变化请用成片保留。</p>
+    <p><b>统一风格</b>　整张图或整段视频用同一套颜色规则。适合保持一致、导出 CUBE。留意现场光被误当成风格。</p>
+    <p><b>同帧还原</b>　参考是原图或原视频某一帧的调色版时，校验通过后自动启用。裁切过的截图可能无法匹配。</p>
+    <small>技术对应　智能分区用 13 号模型，统一风格用参考曲线。</small>
+  </details>
 </section>
 <section class="course-cases" aria-label="实拍练习">
   <div class="section-label">快速体验</div>
@@ -60,13 +67,13 @@ BOARD = """
   <div class="course-grid" id="course-grid">
     <figure><figcaption>原片 <output id="board-source-rgb"></output></figcaption><div><img id="board-source" alt="原片"></div></figure>
     <figure><figcaption>参考图</figcaption><div><img id="board-ref" alt="参考图"></div></figure>
-    <figure><figcaption><span id="board-left-label">13 号分区</span> <output id="board-left-rgb"></output></figcaption><div><img id="board-left" alt="第一种结果"></div></figure>
-    <figure id="board-right-panel"><figcaption>参考曲线 <output id="board-right-rgb"></output></figcaption><div><img id="board-right" alt="整体参考曲线结果"></div></figure>
+    <figure><figcaption><span id="board-left-label">智能分区</span> <output id="board-left-rgb"></output></figcaption><div><img id="board-left" alt="第一种结果"></div></figure>
+    <figure id="board-right-panel"><figcaption>统一风格 <output id="board-right-rgb"></output></figcaption><div><img id="board-right" alt="统一风格结果"></div></figure>
   </div>
   <div class="course-choice">
     <p id="course-foot">放大后在原片或结果上移动指针，可检查同一位置。</p>
-    <button id="course-use-spatial" class="secondary" disabled>用 13 号分区</button>
-    <button id="course-use-tone" class="secondary" disabled>用参考曲线</button>
+    <button id="course-use-spatial" class="secondary" disabled>用智能分区</button>
+    <button id="course-use-tone" class="secondary" disabled>用统一风格</button>
   </div>
 </dialog>
 """
@@ -83,6 +90,8 @@ def enrich(original):
     html = assets["/"][0].decode()
     js = assets["/app.js"][0].decode()
     for old, new in [
+        ('class="section-label">目标素材</div>', 'class="section-label">① 选择要调色的原片</div>'),
+        ('选择本地参考图片</span>', '② 选择想借用色调的参考图</span>'),
         ("映色 · 自适应参考调色研究版 · 视频颜色一致试用", "映色 · 参考调色工作台"),
         ("参考图调色</span>", "参考调色　/　课程交付候选</span>"),
         ('<div class="demo-actions">', MODES+'<div class="demo-actions">'),

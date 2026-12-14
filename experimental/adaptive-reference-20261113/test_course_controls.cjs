@@ -77,8 +77,11 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   const ready = label => id('course-route').textContent===label && !id('course-compare').disabled;
   await wait(()=>!id('save-state').textContent.includes('将在'), 'initial');
   w.document.querySelector('[data-example="harbor"]').click();
-  await wait(()=>ready('13 号分区') && !id('after').hidden,'initial analysis');
+  await wait(()=>ready('智能分区') && !id('after').hidden,'initial analysis');
   assert.equal(id('format').querySelector('[value="cube"]').disabled, true);
+  assert.match(id('course-hint').textContent,/推荐智能分区/);
+  assert.match(id('course-cube').textContent,/切换/);
+  assert.equal(id('course-cube').disabled,false);
   input('adjust-brightness', 15);
   input('strength',73);
   click('course-compare');
@@ -96,14 +99,17 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   click('course-zoom');
   assert.equal(id('course-grid').classList.contains('is-zoomed'),true);
   click('course-use-tone');
-  await wait(()=>ready('参考曲线'),'tone');
+  await wait(()=>ready('统一风格'),'tone');
   assert.equal(id('strength').value,'73');
   assert.equal(id('adjust-brightness').value,'15');
   click('manual-undo');
   assert.equal(id('adjust-brightness').value,'0');
   click('manual-redo');
   assert.equal(id('adjust-brightness').value,'15');
-  input('format','cube','change');
+  assert.equal(id('course-cube').textContent,'选择 CUBE 导出');
+  click('course-cube');
+  assert.equal(id('format').value,'cube');
+  assert.equal(id('course-cube').hidden,true);
   input('cube-encoding','rec709-gamma24','change');
   assert.match(id('fixed-cube-status').textContent,/估计/);
   assert.doesNotMatch(id('export-note').textContent,/同画面/);
@@ -119,22 +125,26 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   t.after(()=>second.dom.window.close());
   const b=second.id;
   await second.wait(()=>b('save-state').textContent.includes('已恢复'),'restored');
-  assert.equal(b('course-route').textContent,'参考曲线');
+  assert.equal(b('course-route').textContent,'统一风格');
   assert.equal(b('strength').value,'73');
   assert.equal(b('adjust-brightness').value,'15');
   assert.equal(b('format').value,'cube');
   assert.equal(b('cube-encoding').value,'rec709-gamma24');
   second.click('course-spatial');
-  await second.wait(()=>b('course-route').textContent==='13 号分区' && !b('course-compare').disabled,'back to spatial');
+  await second.wait(()=>b('course-route').textContent==='智能分区' && !b('course-compare').disabled,'back to spatial');
   assert.equal(b('format').value,'png');
   second.w.document.querySelector('[data-example="person"]').click();
   await second.wait(()=>b('course-route').textContent==='同帧还原' && !b('course-find').disabled,'matching');
   assert.equal(Number(b('frame-time').value),1);
+  assert.equal(b('course-switch').hidden,true);
+  assert.match(b('course-hint').textContent,/同帧还原/);
   assert.match(b('course-match').textContent,/75/);
   second.input('frame-time',0);
   second.click('frame-load');
-  await second.wait(()=>b('course-route').textContent==='13 号分区','manual frame');
+  await second.wait(()=>b('course-route').textContent==='智能分区','manual frame');
   assert.equal(Number(b('frame-time').value),0);
+  assert.match(b('course-hint').textContent,/推荐统一风格/);
+  assert.equal(b('course-switch').hidden,false);
   second.click('course-find');
   await second.wait(()=>b('course-route').textContent==='同帧还原','re-find');
   second.input('format','mov','change');
@@ -161,13 +171,13 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(second.layers.at(-1),.39);
   video.currentTime=.48;
   second.click('course-use-time');
-  await second.wait(()=>b('course-route').textContent==='13 号分区', 'use playback cursor');
+  await second.wait(()=>b('course-route').textContent==='智能分区', 'use playback cursor');
   assert.equal(Number(b('frame-time').value),.48);
   assert.equal(b('course-quality').value,'standard');
   await second.wait(()=>b('save-state').textContent.includes('已保存') &&
     b('status').textContent.includes('预览已更新'), 'last save and full preview');
   second.w.document.querySelector('[data-example="beach"]').click();
-  await second.wait(()=>b('course-route').textContent==='13 号分区' &&
+  await second.wait(()=>b('course-route').textContent==='智能分区' &&
     !b('course-compare').disabled && b('format').value==='png','new beach example');
   await second.wait(()=>b('save-state').textContent.includes('已保存') &&
     b('status').textContent.includes('预览已更新') && !b('after').hidden,'beach saved and rendered');
@@ -177,5 +187,16 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   const latest=await responseLatest.json();
   assert.equal(latest.output_settings.kind,'png');
   assert.match(JSON.stringify(latest.target),/海滩/);
+  second.input('adjust-brightness',0);
+  second.input('strength',0);
+  await second.settle();
+  assert.equal(b('course-cube').disabled,true);
+  second.input('strength',69);
+  second.click('course-cube');
+  await second.wait(()=>b('course-route').textContent==='统一风格' &&
+    b('format').value==='cube' && b('save-state').textContent.includes('已保存'),'prepare LUT');
+  assert.equal(b('strength').value,'69');
+  assert.equal(b('result-links').hidden,true);
+  await second.settle();
   assert.deepEqual(second.problems,[]);
 });

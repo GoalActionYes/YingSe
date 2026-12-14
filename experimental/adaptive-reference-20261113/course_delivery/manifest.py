@@ -51,9 +51,9 @@ def install(root):
     (dest/"停止当前课程版.cmd").write_text("\n".join(stop)+"\n",encoding="utf-8",newline="\r\n")
 
 
-def build(root):
+def build(root, *, standalone=False):
     read=lambda p:json.loads(p.read_text(encoding="utf-8"))
-    for app in ("app","old"):
+    for app in (("app",) if standalone else ("app","old")):
         r=root/"运行依赖"/app
         snapshot=read(r/"snapshot.json")
         if snapshot["local_changes"] or any(sha(r/k)!=v for k,v in snapshot["files"].items()):
@@ -75,8 +75,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("root",type=Path)
     parser.add_argument("--install-only",action="store_true")
+    parser.add_argument("--standalone", action="store_true", help="Verify only app when rollback lives in a separate folder")
     args=parser.parse_args()
     root=args.root.resolve()
     install(root)
     if not args.install_only:
-        build(root)
+        build(root, standalone=args.standalone)

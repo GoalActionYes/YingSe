@@ -2,7 +2,7 @@
 const course = window.course = (() => {
   const board = $('course-board');
   const modes = ['spatial', 'tone'];
-  const names = {spatial:'13 号分区', tone:'参考曲线', aligned:'同帧还原', identity:'原色保持', monochrome:'黑白参考'};
+  const names = {spatial:'智能分区', tone:'统一风格', aligned:'同帧还原', identity:'原色保持', monochrome:'黑白参考'};
   const messages = {
     spatial:'按画面位置调整。人物与背景可能各有变化，请看肤色和白墙。可导出成片。',
     tone:'整张画面共用一条估计曲线。请检查过暗、过暖和肤色。可带入剪辑软件。',
@@ -76,13 +76,41 @@ const course = window.course = (() => {
       $('course-'+mode).disabled = waiting || fixed;
       $('course-'+mode).setAttribute('aria-pressed', String(!fixed && strategy === mode));
     }
-    $('course-hint').textContent = fixed ? '当前画面已使用专用处理。更换参考后可继续选择跨镜头方式。'
-      : strategy === 'tone' ? '估计整体色调。现场光可能被当成风格，先并排看看再决定。'
-      : '分区保留局部变化。想导出全局色表时，可试用参考曲线。';
-    $('course-route').textContent = ready ? names[route] : waiting ? '处理中' : state.target ? '等待分析' : '先选素材';
-    $('course-detail').textContent = ready ? messages[route] : '左侧选原片，右侧选参考。也可从快速体验开始。';
-    if (ready && current.method === 'cast') {
-      $('course-detail').textContent = '根据亮部推算统一偏色。请核对肤色和墙面，可输出全局色表。';
+    const target = !!state.target, ref = !!state.reference;
+    const advice = $('course-hint');
+    const recommend = video() ? 'tone' : 'spatial';
+    $('course-switch').hidden = fixed;
+    for (const mode of modes) {
+      $('course-'+mode).dataset.suggested = String(ready && !fixed && mode === recommend);
+    }
+    const hints = {
+      aligned:'已自动启用同帧还原。可将这套调色导出为 CUBE。',
+      identity:'两张画面相同，已保留原色。可继续手动微调。',
+      monochrome:'已识别黑白参考。需要保留局部变化，请导出成片。'
+    };
+    const next = !target && !ref ? '先选原片和参考图，或点下方示例。'
+      : !target ? '参考图已就绪。请在左侧选择要调色的原片。'
+      : !ref ? '原片已就绪。请在右侧选择一张参考图。'
+      : '两份素材已就绪。可重新分析。';
+    advice.textContent = waiting ? '正在准备画面，请稍候。'
+      : !ready ? next : fixed ? hints[route]
+      : video() ? '推荐统一风格，整段沿用同一套颜色。想分别调人物和背景，可试智能分区。'
+      : '推荐智能分区，先看肤色与背景。需要色表时，可对比统一风格。';
+    $('course-route').textContent = waiting ? '处理中' : ready ? names[route] : target ? '等待分析' : '先选原片';
+    const detail = $('course-detail');
+    detail.textContent = waiting ? '正在处理素材，请稍候。' : ready ? messages[route] : next;
+    if (ready && !waiting && current.method === 'cast') {
+      detail.textContent = '根据亮部估计整体色偏。请核对肤色和墙面，可导出全局色表。';
+    }
+    const action = $('course-cube');
+    const inactive = effectiveStrength() === 0 && controls.count() === 0;
+    action.hidden = !ready || (route !== 'spatial' && !state.fixedCube) || $('format').value === 'cube';
+    action.disabled = action.hidden || waiting || !!state.job || inactive;
+    action.textContent = route === 'spatial' ? '切换到统一风格并选 CUBE' : '选择 CUBE 导出';
+    if (ready && !waiting && inactive) detail.textContent = '当前没有生效的调整。请开启参考效果并提高强度，或手动微调。';
+    else if (ready && !waiting && !effectiveStrength()) detail.textContent = '参考效果已关闭，当前画面只包含手动微调。';
+    if (ready && !waiting && video() && controls.count()) {
+      detail.textContent += ' 手调以正式导出为准，叠加曲线和 HSL 会明显延长渲染。';
     }
     compare.disabled = !ready || waiting;
     compare.textContent = fixed ? '原片 · 参考 · 调色结果 ↗' : '原片 · 参考 · 两种效果 ↗';
@@ -101,10 +129,13 @@ const course = window.course = (() => {
       guidance.textContent = '可导出估计的全局曲线和当前微调。未做同帧还原认证，应用到其他镜头前请复核。';
     }
     if (ready && route === 'spatial' && guidance && !guidance.hidden) {
-      guidance.textContent = '分区效果随位置变化，单个 CUBE 无法保存。导出成片，或并排比较参考曲线。';
+      guidance.textContent = '分区效果随位置变化，单个 CUBE 无法保存。导出成片，或选择统一风格后重新核对画面。';
     }
     if (ready && route === 'identity' && guidance && !guidance.hidden) {
       guidance.textContent = '原色保持模式可直接导出图片或视频。';
+    }
+    if (ready && !waiting && guidance && !guidance.hidden && route === 'monochrome') {
+      guidance.textContent = '黑白参考含局部调整，请导出图片或视频。';
     }
     showMovCheck();
     const note = $('export-note');
@@ -174,7 +205,21 @@ const course = window.course = (() => {
     setButtons();
     requestPreview();
     scheduleSave();
+    return result.mapping_id;
   }
+
+  // Only a deliberate click can change both the look and export type.
+  $('course-cube').addEventListener('click', async () => {
+    if ($('course-cube').disabled || !current) return;
+    const id = current.route === 'spatial' ? await select('tone') : state.mapping;
+    const format = $('format');
+    if (!id || id !== state.mapping || !state.fixedCube || busy() || state.job ||
+        format.querySelector('[value="cube"]').disabled) return;
+    format.value = 'cube';
+    format.dispatchEvent(new Event('change', {bubbles:true}));
+    $('export-area').scrollIntoView?.({behavior:'smooth',block:'nearest'});
+    format.focus({preventScroll:true});
+  });
 
   function zoomTo(on) {
     zoom = on;
