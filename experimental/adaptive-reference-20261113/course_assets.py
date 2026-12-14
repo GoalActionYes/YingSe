@@ -117,8 +117,8 @@ def enrich(original):
     for old, new in [
         ('class="section-label">目标素材</div>', 'class="section-label">① 选择要调色的原片</div>'),
         ('选择本地参考图片</span>', '② 选择想借用色调的参考图</span>'),
-        ("映色 · 自适应参考调色研究版 · 视频颜色一致试用", "映色光台 · 参考调色"),
-        ("参考图调色</span>", "参考调色工作台</span>"),
+        ("映色 · 自适应参考调色研究版 · 视频颜色一致试用", "映色 · 参考调色"),
+        ('<span class="project-title">参考图调色</span>', ''),
         ('<div class="demo-actions">', MODES+'<div class="demo-actions">'),
         ('<div class="preview-toolbar"', ROUTE+'<div class="preview-toolbar"'),
         ('<small id="actual-time">', MATCH+'<small id="actual-time">'),

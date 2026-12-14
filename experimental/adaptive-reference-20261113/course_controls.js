@@ -408,7 +408,6 @@ const course = window.course = (() => {
   };
   document.body.classList.add('studio');
   q('.brand').innerHTML = '<svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#ff794d" d="M0 5h8l10 18h-8z"/><path fill="#ffb570" d="M10 5h8l5 9-4 7z"/><path fill="#ffede0" d="M26 5h8L23 25h-8z"/></svg>映色 <small>YINGSE</small>';
-  q('.project-title').textContent = '光台';
   const rail = q('.adjustments');
   const stage = q('.stage');
   const header = q('.stage .panel-heading');
@@ -444,7 +443,7 @@ const course = window.course = (() => {
   const film = node('div','film-head','<h2>实拍示例</h2>');
   film.append(q('.demo-actions'));
   q('.course-cases .section-label').remove();
-  const captions = {beach:'胶片海滩',harbor:'码头帆船',person:'人物运动',failure:'瀑布反例',movie:'电影片段'};
+  const captions = {beach:'胶片海滩',harbor:'码头帆船',person:'人物运动',failure:'瀑布反例',movie:'电影同帧'};
   for (const item of samples.querySelectorAll('[data-example]')) {
     const key = item.dataset.example;
     const img = document.createElement('img');
@@ -629,9 +628,15 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   source.append(refMore);
   const hints = node('details','studio-info','<summary>帮助与技术信息</summary>');
   const meta = node('p','file-meta');
-  hints.addEventListener('toggle',()=>{
-    meta.textContent=[$('target-meta'),$('reference-meta')].filter(el=>el.closest('div').querySelector('img:not([hidden])')).map(el=>el.textContent).join(' · ');
-  });
+  const frameNote=node('p','frame-label');
+  upload.after(frameNote);
+  function refreshMeta(){
+    meta.textContent=['target','reference'].filter(key=>state[key]).map(key=>
+      (key==='target'?'原片：':'参考图：')+$(key+'-meta').textContent).join('　');
+  }
+  hints.addEventListener('toggle',refreshMeta);
+  const metaObserver=new MutationObserver(refreshMeta);
+  for (const key of ['target','reference']) metaObserver.observe($(key+'-meta'),{childList:true,subtree:true,characterData:true});
   hints.append(meta);
   hints.append(node('p','','照片和视频在本机处理。预览会缩小，导出保留原尺寸。暂不支持 HDR 或 Log 色彩管理。'),$('diagnostics'));
   source.append(hints);
@@ -784,7 +789,12 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     if (!ready && $('status').classList.contains('error') && state.target && state.reference) more.open=true;
     refMore.hidden=!state.reference;
     const found=$('course-match').dataset.matched==='true';
-    matched.textContent=found?'已匹配参考帧':'';
+    const sameFrame=found && ready && state.target?.kind==='video';
+    const seconds=Number($('frame-time').value).toFixed(3);
+    matched.textContent=sameFrame?'已匹配参考帧':'';
+    frameNote.textContent=sameFrame?'同帧参考 · 左侧为原片 '+seconds+' 秒，右侧为对应调色图。':'';
+    frameNote.hidden=!sameFrame;
+    if (hints.open) refreshMeta();
     retry.hidden=!ready || found;
     retry.disabled=$('course-find').disabled;
     $('actual-time').hidden=true;

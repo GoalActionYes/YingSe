@@ -170,7 +170,10 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.equal(b('course-switch').hidden,true);
   assert.match(b('course-hint').textContent,/同帧还原/);
   assert.equal(b('course-match').hidden,true);
-  assert.equal(second.w.document.querySelector('.frame-label').textContent,'已匹配参考帧');
+  assert.equal(second.w.document.querySelector('.video-actions .frame-label').textContent,'已匹配参考帧');
+  assert.match(second.w.document.querySelector('.studio-page .frame-label').textContent,/1\.000 秒/);
+  assert.equal(second.w.document.querySelector('.project-title'),null);
+  assert.equal(second.w.document.title,'映色 · 参考调色');
   second.input('frame-time',0);
   second.click('frame-load');
   await second.wait(()=>b('course-route').textContent==='智能分区','manual frame');
