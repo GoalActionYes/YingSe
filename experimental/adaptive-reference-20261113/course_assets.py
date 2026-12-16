@@ -196,12 +196,24 @@ def enrich(original):
         ("controls.restore(project.output_settings.adjustments);",
          "{controls.restore(project.output_settings.adjustments);window.restoreLook?.(project.output_settings.look);}"),
         ("fastStrength.accept(request.mapping,request.generation,result.before,result.basis);",
-         "{fastStrength.accept(request.mapping,request.generation,result.before,result.basis);window.lookBasis?.(request.mapping,result.before,result.basis.full);}"),
+         "{fastStrength.accept(request.mapping,request.generation,result.before,result.basis);window.lookBasis?.(request.mapping,result.before,result.basis.full,result.basis.matte);}"),
+        ("        record.width = output.settings.preview_panel_width;",
+         """        record.width = output.settings.preview_panel_width;
+        record.bars = output.settings.matte_changes || [];"""),
         ("    timeline.value = video.currentTime;",
          """    if(!window.course?.holding() && controls.count()){
       const pixels=ctx.getImageData(0,0,width,height);
       pixels.data.set(window.SpatialManualPixels(pixels.data,pixels.data,0,controls.snapshot()));
       ctx.putImageData(pixels,0,0);
+      // Draw source bars again after live manual adjustments, including cuts.
+      const frame = Math.floor(video.currentTime * (Number(video.dataset.rate) || 30) + 1e-5);
+      const last = active.bars?.findLast(change=>change[0]<=frame);
+      if(last){
+        const [t,b,l,r] = last[1];
+        for(const [x,y,w,h] of [[0,0,width,t],[0,height-b,width,b],[0,0,l,height],[width-r,0,r,height]]){
+          if(w && h) ctx.drawImage(video,x,y,w,h,x,y,w,h);
+        }
+      }
     }
     timeline.value = video.currentTime;"""),
     ]:

@@ -454,19 +454,34 @@ class SpatialHandler(Handler):
             def load():
                 rgb,meta=store.decode(source,record['analysis_time']);image=Image.fromarray(rgb)
                 image.thumbnail((960,640) if interactive else (1440,960),Image.Resampling.BILINEAR)
+                if self.server.course_final:
+                    from course_tone.guard import bars
+                    h,w = rgb.shape[:2]
+                    edges = bars(rgb)
+                    scale = (image.height/h, image.height/h, image.width/w, image.width/w)
+                    meta = dict(meta, preview_matte=[round(v*s) for v,s in zip(edges,scale)])
                 return np.array(image),meta
             encode = _course_preview_png if self.server.course_final and interactive else png
             rgb,meta,before=self.server.preview_frames.get((source['id'],source['sha256'],record['analysis_time'],interactive),load,encode)
+            if self.server.course_final:
+                from course_tone.guard import protect
+                edges = meta['preview_matte']
             if include_basis:
                 full=store.render(identifier,rgb,1,None,preview=True,verified_target=source)
+                if self.server.course_final and any(edges):
+                    full = protect(rgb,full.copy(),edges)
                 after=finish_spatial(rgb,full,strength,data.get('adjustments'))
             else:after=store.render(identifier,rgb,strength,data.get('adjustments'),preview=True,verified_target=source)
+            if self.server.course_final:
+                after = protect(rgb,after,edges)
             result=dict(mapping_id=identifier,strength=strength,before=before,after=encode(after),metadata=public_metadata(meta),preview_renderer='spatial-cuda')
             if self.server.course_final:
                 result['preview_renderer'] = record['diagnostics']['course']['route']
             if include_basis:
                 payload = result['after'] if self.server.course_final and np.array_equal(full, after) else encode(full)
                 result['basis']=dict(version=1,width=rgb.shape[1],height=rgb.shape[0],full=payload)
+                if self.server.course_final and any(edges):
+                    result['basis']['matte'] = edges
             return self.json(result)
         if method=='POST' and self.path=='/api/curve-sample':
             data=self.body(('mapping_id','strength','x','y'),('adjustments',));store=self.server.store

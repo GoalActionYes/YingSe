@@ -19,6 +19,7 @@ from spatial_video_color import ConsistentVideoColorStore
 import course_locator
 from course_lookup import VideoLookup
 import course_tone
+from course_tone.guard import palette, reconcile, spatial_grade
 
 
 def _shared_read(path):
@@ -142,7 +143,7 @@ class FinalCourseStore(ConsistentVideoColorStore):
                 ref = self._reference_inputs(reference)[0]
                 if min(ref.shape[:2]) < 2:
                     raise ValueError("参考画面有效范围太小，请换一张图片或改用 13 号分区。")
-                self.tone_cache[token] = course_tone.prepare(self.tone_model, ref)
+                self.tone_cache[token] = reconcile(course_tone.prepare(self.tone_model, ref), ref)
                 while len(self.tone_cache) > 12:
                     self.tone_cache.popitem(last=False)
             self.tone_cache.move_to_end(token)
@@ -166,6 +167,23 @@ class FinalCourseStore(ConsistentVideoColorStore):
             diagnostics.update(mapping_scope="Estimated fixed sRGB reference curve; no same-frame certificate",
                                curve_sha256=course_tone.CHECKSUM, estimated_response=copy.deepcopy(key))
             course["method"] = key["method"]
+            if key.get("shared_palette"):
+                course["shared_palette"] = True
+        elif route == "spatial":
+            # An ordinary spatial request must not depend on curve weights.
+            reference = self.get_media(reference_id)
+            ref = self._reference_inputs(reference)[0]
+            if palette(ref) is not None:
+                try:
+                    key = self._key(reference)
+                except (OSError, ValueError):
+                    # The optional curve weights may be missing or invalid.
+                    # A previously usable spatial model still works on its own.
+                    course["palette_unavailable"] = True
+                    key = {}
+                if key.get("shared_palette"):
+                    diagnostics["palette_key"] = copy.deepcopy(key)
+                    course["shared_palette"] = True
         diagnostics["course"] = course
         record["course_sha256"] = _seal(record)
         _json(self._record("mappings", record["id"]), record)
@@ -207,6 +225,10 @@ class FinalCourseStore(ConsistentVideoColorStore):
     def render(self, mapping_id, rgb, strength, adjustments=None, preview=False, verified_target=None):
         record = self.get_mapping_record(mapping_id)
         if not self._tone(record):
+            key = record["diagnostics"].get("palette_key")
+            if key and strength != 0:
+                local = super().render(mapping_id, rgb, 1., None, preview, verified_target)
+                return finish_spatial(rgb, spatial_grade(rgb, local, key), strength, adjustments)
             return super().render(mapping_id, rgb, strength, adjustments, preview, verified_target)
         strength = float(_strength(strength))
         key = self._verified_key(record, verified_target)

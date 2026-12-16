@@ -99,6 +99,8 @@ const course = window.course = (() => {
       : video() ? '推荐统一风格，整段沿用同一套颜色。想分别调人物和背景，可试智能分区。'
       : '推荐智能分区，先看肤色与背景。需要色表时，可对比统一风格。';
     $('course-route').textContent = waiting ? '处理中' : ready ? names[route] : target ? '等待分析' : '先选原片';
+    const matchedPalette = ready && current.shared_palette;
+    $('palette-note').hidden = !matchedPalette;
     const detail = $('course-detail');
     detail.textContent = waiting ? '正在处理素材，请稍候。' : ready ? messages[route] : next;
     if (ready && !waiting && current.method === 'cast') {
@@ -714,7 +716,10 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   updateThumb();
   const more = node('details','grade-more','<summary>更多选项</summary>');
   more.append($('analyze'));
-  grade.append(pair,modes,clone,more);
+  const paletteNote=node('p','palette-note','强冷暖参考 · 两种模式共用基础色调');
+  paletteNote.id='palette-note';
+  paletteNote.hidden=true;
+  grade.append(pair,modes,paletteNote,clone,more);
   const help = modes.querySelector('.course-help');
   help.querySelector('summary').textContent='?';
   help.querySelector('summary').setAttribute('aria-label','调色方式说明');
@@ -859,6 +864,18 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     for(const {item,canvas} of cards){
       settings.basic={enabled:true,...item.values};
       const data=window.SpatialManualPixels(basis.before,basis.full,effectiveStrength(),settings);
+      if(basis.inset){
+        const [t,b,l,r]=basis.inset;
+        const {width:w,height:h}=canvas;
+        for(let y=0;y<h;y++){
+          const start=y*w*4,end=start+w*4;
+          if(y<t || y>=h-b)data.set(basis.before.subarray(start,end),start);
+          else {
+            if(l)data.set(basis.before.subarray(start,start+l*4),start);
+            if(r)data.set(basis.before.subarray(end-r*4,end),end-r*4);
+          }
+        }
+      }
       canvas.getContext('2d').putImageData(new ImageData(data,canvas.width,canvas.height),0,0);
     }
   }
@@ -866,7 +883,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     clearTimeout(paintTimer);
     paintTimer=setTimeout(paintLooks,120);
   }
-  window.lookBasis=async(id,before,full)=>{
+  window.lookBasis=async(id,before,full,matte)=>{
     const sample=async src=>{
       const img=new Image();
       img.src=src;
@@ -876,12 +893,13 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
       const ctx=surface.getContext('2d');
       const s=Math.max(144/img.width,88/img.height);
       ctx.drawImage(img,(144-img.width*s)/2,(88-img.height*s)/2,img.width*s,img.height*s);
-      return ctx.getImageData(0,0,144,88).data;
+      const inset=matte?.map((v,i)=>Math.max(0,Math.round(v*s+(i<2?88-img.height*s:144-img.width*s)/2)));
+      return {pixels:ctx.getImageData(0,0,144,88).data,inset};
     };
     try{
       const pair=await Promise.all([sample(before),sample(full)]);
       if(state.mapping!==id)return;
-      basis={id,before:pair[0],full:pair[1]};
+      basis={id,before:pair[0].pixels,full:pair[1].pixels,inset:pair[0].inset};
       paintLooks();
     }catch{if(state.mapping===id)noteLook('缩略图暂不可用，可点选后看主画面。');}
   };
@@ -1027,7 +1045,8 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
   run.append($('cancel'),$('export'));
   run.querySelector('#export').textContent='开始导出';
   const download = node('p','download-tip','完成后点击下载，保存位置由浏览器设置决定。');
-  area.append($('course-cube'),settings,download,run,$('job-area'));
+  const cubeNote=node('p','output-details','色表只记录全局颜色。原片黑边保护不会写入 CUBE，剪辑时请在调色后再加黑边。');
+  area.append($('course-cube'),cubeNote,settings,download,run,$('job-area'));
   const check = node('p','output-error');
   check.setAttribute('role','alert');
   area.append(check);
@@ -1124,7 +1143,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     if(!ready && basis){basis=null;for(const {canvas} of cards)canvas.getContext('2d').clearRect(0,0,144,88);}
     $('course-compare').hidden=standalone;
     $('course-strength').parentElement.hidden=standalone;
-    pair.firstChild.textContent=standalone?'添加参考图（可选）':ready?'参考图 · 更换素材':'选择原片和参考图';
+    pair.firstChild.textContent=standalone?'添加参考图，使用智能分区或统一风格':ready?'参考图 · 更换素材':'选择原片和参考图';
     $('format').querySelector('[value=mp4]').hidden=state.target?.kind!=='video';
     $('format').querySelector('[value=png]').hidden=state.target?.kind==='video';
     $('browse-samples').hidden=!dock.hidden && document.body.classList.contains('show-film');
@@ -1144,6 +1163,7 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     $('actual-time').hidden=true;
     $('course-match').hidden=found || !$('course-match').textContent;
     const cube=$('format').value==='cube';
+    cubeNote.hidden=!cube;
     $('course-cube').hidden ||= !$('format').querySelector('[value=cube]').disabled;
     if(!cube && $('course-cube').hidden) $('fixed-cube-status').hidden=true;
     // A warning about an estimate or a failed match belongs next to the relevant choice.

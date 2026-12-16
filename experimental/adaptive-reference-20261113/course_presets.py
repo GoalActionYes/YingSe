@@ -6,6 +6,7 @@ import numpy as np
 
 from aligned_spatial import PreparedAligned
 from course_final_store import FinalCourseStore, _seal
+from course_tone.guard import protect
 from learned_store import identity_cube
 from reference_color_app.adjustments import normalize
 from reference_color_app.contracts import Mapping
@@ -62,8 +63,10 @@ class PresetStore(FinalCourseStore):
 
     def render(self, mapping_id, rgb, strength, adjustments=None, preview=False, verified_target=None):
         if self._source_only(mapping_id, verified_target):
-            return finish_spatial(rgb, rgb, 0., adjustments)
-        return super().render(mapping_id, rgb, strength, adjustments, preview, verified_target)
+            result = finish_spatial(rgb, rgb, 0., adjustments)
+        else:
+            result = super().render(mapping_id, rgb, strength, adjustments, preview, verified_target)
+        return result if preview else protect(rgb, result)
 
     def library(self, request):
         with self.lock:

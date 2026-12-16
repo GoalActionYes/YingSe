@@ -76,7 +76,7 @@
     const [a,b]=await Promise.all([this.decode(before),this.decode(basis.full)]);
     if(ticket!==this.loadSequence||this.key!==wanted||key(this.current().mapping,this.current().generation)!==wanted)return false;
     for(const image of [a,b])if(image.width!==basis.width||image.height!==basis.height||image.pixels.length!==basis.width*basis.height*4)throw Error('Basis dimensions changed');
-    this.basis={before:a.pixels,full:b.pixels,width:basis.width,height:basis.height};this.requested=false;this.render();return true;
+    this.basis={before:a.pixels,full:b.pixels,width:basis.width,height:basis.height,matte:basis.matte};this.requested=false;this.render();return true;
    }catch(error){if(ticket===this.loadSequence&&this.key===wanted)this.clear();return false;}
   }
   eligible(){const s=this.current();return s.mapping&&(s.neutral||(!this.manualFailed&&this.workerFactory&&s.adjustments))&&this.basis&&this.key===key(s.mapping,s.generation)&&signature(s)!==this.serverSignature;}
@@ -93,11 +93,25 @@
      this.pending=null;
      if(result.type!=='result'||result.width!==this.workerSize.width||result.height!==this.workerSize.height||!(result.pixels instanceof Uint8ClampedArray)||result.pixels.length!==result.width*result.height*4){fail();return;}
      try{
+      if(this.workerSize.before){
+       const {before,width,height}=this.workerSize;
+       const [t,b,l,r]=this.basis.matte.map((v,i)=>Math.round(v*(i<2?height/this.basis.height:width/this.basis.width)));
+       for(let y=0;y<height;y++){
+        const start=y*width*4,end=start+width*4;
+        if(y<t||y>=height-b) result.pixels.set(before.subarray(start,end),start);
+        else {
+         if(l)result.pixels.set(before.subarray(start,start+4*l),start);
+         if(r)result.pixels.set(before.subarray(end-4*r,end),end-4*r);
+        }
+       }
+      }
       if(this.eligible()&&signature(this.current())===pending.signature){this.paint(result.pixels,result.width,result.height);this.serverSignature=null;}
       else if(this.eligible())this.render();
      }catch(error){fail();}
     };
-    const basis=workerBasis(this.basis);this.workerSize={width:basis.width,height:basis.height};worker.postMessage(basis,[basis.before.buffer,basis.full.buffer]);
+    const basis=workerBasis(this.basis);this.workerSize={width:basis.width,height:basis.height};
+    if(this.basis.matte) this.workerSize.before=basis.before.slice();
+    worker.postMessage(basis,[basis.before.buffer,basis.full.buffer]);
    }
    const request={type:'render',id:++this.manualSequence,strength:s.strength,adjustments:s.adjustments};this.pending={id:request.id,signature:signature(s)};
    this.worker.postMessage(request);

@@ -224,9 +224,16 @@ class SpatialJobs(JobManager):
                 read_time = grade_time = write_time = 0.
                 finish = finish_spatial
                 frame_samples = []
+                matte_changes = []
                 if course:
                     from course_lookup import finish_neutral_video
-                    finish = finish_neutral_video
+                    from course_tone.guard import bars, protect, spatial_grade
+                    palette_key = job['diagnostics'].get('palette_key')
+
+                    def finish(source_pixels, graded, mix, edits):
+                        if palette_key and mix:
+                            graded = spatial_grade(source_pixels, graded, palette_key)
+                        return finish_neutral_video(source_pixels, graded, mix, edits)
                 setup_time = time.perf_counter() - started
                 applied_cuts = []
                 while True:
@@ -252,6 +259,11 @@ class SpatialJobs(JobManager):
                         output=grade_video_frame(timer,rgb,ref,0 if manual else job['strength'],job['adjustments'],
                                                  temporal,fixed,original_reference=original_ref,
                                                  monochrome_reference=monochrome,finish=finish)
+                        if course:
+                            edges = bars(rgb)
+                            output = protect(rgb, output, edges)
+                            if strength_preview and edges != (matte_changes[-1][1] if matte_changes else (0,0,0,0)):
+                                matte_changes.append((count, edges))
                         frame_grade = time.perf_counter() - begin
                         grade_time += frame_grade
                     begin = time.perf_counter()
@@ -320,6 +332,8 @@ class SpatialJobs(JobManager):
                         settings['video_cut_frames_native'] = sorted(cuts)
                 if strength_preview:
                     settings['preview_panel_width'] = width
+                    if matte_changes:
+                        settings['matte_changes'] = matte_changes
             if course:
                 settings['route'] = course['route']
             with self.lock:
