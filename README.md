@@ -1,5 +1,19 @@
 # 映色 YingSe
 
+## 2026 年 12 月交付版本
+
+继续开发请使用本分支 `codex/yingse-grade-guard-20261216`。体验软件请在完整的 Windows 交付目录中双击 `启动映色.cmd`。GitHub 只保存源码、测试和文档，下载源码无法直接获得权重、运行环境和演示素材。
+
+| 版本 | 对应源码 | 主要变化 |
+| --- | --- | --- |
+| UI 交回原稿 | [dd26b34](https://github.com/GoalActionYes/YingSe/tree/dd26b34d9bc382fcd286ea6fe01a8f7ece7cd473) | 在 24 款预设版上增加参考图上下黑边的去除与撤销按钮，调整精调撤销、重做图标及样式。 |
+| UI 整合版 | [640e53f](https://github.com/GoalActionYes/YingSe/tree/640e53ff51a29c4840f9d7024d15ff56c24f4af9) | 将“恢复原画”明确为“参考强度归零”，保留预设和手动精调，修正参考图去黑边的提示和按钮状态。 |
+| 调色交付版 | [c130264](https://github.com/GoalActionYes/YingSe/tree/c130264101cd131d307a7c04398d5bbbdfa8a269) | 在整合版上加入强冷暖参考校正和原片黑边保护。保留“统一风格”和“智能分区”。全局调色可导出 CUBE，完整分区效果请导出成片。 |
+
+原稿与整合版均从 `fdb8ef8` 出发。原稿为事后独立归档，查看两者差异请使用 `git diff dd26b34 640e53f`。界面文件在 [course_controls.js](experimental/adaptive-reference-20261113/course_controls.js) 和 [course_controls.css](experimental/adaptive-reference-20261113/course_controls.css)。校正方法、验证和回退见[调色交付版核验记录](docs/research/2026-12-16-grade-guard.md)。
+
+## 早期版本与研究记录
+
 **2026-11-18：当前优先整理已有软件供体验、演示和课程交付。** 先看[统一体验与汇报入口](00-从这里开始/0-体验与课程交付.md)：本机研究版用13号，稳定源码版用14号；后续跨场景画质升级仍未达标。
 
 本地参考图调色原型：输入参考图和目标图片／视频，预览、调整强度并导出PNG、MP4或CUBE。不是剪映原生引擎，也没有完整复刻其算法。
