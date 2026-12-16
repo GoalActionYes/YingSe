@@ -528,3 +528,22 @@ body.studio {
 .studio .basic-looks p{font-size:11px;color:#bbb;margin:5px 0 10px;grid-column:1/-1}
 .studio .basic-looks .quiet{font-size:12px}
 .studio #quick-looks{color:#ffb783}
+
+.studio .reference-padding-internal{display:none!important}
+.studio .reference-padding-tools{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+.studio .reference-padding-tools[hidden]{display:none}
+.studio .reference-padding-tools button,.studio .basic-looks .look-foot button,.studio .clone-actions #reset{min-height:40px;border:1px solid #77777f;border-radius:8px;background:transparent;color:#e8e8ed;font-size:14px;padding:8px 16px;cursor:pointer}
+.studio .reference-padding-tools .reference-padding-undo{width:40px;padding:0;font-size:25px;line-height:1}
+.studio .reference-padding-tools button:hover:not(:disabled),.studio .basic-looks .look-foot button:hover:not(:disabled),.studio .clone-actions #reset:hover:not(:disabled){border-color:#ffb783;background:#39302b;color:#ffb783}
+.studio .reference-padding-tools button:focus-visible,.studio .basic-looks .look-foot button:focus-visible,.studio .clone-actions #reset:focus-visible{outline:2px solid #ffb783;outline-offset:3px}
+.studio .reference-padding-tools button:disabled,.studio .basic-looks .look-foot button:disabled,.studio .clone-actions #reset:disabled{opacity:.4;cursor:default}
+.studio .history-actions{display:flex;align-items:center;gap:8px}
+.studio .manual-history-icon{display:inline-flex}
+.studio .history-actions #manual-undo,.studio .history-actions #manual-redo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #77777f;border-radius:8px;background:transparent;color:#e8e8ed;cursor:pointer}
+.studio .history-actions button svg{display:block;width:20px;height:20px}
+.studio .history-actions #manual-undo:disabled,.studio .history-actions #manual-redo:disabled{opacity:.4;cursor:default;pointer-events:none}
+.studio .history-actions button:hover:not(:disabled){border-color:#ffb783!important;color:#ffb783!important;background:#39302b!important}
+.studio .history-actions button:focus-visible{outline:2px solid #ffb783;outline-offset:3px}
+.studio .studio-page .manual-overview .history-actions{align-self:stretch;align-items:center;justify-content:flex-start;gap:8px;margin:0;padding:0;border:0}
+
+.studio .clone-actions #reset{min-height:32px;padding:5px 12px;font-size:12px;border-radius:7px}

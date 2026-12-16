@@ -413,6 +413,20 @@ const course = window.course = (() => {
     return el;
   };
   document.body.classList.add('studio');
+  $('reset').textContent = '恢复原画';
+  $('reset').title = '强度0';
+  for (const [id, mirror] of [['manual-undo', false], ['manual-redo', true]]) {
+    const button = $(id);
+    const label = button.textContent.replace(/^[↶↷]\s*/, '').trim();
+    const tooltip = button.title;
+    button.setAttribute('aria-label', label);
+    const wrapper = document.createElement('span');
+    wrapper.className = 'manual-history-icon';
+    wrapper.title = tooltip;
+    button.before(wrapper);
+    wrapper.append(button);
+    button.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g' + (mirror ? ' transform="translate(24 0) scale(-1 1)"' : '') + '><path d="M4 8v5h5M4 13l4-5a7 7 0 0 1 12 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+  }
   q('.brand').innerHTML = '<svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#ff794d" d="M0 5h8l10 18h-8z"/><path fill="#ffb570" d="M10 5h8l5 9-4 7z"/><path fill="#ffede0" d="M26 5h8L23 25h-8z"/></svg>映色 <small>YINGSE</small>';
   const rail = q('.adjustments');
   const stage = q('.stage');
@@ -626,7 +640,29 @@ function mountStudioPanels({rail,stage,title,upload,modes,clone,strip,node,q,men
     '<button class="primary" id="to-grade">进入调色 →</button><button class="secondary" id="browse-samples">浏览示例</button>');
   source.append(sourceActions);
   const refMore = node('details','ref-more','<summary>参考图选项</summary>');
-  refMore.append($('reference-black-padding'));
+  const paddingAction = $('reference-black-padding');
+  const paddingTools = node('div','reference-padding-tools');
+  const cropButton = node('button','','去掉参考上下黑边');
+  const undoButton = node('button','reference-padding-undo','↶');
+  cropButton.type = undoButton.type = 'button';
+  undoButton.title = '撤销去掉参考上下黑边';
+  undoButton.setAttribute('aria-label','撤销去掉参考上下黑边，恢复参考原图');
+  paddingAction.classList.add('reference-padding-internal');
+  function syncPaddingTools() {
+    const cropped = !!state.reference?.metadata?.uncropped_reference_id;
+    paddingTools.hidden = paddingAction.hidden;
+    cropButton.disabled = paddingAction.disabled || cropped;
+    cropButton.textContent = cropped ? '已去掉参考上下黑边' : '去掉参考上下黑边';
+    undoButton.disabled = paddingAction.disabled || !cropped;
+  }
+  cropButton.onclick = () => { if (!cropButton.disabled) paddingAction.click(); };
+  undoButton.onclick = () => { if (!undoButton.disabled) paddingAction.click(); };
+  new MutationObserver(syncPaddingTools).observe(paddingAction, {
+    attributes:true, attributeFilter:['disabled','hidden'], childList:true, subtree:true
+  });
+  paddingTools.append(cropButton,undoButton);
+  refMore.append(paddingAction,paddingTools);
+  syncPaddingTools();
   // Only promote the existing crop tool when both edges look like letterbox bars.
   // Cropping still requires a deliberate user action.
   $('reference-thumb').addEventListener('load',event=>{
