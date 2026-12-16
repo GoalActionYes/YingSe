@@ -101,6 +101,14 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   w.document.querySelector('[data-example="harbor"]').click();
   await wait(()=>ready('智能分区') && !id('after').hidden,'initial analysis');
   assert.ok(!id('comparison').classList.contains('sample-mode'));
+  const tools=w.document.querySelector('.reference-padding-tools');
+  assert.equal(tools.hidden,false);
+  assert.equal(tools.firstElementChild.disabled,false);
+  assert.equal(tools.lastElementChild.disabled,true);
+  for(const key of ['manual-undo','manual-redo']){
+    assert.ok(id(key).querySelector('svg[aria-hidden="true"]'));
+    assert.ok(id(key).getAttribute('aria-label'));
+  }
   click('view-wipe');
   input('wipe-position',68);
   assert.equal(id('comparison').style.getPropertyValue('--split'),'68%');
@@ -121,6 +129,9 @@ test('course controls, real API, saved project and preview transport', {skip:!or
   assert.ok(!id('export-dialog').open);
   assert.equal(id('course-cube').disabled,false);
   input('adjust-brightness', 15);
+  click('reset');
+  assert.equal(id('strength').value,'0');
+  assert.equal(id('adjust-brightness').value,'15');
   input('strength',73);
   click('course-compare');
   await wait(()=>!id('course-use-tone').disabled,'paired renders');
